@@ -1,0 +1,24 @@
+package net.minecraft.world.level.block;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/block/BaseCoralPlantBlock.class */
+public class BaseCoralPlantBlock extends BaseCoralPlantTypeBlock {
+    private static final VoxelShape SHAPE = Block.column(12.0d, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 15.0d);
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public BaseCoralPlantBlock(final BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override // net.minecraft.world.level.block.BaseCoralPlantTypeBlock, net.minecraft.world.level.block.state.BlockBehaviour
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return SHAPE;
+    }
+}

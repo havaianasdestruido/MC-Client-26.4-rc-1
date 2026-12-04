@@ -1,0 +1,156 @@
+package net.minecraft.server;
+
+import com.mojang.logging.LogUtils;
+import java.io.PrintStream;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import net.minecraft.SharedConstants;
+import net.minecraft.SuppressForbidden;
+import net.minecraft.SystemReport;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.selector.options.EntitySelectorOptions;
+import net.minecraft.core.cauldron.CauldronInteractions;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
+import net.minecraft.util.DevUtil;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import org.slf4j.Logger;
+
+@SuppressForbidden(reason = "System.out setup")
+/* loaded from: client (1).jar:net/minecraft/server/Bootstrap.class */
+public class Bootstrap {
+    private static volatile boolean isBootstrapped;
+    public static final PrintStream STDOUT = System.out;
+    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final AtomicLong bootstrapDuration = new AtomicLong(-1);
+
+    public static void bootStrap() {
+        if (isBootstrapped) {
+            return;
+        }
+        isBootstrapped = true;
+        Instant start = Instant.now();
+        SystemReport.setVersionDetails(SharedConstants.getCurrentVersion().name(), SharedConstants.getCurrentVersion().id(), SharedConstants.DEBUG_FLAG_PREFIX);
+        if (BuiltInRegistries.REGISTRY.keySet().isEmpty()) {
+            throw new IllegalStateException("Unable to load registries");
+        }
+        FireBlock.bootStrap();
+        if (EntityType.getKey(EntityTypes.PLAYER) == null) {
+            throw new IllegalStateException("Failed loading EntityTypes");
+        }
+        EntitySelectorOptions.bootStrap();
+        CauldronInteractions.bootStrap();
+        BuiltInRegistries.bootStrap();
+        CreativeModeTabs.validate();
+        LootContextParamSets.validate();
+        wrapStreams();
+        bootstrapDuration.set(Duration.between(start, Instant.now()).toMillis());
+    }
+
+    private static <T> void checkTranslations(final Language language, final Iterable<T> registry, final Function<T, String> descriptionGetter, final Set<String> output) {
+        registry.forEach(t -> {
+            String id = (String) descriptionGetter.apply(t);
+            if (!language.has(id)) {
+                output.add(id);
+            }
+        });
+    }
+
+    private static void checkGameruleTranslations(final Language language, final Set<String> missing) {
+        GameRules rules = new GameRules(FeatureFlags.REGISTRY.allFlags());
+        rules.visitGameRuleTypes(new GameRuleTypeVisitor() { // from class: net.minecraft.server.Bootstrap.1
+            @Override // net.minecraft.world.level.gamerules.GameRuleTypeVisitor
+            public <T> void visit(final GameRule<T> gameRule) {
+                if (!Language.this.has(gameRule.getDescriptionId())) {
+                    missing.add(gameRule.id());
+                }
+            }
+        });
+    }
+
+    public static Set<String> getMissingTranslations(final Language language) {
+        Set<String> missing = new TreeSet<>();
+        checkTranslations(language, BuiltInRegistries.ATTRIBUTE, (v0) -> {
+            return v0.getDescriptionId();
+        }, missing);
+        checkTranslations(language, BuiltInRegistries.ENTITY_TYPE, (v0) -> {
+            return v0.getDescriptionId();
+        }, missing);
+        checkTranslations(language, BuiltInRegistries.MOB_EFFECT, (v0) -> {
+            return v0.getDescriptionId();
+        }, missing);
+        checkTranslations(language, BuiltInRegistries.ITEM, (v0) -> {
+            return v0.getDescriptionId();
+        }, missing);
+        checkTranslations(language, BuiltInRegistries.BLOCK, (v0) -> {
+            return v0.getDescriptionId();
+        }, missing);
+        checkTranslations(language, BuiltInRegistries.CUSTOM_STAT, id -> {
+            return "stat." + id.toString().replace(':', '.');
+        }, missing);
+        checkGameruleTranslations(language, missing);
+        return missing;
+    }
+
+    public static void checkBootstrapCalled(final Supplier<String> location) {
+        if (!isBootstrapped) {
+            throw createBootstrapException(location);
+        }
+    }
+
+    private static RuntimeException createBootstrapException(final Supplier<String> location) {
+        try {
+            String resolvedLocation = location.get();
+            return new IllegalArgumentException("Not bootstrapped (called from " + resolvedLocation + ")");
+        } catch (Exception e) {
+            RuntimeException result = new IllegalArgumentException("Not bootstrapped (failed to resolve location)");
+            result.addSuppressed(e);
+            return result;
+        }
+    }
+
+    public static void validate() {
+        checkBootstrapCalled(() -> {
+            return "validate";
+        });
+        if (DevUtil.IS_RUNNING_IN_IDE) {
+            getMissingTranslations(Language.DEFAULT_INSTANCE).forEach(key -> {
+                LOGGER.error("Missing translations: {}", key);
+            });
+            Commands.validate();
+        }
+        DefaultAttributes.validate();
+    }
+
+    private static void wrapStreams() {
+        if (LOGGER.isDebugEnabled()) {
+            System.setErr(new DebugLoggedPrintStream("STDERR", System.err));
+            System.setOut(new DebugLoggedPrintStream("STDOUT", STDOUT));
+            return;
+        }
+        System.setErr(new LoggedPrintStream("STDERR", System.err));
+        System.setOut(new LoggedPrintStream("STDOUT", STDOUT));
+    }
+
+    public static void realStdoutPrintln(final String string) {
+        STDOUT.println(string);
+    }
+
+    public static void shutdownStdout() {
+        STDOUT.close();
+    }
+}

@@ -1,0 +1,228 @@
+package net.minecraft.world.level.block;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringUtil;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BaseCommandBlock;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.CommandBlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.BlockHitResult;
+import org.slf4j.Logger;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/block/CommandBlock.class */
+public class CommandBlock extends BaseEntityBlock implements GameMasterBlock {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
+    public static final BooleanProperty CONDITIONAL = BlockStateProperties.CONDITIONAL;
+    private final boolean automatic;
+
+    public CommandBlock(final boolean automatic, final BlockBehaviour.Properties properties) {
+        super(properties);
+        registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CONDITIONAL, false));
+        this.automatic = automatic;
+    }
+
+    @Override // net.minecraft.world.level.block.EntityBlock
+    public BlockEntity newBlockEntity(final BlockPos worldPosition, final BlockState blockState) {
+        CommandBlockEntity blockEntity = new CommandBlockEntity(worldPosition, blockState);
+        blockEntity.setAutomatic(this.automatic);
+        return blockEntity;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    public void neighborChanged(final BlockState state, final Level level, final BlockPos pos, final Block block, final Orientation orientation, final boolean movedByPiston) {
+        if (level.isClientSide()) {
+            return;
+        }
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof CommandBlockEntity) {
+            CommandBlockEntity commandBlock = (CommandBlockEntity) blockEntity;
+            setPoweredAndUpdate(level, pos, commandBlock, level.hasNeighborSignal(pos));
+        }
+    }
+
+    private void setPoweredAndUpdate(final Level level, final BlockPos pos, final CommandBlockEntity commandBlock, final boolean isPowered) {
+        boolean wasPowered = commandBlock.isPowered();
+        if (isPowered == wasPowered) {
+            return;
+        }
+        commandBlock.setPowered(isPowered);
+        if (!isPowered || commandBlock.isAutomatic() || commandBlock.getMode() == CommandBlockEntity.Mode.SEQUENCE) {
+            return;
+        }
+        commandBlock.markConditionMet();
+        level.scheduleTick(pos, this, 1);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    public void tick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof CommandBlockEntity) {
+            CommandBlockEntity commandBlock = (CommandBlockEntity) blockEntity;
+            BaseCommandBlock baseCommandBlock = commandBlock.getCommandBlock();
+            boolean commandSet = !StringUtil.isNullOrEmpty(baseCommandBlock.getCommand());
+            CommandBlockEntity.Mode mode = commandBlock.getMode();
+            boolean wasConditionMet = commandBlock.wasConditionMet();
+            if (mode == CommandBlockEntity.Mode.AUTO) {
+                commandBlock.markConditionMet();
+                if (wasConditionMet) {
+                    execute(state, level, pos, baseCommandBlock, commandSet);
+                } else if (commandBlock.isConditional()) {
+                    baseCommandBlock.setSuccessCount(0);
+                }
+                if (commandBlock.isPowered() || commandBlock.isAutomatic()) {
+                    level.scheduleTick(pos, this, 1);
+                }
+            } else if (mode == CommandBlockEntity.Mode.REDSTONE) {
+                if (wasConditionMet) {
+                    execute(state, level, pos, baseCommandBlock, commandSet);
+                } else if (commandBlock.isConditional()) {
+                    baseCommandBlock.setSuccessCount(0);
+                }
+            }
+            level.updateNeighbourForOutputSignal(pos, this);
+        }
+    }
+
+    private void execute(final BlockState state, final ServerLevel level, final BlockPos pos, final BaseCommandBlock baseCommandBlock, final boolean commandSet) {
+        if (commandSet) {
+            baseCommandBlock.performCommand(level);
+        } else {
+            baseCommandBlock.setSuccessCount(0);
+        }
+        executeChain(level, pos, (Direction) state.getValue(FACING));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    public InteractionResult useWithoutItem(final BlockState state, final Level level, final BlockPos pos, final Player player, final BlockHitResult hitResult) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof CommandBlockEntity) {
+            CommandBlockEntity commandBlockEntity = (CommandBlockEntity) blockEntity;
+            if (player.canUseGameMasterBlocks()) {
+                player.openCommandBlock(commandBlockEntity);
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    protected int getAnalogOutputSignal(final BlockState state, final Level level, final BlockPos pos, final Direction direction) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof CommandBlockEntity) {
+            CommandBlockEntity commandBlockEntity = (CommandBlockEntity) blockEntity;
+            return commandBlockEntity.getCommandBlock().getSuccessCount();
+        }
+        return 0;
+    }
+
+    @Override // net.minecraft.world.level.block.Block
+    public void setPlacedBy(final Level level, final BlockPos pos, final BlockState state, final LivingEntity by, final ItemStack itemStack) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof CommandBlockEntity)) {
+            return;
+        }
+        CommandBlockEntity commandBlockEntity = (CommandBlockEntity) blockEntity;
+        BaseCommandBlock commandBlock = commandBlockEntity.getCommandBlock();
+        if (level instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel) level;
+            if (!itemStack.has(DataComponents.BLOCK_ENTITY_DATA)) {
+                commandBlock.setTrackOutput(((Boolean) serverLevel.getGameRules().get(GameRules.SEND_COMMAND_FEEDBACK)).booleanValue());
+                commandBlockEntity.setAutomatic(this.automatic);
+            }
+            boolean hasNeighborSignal = level.hasNeighborSignal(pos);
+            setPoweredAndUpdate(level, pos, commandBlockEntity, hasNeighborSignal);
+        }
+    }
+
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    protected BlockState rotate(final BlockState state, final Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate((Direction) state.getValue(FACING)));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    public BlockState mirror(final BlockState state, final Mirror mirror) {
+        return state.rotate(mirror.getRotation((Direction) state.getValue(FACING)));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.Block
+    public void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, CONDITIONAL);
+    }
+
+    @Override // net.minecraft.world.level.block.Block
+    public BlockState getStateForPlacement(final BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+    }
+
+    private static void executeChain(final ServerLevel level, final BlockPos blockPos, Direction direction) {
+        BlockPos.MutableBlockPos pos = blockPos.mutable();
+        GameRules gameRules = level.getGameRules();
+        int maxIterations = ((Integer) gameRules.get(GameRules.MAX_COMMAND_SEQUENCE_LENGTH)).intValue();
+        while (true) {
+            int i = maxIterations;
+            maxIterations--;
+            if (i <= 0) {
+                break;
+            }
+            pos.move(direction);
+            BlockState state = level.getBlockState(pos);
+            Block block = state.getBlock();
+            if (!state.is((BlockState) Blocks.CHAIN_COMMAND_BLOCK)) {
+                break;
+            }
+            BlockEntity blockEntity = level.getBlockEntity(pos);
+            if (!(blockEntity instanceof CommandBlockEntity)) {
+                break;
+            }
+            CommandBlockEntity commandBlock = (CommandBlockEntity) blockEntity;
+            if (commandBlock.getMode() != CommandBlockEntity.Mode.SEQUENCE) {
+                break;
+            }
+            if (commandBlock.isPowered() || commandBlock.isAutomatic()) {
+                BaseCommandBlock baseCommandBlock = commandBlock.getCommandBlock();
+                if (commandBlock.markConditionMet()) {
+                    if (!baseCommandBlock.performCommand(level)) {
+                        break;
+                    }
+                    level.updateNeighbourForOutputSignal(pos, block);
+                } else if (commandBlock.isConditional()) {
+                    baseCommandBlock.setSuccessCount(0);
+                }
+            }
+            direction = (Direction) state.getValue(FACING);
+        }
+        if (maxIterations <= 0) {
+            int limit = Math.max(((Integer) gameRules.get(GameRules.MAX_COMMAND_SEQUENCE_LENGTH)).intValue(), 0);
+            LOGGER.warn("Command Block chain tried to execute more than {} steps!", Integer.valueOf(limit));
+        }
+    }
+}

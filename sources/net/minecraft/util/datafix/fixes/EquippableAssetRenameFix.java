@@ -1,0 +1,27 @@
+package net.minecraft.util.datafix.fixes;
+
+import com.mojang.datafixers.DSL;
+import com.mojang.datafixers.DataFix;
+import com.mojang.datafixers.OpticFinder;
+import com.mojang.datafixers.TypeRewriteRule;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.datafixers.types.Type;
+
+/* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/EquippableAssetRenameFix.class */
+public class EquippableAssetRenameFix extends DataFix {
+    public EquippableAssetRenameFix(final Schema outputSchema) {
+        super(outputSchema, true);
+    }
+
+    protected TypeRewriteRule makeRule() {
+        Type<?> componentsType = getInputSchema().getType(References.DATA_COMPONENTS);
+        OpticFinder<?> equippableField = componentsType.findField("minecraft:equippable");
+        return fixTypeEverywhereTyped("equippable asset rename fix", componentsType, components -> {
+            return components.updateTyped(equippableField, equippable -> {
+                return equippable.update(DSL.remainderFinder(), tag -> {
+                    return tag.renameField("model", "asset_id");
+                });
+            });
+        });
+    }
+}

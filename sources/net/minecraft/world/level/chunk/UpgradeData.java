@@ -1,0 +1,375 @@
+package net.minecraft.world.level.chunk;
+
+import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
+import it.unimi.dsi.fastutil.ints.IntArrays;
+import it.unimi.dsi.fastutil.objects.ObjectIterator;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import it.unimi.dsi.fastutil.objects.ObjectSet;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.CompositeDirection;
+import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.ticks.SavedTick;
+import org.slf4j.Logger;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/chunk/UpgradeData.class */
+public class UpgradeData {
+    private static final String TAG_INDICES = "Indices";
+    private final EnumSet<CompositeDirection.Direction8> sides;
+    private final List<SavedTick<Block>> neighborBlockTicks;
+    private final List<SavedTick<Fluid>> neighborFluidTicks;
+    private final int[][] index;
+    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final UpgradeData EMPTY = new UpgradeData(EmptyBlockGetter.INSTANCE);
+    private static final CompositeDirection.Direction8[] DIRECTIONS = CompositeDirection.Direction8.values();
+    private static final Codec<List<SavedTick<Block>>> BLOCK_TICKS_CODEC = SavedTick.codec(BuiltInRegistries.BLOCK.byNameCodec().orElse(Blocks.AIR)).listOf();
+    private static final Codec<List<SavedTick<Fluid>>> FLUID_TICKS_CODEC = SavedTick.codec(BuiltInRegistries.FLUID.byNameCodec().orElse(Fluids.EMPTY)).listOf();
+    private static final Map<Block, BlockFixer> MAP = new IdentityHashMap();
+    private static final Set<BlockFixer> CHUNKY_FIXERS = new HashSet();
+
+    /* JADX WARN: Type inference failed for: r1v6, types: [int[], int[][]] */
+    private UpgradeData(final LevelHeightAccessor levelHeightAccessor) {
+        this.sides = EnumSet.noneOf(CompositeDirection.Direction8.class);
+        this.neighborBlockTicks = new ArrayList();
+        this.neighborFluidTicks = new ArrayList();
+        this.index = new int[levelHeightAccessor.getSectionsCount()];
+    }
+
+    public UpgradeData(final CompoundTag tag, final LevelHeightAccessor levelHeightAccessor) {
+        this(levelHeightAccessor);
+        CompositeDirection.Direction8[] values;
+        tag.getCompound(TAG_INDICES).ifPresent(indicesTag -> {
+            for (int i = 0; i < this.index.length; i++) {
+                this.index[i] = indicesTag.getIntArray(String.valueOf(i)).orElse(null);
+            }
+        });
+        int sideInt = tag.getIntOr("Sides", 0);
+        for (CompositeDirection.Direction8 direction8 : CompositeDirection.Direction8.values()) {
+            if ((sideInt & (1 << direction8.ordinal())) != 0) {
+                this.sides.add(direction8);
+            }
+        }
+        Optional read = tag.read("neighbor_block_ticks", BLOCK_TICKS_CODEC);
+        List<SavedTick<Block>> list = this.neighborBlockTicks;
+        Objects.requireNonNull(list);
+        read.ifPresent((v1) -> {
+            r1.addAll(v1);
+        });
+        Optional read2 = tag.read("neighbor_fluid_ticks", FLUID_TICKS_CODEC);
+        List<SavedTick<Fluid>> list2 = this.neighborFluidTicks;
+        Objects.requireNonNull(list2);
+        read2.ifPresent((v1) -> {
+            r1.addAll(v1);
+        });
+    }
+
+    /* JADX WARN: Type inference failed for: r1v13, types: [int[], int[][]] */
+    private UpgradeData(final UpgradeData source) {
+        this.sides = EnumSet.noneOf(CompositeDirection.Direction8.class);
+        this.neighborBlockTicks = new ArrayList();
+        this.neighborFluidTicks = new ArrayList();
+        this.sides.addAll(source.sides);
+        this.neighborBlockTicks.addAll(source.neighborBlockTicks);
+        this.neighborFluidTicks.addAll(source.neighborFluidTicks);
+        this.index = new int[source.index.length];
+        for (int i = 0; i < source.index.length; i++) {
+            int[] indices = source.index[i];
+            this.index[i] = indices != null ? IntArrays.copy(indices) : null;
+        }
+    }
+
+    public void upgrade(final LevelChunk chunk) {
+        CompositeDirection.Direction8[] direction8Arr;
+        upgradeInside(chunk);
+        for (CompositeDirection.Direction8 direction8 : DIRECTIONS) {
+            upgradeSides(chunk, direction8);
+        }
+        Level level = chunk.getLevel();
+        this.neighborBlockTicks.forEach(tick -> {
+            Block type = tick.type() == Blocks.AIR ? level.getBlockState(tick.pos()).getBlock() : (Block) tick.type();
+            level.scheduleTick(tick.pos(), type, tick.delay(), tick.priority());
+        });
+        this.neighborFluidTicks.forEach(tick2 -> {
+            Fluid type = tick2.type() == Fluids.EMPTY ? level.getFluidState(tick2.pos()).getType() : (Fluid) tick2.type();
+            level.scheduleTick(tick2.pos(), type, tick2.delay(), tick2.priority());
+        });
+        CHUNKY_FIXERS.forEach(fixer -> {
+            fixer.processChunk(level);
+        });
+    }
+
+    private static void upgradeSides(final LevelChunk chunk, final CompositeDirection.Direction8 direction8) {
+        Level level = chunk.getLevel();
+        if (!chunk.getUpgradeData().sides.remove(direction8)) {
+            return;
+        }
+        Set<Direction> directions = direction8.getDirections();
+        boolean east = directions.contains(Direction.EAST);
+        boolean west = directions.contains(Direction.WEST);
+        boolean south = directions.contains(Direction.SOUTH);
+        boolean north = directions.contains(Direction.NORTH);
+        boolean singular = directions.size() == 1;
+        ChunkPos chunkPos = chunk.getPos();
+        int minX = chunkPos.getMinBlockX() + ((singular && (north || south)) ? 1 : west ? 0 : 15);
+        int maxX = chunkPos.getMinBlockX() + ((singular && (north || south)) ? 14 : west ? 0 : 15);
+        int minZ = chunkPos.getMinBlockZ() + ((singular && (east || west)) ? 1 : north ? 0 : 15);
+        int maxZ = chunkPos.getMinBlockZ() + ((singular && (east || west)) ? 14 : north ? 0 : 15);
+        Direction[] updateDirections = Direction.values();
+        BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
+        for (BlockPos pos : BlockPos.betweenClosed(minX, level.getMinY(), minZ, maxX, level.getMaxY(), maxZ)) {
+            BlockState state = level.getBlockState(pos);
+            BlockState newState = state;
+            for (Direction direction : updateDirections) {
+                neighbourPos.setWithOffset(pos, direction);
+                newState = updateState(newState, direction, level, pos, neighbourPos);
+            }
+            Block.updateOrDestroy(state, newState, level, pos, 18);
+        }
+    }
+
+    private static BlockState updateState(final BlockState state, final Direction direction, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+        return MAP.getOrDefault(state.getBlock(), BlockFixers.DEFAULT).updateShape(state, direction, level.getBlockState(neighbourPos), level, pos, neighbourPos);
+    }
+
+    private void upgradeInside(final LevelChunk chunk) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
+        ChunkPos chunkPos = chunk.getPos();
+        LevelAccessor level = chunk.getLevel();
+        for (int sectionIndex = 0; sectionIndex < this.index.length; sectionIndex++) {
+            LevelChunkSection chunkSection = chunk.getSection(sectionIndex);
+            int[] upgradeIndex = this.index[sectionIndex];
+            this.index[sectionIndex] = null;
+            if (upgradeIndex != null && upgradeIndex.length > 0) {
+                Direction[] directions = Direction.values();
+                PalettedContainer<BlockState> states = chunkSection.getStates();
+                int sectionY = chunk.getSectionYFromSectionIndex(sectionIndex);
+                int bottomYInSection = SectionPos.sectionToBlockCoord(sectionY);
+                for (int coordinate : upgradeIndex) {
+                    int x = coordinate & 15;
+                    int y = (coordinate >> 8) & 15;
+                    int z = (coordinate >> 4) & 15;
+                    pos.set(chunkPos.getMinBlockX() + x, bottomYInSection + y, chunkPos.getMinBlockZ() + z);
+                    BlockState state = states.get(coordinate);
+                    BlockState newState = state;
+                    for (Direction direction : directions) {
+                        neighbourPos.setWithOffset(pos, direction);
+                        if (SectionPos.blockToSectionCoord(pos.getX()) == chunkPos.x() && SectionPos.blockToSectionCoord(pos.getZ()) == chunkPos.z()) {
+                            newState = updateState(newState, direction, level, pos, neighbourPos);
+                        }
+                    }
+                    Block.updateOrDestroy(state, newState, level, pos, 18);
+                }
+            }
+        }
+        for (int i = 0; i < this.index.length; i++) {
+            if (this.index[i] != null) {
+                LOGGER.warn("Discarding update data for section {} for chunk ({} {})", new Object[]{Integer.valueOf(level.getSectionYFromSectionIndex(i)), Integer.valueOf(chunkPos.x()), Integer.valueOf(chunkPos.z())});
+            }
+            this.index[i] = null;
+        }
+    }
+
+    public boolean isEmpty() {
+        int[][] iArr;
+        for (int[] ints : this.index) {
+            if (ints != null) {
+                return false;
+            }
+        }
+        return this.sides.isEmpty();
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/chunk/UpgradeData$BlockFixer.class */
+    public interface BlockFixer {
+        BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos);
+
+        default void processChunk(final LevelAccessor level) {
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: client (1).jar:net/minecraft/world/level/chunk/UpgradeData$BlockFixers.class */
+    public enum BlockFixers implements BlockFixer {
+        BLACKLIST(Blocks.OBSERVER, Blocks.NETHER_PORTAL, Blocks.CONCRETE_POWDER.white(), Blocks.CONCRETE_POWDER.orange(), Blocks.CONCRETE_POWDER.magenta(), Blocks.CONCRETE_POWDER.lightBlue(), Blocks.CONCRETE_POWDER.yellow(), Blocks.CONCRETE_POWDER.lime(), Blocks.CONCRETE_POWDER.pink(), Blocks.CONCRETE_POWDER.gray(), Blocks.CONCRETE_POWDER.lightGray(), Blocks.CONCRETE_POWDER.cyan(), Blocks.CONCRETE_POWDER.purple(), Blocks.CONCRETE_POWDER.blue(), Blocks.CONCRETE_POWDER.brown(), Blocks.CONCRETE_POWDER.green(), Blocks.CONCRETE_POWDER.red(), Blocks.CONCRETE_POWDER.black(), Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL, Blocks.DRAGON_EGG, Blocks.GRAVEL, Blocks.SAND, Blocks.RED_SAND, Blocks.OAK_SIGN, Blocks.SPRUCE_SIGN, Blocks.BIRCH_SIGN, Blocks.ACACIA_SIGN, Blocks.CHERRY_SIGN, Blocks.JUNGLE_SIGN, Blocks.DARK_OAK_SIGN, Blocks.PALE_OAK_SIGN, Blocks.POPLAR_SIGN, Blocks.OAK_WALL_SIGN, Blocks.SPRUCE_WALL_SIGN, Blocks.BIRCH_WALL_SIGN, Blocks.ACACIA_WALL_SIGN, Blocks.JUNGLE_WALL_SIGN, Blocks.DARK_OAK_WALL_SIGN, Blocks.PALE_OAK_WALL_SIGN, Blocks.POPLAR_WALL_SIGN, Blocks.OAK_HANGING_SIGN, Blocks.SPRUCE_HANGING_SIGN, Blocks.BIRCH_HANGING_SIGN, Blocks.ACACIA_HANGING_SIGN, Blocks.JUNGLE_HANGING_SIGN, Blocks.DARK_OAK_HANGING_SIGN, Blocks.PALE_OAK_HANGING_SIGN, Blocks.POPLAR_HANGING_SIGN, Blocks.OAK_WALL_HANGING_SIGN, Blocks.SPRUCE_WALL_HANGING_SIGN, Blocks.BIRCH_WALL_HANGING_SIGN, Blocks.ACACIA_WALL_HANGING_SIGN, Blocks.JUNGLE_WALL_HANGING_SIGN, Blocks.DARK_OAK_WALL_HANGING_SIGN, Blocks.PALE_OAK_WALL_HANGING_SIGN, Blocks.POPLAR_WALL_HANGING_SIGN) { // from class: net.minecraft.world.level.chunk.UpgradeData.BlockFixers.1
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+                return state;
+            }
+        },
+        DEFAULT(new Block[0]) { // from class: net.minecraft.world.level.chunk.UpgradeData.BlockFixers.2
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+                return state.updateShape(level, level, pos, direction, neighbourPos, level.getBlockState(neighbourPos), level.getRandom());
+            }
+        },
+        CHEST(Blocks.CHEST, Blocks.TRAPPED_CHEST) { // from class: net.minecraft.world.level.chunk.UpgradeData.BlockFixers.3
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+                if (neighbour.is((BlockState) state.getBlock()) && direction.getAxis().isHorizontal() && state.getValue(ChestBlock.TYPE) == ChestType.SINGLE && neighbour.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
+                    Direction facing = (Direction) state.getValue(ChestBlock.FACING);
+                    if (direction.getAxis() != facing.getAxis() && facing == neighbour.getValue(ChestBlock.FACING)) {
+                        ChestType newType = direction == facing.getClockWise() ? ChestType.LEFT : ChestType.RIGHT;
+                        level.setBlock(neighbourPos, neighbour.setValue(ChestBlock.TYPE, newType.getOpposite()), 18);
+                        if (facing == Direction.NORTH || facing == Direction.EAST) {
+                            BlockEntity one = level.getBlockEntity(pos);
+                            BlockEntity two = level.getBlockEntity(neighbourPos);
+                            if (one instanceof ChestBlockEntity) {
+                                ChestBlockEntity firstChestBlockEntity = (ChestBlockEntity) one;
+                                if (two instanceof ChestBlockEntity) {
+                                    ChestBlockEntity secondChestBlockEntity = (ChestBlockEntity) two;
+                                    ChestBlockEntity.swapContents(firstChestBlockEntity, secondChestBlockEntity);
+                                }
+                            }
+                        }
+                        return state.setValue(ChestBlock.TYPE, newType);
+                    }
+                }
+                return state;
+            }
+        },
+        LEAVES(true, Blocks.ACACIA_LEAVES, Blocks.CHERRY_LEAVES, Blocks.BIRCH_LEAVES, Blocks.PALE_OAK_LEAVES, Blocks.RED_POPLAR_LEAVES, Blocks.ORANGE_POPLAR_LEAVES, Blocks.YELLOW_POPLAR_LEAVES, Blocks.DARK_OAK_LEAVES, Blocks.JUNGLE_LEAVES, Blocks.OAK_LEAVES, Blocks.SPRUCE_LEAVES) { // from class: net.minecraft.world.level.chunk.UpgradeData.BlockFixers.4
+            private final ThreadLocal<List<ObjectSet<BlockPos>>> queue = ThreadLocal.withInitial(() -> {
+                return new ArrayList(7);
+            });
+
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+                BlockState newState = state.updateShape(level, level, pos, direction, neighbourPos, level.getBlockState(neighbourPos), level.getRandom());
+                if (state != newState) {
+                    int distance = ((Integer) newState.getValue(BlockStateProperties.DISTANCE)).intValue();
+                    List<ObjectSet<BlockPos>> queue = this.queue.get();
+                    if (queue.isEmpty()) {
+                        for (int i = 0; i < 7; i++) {
+                            queue.add(new ObjectOpenHashSet());
+                        }
+                    }
+                    queue.get(distance).add(pos.immutable());
+                }
+                return state;
+            }
+
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public void processChunk(final LevelAccessor level) {
+                Direction[] directionArr;
+                BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
+                List<ObjectSet<BlockPos>> queue = this.queue.get();
+                for (int neighborDistance = 2; neighborDistance < queue.size(); neighborDistance++) {
+                    int currentDistance = neighborDistance - 1;
+                    ObjectSet<BlockPos> set = queue.get(currentDistance);
+                    ObjectSet<BlockPos> newSet = queue.get(neighborDistance);
+                    ObjectIterator it = set.iterator();
+                    while (it.hasNext()) {
+                        BlockPos pos = (BlockPos) it.next();
+                        BlockState state = level.getBlockState(pos);
+                        if (((Integer) state.getValue(BlockStateProperties.DISTANCE)).intValue() >= currentDistance) {
+                            level.setBlock(pos, state.setValue(BlockStateProperties.DISTANCE, Integer.valueOf(currentDistance)), 18);
+                            if (neighborDistance != 7) {
+                                for (Direction direction : DIRECTIONS) {
+                                    neighborPos.setWithOffset(pos, direction);
+                                    BlockState neighbor = level.getBlockState(neighborPos);
+                                    if (neighbor.hasProperty(BlockStateProperties.DISTANCE) && ((Integer) state.getValue(BlockStateProperties.DISTANCE)).intValue() > neighborDistance) {
+                                        newSet.add(neighborPos.immutable());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                queue.clear();
+            }
+        },
+        STEM_BLOCK(Blocks.MELON_STEM, Blocks.PUMPKIN_STEM) { // from class: net.minecraft.world.level.chunk.UpgradeData.BlockFixers.5
+            @Override // net.minecraft.world.level.chunk.UpgradeData.BlockFixer
+            public BlockState updateShape(final BlockState state, final Direction direction, final BlockState neighbour, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
+                if (((Integer) state.getValue(StemBlock.AGE)).intValue() == 7) {
+                    Block fruit = state.is((BlockState) Blocks.PUMPKIN_STEM) ? Blocks.PUMPKIN : Blocks.MELON;
+                    if (neighbour.is((BlockState) fruit)) {
+                        return (state.is((BlockState) Blocks.PUMPKIN_STEM) ? Blocks.ATTACHED_PUMPKIN_STEM : Blocks.ATTACHED_MELON_STEM).defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direction);
+                    }
+                }
+                return state;
+            }
+        };
+        
+        public static final Direction[] DIRECTIONS = Direction.values();
+
+        BlockFixers(final Block... blocks) {
+            this(false, blocks);
+        }
+
+        BlockFixers(final boolean chunky, final Block... blocks) {
+            for (Block block : blocks) {
+                UpgradeData.MAP.put(block, this);
+            }
+            if (chunky) {
+                UpgradeData.CHUNKY_FIXERS.add(this);
+            }
+        }
+    }
+
+    public CompoundTag write() {
+        CompoundTag tag = new CompoundTag();
+        CompoundTag indicesTag = new CompoundTag();
+        for (int i = 0; i < this.index.length; i++) {
+            String key = String.valueOf(i);
+            if (this.index[i] != null && this.index[i].length != 0) {
+                indicesTag.putIntArray(key, this.index[i]);
+            }
+        }
+        if (!indicesTag.isEmpty()) {
+            tag.put(TAG_INDICES, indicesTag);
+        }
+        int sides = 0;
+        Iterator it = this.sides.iterator();
+        while (it.hasNext()) {
+            CompositeDirection.Direction8 side = (CompositeDirection.Direction8) it.next();
+            sides |= 1 << side.ordinal();
+        }
+        tag.putByte("Sides", (byte) sides);
+        if (!this.neighborBlockTicks.isEmpty()) {
+            tag.store("neighbor_block_ticks", (Codec<Codec<List<SavedTick<Block>>>>) BLOCK_TICKS_CODEC, (Codec<List<SavedTick<Block>>>) this.neighborBlockTicks);
+        }
+        if (!this.neighborFluidTicks.isEmpty()) {
+            tag.store("neighbor_fluid_ticks", (Codec<Codec<List<SavedTick<Fluid>>>>) FLUID_TICKS_CODEC, (Codec<List<SavedTick<Fluid>>>) this.neighborFluidTicks);
+        }
+        return tag;
+    }
+
+    public UpgradeData copy() {
+        if (this == EMPTY) {
+            return EMPTY;
+        }
+        return new UpgradeData(this);
+    }
+}

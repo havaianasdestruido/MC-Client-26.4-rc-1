@@ -1,0 +1,83 @@
+package net.minecraft.data.worldgen.biome;
+
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+
+/* loaded from: client (1).jar:net/minecraft/data/worldgen/biome/BiomeData.class */
+public abstract class BiomeData {
+    public static void bootstrap(final BootstrapContext<Biome> context) {
+        HolderGetter<S> lookup = context.lookup(Registries.PLACED_FEATURE);
+        HolderGetter<S> lookup2 = context.lookup(Registries.CARVER);
+        context.register(Biomes.THE_VOID, OverworldBiomes.theVoid(lookup, lookup2));
+        context.register(Biomes.PLAINS, OverworldBiomes.plains(lookup, lookup2, false, false, false));
+        context.register(Biomes.SUNFLOWER_PLAINS, OverworldBiomes.plains(lookup, lookup2, true, false, false));
+        context.register(Biomes.SNOWY_PLAINS, OverworldBiomes.plains(lookup, lookup2, false, true, false));
+        context.register(Biomes.ICE_SPIKES, OverworldBiomes.plains(lookup, lookup2, false, true, true));
+        context.register(Biomes.DESERT, OverworldBiomes.desert(lookup, lookup2));
+        context.register(Biomes.SWAMP, OverworldBiomes.swamp(lookup, lookup2));
+        context.register(Biomes.MANGROVE_SWAMP, OverworldBiomes.mangroveSwamp(lookup, lookup2));
+        context.register(Biomes.FOREST, OverworldBiomes.forest(lookup, lookup2, false, false, false));
+        context.register(Biomes.FLOWER_FOREST, OverworldBiomes.forest(lookup, lookup2, false, false, true));
+        context.register(Biomes.BIRCH_FOREST, OverworldBiomes.forest(lookup, lookup2, true, false, false));
+        context.register(Biomes.DAPPLED_FOREST, OverworldBiomes.dappledForest(lookup, lookup2));
+        context.register(Biomes.DARK_FOREST, OverworldBiomes.darkForest(lookup, lookup2, false));
+        context.register(Biomes.PALE_GARDEN, OverworldBiomes.darkForest(lookup, lookup2, true));
+        context.register(Biomes.OLD_GROWTH_BIRCH_FOREST, OverworldBiomes.forest(lookup, lookup2, true, true, false));
+        context.register(Biomes.OLD_GROWTH_PINE_TAIGA, OverworldBiomes.oldGrowthTaiga(lookup, lookup2, false));
+        context.register(Biomes.OLD_GROWTH_SPRUCE_TAIGA, OverworldBiomes.oldGrowthTaiga(lookup, lookup2, true));
+        context.register(Biomes.TAIGA, OverworldBiomes.taiga(lookup, lookup2, false));
+        context.register(Biomes.SNOWY_TAIGA, OverworldBiomes.taiga(lookup, lookup2, true));
+        context.register(Biomes.SAVANNA, OverworldBiomes.savanna(lookup, lookup2, false, false));
+        context.register(Biomes.SAVANNA_PLATEAU, OverworldBiomes.savanna(lookup, lookup2, false, true));
+        context.register(Biomes.WINDSWEPT_HILLS, OverworldBiomes.windsweptHills(lookup, lookup2, false));
+        context.register(Biomes.WINDSWEPT_GRAVELLY_HILLS, OverworldBiomes.windsweptHills(lookup, lookup2, false));
+        context.register(Biomes.WINDSWEPT_FOREST, OverworldBiomes.windsweptHills(lookup, lookup2, true));
+        context.register(Biomes.WINDSWEPT_SAVANNA, OverworldBiomes.savanna(lookup, lookup2, true, false));
+        context.register(Biomes.JUNGLE, OverworldBiomes.jungle(lookup, lookup2));
+        context.register(Biomes.SPARSE_JUNGLE, OverworldBiomes.sparseJungle(lookup, lookup2));
+        context.register(Biomes.BAMBOO_JUNGLE, OverworldBiomes.bambooJungle(lookup, lookup2));
+        context.register(Biomes.BADLANDS, OverworldBiomes.badlands(lookup, lookup2, false));
+        context.register(Biomes.ERODED_BADLANDS, OverworldBiomes.badlands(lookup, lookup2, false));
+        context.register(Biomes.WOODED_BADLANDS, OverworldBiomes.badlands(lookup, lookup2, true));
+        context.register(Biomes.MEADOW, OverworldBiomes.meadowOrCherryGrove(lookup, lookup2, false));
+        context.register(Biomes.CHERRY_GROVE, OverworldBiomes.meadowOrCherryGrove(lookup, lookup2, true));
+        context.register(Biomes.GROVE, OverworldBiomes.grove(lookup, lookup2));
+        context.register(Biomes.SNOWY_SLOPES, OverworldBiomes.snowySlopes(lookup, lookup2));
+        context.register(Biomes.FROZEN_PEAKS, OverworldBiomes.frozenPeaks(lookup, lookup2));
+        context.register(Biomes.JAGGED_PEAKS, OverworldBiomes.jaggedPeaks(lookup, lookup2));
+        context.register(Biomes.STONY_PEAKS, OverworldBiomes.stonyPeaks(lookup, lookup2));
+        context.register(Biomes.RIVER, OverworldBiomes.river(lookup, lookup2, false));
+        context.register(Biomes.FROZEN_RIVER, OverworldBiomes.river(lookup, lookup2, true));
+        context.register(Biomes.BEACH, OverworldBiomes.beach(lookup, lookup2, false, false));
+        context.register(Biomes.SNOWY_BEACH, OverworldBiomes.beach(lookup, lookup2, true, false));
+        context.register(Biomes.STONY_SHORE, OverworldBiomes.beach(lookup, lookup2, false, true));
+        context.register(Biomes.WARM_OCEAN, OverworldBiomes.warmOcean(lookup, lookup2));
+        context.register(Biomes.LUKEWARM_OCEAN, OverworldBiomes.lukeWarmOcean(lookup, lookup2, false));
+        context.register(Biomes.DEEP_LUKEWARM_OCEAN, OverworldBiomes.lukeWarmOcean(lookup, lookup2, true));
+        context.register(Biomes.OCEAN, OverworldBiomes.ocean(lookup, lookup2, false));
+        context.register(Biomes.DEEP_OCEAN, OverworldBiomes.ocean(lookup, lookup2, true));
+        context.register(Biomes.COLD_OCEAN, OverworldBiomes.coldOcean(lookup, lookup2, false));
+        context.register(Biomes.DEEP_COLD_OCEAN, OverworldBiomes.coldOcean(lookup, lookup2, true));
+        context.register(Biomes.FROZEN_OCEAN, OverworldBiomes.frozenOcean(lookup, lookup2, false));
+        context.register(Biomes.DEEP_FROZEN_OCEAN, OverworldBiomes.frozenOcean(lookup, lookup2, true));
+        context.register(Biomes.MUSHROOM_FIELDS, OverworldBiomes.mushroomFields(lookup, lookup2));
+        context.register(Biomes.DRIPSTONE_CAVES, OverworldBiomes.dripstoneCaves(lookup, lookup2));
+        context.register(Biomes.LUSH_CAVES, OverworldBiomes.lushCaves(lookup, lookup2));
+        context.register(Biomes.DEEP_DARK, OverworldBiomes.deepDark(lookup, lookup2));
+        context.register(Biomes.SULFUR_CAVES, OverworldBiomes.sulfurCaves(lookup, lookup2));
+        context.register(Biomes.ICE_CAVES, OverworldBiomes.iceCaves(lookup, lookup2));
+        context.register(Biomes.NETHER_WASTES, NetherBiomes.netherWastes(lookup, lookup2));
+        context.register(Biomes.WARPED_FOREST, NetherBiomes.warpedForest(lookup, lookup2));
+        context.register(Biomes.CRIMSON_FOREST, NetherBiomes.crimsonForest(lookup, lookup2));
+        context.register(Biomes.SOUL_SAND_VALLEY, NetherBiomes.soulSandValley(lookup, lookup2));
+        context.register(Biomes.BASALT_DELTAS, NetherBiomes.basaltDeltas(lookup, lookup2));
+        context.register(Biomes.THE_END, EndBiomes.theEnd(lookup, lookup2));
+        context.register(Biomes.END_HIGHLANDS, EndBiomes.endHighlands(lookup, lookup2));
+        context.register(Biomes.END_MIDLANDS, EndBiomes.endMidlands(lookup, lookup2));
+        context.register(Biomes.SMALL_END_ISLANDS, EndBiomes.smallEndIslands(lookup, lookup2));
+        context.register(Biomes.END_BARRENS, EndBiomes.endBarrens(lookup, lookup2));
+    }
+}

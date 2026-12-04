@@ -1,0 +1,1338 @@
+package net.minecraft.world.level.levelgen.structure.structures;
+
+import com.mojang.serialization.Codec;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.EndPortalFrameBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces.class */
+public class StrongholdPieces {
+    private static final int SMALL_DOOR_WIDTH = 3;
+    private static final int SMALL_DOOR_HEIGHT = 3;
+    private static final int MAX_DEPTH = 50;
+    private static final int LOWEST_Y_POSITION = 10;
+    private static final boolean CHECK_AIR = true;
+    public static final int MAGIC_START_Y = 64;
+    private static List<PieceWeight> currentPieces;
+    private static Class<? extends StrongholdPiece> imposedPiece;
+    private static int totalWeight;
+    private static final PieceWeight[] STRONGHOLD_PIECE_WEIGHTS = {new PieceWeight(Straight.class, 40, 0), new PieceWeight(PrisonHall.class, 5, 5), new PieceWeight(LeftTurn.class, 20, 0), new PieceWeight(RightTurn.class, 20, 0), new PieceWeight(RoomCrossing.class, 10, 6), new PieceWeight(StraightStairsDown.class, 5, 5), new PieceWeight(StairsDown.class, 5, 5), new PieceWeight(FiveCrossing.class, 5, 4), new PieceWeight(ChestCorridor.class, 5, 4), new PieceWeight(Library.class, 10, 2) { // from class: net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.1
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.PieceWeight
+        public boolean doPlace(final int depth) {
+            return super.doPlace(depth) && depth > 4;
+        }
+    }, new PieceWeight(PortalRoom.class, 20, 1) { // from class: net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.2
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.PieceWeight
+        public boolean doPlace(final int depth) {
+            return super.doPlace(depth) && depth > 5;
+        }
+    }};
+    private static final SmoothStoneSelector SMOOTH_STONE_SELECTOR = new SmoothStoneSelector();
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PieceWeight.class */
+    public static class PieceWeight {
+        public final Class<? extends StrongholdPiece> pieceClass;
+        public final int weight;
+        public int placeCount;
+        public final int maxPlaceCount;
+
+        public PieceWeight(final Class<? extends StrongholdPiece> pieceClass, final int weight, final int maxPlaceCount) {
+            this.pieceClass = pieceClass;
+            this.weight = weight;
+            this.maxPlaceCount = maxPlaceCount;
+        }
+
+        public boolean doPlace(final int depth) {
+            return this.maxPlaceCount == 0 || this.placeCount < this.maxPlaceCount;
+        }
+
+        public boolean isValid() {
+            return this.maxPlaceCount == 0 || this.placeCount < this.maxPlaceCount;
+        }
+    }
+
+    public static void resetPieces() {
+        PieceWeight[] pieceWeightArr;
+        currentPieces = new ArrayList();
+        for (PieceWeight piece : STRONGHOLD_PIECE_WEIGHTS) {
+            piece.placeCount = 0;
+            currentPieces.add(piece);
+        }
+        imposedPiece = null;
+    }
+
+    private static boolean updatePieceWeight() {
+        boolean hasAnyPieces = false;
+        totalWeight = 0;
+        for (PieceWeight piece : currentPieces) {
+            if (piece.maxPlaceCount > 0 && piece.placeCount < piece.maxPlaceCount) {
+                hasAnyPieces = true;
+            }
+            totalWeight += piece.weight;
+        }
+        return hasAnyPieces;
+    }
+
+    private static StrongholdPiece findAndCreatePieceFactory(final Class<? extends StrongholdPiece> pieceClass, final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int depth) {
+        StrongholdPiece strongholdPiece = null;
+        if (pieceClass == Straight.class) {
+            strongholdPiece = Straight.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == PrisonHall.class) {
+            strongholdPiece = PrisonHall.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == LeftTurn.class) {
+            strongholdPiece = LeftTurn.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == RightTurn.class) {
+            strongholdPiece = RightTurn.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == RoomCrossing.class) {
+            strongholdPiece = RoomCrossing.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == StraightStairsDown.class) {
+            strongholdPiece = StraightStairsDown.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == StairsDown.class) {
+            strongholdPiece = StairsDown.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == FiveCrossing.class) {
+            strongholdPiece = FiveCrossing.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == ChestCorridor.class) {
+            strongholdPiece = ChestCorridor.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == Library.class) {
+            strongholdPiece = Library.createPiece(builder, random, footX, footY, footZ, direction, depth);
+        } else if (pieceClass == PortalRoom.class) {
+            strongholdPiece = PortalRoom.createPiece(builder, footX, footY, footZ, direction, depth);
+        }
+        return strongholdPiece;
+    }
+
+    private static StrongholdPiece generatePieceFromSmallDoor(final StartPiece startPiece, final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int depth) {
+        if (!updatePieceWeight()) {
+            return null;
+        }
+        if (imposedPiece != null) {
+            StrongholdPiece strongholdPiece = findAndCreatePieceFactory(imposedPiece, builder, random, footX, footY, footZ, direction, depth);
+            imposedPiece = null;
+            if (strongholdPiece != null) {
+                return strongholdPiece;
+            }
+        }
+        int numAttempts = 0;
+        while (numAttempts < 5) {
+            numAttempts++;
+            int weightSelection = random.nextInt(totalWeight);
+            for (PieceWeight piece : currentPieces) {
+                weightSelection -= piece.weight;
+                if (weightSelection < 0) {
+                    if (piece.doPlace(depth) && piece != startPiece.previousPiece) {
+                        StrongholdPiece strongholdPiece2 = findAndCreatePieceFactory(piece.pieceClass, builder, random, footX, footY, footZ, direction, depth);
+                        if (strongholdPiece2 != null) {
+                            piece.placeCount++;
+                            startPiece.previousPiece = piece;
+                            if (!piece.isValid()) {
+                                currentPieces.remove(piece);
+                            }
+                            return strongholdPiece2;
+                        }
+                    }
+                }
+            }
+        }
+        BoundingBox box = FillerCorridor.findPieceBox(builder, random, footX, footY, footZ, direction);
+        if (box != null && box.minY() > 1) {
+            return new FillerCorridor(depth, box, direction);
+        }
+        return null;
+    }
+
+    private static StructurePiece generateAndAddPiece(final StartPiece startPiece, final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int depth) {
+        if (depth > 50 || Math.abs(footX - startPiece.getBoundingBox().minX()) > 112 || Math.abs(footZ - startPiece.getBoundingBox().minZ()) > 112) {
+            return null;
+        }
+        StructurePiece newPiece = generatePieceFromSmallDoor(startPiece, builder, random, footX, footY, footZ, direction, depth + 1);
+        if (newPiece != null) {
+            builder.addPiece(newPiece);
+            startPiece.pendingChildren.add(newPiece);
+        }
+        return newPiece;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StrongholdPiece.class */
+    public static abstract class StrongholdPiece extends StructurePiece {
+        protected SmallDoorType entryDoor;
+
+        /* JADX INFO: Access modifiers changed from: protected */
+        /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StrongholdPiece$SmallDoorType.class */
+        public enum SmallDoorType {
+            OPENING,
+            WOOD_DOOR,
+            GRATES,
+            IRON_DOOR;
+            
+            @Deprecated
+            public static final Codec<SmallDoorType> LEGACY_CODEC = ExtraCodecs.legacyEnum(SmallDoorType::valueOf);
+        }
+
+        protected StrongholdPiece(final StructurePieceType type, final int genDepth, final BoundingBox boundingBox) {
+            super(type, genDepth, boundingBox);
+            this.entryDoor = SmallDoorType.OPENING;
+        }
+
+        public StrongholdPiece(final StructurePieceType type, final CompoundTag tag) {
+            super(type, tag);
+            this.entryDoor = SmallDoorType.OPENING;
+            this.entryDoor = (SmallDoorType) tag.read("EntryDoor", SmallDoorType.LEGACY_CODEC).orElseThrow();
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            tag.store("EntryDoor", (Codec<Codec<SmallDoorType>>) SmallDoorType.LEGACY_CODEC, (Codec<SmallDoorType>) this.entryDoor);
+        }
+
+        protected void generateSmallDoor(final WorldGenLevel level, final RandomSource random, final BoundingBox chunkBB, final SmallDoorType doorType, final int footX, final int footY, final int footZ) {
+            switch (doorType.ordinal()) {
+                case 0:
+                    generateBox(level, chunkBB, footX, footY, footZ, (footX + 3) - 1, (footY + 3) - 1, footZ, CAVE_AIR, CAVE_AIR, false);
+                    return;
+                case 1:
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 1, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.OAK_DOOR.defaultBlockState(), footX + 1, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), footX + 1, footY + 1, footZ, chunkBB);
+                    return;
+                case 2:
+                    placeBlock(level, Blocks.CAVE_AIR.defaultBlockState(), footX + 1, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.CAVE_AIR.defaultBlockState(), footX + 1, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true), footX, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true), footX, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true), footX, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true), footX + 1, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true), footX + 2, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true), footX + 2, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true), footX + 2, footY, footZ, chunkBB);
+                    return;
+                case 3:
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 1, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY + 2, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), footX + 2, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_DOOR.defaultBlockState(), footX + 1, footY, footZ, chunkBB);
+                    placeBlock(level, Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), footX + 1, footY + 1, footZ, chunkBB);
+                    placeBlock(level, Blocks.STONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACING, Direction.NORTH), footX + 2, footY + 1, footZ + 1, chunkBB);
+                    placeBlock(level, Blocks.STONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACING, Direction.SOUTH), footX + 2, footY + 1, footZ - 1, chunkBB);
+                    return;
+                default:
+                    return;
+            }
+        }
+
+        protected SmallDoorType randomSmallDoor(final RandomSource random) {
+            int selection = random.nextInt(5);
+            switch (selection) {
+                case 0:
+                case 1:
+                default:
+                    return SmallDoorType.OPENING;
+                case 2:
+                    return SmallDoorType.WOOD_DOOR;
+                case 3:
+                    return SmallDoorType.GRATES;
+                case 4:
+                    return SmallDoorType.IRON_DOOR;
+            }
+        }
+
+        protected StructurePiece generateSmallDoorChildForward(final StartPiece startPiece, final StructurePiecesBuilder builder, final RandomSource random, final int xOff, final int yOff) {
+            Direction orientation = getOrientation();
+            if (orientation != null) {
+                switch (orientation) {
+                    case NORTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + xOff, this.boundingBox.minY() + yOff, this.boundingBox.minZ() - 1, orientation, getGenDepth());
+                    case SOUTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + xOff, this.boundingBox.minY() + yOff, this.boundingBox.maxZ() + 1, orientation, getGenDepth());
+                    case WEST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() - 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + xOff, orientation, getGenDepth());
+                    case EAST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.maxX() + 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + xOff, orientation, getGenDepth());
+                    default:
+                        return null;
+                }
+            }
+            return null;
+        }
+
+        protected StructurePiece generateSmallDoorChildLeft(final StartPiece startPiece, final StructurePiecesBuilder builder, final RandomSource random, final int yOff, final int zOff) {
+            Direction orientation = getOrientation();
+            if (orientation != null) {
+                switch (orientation) {
+                    case NORTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() - 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + zOff, Direction.WEST, getGenDepth());
+                    case SOUTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() - 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + zOff, Direction.WEST, getGenDepth());
+                    case WEST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + zOff, this.boundingBox.minY() + yOff, this.boundingBox.minZ() - 1, Direction.NORTH, getGenDepth());
+                    case EAST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + zOff, this.boundingBox.minY() + yOff, this.boundingBox.minZ() - 1, Direction.NORTH, getGenDepth());
+                    default:
+                        return null;
+                }
+            }
+            return null;
+        }
+
+        protected StructurePiece generateSmallDoorChildRight(final StartPiece startPiece, final StructurePiecesBuilder builder, final RandomSource random, final int yOff, final int zOff) {
+            Direction orientation = getOrientation();
+            if (orientation != null) {
+                switch (orientation) {
+                    case NORTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.maxX() + 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + zOff, Direction.EAST, getGenDepth());
+                    case SOUTH:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.maxX() + 1, this.boundingBox.minY() + yOff, this.boundingBox.minZ() + zOff, Direction.EAST, getGenDepth());
+                    case WEST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + zOff, this.boundingBox.minY() + yOff, this.boundingBox.maxZ() + 1, Direction.SOUTH, getGenDepth());
+                    case EAST:
+                        return StrongholdPieces.generateAndAddPiece(startPiece, builder, random, this.boundingBox.minX() + zOff, this.boundingBox.minY() + yOff, this.boundingBox.maxZ() + 1, Direction.SOUTH, getGenDepth());
+                    default:
+                        return null;
+                }
+            }
+            return null;
+        }
+
+        protected static boolean isOkBox(final BoundingBox box) {
+            return box.minY() > 10;
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$FillerCorridor.class */
+    public static class FillerCorridor extends StrongholdPiece {
+        private final int steps;
+
+        public FillerCorridor(final int genDepth, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_FILLER_CORRIDOR, genDepth, boundingBox);
+            setOrientation(direction);
+            this.steps = (direction == Direction.NORTH || direction == Direction.SOUTH) ? boundingBox.getZSpan() : boundingBox.getXSpan();
+        }
+
+        public FillerCorridor(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_FILLER_CORRIDOR, tag);
+            this.steps = tag.getIntOr("Steps", 0);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putInt("Steps", this.steps);
+        }
+
+        public static BoundingBox findPieceBox(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, 4, direction);
+            StructurePiece collisionPiece = builder.findCollisionPiece(box);
+            if (collisionPiece != null && collisionPiece.getBoundingBox().minY() == box.minY()) {
+                for (int depth = 2; depth >= 1; depth--) {
+                    if (!collisionPiece.getBoundingBox().intersects(BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, depth, direction))) {
+                        return BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, depth + 1, direction);
+                    }
+                }
+                return null;
+            }
+            return null;
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            for (int i = 0; i < this.steps; i++) {
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 0, 0, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 0, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 0, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 0, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 4, 0, i, chunkBB);
+                for (int y = 1; y <= 3; y++) {
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 0, y, i, chunkBB);
+                    placeBlock(level, Blocks.CAVE_AIR.defaultBlockState(), 1, y, i, chunkBB);
+                    placeBlock(level, Blocks.CAVE_AIR.defaultBlockState(), 2, y, i, chunkBB);
+                    placeBlock(level, Blocks.CAVE_AIR.defaultBlockState(), 3, y, i, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 4, y, i, chunkBB);
+                }
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 0, 4, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 4, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 4, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 4, i, chunkBB);
+                placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 4, 4, i, chunkBB);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StairsDown.class */
+    public static class StairsDown extends StrongholdPiece {
+        private static final int WIDTH = 5;
+        private static final int HEIGHT = 11;
+        private static final int DEPTH = 5;
+        private final boolean isSource;
+
+        public StairsDown(final StructurePieceType type, final int genDepth, final int west, final int north, final Direction direction) {
+            super(type, genDepth, makeBoundingBox(west, 64, north, direction, 5, 11, 5));
+            this.isSource = true;
+            setOrientation(direction);
+            this.entryDoor = StrongholdPiece.SmallDoorType.OPENING;
+        }
+
+        public StairsDown(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_STAIRS_DOWN, genDepth, boundingBox);
+            this.isSource = false;
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public StairsDown(final StructurePieceType type, final CompoundTag tag) {
+            super(type, tag);
+            this.isSource = tag.getBooleanOr("Source", false);
+        }
+
+        public StairsDown(final CompoundTag tag) {
+            this(StructurePieceType.STRONGHOLD_STAIRS_DOWN, tag);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("Source", this.isSource);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            if (this.isSource) {
+                StrongholdPieces.imposedPiece = FiveCrossing.class;
+            }
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 1, 1);
+        }
+
+        public static StairsDown createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -7, 0, 5, 11, 5, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new StairsDown(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 10, 4, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 7, 0);
+            generateSmallDoor(level, random, chunkBB, StrongholdPiece.SmallDoorType.OPENING, 1, 1, 4);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 6, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 5, 1, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 1, 6, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 5, 2, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 4, 3, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 1, 5, 3, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 4, 3, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 3, 3, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 3, 4, 3, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 3, 2, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 2, 1, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 3, 3, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 2, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 1, 1, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 1, 2, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 1, 2, chunkBB);
+            placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 1, 1, 3, chunkBB);
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StartPiece.class */
+    public static class StartPiece extends StairsDown {
+        public PieceWeight previousPiece;
+        public PortalRoom portalRoomPiece;
+        public final List<StructurePiece> pendingChildren;
+
+        public StartPiece(final RandomSource random, final int west, final int north) {
+            super(StructurePieceType.STRONGHOLD_START, 0, west, north, getRandomHorizontalDirection(random));
+            this.pendingChildren = new ArrayList();
+        }
+
+        public StartPiece(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_START, tag);
+            this.pendingChildren = new ArrayList();
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public BlockPos getLocatorPosition() {
+            if (this.portalRoomPiece != null) {
+                return this.portalRoomPiece.getLocatorPosition();
+            }
+            return super.getLocatorPosition();
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$Straight.class */
+    public static class Straight extends StrongholdPiece {
+        private static final int WIDTH = 5;
+        private static final int HEIGHT = 5;
+        private static final int DEPTH = 7;
+        private final boolean leftChild;
+        private final boolean rightChild;
+
+        public Straight(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_STRAIGHT, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+            this.leftChild = random.nextInt(2) == 0;
+            this.rightChild = random.nextInt(2) == 0;
+        }
+
+        public Straight(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_STRAIGHT, tag);
+            this.leftChild = tag.getBooleanOr("Left", false);
+            this.rightChild = tag.getBooleanOr("Right", false);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("Left", this.leftChild);
+            tag.putBoolean("Right", this.rightChild);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 1, 1);
+            if (this.leftChild) {
+                generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, 1, 2);
+            }
+            if (this.rightChild) {
+                generateSmallDoorChildRight((StartPiece) startPiece, builder, random, 1, 2);
+            }
+        }
+
+        public static Straight createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, 7, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new Straight(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 4, 6, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 1, 0);
+            generateSmallDoor(level, random, chunkBB, StrongholdPiece.SmallDoorType.OPENING, 1, 1, 6);
+            BlockState eastTorch = Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST);
+            BlockState westTorch = Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.WEST);
+            maybeGenerateBlock(level, chunkBB, random, 0.1f, 1, 2, 1, eastTorch);
+            maybeGenerateBlock(level, chunkBB, random, 0.1f, 3, 2, 1, westTorch);
+            maybeGenerateBlock(level, chunkBB, random, 0.1f, 1, 2, 5, eastTorch);
+            maybeGenerateBlock(level, chunkBB, random, 0.1f, 3, 2, 5, westTorch);
+            if (this.leftChild) {
+                generateBox(level, chunkBB, 0, 1, 2, 0, 3, 4, CAVE_AIR, CAVE_AIR, false);
+            }
+            if (this.rightChild) {
+                generateBox(level, chunkBB, 4, 1, 2, 4, 3, 4, CAVE_AIR, CAVE_AIR, false);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$ChestCorridor.class */
+    public static class ChestCorridor extends StrongholdPiece {
+        private static final int WIDTH = 5;
+        private static final int HEIGHT = 5;
+        private static final int DEPTH = 7;
+        private boolean hasPlacedChest;
+
+        public ChestCorridor(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_CHEST_CORRIDOR, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public ChestCorridor(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_CHEST_CORRIDOR, tag);
+            this.hasPlacedChest = tag.getBooleanOr("Chest", false);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("Chest", this.hasPlacedChest);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 1, 1);
+        }
+
+        public static ChestCorridor createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, 7, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new ChestCorridor(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 4, 6, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 1, 0);
+            generateSmallDoor(level, random, chunkBB, StrongholdPiece.SmallDoorType.OPENING, 1, 1, 6);
+            generateBox(level, chunkBB, 3, 1, 2, 3, 1, 4, Blocks.STONE_BRICKS.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState(), false);
+            placeBlock(level, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 3, 1, 1, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 3, 1, 5, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 3, 2, 2, chunkBB);
+            placeBlock(level, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 3, 2, 4, chunkBB);
+            for (int z = 2; z <= 4; z++) {
+                placeBlock(level, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2, 1, z, chunkBB);
+            }
+            if (!this.hasPlacedChest && chunkBB.isInside(getWorldPos(3, 2, 3))) {
+                this.hasPlacedChest = true;
+                createChest(level, chunkBB, random, 3, 2, 3, BuiltInLootTables.STRONGHOLD_CORRIDOR);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StraightStairsDown.class */
+    public static class StraightStairsDown extends StrongholdPiece {
+        private static final int WIDTH = 5;
+        private static final int HEIGHT = 11;
+        private static final int DEPTH = 8;
+
+        public StraightStairsDown(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_STRAIGHT_STAIRS_DOWN, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public StraightStairsDown(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_STRAIGHT_STAIRS_DOWN, tag);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 1, 1);
+        }
+
+        public static StraightStairsDown createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -7, 0, 5, 11, 8, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new StraightStairsDown(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 10, 7, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 7, 0);
+            generateSmallDoor(level, random, chunkBB, StrongholdPiece.SmallDoorType.OPENING, 1, 1, 7);
+            BlockState stairs = Blocks.COBBLESTONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH);
+            for (int i = 0; i < 6; i++) {
+                placeBlock(level, stairs, 1, 6 - i, 1 + i, chunkBB);
+                placeBlock(level, stairs, 2, 6 - i, 1 + i, chunkBB);
+                placeBlock(level, stairs, 3, 6 - i, 1 + i, chunkBB);
+                if (i < 5) {
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 1, 5 - i, 1 + i, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 2, 5 - i, 1 + i, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 5 - i, 1 + i, chunkBB);
+                }
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$Turn.class */
+    public static abstract class Turn extends StrongholdPiece {
+        protected static final int WIDTH = 5;
+        protected static final int HEIGHT = 5;
+        protected static final int DEPTH = 5;
+
+        protected Turn(final StructurePieceType type, final int genDepth, final BoundingBox boundingBox) {
+            super(type, genDepth, boundingBox);
+        }
+
+        public Turn(final StructurePieceType type, final CompoundTag tag) {
+            super(type, tag);
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$LeftTurn.class */
+    public static class LeftTurn extends Turn {
+        public LeftTurn(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_LEFT_TURN, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public LeftTurn(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_LEFT_TURN, tag);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            Direction orientation = getOrientation();
+            if (orientation == Direction.NORTH || orientation == Direction.EAST) {
+                generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, 1, 1);
+            } else {
+                generateSmallDoorChildRight((StartPiece) startPiece, builder, random, 1, 1);
+            }
+        }
+
+        public static LeftTurn createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, 5, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new LeftTurn(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 4, 4, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 1, 0);
+            Direction orientation = getOrientation();
+            if (orientation == Direction.NORTH || orientation == Direction.EAST) {
+                generateBox(level, chunkBB, 0, 1, 1, 0, 3, 3, CAVE_AIR, CAVE_AIR, false);
+            } else {
+                generateBox(level, chunkBB, 4, 1, 1, 4, 3, 3, CAVE_AIR, CAVE_AIR, false);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$RightTurn.class */
+    public static class RightTurn extends Turn {
+        public RightTurn(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_RIGHT_TURN, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public RightTurn(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_RIGHT_TURN, tag);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            Direction orientation = getOrientation();
+            if (orientation == Direction.NORTH || orientation == Direction.EAST) {
+                generateSmallDoorChildRight((StartPiece) startPiece, builder, random, 1, 1);
+            } else {
+                generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, 1, 1);
+            }
+        }
+
+        public static RightTurn createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 5, 5, 5, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new RightTurn(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 4, 4, 4, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 1, 0);
+            Direction orientation = getOrientation();
+            if (orientation == Direction.NORTH || orientation == Direction.EAST) {
+                generateBox(level, chunkBB, 4, 1, 1, 4, 3, 3, CAVE_AIR, CAVE_AIR, false);
+            } else {
+                generateBox(level, chunkBB, 0, 1, 1, 0, 3, 3, CAVE_AIR, CAVE_AIR, false);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$RoomCrossing.class */
+    public static class RoomCrossing extends StrongholdPiece {
+        protected static final int WIDTH = 11;
+        protected static final int HEIGHT = 7;
+        protected static final int DEPTH = 11;
+        protected final int type;
+
+        public RoomCrossing(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_ROOM_CROSSING, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+            this.type = random.nextInt(5);
+        }
+
+        public RoomCrossing(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_ROOM_CROSSING, tag);
+            this.type = tag.getIntOr("Type", 0);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putInt("Type", this.type);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 4, 1);
+            generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, 1, 4);
+            generateSmallDoorChildRight((StartPiece) startPiece, builder, random, 1, 4);
+        }
+
+        public static RoomCrossing createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -4, -1, 0, 11, 7, 11, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new RoomCrossing(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 10, 6, 10, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 4, 1, 0);
+            generateBox(level, chunkBB, 4, 1, 10, 6, 3, 10, CAVE_AIR, CAVE_AIR, false);
+            generateBox(level, chunkBB, 0, 1, 4, 0, 3, 6, CAVE_AIR, CAVE_AIR, false);
+            generateBox(level, chunkBB, 10, 1, 4, 10, 3, 6, CAVE_AIR, CAVE_AIR, false);
+            switch (this.type) {
+                case 0:
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 2, 5, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 3, 5, chunkBB);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.WEST), 4, 3, 5, chunkBB);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST), 6, 3, 5, chunkBB);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.SOUTH), 5, 3, 4, chunkBB);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.NORTH), 5, 3, 6, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 4, 1, 4, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 4, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 4, 1, 6, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 6, 1, 4, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 6, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 6, 1, 6, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 5, 1, 4, chunkBB);
+                    placeBlock(level, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 5, 1, 6, chunkBB);
+                    return;
+                case 1:
+                    for (int i = 0; i < 5; i++) {
+                        placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3, 1, 3 + i, chunkBB);
+                        placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 7, 1, 3 + i, chunkBB);
+                        placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3 + i, 1, 3, chunkBB);
+                        placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 3 + i, 1, 7, chunkBB);
+                    }
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 2, 5, chunkBB);
+                    placeBlock(level, Blocks.STONE_BRICKS.defaultBlockState(), 5, 3, 5, chunkBB);
+                    placeBlock(level, Blocks.WATER.defaultBlockState(), 5, 4, 5, chunkBB);
+                    return;
+                case 2:
+                    for (int z = 1; z <= 9; z++) {
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 1, 3, z, chunkBB);
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 9, 3, z, chunkBB);
+                    }
+                    for (int x = 1; x <= 9; x++) {
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), x, 3, 1, chunkBB);
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), x, 3, 9, chunkBB);
+                    }
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 5, 1, 4, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 5, 1, 6, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 5, 3, 4, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 5, 3, 6, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 4, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 6, 1, 5, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 4, 3, 5, chunkBB);
+                    placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 6, 3, 5, chunkBB);
+                    for (int y = 1; y <= 3; y++) {
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 4, y, 4, chunkBB);
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 6, y, 4, chunkBB);
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 4, y, 6, chunkBB);
+                        placeBlock(level, Blocks.COBBLESTONE.defaultBlockState(), 6, y, 6, chunkBB);
+                    }
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState(), 5, 3, 5, chunkBB);
+                    for (int z2 = 2; z2 <= 8; z2++) {
+                        placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 2, 3, z2, chunkBB);
+                        placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 3, 3, z2, chunkBB);
+                        if (z2 <= 3 || z2 >= 7) {
+                            placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 4, 3, z2, chunkBB);
+                            placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 5, 3, z2, chunkBB);
+                            placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 6, 3, z2, chunkBB);
+                        }
+                        placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 7, 3, z2, chunkBB);
+                        placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 8, 3, z2, chunkBB);
+                    }
+                    BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.WEST);
+                    placeBlock(level, ladder, 9, 1, 3, chunkBB);
+                    placeBlock(level, ladder, 9, 2, 3, chunkBB);
+                    placeBlock(level, ladder, 9, 3, 3, chunkBB);
+                    createChest(level, chunkBB, random, 3, 4, 8, BuiltInLootTables.STRONGHOLD_CROSSING);
+                    return;
+                default:
+                    return;
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PrisonHall.class */
+    public static class PrisonHall extends StrongholdPiece {
+        protected static final int WIDTH = 9;
+        protected static final int HEIGHT = 5;
+        protected static final int DEPTH = 11;
+
+        public PrisonHall(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_PRISON_HALL, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+        }
+
+        public PrisonHall(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_PRISON_HALL, tag);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 1, 1);
+        }
+
+        public static PrisonHall createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -1, -1, 0, 9, 5, 11, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new PrisonHall(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 8, 4, 10, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 1, 1, 0);
+            generateBox(level, chunkBB, 1, 1, 10, 3, 3, 10, CAVE_AIR, CAVE_AIR, false);
+            generateBox(level, chunkBB, 4, 1, 1, 4, 3, 1, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 1, 3, 4, 3, 3, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 1, 7, 4, 3, 7, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 1, 9, 4, 3, 9, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            for (int y = 1; y <= 3; y++) {
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true), 4, y, 4, chunkBB);
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true).setValue(IronBarsBlock.EAST, true), 4, y, 5, chunkBB);
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true), 4, y, 6, chunkBB);
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true).setValue(IronBarsBlock.EAST, true), 5, y, 5, chunkBB);
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true).setValue(IronBarsBlock.EAST, true), 6, y, 5, chunkBB);
+                placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true).setValue(IronBarsBlock.EAST, true), 7, y, 5, chunkBB);
+            }
+            placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true), 4, 3, 2, chunkBB);
+            placeBlock(level, Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true), 4, 3, 8, chunkBB);
+            BlockState doorBottom = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.WEST);
+            BlockState doorTop = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.WEST).setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER);
+            placeBlock(level, doorBottom, 4, 1, 2, chunkBB);
+            placeBlock(level, doorTop, 4, 2, 2, chunkBB);
+            placeBlock(level, doorBottom, 4, 1, 8, chunkBB);
+            placeBlock(level, doorTop, 4, 2, 8, chunkBB);
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$Library.class */
+    public static class Library extends StrongholdPiece {
+        protected static final int WIDTH = 14;
+        protected static final int HEIGHT = 6;
+        protected static final int TALL_HEIGHT = 11;
+        protected static final int DEPTH = 15;
+        private final boolean isTall;
+
+        public Library(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_LIBRARY, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+            this.isTall = boundingBox.getYSpan() > 6;
+        }
+
+        public Library(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_LIBRARY, tag);
+            this.isTall = tag.getBooleanOr("Tall", false);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("Tall", this.isTall);
+        }
+
+        public static Library createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -4, -1, 0, 14, 11, 15, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                box = BoundingBox.orientBox(footX, footY, footZ, -4, -1, 0, 14, 6, 15, direction);
+                if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                    return null;
+                }
+            }
+            return new Library(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            int currentHeight = 11;
+            if (!this.isTall) {
+                currentHeight = 6;
+            }
+            generateBox(level, chunkBB, 0, 0, 0, 13, currentHeight - 1, 14, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 4, 1, 0);
+            generateMaybeBox(level, chunkBB, random, 0.07f, 2, 1, 1, 11, 4, 13, Blocks.COBWEB.defaultBlockState(), Blocks.COBWEB.defaultBlockState(), false, false);
+            for (int d = 1; d <= 13; d++) {
+                if ((d - 1) % 4 == 0) {
+                    generateBox(level, chunkBB, 1, 1, d, 1, 4, d, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                    generateBox(level, chunkBB, 12, 1, d, 12, 4, d, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST), 2, 3, d, chunkBB);
+                    placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.WEST), 11, 3, d, chunkBB);
+                    if (this.isTall) {
+                        generateBox(level, chunkBB, 1, 6, d, 1, 9, d, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                        generateBox(level, chunkBB, 12, 6, d, 12, 9, d, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                    }
+                } else {
+                    generateBox(level, chunkBB, 1, 1, d, 1, 4, d, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                    generateBox(level, chunkBB, 12, 1, d, 12, 4, d, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                    if (this.isTall) {
+                        generateBox(level, chunkBB, 1, 6, d, 1, 9, d, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                        generateBox(level, chunkBB, 12, 6, d, 12, 9, d, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                    }
+                }
+            }
+            for (int d2 = 3; d2 < 12; d2 += 2) {
+                generateBox(level, chunkBB, 3, 1, d2, 4, 3, d2, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                generateBox(level, chunkBB, 6, 1, d2, 7, 3, d2, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+                generateBox(level, chunkBB, 9, 1, d2, 10, 3, d2, Blocks.BOOKSHELF.defaultBlockState(), Blocks.BOOKSHELF.defaultBlockState(), false);
+            }
+            if (this.isTall) {
+                generateBox(level, chunkBB, 1, 5, 1, 3, 5, 13, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                generateBox(level, chunkBB, 10, 5, 1, 12, 5, 13, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                generateBox(level, chunkBB, 4, 5, 1, 9, 5, 2, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                generateBox(level, chunkBB, 4, 5, 12, 9, 5, 13, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), false);
+                placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 9, 5, 11, chunkBB);
+                placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 8, 5, 11, chunkBB);
+                placeBlock(level, Blocks.OAK_PLANKS.defaultBlockState(), 9, 5, 10, chunkBB);
+                BlockState weFence = Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.WEST, true).setValue(FenceBlock.EAST, true);
+                BlockState nsFence = Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.NORTH, true).setValue(FenceBlock.SOUTH, true);
+                generateBox(level, chunkBB, 3, 6, 3, 3, 6, 11, nsFence, nsFence, false);
+                generateBox(level, chunkBB, 10, 6, 3, 10, 6, 9, nsFence, nsFence, false);
+                generateBox(level, chunkBB, 4, 6, 2, 9, 6, 2, weFence, weFence, false);
+                generateBox(level, chunkBB, 4, 6, 12, 7, 6, 12, weFence, weFence, false);
+                placeBlock(level, Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.NORTH, true).setValue(FenceBlock.EAST, true), 3, 6, 2, chunkBB);
+                placeBlock(level, Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.SOUTH, true).setValue(FenceBlock.EAST, true), 3, 6, 12, chunkBB);
+                placeBlock(level, Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.NORTH, true).setValue(FenceBlock.WEST, true), 10, 6, 2, chunkBB);
+                for (int i = 0; i <= 2; i++) {
+                    placeBlock(level, Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.SOUTH, true).setValue(FenceBlock.WEST, true), 8 + i, 6, 12 - i, chunkBB);
+                    if (i != 2) {
+                        placeBlock(level, Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.NORTH, true).setValue(FenceBlock.EAST, true), 8 + i, 6, 11 - i, chunkBB);
+                    }
+                }
+                BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH);
+                placeBlock(level, ladder, 10, 1, 13, chunkBB);
+                placeBlock(level, ladder, 10, 2, 13, chunkBB);
+                placeBlock(level, ladder, 10, 3, 13, chunkBB);
+                placeBlock(level, ladder, 10, 4, 13, chunkBB);
+                placeBlock(level, ladder, 10, 5, 13, chunkBB);
+                placeBlock(level, ladder, 10, 6, 13, chunkBB);
+                placeBlock(level, ladder, 10, 7, 13, chunkBB);
+                BlockState eFence = Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.EAST, true);
+                placeBlock(level, eFence, 6, 9, 7, chunkBB);
+                BlockState wFence = Blocks.OAK_FENCE.defaultBlockState().setValue(FenceBlock.WEST, true);
+                placeBlock(level, wFence, 7, 9, 7, chunkBB);
+                placeBlock(level, eFence, 6, 8, 7, chunkBB);
+                placeBlock(level, wFence, 7, 8, 7, chunkBB);
+                BlockState nsweFence = nsFence.setValue(FenceBlock.WEST, true).setValue(FenceBlock.EAST, true);
+                placeBlock(level, nsweFence, 6, 7, 7, chunkBB);
+                placeBlock(level, nsweFence, 7, 7, 7, chunkBB);
+                placeBlock(level, eFence, 5, 7, 7, chunkBB);
+                placeBlock(level, wFence, 8, 7, 7, chunkBB);
+                placeBlock(level, eFence.setValue(FenceBlock.NORTH, true), 6, 7, 6, chunkBB);
+                placeBlock(level, eFence.setValue(FenceBlock.SOUTH, true), 6, 7, 8, chunkBB);
+                placeBlock(level, wFence.setValue(FenceBlock.NORTH, true), 7, 7, 6, chunkBB);
+                placeBlock(level, wFence.setValue(FenceBlock.SOUTH, true), 7, 7, 8, chunkBB);
+                BlockState torch = Blocks.TORCH.defaultBlockState();
+                placeBlock(level, torch, 5, 8, 7, chunkBB);
+                placeBlock(level, torch, 8, 8, 7, chunkBB);
+                placeBlock(level, torch, 6, 8, 6, chunkBB);
+                placeBlock(level, torch, 6, 8, 8, chunkBB);
+                placeBlock(level, torch, 7, 8, 6, chunkBB);
+                placeBlock(level, torch, 7, 8, 8, chunkBB);
+            }
+            createChest(level, chunkBB, random, 3, 3, 5, BuiltInLootTables.STRONGHOLD_LIBRARY);
+            if (this.isTall) {
+                placeBlock(level, CAVE_AIR, 12, 9, 1, chunkBB);
+                createChest(level, chunkBB, random, 12, 8, 1, BuiltInLootTables.STRONGHOLD_LIBRARY);
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$FiveCrossing.class */
+    public static class FiveCrossing extends StrongholdPiece {
+        protected static final int WIDTH = 10;
+        protected static final int HEIGHT = 9;
+        protected static final int DEPTH = 11;
+        private final boolean leftLow;
+        private final boolean leftHigh;
+        private final boolean rightLow;
+        private final boolean rightHigh;
+
+        public FiveCrossing(final int genDepth, final RandomSource random, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_FIVE_CROSSING, genDepth, boundingBox);
+            setOrientation(direction);
+            this.entryDoor = randomSmallDoor(random);
+            this.leftLow = random.nextBoolean();
+            this.leftHigh = random.nextBoolean();
+            this.rightLow = random.nextBoolean();
+            this.rightHigh = random.nextInt(3) > 0;
+        }
+
+        public FiveCrossing(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_FIVE_CROSSING, tag);
+            this.leftLow = tag.getBooleanOr("leftLow", false);
+            this.leftHigh = tag.getBooleanOr("leftHigh", false);
+            this.rightLow = tag.getBooleanOr("rightLow", false);
+            this.rightHigh = tag.getBooleanOr("rightHigh", false);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("leftLow", this.leftLow);
+            tag.putBoolean("leftHigh", this.leftHigh);
+            tag.putBoolean("rightLow", this.rightLow);
+            tag.putBoolean("rightHigh", this.rightHigh);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            int zOffA = 3;
+            int zOffB = 5;
+            Direction orientation = getOrientation();
+            if (orientation == Direction.WEST || orientation == Direction.NORTH) {
+                zOffA = 8 - 3;
+                zOffB = 8 - 5;
+            }
+            generateSmallDoorChildForward((StartPiece) startPiece, builder, random, 5, 1);
+            if (this.leftLow) {
+                generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, zOffA, 1);
+            }
+            if (this.leftHigh) {
+                generateSmallDoorChildLeft((StartPiece) startPiece, builder, random, zOffB, 7);
+            }
+            if (this.rightLow) {
+                generateSmallDoorChildRight((StartPiece) startPiece, builder, random, zOffA, 1);
+            }
+            if (this.rightHigh) {
+                generateSmallDoorChildRight((StartPiece) startPiece, builder, random, zOffB, 7);
+            }
+        }
+
+        public static FiveCrossing createPiece(final StructurePiecesBuilder builder, final RandomSource random, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -4, -3, 0, 10, 9, 11, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new FiveCrossing(genDepth, random, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 9, 8, 10, true, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, this.entryDoor, 4, 3, 0);
+            if (this.leftLow) {
+                generateBox(level, chunkBB, 0, 3, 1, 0, 5, 3, CAVE_AIR, CAVE_AIR, false);
+            }
+            if (this.rightLow) {
+                generateBox(level, chunkBB, 9, 3, 1, 9, 5, 3, CAVE_AIR, CAVE_AIR, false);
+            }
+            if (this.leftHigh) {
+                generateBox(level, chunkBB, 0, 5, 7, 0, 7, 9, CAVE_AIR, CAVE_AIR, false);
+            }
+            if (this.rightHigh) {
+                generateBox(level, chunkBB, 9, 5, 7, 9, 7, 9, CAVE_AIR, CAVE_AIR, false);
+            }
+            generateBox(level, chunkBB, 5, 1, 10, 7, 3, 10, CAVE_AIR, CAVE_AIR, false);
+            generateBox(level, chunkBB, 1, 2, 1, 8, 2, 6, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 1, 5, 4, 4, 9, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 8, 1, 5, 8, 4, 9, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 1, 4, 7, 3, 4, 9, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 1, 3, 5, 3, 3, 6, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 1, 3, 4, 3, 3, 4, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 1, 4, 6, 3, 4, 6, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 5, 1, 7, 7, 1, 8, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 5, 1, 9, 7, 1, 9, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 5, 2, 7, 7, 2, 7, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 4, 5, 7, 4, 5, 9, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 8, 5, 7, 8, 5, 9, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), false);
+            generateBox(level, chunkBB, 5, 5, 7, 7, 5, 9, Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE), Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE), false);
+            placeBlock(level, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.SOUTH), 6, 5, 6, chunkBB);
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PortalRoom.class */
+    public static class PortalRoom extends StrongholdPiece {
+        protected static final int WIDTH = 11;
+        protected static final int HEIGHT = 8;
+        protected static final int DEPTH = 16;
+        private boolean hasPlacedSpawner;
+
+        public PortalRoom(final int genDepth, final BoundingBox boundingBox, final Direction direction) {
+            super(StructurePieceType.STRONGHOLD_PORTAL_ROOM, genDepth, boundingBox);
+            setOrientation(direction);
+        }
+
+        public PortalRoom(final CompoundTag tag) {
+            super(StructurePieceType.STRONGHOLD_PORTAL_ROOM, tag);
+            this.hasPlacedSpawner = tag.getBooleanOr("Mob", false);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.StrongholdPiece, net.minecraft.world.level.levelgen.structure.StructurePiece
+        protected void addAdditionalSaveData(final StructurePieceSerializationContext context, final CompoundTag tag) {
+            super.addAdditionalSaveData(context, tag);
+            tag.putBoolean("Mob", this.hasPlacedSpawner);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void addChildren(final StructurePiece startPiece, final StructurePiecesBuilder builder, final RandomSource random) {
+            if (startPiece != null) {
+                ((StartPiece) startPiece).portalRoomPiece = this;
+            }
+        }
+
+        public static PortalRoom createPiece(final StructurePiecesBuilder builder, final int footX, final int footY, final int footZ, final Direction direction, final int genDepth) {
+            BoundingBox box = BoundingBox.orientBox(footX, footY, footZ, -4, -1, 0, 11, 8, 16, direction);
+            if (!isOkBox(box) || builder.findCollisionPiece(box) != null) {
+                return null;
+            }
+            return new PortalRoom(genDepth, box, direction);
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece
+        public void postProcess(final WorldGenLevel level, final StructureManager structureManager, final ChunkGenerator generator, final RandomSource random, final BoundingBox chunkBB, final ChunkPos chunkPos, final BlockPos referencePos) {
+            generateBox(level, chunkBB, 0, 0, 0, 10, 7, 15, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateSmallDoor(level, random, chunkBB, StrongholdPiece.SmallDoorType.GRATES, 4, 1, 0);
+            generateBox(level, chunkBB, 1, 6, 1, 1, 6, 14, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 9, 6, 1, 9, 6, 14, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 2, 6, 1, 8, 6, 2, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 2, 6, 14, 8, 6, 14, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 1, 1, 1, 2, 1, 4, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 8, 1, 1, 9, 1, 4, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 1, 1, 1, 1, 1, 3, Blocks.LAVA.defaultBlockState(), Blocks.LAVA.defaultBlockState(), false);
+            generateBox(level, chunkBB, 9, 1, 1, 9, 1, 3, Blocks.LAVA.defaultBlockState(), Blocks.LAVA.defaultBlockState(), false);
+            generateBox(level, chunkBB, 3, 1, 8, 7, 1, 12, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 1, 9, 6, 1, 11, Blocks.LAVA.defaultBlockState(), Blocks.LAVA.defaultBlockState(), false);
+            BlockState nsBars = Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+            BlockState weBars = Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.WEST, true).setValue(IronBarsBlock.EAST, true);
+            for (int z = 3; z < 14; z += 2) {
+                generateBox(level, chunkBB, 0, 3, z, 0, 4, z, nsBars, nsBars, false);
+                generateBox(level, chunkBB, 10, 3, z, 10, 4, z, nsBars, nsBars, false);
+            }
+            for (int x = 2; x < 9; x += 2) {
+                generateBox(level, chunkBB, x, 3, 15, x, 4, 15, weBars, weBars, false);
+            }
+            BlockState blockState = Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
+            generateBox(level, chunkBB, 4, 1, 5, 6, 1, 7, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 2, 6, 6, 2, 7, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            generateBox(level, chunkBB, 4, 3, 7, 6, 3, 7, false, random, (StructurePiece.BlockSelector) StrongholdPieces.SMOOTH_STONE_SELECTOR);
+            for (int x2 = 4; x2 <= 6; x2++) {
+                placeBlock(level, blockState, x2, 1, 4, chunkBB);
+                placeBlock(level, blockState, x2, 2, 5, chunkBB);
+                placeBlock(level, blockState, x2, 3, 6, chunkBB);
+            }
+            BlockState northFrame = Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(EndPortalFrameBlock.FACING, Direction.NORTH);
+            BlockState southFrame = Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(EndPortalFrameBlock.FACING, Direction.SOUTH);
+            BlockState eastFrame = Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(EndPortalFrameBlock.FACING, Direction.EAST);
+            BlockState westFrame = Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(EndPortalFrameBlock.FACING, Direction.WEST);
+            boolean allEyes = true;
+            boolean[] eyes = new boolean[12];
+            for (int i = 0; i < eyes.length; i++) {
+                eyes[i] = random.nextFloat() > 0.9f;
+                allEyes &= eyes[i];
+            }
+            placeBlock(level, northFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[0])), 4, 3, 8, chunkBB);
+            placeBlock(level, northFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[1])), 5, 3, 8, chunkBB);
+            placeBlock(level, northFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[2])), 6, 3, 8, chunkBB);
+            placeBlock(level, southFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[3])), 4, 3, 12, chunkBB);
+            placeBlock(level, southFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[4])), 5, 3, 12, chunkBB);
+            placeBlock(level, southFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[5])), 6, 3, 12, chunkBB);
+            placeBlock(level, eastFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[6])), 3, 3, 9, chunkBB);
+            placeBlock(level, eastFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[7])), 3, 3, 10, chunkBB);
+            placeBlock(level, eastFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[8])), 3, 3, 11, chunkBB);
+            placeBlock(level, westFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[9])), 7, 3, 9, chunkBB);
+            placeBlock(level, westFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[10])), 7, 3, 10, chunkBB);
+            placeBlock(level, westFrame.setValue(EndPortalFrameBlock.HAS_EYE, Boolean.valueOf(eyes[11])), 7, 3, 11, chunkBB);
+            if (allEyes) {
+                BlockState portal = Blocks.END_PORTAL.defaultBlockState();
+                placeBlock(level, portal, 4, 3, 9, chunkBB);
+                placeBlock(level, portal, 5, 3, 9, chunkBB);
+                placeBlock(level, portal, 6, 3, 9, chunkBB);
+                placeBlock(level, portal, 4, 3, 10, chunkBB);
+                placeBlock(level, portal, 5, 3, 10, chunkBB);
+                placeBlock(level, portal, 6, 3, 10, chunkBB);
+                placeBlock(level, portal, 4, 3, 11, chunkBB);
+                placeBlock(level, portal, 5, 3, 11, chunkBB);
+                placeBlock(level, portal, 6, 3, 11, chunkBB);
+            }
+            if (!this.hasPlacedSpawner) {
+                BlockPos pos = getWorldPos(5, 3, 6);
+                if (chunkBB.isInside(pos)) {
+                    this.hasPlacedSpawner = true;
+                    level.setBlock(pos, Blocks.SPAWNER.defaultBlockState(), 2);
+                    BlockEntity blockEntity = level.getBlockEntity(pos);
+                    if (blockEntity instanceof SpawnerBlockEntity) {
+                        SpawnerBlockEntity spawner = (SpawnerBlockEntity) blockEntity;
+                        spawner.setEntityId(EntityTypes.SILVERFISH, random);
+                    }
+                }
+            }
+        }
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$SmoothStoneSelector.class */
+    private static class SmoothStoneSelector extends StructurePiece.BlockSelector {
+        private SmoothStoneSelector() {
+        }
+
+        @Override // net.minecraft.world.level.levelgen.structure.StructurePiece.BlockSelector
+        public void next(final RandomSource random, final int worldX, final int worldY, final int worldZ, final boolean isEdge) {
+            if (isEdge) {
+                float selection = random.nextFloat();
+                if (selection < 0.2f) {
+                    this.next = Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+                    return;
+                } else if (selection < 0.5f) {
+                    this.next = Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
+                    return;
+                } else if (selection < 0.55f) {
+                    this.next = Blocks.INFESTED_STONE_BRICKS.defaultBlockState();
+                    return;
+                } else {
+                    this.next = Blocks.STONE_BRICKS.defaultBlockState();
+                    return;
+                }
+            }
+            this.next = Blocks.CAVE_AIR.defaultBlockState();
+        }
+    }
+}

@@ -1,0 +1,45 @@
+package net.minecraft.client.model.animal.goat;
+
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartNames;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.GoatRenderState;
+
+/* loaded from: client (1).jar:net/minecraft/client/model/animal/goat/BabyGoatModel.class */
+public class BabyGoatModel extends GoatModel {
+    private static final String HEAD_MAIN = "HeadMain";
+
+    public BabyGoatModel(final ModelPart root) {
+        super(root);
+    }
+
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild(PartNames.LEFT_HIND_LEG, CubeListBuilder.create().texOffs(29, 12).addBox(-1.0f, -0.5f, -1.0f, 2.0f, 5.0f, 2.0f), PartPose.offset(1.5f, 19.5f, 3.0f));
+        root.addOrReplaceChild(PartNames.RIGHT_HIND_LEG, CubeListBuilder.create().texOffs(21, 12).addBox(-1.0f, -0.5f, -1.0f, 2.0f, 5.0f, 2.0f), PartPose.offset(-1.5f, 19.5f, 3.0f));
+        root.addOrReplaceChild(PartNames.RIGHT_FRONT_LEG, CubeListBuilder.create().texOffs(21, 5).addBox(-1.0f, -0.5f, -1.0f, 2.0f, 5.0f, 2.0f), PartPose.offset(-1.5f, 19.5f, -2.0f));
+        root.addOrReplaceChild(PartNames.LEFT_FRONT_LEG, CubeListBuilder.create().texOffs(29, 5).addBox(-1.0f, -0.5f, -1.0f, 2.0f, 5.0f, 2.0f), PartPose.offset(1.5f, 19.5f, -2.0f));
+        root.addOrReplaceChild(PartNames.BODY, CubeListBuilder.create().texOffs(0, 10).addBox(-3.0f, -2.3f, -4.5f, 6.0f, 5.0f, 9.0f).texOffs(0, 24).addBox(-2.5f, -2.2f, -4.0f, 5.0f, 4.0f, 8.0f), PartPose.offset(0.0f, 17.8f, 0.0f));
+        PartDefinition head = root.addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create().texOffs(0, 0).addBox(-2.0f, -3.8126f, -5.1548f, 4.0f, 4.0f, 6.0f), PartPose.offsetAndRotation(0.0f, 15.5f, -3.0f, 0.4363f, 0.0f, 0.0f));
+        head.addOrReplaceChild(PartNames.RIGHT_HORN, CubeListBuilder.create().texOffs(24, 0).mirror().addBox(0.0f, -4.5f, 0.0f, 1.0f, 2.0f, 1.0f).mirror(false), PartPose.offsetAndRotation(-1.5f, -1.5f, -1.0f, -0.3926991f, 0.0f, 0.0f));
+        head.addOrReplaceChild(PartNames.LEFT_HORN, CubeListBuilder.create().texOffs(24, 0).mirror().addBox(2.0f, -4.5f, 0.0f, 1.0f, 2.0f, 1.0f).mirror(false), PartPose.offsetAndRotation(-1.5f, -1.5f, -1.0f, -0.3926991f, 0.0f, 0.0f));
+        head.addOrReplaceChild(PartNames.RIGHT_EAR, CubeListBuilder.create().texOffs(0, 12).mirror().addBox(-2.0f, -0.5f, -0.5f, 2.0f, 1.0f, 1.0f).mirror(false), PartPose.offsetAndRotation(-1.7f, -2.3126f, 0.1452f, 0.0f, -0.5236f, 0.0f));
+        head.addOrReplaceChild(PartNames.LEFT_EAR, CubeListBuilder.create().texOffs(0, 12).addBox(0.0f, -0.5f, -0.5f, 2.0f, 1.0f, 1.0f), PartPose.offsetAndRotation(1.7f, -2.3126f, 0.1452f, 0.0f, 0.5236f, 0.0f));
+        head.addOrReplaceChild(HEAD_MAIN, CubeListBuilder.create().texOffs(0, 0).addBox(-2.0f, -2.5f, -4.0f, 4.0f, 4.0f, 6.0f), PartPose.offset(0.0f, -1.3126f, -1.1548f));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // net.minecraft.client.model.animal.goat.GoatModel, net.minecraft.client.model.QuadrupedModel, net.minecraft.client.model.Model
+    public void setupAnim(final GoatRenderState state) {
+        super.setupAnim(state);
+        if (state.rammingXHeadRot == 0.0f) {
+            this.head.xRot = 0.3926991f;
+        }
+    }
+}

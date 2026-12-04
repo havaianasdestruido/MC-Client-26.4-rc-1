@@ -1,0 +1,36 @@
+package net.minecraft.util.datafix.fixes;
+
+import com.mojang.datafixers.DSL;
+import com.mojang.datafixers.DataFix;
+import com.mojang.datafixers.TypeRewriteRule;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.serialization.Dynamic;
+
+/* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/BlendingDataNoValueHeightFix.class */
+public class BlendingDataNoValueHeightFix extends DataFix {
+    public BlendingDataNoValueHeightFix(final Schema outputSchema) {
+        super(outputSchema, false);
+    }
+
+    protected TypeRewriteRule makeRule() {
+        return fixTypeEverywhereTyped("BlendingDataNoValueHeightFix", getInputSchema().getType(References.CHUNK), chunk -> {
+            return chunk.update(DSL.remainderFinder(), BlendingDataNoValueHeightFix::fix);
+        });
+    }
+
+    private static Dynamic<?> fix(final Dynamic<?> chunk) {
+        return chunk.update("blending_data", blendingData -> {
+            return blendingData.update("heights", heights -> {
+                return heights.createList(heights.asStream().map(BlendingDataNoValueHeightFix::fixHeightValue));
+            });
+        });
+    }
+
+    private static Dynamic<?> fixHeightValue(final Dynamic<?> height) {
+        double heightValue = height.asDouble(Double.MAX_VALUE);
+        if (heightValue == Double.MAX_VALUE) {
+            return height.createFloat(Float.MAX_VALUE);
+        }
+        return height.createFloat((float) heightValue);
+    }
+}

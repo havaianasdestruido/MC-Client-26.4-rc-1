@@ -1,0 +1,50 @@
+package net.minecraft.world.level.block;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.component.SuspiciousStewEffects;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/block/FlowerBlock.class */
+public class FlowerBlock extends VegetationBlock implements SuspiciousEffectHolder {
+    private static final VoxelShape SHAPE = Block.column(6.0d, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 10.0d);
+    private final SuspiciousStewEffects suspiciousStewEffects;
+
+    public FlowerBlock(final Holder<MobEffect> suspiciousStewEffect, final float effectSeconds, final BlockBehaviour.Properties properties) {
+        this(makeEffectList(suspiciousStewEffect, effectSeconds), properties);
+    }
+
+    public FlowerBlock(final SuspiciousStewEffects suspiciousStewEffects, final BlockBehaviour.Properties properties) {
+        super(properties);
+        this.suspiciousStewEffects = suspiciousStewEffects;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public static SuspiciousStewEffects makeEffectList(final Holder<MobEffect> suspiciousStewEffect, final float effectSeconds) {
+        return new SuspiciousStewEffects(List.of(new SuspiciousStewEffects.Entry(suspiciousStewEffect, Mth.floor(effectSeconds * 20.0f))));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // net.minecraft.world.level.block.state.BlockBehaviour
+    public VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return SHAPE.move(state.getOffset(pos));
+    }
+
+    @Override // net.minecraft.world.level.block.SuspiciousEffectHolder
+    public SuspiciousStewEffects getSuspiciousEffects() {
+        return this.suspiciousStewEffects;
+    }
+
+    public MobEffectInstance getBeeInteractionEffect() {
+        return null;
+    }
+}

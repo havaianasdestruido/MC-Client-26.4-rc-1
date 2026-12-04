@@ -1,0 +1,26 @@
+package net.minecraft.client.resources.sounds;
+
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+
+/* loaded from: client (1).jar:net/minecraft/client/resources/sounds/AbstractTickableSoundInstance.class */
+public abstract class AbstractTickableSoundInstance extends AbstractSoundInstance implements TickableSoundInstance {
+    private boolean stopped;
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public AbstractTickableSoundInstance(final SoundEvent event, final SoundSource source, final RandomSource random) {
+        super(event, source, random);
+    }
+
+    @Override // net.minecraft.client.resources.sounds.TickableSoundInstance
+    public boolean isStopped() {
+        return this.stopped;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final void stop() {
+        this.stopped = true;
+        this.looping = false;
+    }
+}

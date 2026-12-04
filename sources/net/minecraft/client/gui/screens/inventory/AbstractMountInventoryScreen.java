@@ -1,0 +1,54 @@
+package net.minecraft.client.gui.screens.inventory;
+
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractMountInventoryMenu;
+
+/* loaded from: client (1).jar:net/minecraft/client/gui/screens/inventory/AbstractMountInventoryScreen.class */
+public abstract class AbstractMountInventoryScreen<T extends AbstractMountInventoryMenu> extends AbstractContainerScreen<T> {
+    protected final int inventoryColumns;
+    protected final LivingEntity mount;
+
+    protected abstract Identifier getBackgroundTextureLocation();
+
+    protected abstract Identifier getSlotSpriteLocation();
+
+    protected abstract Identifier getChestSlotsSpriteLocation();
+
+    protected abstract boolean shouldRenderSaddleSlot();
+
+    protected abstract boolean shouldRenderArmorSlot();
+
+    public AbstractMountInventoryScreen(final T menu, final Inventory inventory, final Component title, final int inventoryColumns, final LivingEntity mount) {
+        super(menu, inventory, title);
+        this.inventoryColumns = inventoryColumns;
+        this.mount = mount;
+    }
+
+    @Override // net.minecraft.client.gui.screens.Screen
+    public void extractBackground(final GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int xo = (this.width - this.imageWidth) / 2;
+        int yo = (this.height - this.imageHeight) / 2;
+        graphics.blit(GuiPipeline.TEXTURED, getBackgroundTextureLocation(), xo, yo, 0.0f, 0.0f, this.imageWidth, this.imageHeight, 256, 256);
+        if (this.inventoryColumns > 0 && getChestSlotsSpriteLocation() != null) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, getChestSlotsSpriteLocation(), 90, 54, 0, 0, xo + 79, yo + 17, this.inventoryColumns * 18, 54);
+        }
+        if (shouldRenderSaddleSlot()) {
+            extractSlot(graphics, xo + 7, (yo + 35) - 18);
+        }
+        if (shouldRenderArmorSlot()) {
+            extractSlot(graphics, xo + 7, yo + 35);
+        }
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, xo + 26, yo + 18, xo + 78, yo + 70, 17.0f, 0.25f, this.mount);
+    }
+
+    protected void extractSlot(final GuiGraphicsExtractor graphics, final int x, final int y) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, getSlotSpriteLocation(), x, y, 18, 18);
+    }
+}

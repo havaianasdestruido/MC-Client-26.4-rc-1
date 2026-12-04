@@ -1,0 +1,37 @@
+package net.minecraft.client.gui.contextualbar;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.Identifier;
+
+/* loaded from: client (1).jar:net/minecraft/client/gui/contextualbar/ExperienceBar.class */
+public class ExperienceBar implements ContextualBar {
+    private static final Identifier EXPERIENCE_BAR_BACKGROUND_SPRITE = Identifier.withDefaultNamespace("hud/experience_bar_background");
+    private static final Identifier EXPERIENCE_BAR_PROGRESS_SPRITE = Identifier.withDefaultNamespace("hud/experience_bar_progress");
+    private final Minecraft minecraft;
+
+    public ExperienceBar(final Minecraft minecraft) {
+        this.minecraft = minecraft;
+    }
+
+    @Override // net.minecraft.client.gui.contextualbar.ContextualBar
+    public void extractBackground(final GuiGraphicsExtractor graphics) {
+        LocalPlayer player = this.minecraft.player;
+        int left = left(this.minecraft.getWindow());
+        int top = top(this.minecraft.getWindow());
+        int xpNeededForNextLevel = player.getXpNeededForNextLevel();
+        if (xpNeededForNextLevel > 0) {
+            int progress = (int) (player.experienceProgress * 183.0f);
+            graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, left, top, ContextualBar.WIDTH, 5);
+            if (progress > 0) {
+                graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, ContextualBar.WIDTH, 5, 0, 0, left, top, progress, 5);
+            }
+        }
+    }
+
+    @Override // net.minecraft.client.gui.components.Renderable
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
+    }
+}

@@ -1,0 +1,25 @@
+package net.minecraft.util.datafix.schemas;
+
+import com.mojang.datafixers.DSL;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.datafixers.types.templates.TypeTemplate;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.util.datafix.fixes.References;
+import net.minecraft.world.ContainerHelper;
+
+/* loaded from: client (1).jar:net/minecraft/util/datafix/schemas/V4997.class */
+public class V4997 extends NamespacedSchema {
+    public V4997(final int versionKey, final Schema parent) {
+        super(versionKey, parent);
+    }
+
+    public Map<String, Supplier<TypeTemplate>> registerEntities(final Schema schema) {
+        Map<String, Supplier<TypeTemplate>> map = super.registerEntities(schema);
+        schema.registerSimple(map, "minecraft:poplar_boat");
+        schema.register(map, "minecraft:poplar_chest_boat", name -> {
+            return DSL.optionalFields(ContainerHelper.TAG_ITEMS, DSL.list(References.ITEM_STACK.in(schema)));
+        });
+        return map;
+    }
+}

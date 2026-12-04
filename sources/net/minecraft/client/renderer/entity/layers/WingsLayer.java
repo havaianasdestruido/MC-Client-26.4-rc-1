@@ -1,0 +1,67 @@
+package net.minecraft.client.renderer.entity.layers;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.object.equipment.ElytraModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.Equippable;
+
+/* loaded from: client (1).jar:net/minecraft/client/renderer/entity/layers/WingsLayer.class */
+public class WingsLayer<S extends HumanoidRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
+    private final ElytraModel elytraModel;
+    private final ElytraModel elytraBabyModel;
+    private final EquipmentLayerRenderer equipmentRenderer;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // net.minecraft.client.renderer.entity.layers.RenderLayer
+    public /* bridge */ /* synthetic */ void submit(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final EntityRenderState state, final float yRot, final float xRot) {
+        submit(poseStack, submitNodeCollector, lightCoords, (int) ((HumanoidRenderState) state), yRot, xRot);
+    }
+
+    public WingsLayer(final RenderLayerParent<S, M> renderer, final EntityModelSet modelSet, final EquipmentLayerRenderer equipmentRenderer) {
+        super(renderer);
+        this.elytraModel = new ElytraModel(modelSet.bakeLayer(ModelLayers.ELYTRA));
+        this.elytraBabyModel = new ElytraModel(modelSet.bakeLayer(ModelLayers.ELYTRA_BABY));
+        this.equipmentRenderer = equipmentRenderer;
+    }
+
+    public void submit(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final S state, final float yRot, final float xRot) {
+        ItemStack itemStack = state.chestEquipment;
+        Equippable equippable = (Equippable) itemStack.get(DataComponents.EQUIPPABLE);
+        if (equippable == null || equippable.assetId().isEmpty()) {
+            return;
+        }
+        Identifier playerElytraTexture = getPlayerElytraTexture(state);
+        ElytraModel model = state.isBaby ? this.elytraBabyModel : this.elytraModel;
+        poseStack.pushPose();
+        poseStack.translate(0.0f, 0.0f, 0.125f);
+        this.equipmentRenderer.renderLayers(EquipmentClientInfo.LayerType.WINGS, equippable.assetId().get(), model, state, itemStack, poseStack, submitNodeCollector, lightCoords, playerElytraTexture, state.outlineColor, 0);
+        poseStack.popPose();
+    }
+
+    private static Identifier getPlayerElytraTexture(final HumanoidRenderState state) {
+        if (state instanceof AvatarRenderState) {
+            AvatarRenderState playerState = (AvatarRenderState) state;
+            PlayerSkin skin = playerState.skin;
+            if (skin.elytra() != null) {
+                return skin.elytra().texturePath();
+            }
+            if (skin.cape() != null && playerState.showCape) {
+                return skin.cape().texturePath();
+            }
+            return null;
+        }
+        return null;
+    }
+}

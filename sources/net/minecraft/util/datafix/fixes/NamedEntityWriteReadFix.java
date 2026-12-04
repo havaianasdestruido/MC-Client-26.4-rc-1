@@ -1,0 +1,46 @@
+package net.minecraft.util.datafix.fixes;
+
+import com.mojang.datafixers.DSL;
+import com.mojang.datafixers.DataFix;
+import com.mojang.datafixers.OpticFinder;
+import com.mojang.datafixers.TypeRewriteRule;
+import com.mojang.datafixers.Typed;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.datafixers.types.Type;
+import com.mojang.serialization.Dynamic;
+import net.minecraft.util.datafix.ExtraDataFixUtils;
+
+/* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/NamedEntityWriteReadFix.class */
+public abstract class NamedEntityWriteReadFix extends DataFix {
+    private final String name;
+    private final String entityName;
+    private final DSL.TypeReference type;
+
+    protected abstract <T> Dynamic<T> fix(final Dynamic<T> input);
+
+    public NamedEntityWriteReadFix(final Schema outputSchema, final boolean changesType, final String name, final DSL.TypeReference type, final String entityName) {
+        super(outputSchema, changesType);
+        this.name = name;
+        this.type = type;
+        this.entityName = entityName;
+    }
+
+    public TypeRewriteRule makeRule() {
+        Type<?> inputEntityType = getInputSchema().getType(this.type);
+        Type<?> inputEntityChoiceType = getInputSchema().getChoiceType(this.type, this.entityName);
+        Type<?> outputEntityType = getOutputSchema().getType(this.type);
+        OpticFinder<?> entityF = DSL.namedChoice(this.entityName, inputEntityChoiceType);
+        Type<?> patchedEntityType = ExtraDataFixUtils.patchSubType(inputEntityType, inputEntityType, outputEntityType);
+        return fix(inputEntityType, outputEntityType, patchedEntityType, entityF);
+    }
+
+    private <S, T, A> TypeRewriteRule fix(final Type<S> inputEntityType, final Type<T> outputEntityType, final Type<?> patchedEntityType, final OpticFinder<A> choiceFinder) {
+        return fixTypeEverywhereTyped(this.name, inputEntityType, outputEntityType, typed -> {
+            if (typed.getOptional(choiceFinder).isEmpty()) {
+                return ExtraDataFixUtils.cast(outputEntityType, typed);
+            }
+            Typed<?> fakeTyped = ExtraDataFixUtils.cast(patchedEntityType, typed);
+            return ExtraDataFixUtils.writeAndReadTypedOrThrow(fakeTyped, outputEntityType, this::fix);
+        });
+    }
+}

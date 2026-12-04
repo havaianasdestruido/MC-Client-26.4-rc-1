@@ -1,0 +1,157 @@
+package net.minecraft.world.level.levelgen.structure.templatesystem;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings.class */
+public class StructurePlaceSettings {
+    private boolean ignoreEntities;
+    private BoundingBox boundingBox;
+    private RandomSource random;
+    private int palette;
+    private boolean knownShape;
+    private boolean finalizeEntities;
+    private Mirror mirror = Mirror.NONE;
+    private Rotation rotation = Rotation.NONE;
+    private BlockPos rotationPivot = BlockPos.ZERO;
+    private LiquidSettings liquidSettings = LiquidSettings.APPLY_WATERLOGGING;
+    private final List<StructureProcessor> processors = new ArrayList();
+
+    public StructurePlaceSettings copy() {
+        StructurePlaceSettings setting = new StructurePlaceSettings();
+        setting.mirror = this.mirror;
+        setting.rotation = this.rotation;
+        setting.rotationPivot = this.rotationPivot;
+        setting.ignoreEntities = this.ignoreEntities;
+        setting.boundingBox = this.boundingBox;
+        setting.liquidSettings = this.liquidSettings;
+        setting.random = this.random;
+        setting.palette = this.palette;
+        setting.processors.addAll(this.processors);
+        setting.knownShape = this.knownShape;
+        setting.finalizeEntities = this.finalizeEntities;
+        return setting;
+    }
+
+    public StructurePlaceSettings setMirror(final Mirror mirror) {
+        this.mirror = mirror;
+        return this;
+    }
+
+    public StructurePlaceSettings setRotation(final Rotation rotation) {
+        this.rotation = rotation;
+        return this;
+    }
+
+    public StructurePlaceSettings setRotationPivot(final BlockPos rotationPivot) {
+        this.rotationPivot = rotationPivot;
+        return this;
+    }
+
+    public StructurePlaceSettings setIgnoreEntities(final boolean ignoreEntities) {
+        this.ignoreEntities = ignoreEntities;
+        return this;
+    }
+
+    public StructurePlaceSettings setBoundingBox(final BoundingBox boundingBox) {
+        this.boundingBox = boundingBox;
+        return this;
+    }
+
+    public StructurePlaceSettings setRandom(final RandomSource random) {
+        this.random = random;
+        return this;
+    }
+
+    public StructurePlaceSettings setLiquidSettings(final LiquidSettings liquidSettings) {
+        this.liquidSettings = liquidSettings;
+        return this;
+    }
+
+    public StructurePlaceSettings setKnownShape(final boolean knownShape) {
+        this.knownShape = knownShape;
+        return this;
+    }
+
+    public StructurePlaceSettings clearProcessors() {
+        this.processors.clear();
+        return this;
+    }
+
+    public StructurePlaceSettings addProcessor(final StructureProcessor processor) {
+        this.processors.add(processor);
+        return this;
+    }
+
+    public StructurePlaceSettings popProcessor(final StructureProcessor processor) {
+        this.processors.remove(processor);
+        return this;
+    }
+
+    public Mirror getMirror() {
+        return this.mirror;
+    }
+
+    public Rotation getRotation() {
+        return this.rotation;
+    }
+
+    public BlockPos getRotationPivot() {
+        return this.rotationPivot;
+    }
+
+    public RandomSource getRandom(final BlockPos pos) {
+        if (this.random != null) {
+            return this.random;
+        }
+        if (pos == null) {
+            return RandomSource.create(Util.getMillis());
+        }
+        return RandomSource.create(Mth.getSeed(pos));
+    }
+
+    public boolean isIgnoreEntities() {
+        return this.ignoreEntities;
+    }
+
+    public BoundingBox getBoundingBox() {
+        return this.boundingBox;
+    }
+
+    public boolean getKnownShape() {
+        return this.knownShape;
+    }
+
+    public List<StructureProcessor> getProcessors() {
+        return this.processors;
+    }
+
+    public boolean shouldApplyWaterlogging() {
+        return this.liquidSettings == LiquidSettings.APPLY_WATERLOGGING;
+    }
+
+    public StructureTemplate.Palette getRandomPalette(final List<StructureTemplate.Palette> palettes, final BlockPos pos) {
+        int paletteSize = palettes.size();
+        if (paletteSize == 0) {
+            throw new IllegalStateException("No palettes");
+        }
+        return palettes.get(getRandom(pos).nextInt(paletteSize));
+    }
+
+    public StructurePlaceSettings setFinalizeEntities(final boolean finalizeEntities) {
+        this.finalizeEntities = finalizeEntities;
+        return this;
+    }
+
+    public boolean shouldFinalizeEntities() {
+        return this.finalizeEntities;
+    }
+}

@@ -1,0 +1,17 @@
+package net.minecraft.server.dialog.action;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.resources.Identifier;
+
+/* loaded from: client (1).jar:net/minecraft/server/dialog/action/ActionTypes.class */
+public class ActionTypes {
+    public static void bootstrap(final WritableRegistry<MapCodec<? extends Action>> registry) {
+        StaticAction.WRAPPED_CODECS.forEach(action, codec -> {
+            Registry.register(registry, Identifier.withDefaultNamespace(action.getSerializedName()), codec);
+        });
+        Registry.register((WritableRegistry) registry, Identifier.withDefaultNamespace("dynamic/run_command"), CommandTemplate.MAP_CODEC);
+        Registry.register((WritableRegistry) registry, Identifier.withDefaultNamespace("dynamic/custom"), CustomAll.MAP_CODEC);
+    }
+}

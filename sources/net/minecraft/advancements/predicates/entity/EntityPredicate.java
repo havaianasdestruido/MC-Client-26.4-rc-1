@@ -1,0 +1,278 @@
+package net.minecraft.advancements.predicates.entity;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Iterables;
+import com.mojang.serialization.Codec;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Stream;
+import net.minecraft.advancements.predicates.DataComponentMatchers;
+import net.minecraft.advancements.predicates.DistancePredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.predicates.MobEffectsPredicate;
+import net.minecraft.advancements.predicates.NbtPredicate;
+import net.minecraft.advancements.predicates.SlotsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
+import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.phys.Vec3;
+
+/* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityPredicate.class */
+public final class EntityPredicate {
+    private static final Codec<Map<Codec<? extends EntitySubPredicate>, EntitySubPredicate>> MAP_CODEC = Codec.dispatchedMap(BuiltInRegistries.ENTITY_SUB_PREDICATE_TYPE.byNameCodec(), c -> {
+        return c;
+    });
+    public static final Codec<EntityPredicate> CODEC = MAP_CODEC.xmap(EntityPredicate::new, p -> {
+        return p.parts;
+    });
+    private static final Comparator<Map.Entry<Codec<? extends EntitySubPredicate>, EntitySubPredicate>> PREDICATE_TYPE_ORDER = Map.Entry.comparingByKey(Comparator.comparing(codec -> {
+        if (codec == EntityTypePredicate.CODEC) {
+            return -1;
+        }
+        if (codec == VehiclePredicate.CODEC || codec == PassengerPredicate.CODEC || codec == TargetedEntityPredicate.CODEC || codec == LightningBoltPredicate.CODEC || codec == PlayerPredicate.CODEC) {
+            return 1;
+        }
+        if (codec == EntityNbtPredicate.CODEC) {
+            return 2;
+        }
+        return 0;
+    }));
+    private final Map<Codec<? extends EntitySubPredicate>, EntitySubPredicate> parts;
+    private final EntitySubPredicate combinedPart;
+
+    public EntityPredicate(final Map<Codec<? extends EntitySubPredicate>, EntitySubPredicate> parts) {
+        this.parts = parts;
+        this.combinedPart = combine(parts);
+    }
+
+    public static Holder<LootItemCondition> wrap(final Builder singlePredicate) {
+        return wrap(singlePredicate.build());
+    }
+
+    public static Optional<Holder<LootItemCondition>> wrap(final Optional<EntityPredicate> singlePredicate) {
+        return singlePredicate.map(EntityPredicate::wrap);
+    }
+
+    public static List<Holder<LootItemCondition>> wrap(final Builder... predicates) {
+        return Stream.of((Object[]) predicates).map(EntityPredicate::wrap).toList();
+    }
+
+    public static Holder<LootItemCondition> wrap(final EntityPredicate singlePredicate) {
+        return Holder.direct(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, singlePredicate).build());
+    }
+
+    public boolean matches(final ServerPlayer player, final Entity entity) {
+        return matches(player.level(), player.position(), entity);
+    }
+
+    public boolean matches(final ServerLevel level, final Vec3 position, final Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        return this.combinedPart.matches(entity, level, position);
+    }
+
+    public static LootContext createContext(final ServerPlayer player, final Entity entity) {
+        LootParams lootParams = new LootParams.Builder(player.level()).withParameter(LootContextParams.THIS_ENTITY, entity).withParameter(LootContextParams.ORIGIN, player.position()).create(LootContextParamSets.ADVANCEMENT_ENTITY);
+        return new LootContext.Builder(lootParams).create(Optional.empty());
+    }
+
+    public boolean equals(final Object o) {
+        if (o != this) {
+            if (o instanceof EntityPredicate) {
+                EntityPredicate that = (EntityPredicate) o;
+                if (Objects.equals(this.parts, that.parts)) {
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public int hashCode() {
+        return this.parts.hashCode();
+    }
+
+    public String toString() {
+        return "EntityPredicate[parts=" + String.valueOf(this.parts) + "]";
+    }
+
+    private static EntitySubPredicate combine(final Map<Codec<? extends EntitySubPredicate>, EntitySubPredicate> predicateMap) {
+        if (predicateMap.isEmpty()) {
+            return EntitySubPredicate.ALWAYS_TRUE;
+        }
+        if (predicateMap.size() == 1) {
+            return (EntitySubPredicate) Iterables.getOnlyElement(predicateMap.values());
+        }
+        EntitySubPredicate[] predicates = (EntitySubPredicate[]) predicateMap.entrySet().stream().sorted(PREDICATE_TYPE_ORDER).map((v0) -> {
+            return v0.getValue();
+        }).toArray(x$0 -> {
+            return new EntitySubPredicate[x$0];
+        });
+        if (predicates.length == 2) {
+            return predicates[0].and(predicates[1]);
+        }
+        return entity, level, position -> {
+            for (EntitySubPredicate part : predicates) {
+                if (!part.matches(entity, level, position)) {
+                    return false;
+                }
+            }
+            return true;
+        };
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityPredicate$Builder.class */
+    public static class Builder {
+        private final ImmutableMap.Builder<Codec<? extends EntitySubPredicate>, EntitySubPredicate> parts = ImmutableMap.builder();
+
+        public static Builder entity() {
+            return new Builder();
+        }
+
+        public <T extends EntitySubPredicate> Builder put(final Codec<T> key, final T predicate) {
+            this.parts.put(key, predicate);
+            return this;
+        }
+
+        public Builder of(final HolderGetter<EntityType<?>> lookup, final EntityType<?> entityType) {
+            return entityType(EntityTypePredicate.of(lookup, entityType));
+        }
+
+        public Builder of(final HolderGetter<EntityType<?>> lookup, final TagKey<EntityType<?>> entityTypeTag) {
+            return entityType(EntityTypePredicate.of(lookup, entityTypeTag));
+        }
+
+        public Builder entityType(final EntityTypePredicate entityType) {
+            return put(EntityTypePredicate.CODEC, entityType);
+        }
+
+        public Builder distance(final DistancePredicate distanceToPlayer) {
+            return put(DistanceToPlayerPredicate.CODEC, new DistanceToPlayerPredicate(distanceToPlayer));
+        }
+
+        public Builder moving(final MovementPredicate movement) {
+            return put(MovementPredicate.CODEC, movement);
+        }
+
+        public Builder located(final LocationPredicate.Builder location) {
+            return put(EntityLocationPredicate.CODEC, new EntityLocationPredicate(location.build()));
+        }
+
+        public Builder steppingOn(final LocationPredicate.Builder location) {
+            return put(SteppingOnPredicate.CODEC, new SteppingOnPredicate(location.build()));
+        }
+
+        public Builder movementAffectedBy(final LocationPredicate.Builder location) {
+            return put(MovementAffectedByPredicate.CODEC, new MovementAffectedByPredicate(location.build()));
+        }
+
+        public Builder effects(final MobEffectsPredicate.Builder effects) {
+            return put(EntityEffectsPredicate.CODEC, new EntityEffectsPredicate(effects.build()));
+        }
+
+        public Builder nbt(final NbtPredicate nbt) {
+            return put(EntityNbtPredicate.CODEC, new EntityNbtPredicate(nbt));
+        }
+
+        public Builder flags(final EntityFlagsPredicate.Builder flags) {
+            return put(EntityFlagsPredicate.CODEC, flags.build());
+        }
+
+        public Builder equipment(final EntityEquipmentPredicate.Builder equipment) {
+            return put(EntityEquipmentPredicate.CODEC, equipment.build());
+        }
+
+        public Builder equipment(final EntityEquipmentPredicate equipment) {
+            return put(EntityEquipmentPredicate.CODEC, equipment);
+        }
+
+        public Builder periodicTick(final int period) {
+            return put(PeriodicEntityTickPredicate.CODEC, new PeriodicEntityTickPredicate(period));
+        }
+
+        public Builder vehicle(final Builder vehicle) {
+            return put(VehiclePredicate.CODEC, new VehiclePredicate(vehicle.build()));
+        }
+
+        public Builder passenger(final Builder passenger) {
+            return put(PassengerPredicate.CODEC, new PassengerPredicate(passenger.build()));
+        }
+
+        public Builder targetedEntity(final Builder targetedEntity) {
+            return put(TargetedEntityPredicate.CODEC, new TargetedEntityPredicate(targetedEntity.build()));
+        }
+
+        public Builder team(final String team) {
+            return put(TeamPredicate.CODEC, new TeamPredicate(team));
+        }
+
+        public Builder slots(final SlotsPredicate slots) {
+            return put(EntitySlotsPredicate.CODEC, new EntitySlotsPredicate(slots));
+        }
+
+        public Builder components(final DataComponentMatchers components) {
+            if (!components.exact().isEmpty()) {
+                components(components.exact());
+            }
+            if (!components.partial().isEmpty()) {
+                components(components.partial());
+            }
+            return this;
+        }
+
+        public Builder components(final DataComponentExactPredicate components) {
+            return put(EntityExactDataComponentsPredicate.CODEC, new EntityExactDataComponentsPredicate(components));
+        }
+
+        public Builder components(final Map<DataComponentPredicate.Type<?>, DataComponentPredicate> components) {
+            return put(EntityPartialComponentsPredicate.CODEC, new EntityPartialComponentsPredicate(components));
+        }
+
+        public Builder lightingBolt(final LightningBoltPredicate lightningBolt) {
+            return put(LightningBoltPredicate.CODEC, lightningBolt);
+        }
+
+        public Builder player(final PlayerPredicate player) {
+            return put(PlayerPredicate.CODEC, player);
+        }
+
+        public Builder sheep(final SheepPredicate sheep) {
+            return put(SheepPredicate.CODEC, sheep);
+        }
+
+        public Builder cubeMob(final CubeMobPredicate cubeMob) {
+            return put(CubeMobPredicate.CODEC, cubeMob);
+        }
+
+        public Builder raider(final RaiderPredicate raider) {
+            return put(RaiderPredicate.CODEC, raider);
+        }
+
+        public Builder fishingHook(final FishingHookPredicate fishingHook) {
+            return put(FishingHookPredicate.CODEC, fishingHook);
+        }
+
+        public EntityPredicate build() {
+            return new EntityPredicate(this.parts.buildOrThrow());
+        }
+    }
+}

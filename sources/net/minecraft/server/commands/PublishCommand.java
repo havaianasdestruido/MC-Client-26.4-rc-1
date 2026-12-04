@@ -1,0 +1,54 @@
+package net.minecraft.server.commands;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.HttpUtil;
+
+/* loaded from: client (1).jar:net/minecraft/server/commands/PublishCommand.class */
+public class PublishCommand {
+    private static final SimpleCommandExceptionType ERROR_FAILED = new SimpleCommandExceptionType(Component.translatable("commands.publish.failed"));
+    private static final DynamicCommandExceptionType ERROR_ALREADY_PUBLISHED_LAN = new DynamicCommandExceptionType(port -> {
+        return Component.translatableEscape("commands.publish.alreadyPublished.lan", port);
+    });
+
+    public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("publish").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS)).executes(c -> {
+            return publish((CommandSourceStack) c.getSource(), HttpUtil.getAvailablePort(), false);
+        }).then(Commands.argument("allowCommands", BooleanArgument.bool()).executes(c2 -> {
+            return publish((CommandSourceStack) c2.getSource(), HttpUtil.getAvailablePort(), BooleanArgument.getBool(c2, "allowCommands"));
+        }).then(Commands.argument("port", IntegerArgument.integer(0, 65535)).executes(c3 -> {
+            return publish((CommandSourceStack) c3.getSource(), IntegerArgument.getInteger(c3, "port"), BooleanArgument.getBool(c3, "allowCommands"));
+        }))));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int publish(final CommandSourceStack source, final int port, final boolean allowCommands) throws CommandSyntaxException {
+        MinecraftServer server = source.getServer();
+        if (server.isPublished() && server.getPort() > -1) {
+            throw ERROR_ALREADY_PUBLISHED_LAN.create(Integer.valueOf(server.getPort()));
+        }
+        if (!server.publishServer(MinecraftServer.MultiplayerScope.LAN, allowCommands, port)) {
+            throw ERROR_FAILED.create();
+        }
+        source.sendSuccess(() -> {
+            return getSuccessMessage(port);
+        }, true);
+        return port;
+    }
+
+    public static MutableComponent getSuccessMessage(final int port) {
+        Component portText = ComponentUtils.copyOnClickText(String.valueOf(port));
+        return Component.translatable("commands.publish.started.lan", portText);
+    }
+}

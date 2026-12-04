@@ -1,0 +1,21 @@
+package net.minecraft.data.tags;
+
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.server.dialog.Dialog;
+import net.minecraft.tags.DialogTags;
+
+/* loaded from: client (1).jar:net/minecraft/data/tags/DialogTagsProvider.class */
+public class DialogTagsProvider extends TagsProvider<Dialog> {
+    public DialogTagsProvider(final PackOutput output, final CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, Registries.DIALOG, lookupProvider);
+    }
+
+    @Override // net.minecraft.data.tags.TagsProvider
+    protected void addTags(final HolderLookup.Provider registries) {
+        tag(DialogTags.PAUSE_SCREEN_ADDITIONS);
+        tag(DialogTags.QUICK_ACTIONS);
+    }
+}

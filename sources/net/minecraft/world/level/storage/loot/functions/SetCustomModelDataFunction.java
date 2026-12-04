@@ -1,0 +1,90 @@
+package net.minecraft.world.level.storage.loot.functions;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.functions.ListOperation;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/SetCustomModelDataFunction.class */
+public class SetCustomModelDataFunction extends LootItemConditionalFunction {
+    private static final Codec<Holder<ContextIntProvider>> COLOR_PROVIDER_CODEC = Codec.withAlternative(ContextIntProviders.CODEC, ExtraCodecs.RGB_COLOR_CODEC, (v0) -> {
+        return ContextIntProviders.exactly(v0);
+    });
+    public static final MapCodec<SetCustomModelDataFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
+        return commonFields(i).and(i.group(ListOperation.StandAlone.codec(ContextFloatProviders.CODEC, Integer.MAX_VALUE).optionalFieldOf("floats").forGetter(o -> {
+            return o.floats;
+        }), ListOperation.StandAlone.codec(Codec.BOOL, Integer.MAX_VALUE).optionalFieldOf("flags").forGetter(o2 -> {
+            return o2.flags;
+        }), ListOperation.StandAlone.codec(Codec.STRING, Integer.MAX_VALUE).optionalFieldOf("strings").forGetter(o3 -> {
+            return o3.strings;
+        }), ListOperation.StandAlone.codec(COLOR_PROVIDER_CODEC, Integer.MAX_VALUE).optionalFieldOf("colors").forGetter(o4 -> {
+            return o4.colors;
+        }))).apply(i, SetCustomModelDataFunction::new);
+    });
+    private final Optional<ListOperation.StandAlone<Holder<ContextFloatProvider>>> floats;
+    private final Optional<ListOperation.StandAlone<Boolean>> flags;
+    private final Optional<ListOperation.StandAlone<String>> strings;
+    private final Optional<ListOperation.StandAlone<Holder<ContextIntProvider>>> colors;
+
+    public SetCustomModelDataFunction(final Optional<Holder<LootItemCondition>> condition, final Optional<ListOperation.StandAlone<Holder<ContextFloatProvider>>> floats, final Optional<ListOperation.StandAlone<Boolean>> flags, final Optional<ListOperation.StandAlone<String>> strings, final Optional<ListOperation.StandAlone<Holder<ContextIntProvider>>> colors) {
+        super(condition);
+        this.floats = floats;
+        this.flags = flags;
+        this.strings = strings;
+        this.colors = colors;
+    }
+
+    @Override // net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction
+    public void validateCustom(final ValidationContext context) {
+        this.floats.ifPresent(f -> {
+            Validatable.validateHolder(context, "floats", f.value());
+        });
+        this.colors.ifPresent(c -> {
+            Validatable.validateHolder(context, "colors", c.value());
+        });
+    }
+
+    @Override // net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction, net.minecraft.world.level.storage.loot.functions.LootItemFunction
+    public MapCodec<SetCustomModelDataFunction> codec() {
+        return MAP_CODEC;
+    }
+
+    private static <T> List<T> apply(final Optional<ListOperation.StandAlone<T>> operation, final List<T> current) {
+        return (List) operation.map(o -> {
+            return o.apply(current);
+        }).orElse(current);
+    }
+
+    private static <T, E> List<E> apply(final Optional<ListOperation.StandAlone<T>> operation, final List<E> current, final Function<T, E> mapper) {
+        return (List) operation.map(o -> {
+            return o.operation().apply(current, o.value().stream().map(mapper).toList());
+        }).orElse(current);
+    }
+
+    @Override // net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction
+    public ItemStack run(final ItemStack itemStack, final LootContext context) {
+        CustomModelData component = (CustomModelData) itemStack.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
+        itemStack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(apply(this.floats, component.floats(), provider -> {
+            return Float.valueOf(((ContextFloatProvider) provider.value()).getFloat(context));
+        }), apply((Optional) this.flags, (List) component.flags()), apply((Optional) this.strings, (List) component.strings()), apply(this.colors, component.colors(), provider2 -> {
+            return Integer.valueOf(((ContextIntProvider) provider2.value()).getInt(context));
+        })));
+        return itemStack;
+    }
+}

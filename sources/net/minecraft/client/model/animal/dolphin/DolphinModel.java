@@ -1,0 +1,52 @@
+package net.minecraft.client.model.animal.dolphin;
+
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartNames;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.DolphinRenderState;
+import net.minecraft.util.Mth;
+
+/* loaded from: client (1).jar:net/minecraft/client/model/animal/dolphin/DolphinModel.class */
+public class DolphinModel extends EntityModel<DolphinRenderState> {
+    private final ModelPart body;
+    private final ModelPart tail;
+    private final ModelPart tailFin;
+
+    public DolphinModel(final ModelPart root) {
+        super(root);
+        this.body = root.getChild(PartNames.BODY);
+        this.tail = this.body.getChild(PartNames.TAIL);
+        this.tailFin = this.tail.getChild(PartNames.TAIL_FIN);
+    }
+
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition body = root.addOrReplaceChild(PartNames.BODY, CubeListBuilder.create().texOffs(22, 0).addBox(-4.0f, -7.0f, 0.0f, 8.0f, 7.0f, 13.0f), PartPose.offset(0.0f, 22.0f, -5.0f));
+        body.addOrReplaceChild(PartNames.BACK_FIN, CubeListBuilder.create().texOffs(51, 0).addBox(-0.5f, 0.0f, 8.0f, 1.0f, 4.0f, 5.0f), PartPose.rotation(1.0471976f, 0.0f, 0.0f));
+        body.addOrReplaceChild(PartNames.LEFT_FIN, CubeListBuilder.create().texOffs(48, 20).mirror().addBox(-0.5f, -4.0f, 0.0f, 1.0f, 4.0f, 7.0f), PartPose.offsetAndRotation(2.0f, -2.0f, 4.0f, 1.0471976f, 0.0f, 2.0943952f));
+        body.addOrReplaceChild(PartNames.RIGHT_FIN, CubeListBuilder.create().texOffs(48, 20).addBox(-0.5f, -4.0f, 0.0f, 1.0f, 4.0f, 7.0f), PartPose.offsetAndRotation(-2.0f, -2.0f, 4.0f, 1.0471976f, 0.0f, -2.0943952f));
+        PartDefinition tail = body.addOrReplaceChild(PartNames.TAIL, CubeListBuilder.create().texOffs(0, 19).addBox(-2.0f, -2.5f, 0.0f, 4.0f, 5.0f, 11.0f), PartPose.offsetAndRotation(0.0f, -2.5f, 11.0f, -0.10471976f, 0.0f, 0.0f));
+        tail.addOrReplaceChild(PartNames.TAIL_FIN, CubeListBuilder.create().texOffs(19, 20).addBox(-5.0f, -0.5f, 0.0f, 10.0f, 1.0f, 6.0f), PartPose.offset(0.0f, 0.0f, 9.0f));
+        PartDefinition head = body.addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -3.0f, -3.0f, 8.0f, 7.0f, 6.0f), PartPose.offset(0.0f, -4.0f, -3.0f));
+        head.addOrReplaceChild(PartNames.NOSE, CubeListBuilder.create().texOffs(0, 13).addBox(-1.0f, 2.0f, -7.0f, 2.0f, 2.0f, 4.0f), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    @Override // net.minecraft.client.model.Model
+    public void setupAnim(final DolphinRenderState state) {
+        super.setupAnim((DolphinModel) state);
+        this.body.xRot = state.xRot * 0.017453292f;
+        this.body.yRot = state.yRot * 0.017453292f;
+        if (state.isMoving) {
+            this.body.xRot += (-0.05f) - (0.05f * Mth.cos(state.ageInTicks * 0.3f));
+            this.tail.xRot = (-0.1f) * Mth.cos(state.ageInTicks * 0.3f);
+            this.tailFin.xRot = (-0.2f) * Mth.cos(state.ageInTicks * 0.3f);
+        }
+    }
+}

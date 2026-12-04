@@ -1,0 +1,173 @@
+package com.mojang.renderpearl.backend.vulkan;
+
+import com.mojang.logging.LogUtils;
+import com.mojang.renderpearl.api.device.BackendCreationException;
+import com.mojang.renderpearl.util.PlatformUtil;
+import com.mojang.renderpearl.util.UncheckedAutoCloseable;
+import java.nio.IntBuffer;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.lwjgl.PointerBuffer;
+import org.lwjgl.sdl.SDLVulkan;
+import org.lwjgl.system.MemoryStack;
+import org.lwjgl.system.MemoryUtil;
+import org.lwjgl.vulkan.VK12;
+import org.lwjgl.vulkan.VkAllocationCallbacks;
+import org.lwjgl.vulkan.VkApplicationInfo;
+import org.lwjgl.vulkan.VkExtensionProperties;
+import org.lwjgl.vulkan.VkInstance;
+import org.lwjgl.vulkan.VkInstanceCreateInfo;
+import org.lwjgl.vulkan.VkLayerProperties;
+import org.slf4j.Logger;
+
+/* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanInstance.class */
+public class VulkanInstance implements UncheckedAutoCloseable {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final String ENGINE_NAME = "MinecraftJE";
+    private static final int ENGINE_VERSION = 0;
+    private final Set<String> enabledExtensions = new HashSet();
+    private final VkInstance vkInstance;
+    private final VulkanDebug debug;
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public VulkanInstance(final String applicationName, final int applicationVersion, final int debugVerbosity, boolean wantsDebugLabels, final boolean validation) throws BackendCreationException {
+        MemoryStack stack = MemoryStack.stackPush();
+        try {
+            VkApplicationInfo appInfo = VkApplicationInfo.calloc(stack).sType$Default().pApplicationName(stack.UTF8(applicationName)).applicationVersion(applicationVersion).pEngineName(stack.UTF8(ENGINE_NAME)).engineVersion(0).apiVersion(VK12.VK_API_VERSION_1_2);
+            List<String> validationLayers = getSupportedValidationLayers();
+            PointerBuffer requiredLayers = null;
+            if (validation) {
+                if (validationLayers.contains("VK_LAYER_KHRONOS_validation")) {
+                    requiredLayers = stack.callocPointer(1);
+                    requiredLayers.put(0, stack.ASCII("VK_LAYER_KHRONOS_validation"));
+                    LOGGER.warn("Enabling Vulkan validation layers");
+                    wantsDebugLabels = true;
+                } else {
+                    LOGGER.warn("Vulkan validation layers requested but not found");
+                }
+            }
+            Set<String> availableExtensions = getSupportedInstanceExtensions();
+            PointerBuffer sdlExtensions = SDLVulkan.SDL_Vulkan_GetInstanceExtensions();
+            if (sdlExtensions == null) {
+                throw new BackendCreationException("Failed to find the SDL platform surface extensions", BackendCreationException.Reason.PLATFORM_ERROR);
+            }
+            while (sdlExtensions.remaining() > 0) {
+                String extensionName = MemoryUtil.memUTF8(sdlExtensions.get());
+                if (!extensionName.equals("VK_KHR_portability_enumeration")) {
+                    this.enabledExtensions.add(extensionName);
+                }
+            }
+            this.debug = VulkanDebug.create(debugVerbosity, wantsDebugLabels, availableExtensions, this.enabledExtensions);
+            boolean usePortability = PlatformUtil.IS_MACOS && availableExtensions.contains("VK_KHR_portability_enumeration");
+            if (usePortability) {
+                this.enabledExtensions.add("VK_KHR_portability_enumeration");
+            }
+            PointerBuffer enabledExtensionsBuffer = stack.callocPointer(this.enabledExtensions.size());
+            for (String name : this.enabledExtensions) {
+                enabledExtensionsBuffer.put(stack.UTF8(name));
+            }
+            enabledExtensionsBuffer.flip();
+            VkInstanceCreateInfo instanceInfo = VkInstanceCreateInfo.calloc(stack).sType$Default().pApplicationInfo(appInfo).ppEnabledLayerNames(requiredLayers).ppEnabledExtensionNames(enabledExtensionsBuffer);
+            if (usePortability) {
+                instanceInfo.flags(1);
+            }
+            this.debug.chainCreateInfo(instanceInfo, stack);
+            PointerBuffer pInstance = stack.callocPointer(1);
+            VulkanUtils.throwIfFailure(VK12.vkCreateInstance(instanceInfo, (VkAllocationCallbacks) null, pInstance), "Error creating instance", BackendCreationException.Reason.VULKAN_INSTANCE_CREATION_FAILED);
+            this.vkInstance = new VkInstance(pInstance.get(0), instanceInfo);
+            this.debug.setup(this.vkInstance);
+            if (stack != null) {
+                stack.close();
+            }
+        } catch (Throwable th) {
+            if (stack != null) {
+                try {
+                    stack.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public VkInstance vkInstance() {
+        return this.vkInstance;
+    }
+
+    private Set<String> getSupportedInstanceExtensions() throws BackendCreationException {
+        Set<String> instanceExtensions = new HashSet<>();
+        MemoryStack stack = MemoryStack.stackPush();
+        try {
+            IntBuffer numExtensionsBuf = stack.callocInt(1);
+            VulkanUtils.throwIfFailure(VK12.vkEnumerateInstanceExtensionProperties((CharSequence) null, numExtensionsBuf, (VkExtensionProperties.Buffer) null), "Error enumerating instance extensions", BackendCreationException.Reason.VULKAN_INSTANCE_CREATION_FAILED);
+            int numExtensions = numExtensionsBuf.get(0);
+            VkExtensionProperties.Buffer instanceExtensionsProps = VkExtensionProperties.calloc(numExtensions, stack);
+            VulkanUtils.throwIfFailure(VK12.vkEnumerateInstanceExtensionProperties((CharSequence) null, numExtensionsBuf, instanceExtensionsProps), "Error enumerating instance extensions", BackendCreationException.Reason.VULKAN_INSTANCE_CREATION_FAILED);
+            for (int i = 0; i < numExtensions; i++) {
+                VkExtensionProperties props = instanceExtensionsProps.get(i);
+                String extensionName = props.extensionNameString();
+                instanceExtensions.add(extensionName);
+            }
+            if (stack != null) {
+                stack.close();
+            }
+            return instanceExtensions;
+        } catch (Throwable th) {
+            if (stack != null) {
+                try {
+                    stack.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    private List<String> getSupportedValidationLayers() throws BackendCreationException {
+        MemoryStack stack = MemoryStack.stackPush();
+        try {
+            IntBuffer numLayersArr = stack.callocInt(1);
+            VulkanUtils.throwIfFailure(VK12.vkEnumerateInstanceLayerProperties(numLayersArr, (VkLayerProperties.Buffer) null), "Error enumerating validation layers", BackendCreationException.Reason.VULKAN_INSTANCE_CREATION_FAILED);
+            int numLayers = numLayersArr.get(0);
+            VkLayerProperties.Buffer propsBuf = VkLayerProperties.calloc(numLayers, stack);
+            VulkanUtils.throwIfFailure(VK12.vkEnumerateInstanceLayerProperties(numLayersArr, propsBuf), "Error enumerating validation layers", BackendCreationException.Reason.VULKAN_INSTANCE_CREATION_FAILED);
+            List<String> supportedLayers = new ArrayList<>();
+            for (int i = 0; i < numLayers; i++) {
+                VkLayerProperties props = propsBuf.get(i);
+                String layerName = props.layerNameString();
+                supportedLayers.add(layerName);
+            }
+            if (stack != null) {
+                stack.close();
+            }
+            return supportedLayers;
+        } catch (Throwable th) {
+            if (stack != null) {
+                try {
+                    stack.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    @Override // com.mojang.renderpearl.util.UncheckedAutoCloseable, java.lang.AutoCloseable
+    public void close() {
+        this.debug.destroy(this.vkInstance);
+        VK12.vkDestroyInstance(this.vkInstance, (VkAllocationCallbacks) null);
+    }
+
+    public Set<String> getEnabledExtensions() {
+        return this.enabledExtensions;
+    }
+
+    public VulkanDebug debug() {
+        return this.debug;
+    }
+}

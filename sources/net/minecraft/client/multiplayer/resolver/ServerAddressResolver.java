@@ -1,0 +1,25 @@
+package net.minecraft.client.multiplayer.resolver;
+
+import com.mojang.logging.LogUtils;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.UnknownHostException;
+import java.util.Optional;
+import org.slf4j.Logger;
+
+@FunctionalInterface
+/* loaded from: client (1).jar:net/minecraft/client/multiplayer/resolver/ServerAddressResolver.class */
+public interface ServerAddressResolver {
+    public static final Logger LOGGER = LogUtils.getLogger();
+    public static final ServerAddressResolver SYSTEM = address -> {
+        try {
+            InetAddress resolvedAddress = InetAddress.getByName(address.getHost());
+            return Optional.of(ResolvedServerAddress.from(new InetSocketAddress(resolvedAddress, address.getPort())));
+        } catch (UnknownHostException e) {
+            LOGGER.debug("Couldn't resolve server {} address", address.getHost(), e);
+            return Optional.empty();
+        }
+    };
+
+    Optional<ResolvedServerAddress> resolve(ServerAddress address);
+}

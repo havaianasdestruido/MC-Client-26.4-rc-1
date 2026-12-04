@@ -1,0 +1,47 @@
+package net.minecraft.core.particles;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
+/* loaded from: client (1).jar:net/minecraft/core/particles/PowerParticleOption.class */
+public class PowerParticleOption implements ParticleOptions {
+    private final ParticleType<PowerParticleOption> type;
+    private final float power;
+
+    public static MapCodec<PowerParticleOption> codec(final ParticleType<PowerParticleOption> type) {
+        return Codec.FLOAT.xmap(power -> {
+            return new PowerParticleOption(type, power.floatValue());
+        }, o -> {
+            return Float.valueOf(o.power);
+        }).optionalFieldOf("power", create(type, 1.0f));
+    }
+
+    public static StreamCodec<? super ByteBuf, PowerParticleOption> streamCodec(final ParticleType<PowerParticleOption> type) {
+        return ByteBufCodecs.FLOAT.map(color -> {
+            return new PowerParticleOption(type, color.floatValue());
+        }, o -> {
+            return Float.valueOf(o.power);
+        });
+    }
+
+    private PowerParticleOption(final ParticleType<PowerParticleOption> type, final float power) {
+        this.type = type;
+        this.power = power;
+    }
+
+    @Override // net.minecraft.core.particles.ParticleOptions
+    public ParticleType<PowerParticleOption> getType() {
+        return this.type;
+    }
+
+    public float getPower() {
+        return this.power;
+    }
+
+    public static PowerParticleOption create(final ParticleType<PowerParticleOption> type, final float power) {
+        return new PowerParticleOption(type, power);
+    }
+}

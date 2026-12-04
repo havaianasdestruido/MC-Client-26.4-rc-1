@@ -1,0 +1,15 @@
+package net.minecraft.network;
+
+import io.netty.handler.codec.DecoderException;
+import net.minecraft.network.codec.IdDispatchCodec;
+
+/* loaded from: client (1).jar:net/minecraft/network/SkipPacketDecoderException.class */
+public class SkipPacketDecoderException extends DecoderException implements IdDispatchCodec.DontDecorateException, SkipPacketException {
+    public SkipPacketDecoderException(final String message) {
+        super(message);
+    }
+
+    public SkipPacketDecoderException(final Throwable cause) {
+        super(cause);
+    }
+}

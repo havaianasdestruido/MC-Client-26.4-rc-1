@@ -1,0 +1,75 @@
+package net.minecraft.world.item;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Bucketable;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+
+/* loaded from: client (1).jar:net/minecraft/world/item/MobBucketItem.class */
+public class MobBucketItem extends BucketItem {
+    private final EntityType<? extends Mob> type;
+    private final SoundEvent emptySound;
+
+    public MobBucketItem(final EntityType<? extends Mob> type, final Fluid content, final SoundEvent emptySound, final Item.Properties properties) {
+        super(content, properties);
+        this.type = type;
+        this.emptySound = emptySound;
+    }
+
+    @Override // net.minecraft.world.item.BucketItem, net.minecraft.world.item.DispensibleContainerItem
+    public void checkExtraContent(final LivingEntity user, final Level level, final ItemStack itemStack, final BlockPos pos) {
+        if (level instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel) level;
+            spawn(serverLevel, itemStack, pos);
+            level.gameEvent(user, GameEvent.ENTITY_PLACE, pos);
+        }
+    }
+
+    @Override // net.minecraft.world.item.BucketItem
+    protected void playEmptySound(final LivingEntity user, final LevelAccessor level, final BlockPos pos) {
+        level.playSound(user, pos, this.emptySound, SoundSource.NEUTRAL, 1.0f, 1.0f);
+    }
+
+    private void spawn(final ServerLevel level, final ItemStack itemStack, final BlockPos spawnPos) {
+        Mob mob = this.type.create(level, EntityType.createDefaultStackConfig(level, itemStack, null), spawnPos, EntitySpawnReason.BUCKET, true, false);
+        if (mob instanceof Bucketable) {
+            Bucketable bucketable = (Bucketable) mob;
+            CustomData entityData = (CustomData) itemStack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY);
+            bucketable.loadFromBucketTag(entityData.copyTag());
+            bucketable.setFromBucket(true);
+        }
+        if (mob != null) {
+            level.addFreshEntityWithPassengers(mob);
+            mob.playAmbientSound();
+        }
+    }
+
+    @Override // net.minecraft.world.item.BucketItem, net.minecraft.world.item.DispensibleContainerItem
+    public boolean emptyContents(final LivingEntity user, final Level level, final BlockPos pos, final BlockHitResult hitResult) {
+        if (this.content == Fluids.EMPTY) {
+            playEmptySound(user, level, pos);
+            return true;
+        }
+        return super.emptyContents(user, level, pos, hitResult);
+    }
+
+    @Override // net.minecraft.world.item.BucketItem
+    public ClipContext.Fluid getFluidContext() {
+        return ClipContext.Fluid.NONE;
+    }
+}

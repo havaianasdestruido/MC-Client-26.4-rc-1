@@ -1,0 +1,54 @@
+package net.minecraft.world.effect;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.function.ToIntFunction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.gamerules.GameRules;
+
+/* loaded from: client (1).jar:net/minecraft/world/effect/WeavingMobEffect.class */
+class WeavingMobEffect extends MobEffect {
+    private final ToIntFunction<RandomSource> maxCobwebs;
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public WeavingMobEffect(final MobEffectCategory category, final int color, final ToIntFunction<RandomSource> maxCobwebs) {
+        super(category, color, ParticleTypes.ITEM_COBWEB);
+        this.maxCobwebs = maxCobwebs;
+    }
+
+    @Override // net.minecraft.world.effect.MobEffect
+    public void onMobRemoved(final ServerLevel level, final LivingEntity mob, final int amplifier, final Entity.RemovalReason reason) {
+        if (reason == Entity.RemovalReason.KILLED) {
+            if ((mob instanceof Player) || ((Boolean) level.getGameRules().get(GameRules.MOB_GRIEFING)).booleanValue()) {
+                spawnCobwebsRandomlyAround(level, mob.getRandom(), mob.blockPosition());
+            }
+        }
+    }
+
+    private void spawnCobwebsRandomlyAround(final ServerLevel level, final RandomSource random, final BlockPos pos) {
+        Set<BlockPos> positionsToTransform = new HashSet<>();
+        int cobwebCount = this.maxCobwebs.applyAsInt(random);
+        for (BlockPos blockPos : BlockPos.randomInCube(random, 15, pos, 1)) {
+            BlockPos below = blockPos.below();
+            if (!positionsToTransform.contains(blockPos) && level.getBlockState(blockPos).canBeReplaced() && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) {
+                positionsToTransform.add(blockPos.immutable());
+                if (positionsToTransform.size() >= cobwebCount) {
+                    break;
+                }
+            }
+        }
+        for (BlockPos blockPos2 : positionsToTransform) {
+            level.setBlockAndUpdate(blockPos2, Blocks.COBWEB.defaultBlockState());
+            level.levelEvent(LevelEvent.ANIMATION_SPAWN_COBWEB, blockPos2, 0);
+        }
+    }
+}

@@ -1,0 +1,32 @@
+package net.minecraft.world.level.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/block/TallFlowerBlock.class */
+public class TallFlowerBlock extends DoublePlantBlock implements BonemealableBlock {
+    public TallFlowerBlock(final BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override // net.minecraft.world.level.block.BonemealableBlock
+    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {
+        return true;
+    }
+
+    @Override // net.minecraft.world.level.block.BonemealableBlock
+    public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+        return true;
+    }
+
+    @Override // net.minecraft.world.level.block.BonemealableBlock
+    public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+        popResource(level, pos, new ItemStack(this));
+    }
+}

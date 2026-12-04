@@ -1,0 +1,280 @@
+package net.minecraft.world.entity.npc.villager;
+
+import com.google.common.collect.ImmutableSet;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import java.util.function.Predicate;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.PoiTypeTags;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.TradeSet;
+import net.minecraft.world.item.trading.TradeSets;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+/* loaded from: client (1).jar:net/minecraft/world/entity/npc/villager/VillagerProfession.class */
+public final class VillagerProfession extends Record {
+    private final Component name;
+    private final Predicate<Holder<PoiType>> heldJobSite;
+    private final Predicate<Holder<PoiType>> acquirableJobSite;
+    private final ImmutableSet<Item> requestedItems;
+    private final ImmutableSet<Block> secondaryPoi;
+    private final SoundEvent workSound;
+    private final Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel;
+    public static final Predicate<Holder<PoiType>> ALL_ACQUIRABLE_JOBS = holder -> {
+        return holder.is(PoiTypeTags.ACQUIRABLE_JOB_SITE);
+    };
+    public static final ResourceKey<VillagerProfession> NONE = createKey("none");
+    public static final ResourceKey<VillagerProfession> ARMORER = createKey("armorer");
+    public static final ResourceKey<VillagerProfession> BUTCHER = createKey("butcher");
+    public static final ResourceKey<VillagerProfession> CARTOGRAPHER = createKey("cartographer");
+    public static final ResourceKey<VillagerProfession> CLERIC = createKey("cleric");
+    public static final ResourceKey<VillagerProfession> FARMER = createKey("farmer");
+    public static final ResourceKey<VillagerProfession> FISHERMAN = createKey("fisherman");
+    public static final ResourceKey<VillagerProfession> FLETCHER = createKey("fletcher");
+    public static final ResourceKey<VillagerProfession> LEATHERWORKER = createKey("leatherworker");
+    public static final ResourceKey<VillagerProfession> LIBRARIAN = createKey("librarian");
+    public static final ResourceKey<VillagerProfession> MASON = createKey("mason");
+    public static final ResourceKey<VillagerProfession> NITWIT = createKey("nitwit");
+    public static final ResourceKey<VillagerProfession> SHEPHERD = createKey("shepherd");
+    public static final ResourceKey<VillagerProfession> TOOLSMITH = createKey("toolsmith");
+    public static final ResourceKey<VillagerProfession> WEAPONSMITH = createKey("weaponsmith");
+
+    /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInsn(UsageInfoVisitor.java:127)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.lambda$processInstructions$0(UsageInfoVisitor.java:84)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInstructions(UsageInfoVisitor.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processMethod(UsageInfoVisitor.java:67)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processClass(UsageInfoVisitor.java:56)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.init(UsageInfoVisitor.java:41)
+        	at jadx.core.dex.nodes.RootNode.runPreDecompileStage(RootNode.java:282)
+        */
+    /*  JADX ERROR: Failed to decode insn: 0x0001: INVOKE_CUSTOM, method: net.minecraft.world.entity.npc.villager.VillagerProfession.toString():java.lang.String
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.instructions.InsnDecoder.lambda$process$0(InsnDecoder.java:52)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.instructions.InsnDecoder.process(InsnDecoder.java:48)
+        	at jadx.core.dex.nodes.MethodNode.load(MethodNode.java:148)
+        	at jadx.core.dex.nodes.ClassNode.load(ClassNode.java:409)
+        	at jadx.core.ProcessClass.process(ProcessClass.java:67)
+        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:107)
+        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:383)
+        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:331)
+        */
+    public final java.lang.String toString() {
+        /*
+            r2 = this;
+            r0 = r2
+            // decode failed: Can't encode constant CLASS as encoded value
+            r1 = -1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.npc.villager.VillagerProfession.toString():java.lang.String");
+    }
+
+    /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInsn(UsageInfoVisitor.java:127)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.lambda$processInstructions$0(UsageInfoVisitor.java:84)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInstructions(UsageInfoVisitor.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processMethod(UsageInfoVisitor.java:67)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processClass(UsageInfoVisitor.java:56)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.init(UsageInfoVisitor.java:41)
+        	at jadx.core.dex.nodes.RootNode.runPreDecompileStage(RootNode.java:282)
+        */
+    /*  JADX ERROR: Failed to decode insn: 0x0001: INVOKE_CUSTOM, method: net.minecraft.world.entity.npc.villager.VillagerProfession.hashCode():int
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.instructions.InsnDecoder.lambda$process$0(InsnDecoder.java:52)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.instructions.InsnDecoder.process(InsnDecoder.java:48)
+        	at jadx.core.dex.nodes.MethodNode.load(MethodNode.java:148)
+        	at jadx.core.dex.nodes.ClassNode.load(ClassNode.java:409)
+        	at jadx.core.ProcessClass.process(ProcessClass.java:67)
+        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:107)
+        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:383)
+        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:331)
+        */
+    public final int hashCode() {
+        /*
+            r2 = this;
+            r0 = r2
+            // decode failed: Can't encode constant CLASS as encoded value
+            r1 = -1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.npc.villager.VillagerProfession.hashCode():int");
+    }
+
+    /*  JADX ERROR: Dependency scan failed at insn: 0x0002: INVOKE_CUSTOM
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInsn(UsageInfoVisitor.java:127)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.lambda$processInstructions$0(UsageInfoVisitor.java:84)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processInstructions(UsageInfoVisitor.java:82)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processMethod(UsageInfoVisitor.java:67)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.processClass(UsageInfoVisitor.java:56)
+        	at jadx.core.dex.visitors.usage.UsageInfoVisitor.init(UsageInfoVisitor.java:41)
+        	at jadx.core.dex.nodes.RootNode.runPreDecompileStage(RootNode.java:282)
+        */
+    /*  JADX ERROR: Failed to decode insn: 0x0002: INVOKE_CUSTOM, method: net.minecraft.world.entity.npc.villager.VillagerProfession.equals(java.lang.Object):boolean
+        jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
+        	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
+        	at jadx.plugins.input.java.data.ConstPoolReader.resolveMethodCallSite(ConstPoolReader.java:117)
+        	at jadx.plugins.input.java.data.ConstPoolReader.getCallSite(ConstPoolReader.java:97)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.getIndexAsCallSite(JavaInsnData.java:168)
+        	at jadx.plugins.input.java.data.code.decoders.InvokeDecoder.decode(InvokeDecoder.java:32)
+        	at jadx.plugins.input.java.data.code.JavaInsnData.decode(JavaInsnData.java:46)
+        	at jadx.core.dex.instructions.InsnDecoder.lambda$process$0(InsnDecoder.java:52)
+        	at jadx.plugins.input.java.data.code.JavaCodeReader.visitInstructions(JavaCodeReader.java:82)
+        	at jadx.core.dex.instructions.InsnDecoder.process(InsnDecoder.java:48)
+        	at jadx.core.dex.nodes.MethodNode.load(MethodNode.java:148)
+        	at jadx.core.dex.nodes.ClassNode.load(ClassNode.java:409)
+        	at jadx.core.ProcessClass.process(ProcessClass.java:67)
+        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:107)
+        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:383)
+        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:331)
+        */
+    public final boolean equals(java.lang.Object r4) {
+        /*
+            r3 = this;
+            r0 = r3
+            r1 = r4
+            // decode failed: Can't encode constant CLASS as encoded value
+            r2 = -1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.npc.villager.VillagerProfession.equals(java.lang.Object):boolean");
+    }
+
+    public VillagerProfession(Component name, Predicate<Holder<PoiType>> heldJobSite, Predicate<Holder<PoiType>> acquirableJobSite, ImmutableSet<Item> requestedItems, ImmutableSet<Block> secondaryPoi, SoundEvent workSound, Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel) {
+        this.name = name;
+        this.heldJobSite = heldJobSite;
+        this.acquirableJobSite = acquirableJobSite;
+        this.requestedItems = requestedItems;
+        this.secondaryPoi = secondaryPoi;
+        this.workSound = workSound;
+        this.tradeSetsByLevel = tradeSetsByLevel;
+    }
+
+    public Component name() {
+        return this.name;
+    }
+
+    public Predicate<Holder<PoiType>> heldJobSite() {
+        return this.heldJobSite;
+    }
+
+    public Predicate<Holder<PoiType>> acquirableJobSite() {
+        return this.acquirableJobSite;
+    }
+
+    public ImmutableSet<Item> requestedItems() {
+        return this.requestedItems;
+    }
+
+    public ImmutableSet<Block> secondaryPoi() {
+        return this.secondaryPoi;
+    }
+
+    public SoundEvent workSound() {
+        return this.workSound;
+    }
+
+    public Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel() {
+        return this.tradeSetsByLevel;
+    }
+
+    private static ResourceKey<VillagerProfession> createKey(final String name) {
+        return ResourceKey.create(Registries.VILLAGER_PROFESSION, Identifier.withDefaultNamespace(name));
+    }
+
+    private static void register(final WritableRegistry<VillagerProfession> registry, final ResourceKey<VillagerProfession> name, final ResourceKey<PoiType> jobSite, final SoundEvent workSound, final Int2ObjectMap<ResourceKey<TradeSet>> trades) {
+        register(registry, name, poiType -> {
+            return poiType.is(jobSite);
+        }, poiType2 -> {
+            return poiType2.is(jobSite);
+        }, workSound, trades);
+    }
+
+    private static void register(final WritableRegistry<VillagerProfession> registry, final ResourceKey<VillagerProfession> name, final Predicate<Holder<PoiType>> heldJobSite, final Predicate<Holder<PoiType>> acquirableJobSite, final SoundEvent workSound) {
+        register(registry, name, heldJobSite, acquirableJobSite, ImmutableSet.of(), ImmutableSet.of(), workSound, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[0]));
+    }
+
+    private static void register(final WritableRegistry<VillagerProfession> registry, final ResourceKey<VillagerProfession> name, final Predicate<Holder<PoiType>> heldJobSite, final Predicate<Holder<PoiType>> acquirableJobSite, final SoundEvent workSound, final Int2ObjectMap<ResourceKey<TradeSet>> trades) {
+        register(registry, name, heldJobSite, acquirableJobSite, ImmutableSet.of(), ImmutableSet.of(), workSound, trades);
+    }
+
+    private static void register(final WritableRegistry<VillagerProfession> registry, final ResourceKey<VillagerProfession> name, final ResourceKey<PoiType> jobSite, final ImmutableSet<Item> requestedItems, final ImmutableSet<Block> secondaryPoi, final SoundEvent workSound, final Int2ObjectMap<ResourceKey<TradeSet>> trades) {
+        register(registry, name, poiType -> {
+            return poiType.is(jobSite);
+        }, poiType2 -> {
+            return poiType2.is(jobSite);
+        }, requestedItems, secondaryPoi, workSound, trades);
+    }
+
+    private static void register(final WritableRegistry<VillagerProfession> registry, final ResourceKey<VillagerProfession> name, final Predicate<Holder<PoiType>> heldJobSite, final Predicate<Holder<PoiType>> acquirableJobSite, final ImmutableSet<Item> requestedItems, final ImmutableSet<Block> secondaryPoi, final SoundEvent workSound, final Int2ObjectMap<ResourceKey<TradeSet>> trades) {
+        Registry.register((WritableRegistry) registry, (ResourceKey) name, new VillagerProfession(Component.translatable("entity." + name.identifier().getNamespace() + ".villager." + name.identifier().getPath()), heldJobSite, acquirableJobSite, requestedItems, secondaryPoi, workSound, trades));
+    }
+
+    public static void bootstrap(final WritableRegistry<VillagerProfession> registry) {
+        register(registry, NONE, PoiType.NONE, ALL_ACQUIRABLE_JOBS, (SoundEvent) null);
+        register(registry, ARMORER, PoiTypeIds.ARMORER, SoundEvents.VILLAGER_WORK_ARMORER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.ARMORER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.ARMORER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.ARMORER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.ARMORER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.ARMORER_LEVEL_5)}));
+        register(registry, BUTCHER, PoiTypeIds.BUTCHER, SoundEvents.VILLAGER_WORK_BUTCHER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.BUTCHER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.BUTCHER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.BUTCHER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.BUTCHER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.BUTCHER_LEVEL_5)}));
+        register(registry, CARTOGRAPHER, PoiTypeIds.CARTOGRAPHER, SoundEvents.VILLAGER_WORK_CARTOGRAPHER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.CARTOGRAPHER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.CARTOGRAPHER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.CARTOGRAPHER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.CARTOGRAPHER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.CARTOGRAPHER_LEVEL_5)}));
+        register(registry, CLERIC, PoiTypeIds.CLERIC, SoundEvents.VILLAGER_WORK_CLERIC, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.CLERIC_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.CLERIC_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.CLERIC_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.CLERIC_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.CLERIC_LEVEL_5)}));
+        register(registry, FARMER, PoiTypeIds.FARMER, ImmutableSet.of(Items.WHEAT, Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.BONE_MEAL), ImmutableSet.of(Blocks.FARMLAND), SoundEvents.VILLAGER_WORK_FARMER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.FARMER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.FARMER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.FARMER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.FARMER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.FARMER_LEVEL_5)}));
+        register(registry, FISHERMAN, PoiTypeIds.FISHERMAN, SoundEvents.VILLAGER_WORK_FISHERMAN, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.FISHERMAN_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.FISHERMAN_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.FISHERMAN_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.FISHERMAN_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.FISHERMAN_LEVEL_5)}));
+        register(registry, FLETCHER, PoiTypeIds.FLETCHER, SoundEvents.VILLAGER_WORK_FLETCHER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.FLETCHER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.FLETCHER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.FLETCHER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.FLETCHER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.FLETCHER_LEVEL_5)}));
+        register(registry, LEATHERWORKER, PoiTypeIds.LEATHERWORKER, SoundEvents.VILLAGER_WORK_LEATHERWORKER, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.LEATHERWORKER_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.LEATHERWORKER_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.LEATHERWORKER_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.LEATHERWORKER_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.LEATHERWORKER_LEVEL_5)}));
+        register(registry, LIBRARIAN, PoiTypeIds.LIBRARIAN, SoundEvents.VILLAGER_WORK_LIBRARIAN, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.LIBRARIAN_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.LIBRARIAN_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.LIBRARIAN_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.LIBRARIAN_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.LIBRARIAN_LEVEL_5)}));
+        register(registry, MASON, PoiTypeIds.MASON, SoundEvents.VILLAGER_WORK_MASON, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.MASON_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.MASON_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.MASON_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.MASON_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.MASON_LEVEL_5)}));
+        register(registry, NITWIT, PoiType.NONE, PoiType.NONE, (SoundEvent) null);
+        register(registry, SHEPHERD, PoiTypeIds.SHEPHERD, SoundEvents.VILLAGER_WORK_SHEPHERD, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.SHEPHERD_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.SHEPHERD_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.SHEPHERD_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.SHEPHERD_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.SHEPHERD_LEVEL_5)}));
+        register(registry, TOOLSMITH, PoiTypeIds.TOOLSMITH, SoundEvents.VILLAGER_WORK_TOOLSMITH, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.TOOLSMITH_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.TOOLSMITH_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.TOOLSMITH_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.TOOLSMITH_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.TOOLSMITH_LEVEL_5)}));
+        register(registry, WEAPONSMITH, PoiTypeIds.WEAPONSMITH, SoundEvents.VILLAGER_WORK_WEAPONSMITH, Int2ObjectMap.ofEntries(new Int2ObjectMap.Entry[]{Int2ObjectMap.entry(1, TradeSets.WEAPONSMITH_LEVEL_1), Int2ObjectMap.entry(2, TradeSets.WEAPONSMITH_LEVEL_2), Int2ObjectMap.entry(3, TradeSets.WEAPONSMITH_LEVEL_3), Int2ObjectMap.entry(4, TradeSets.WEAPONSMITH_LEVEL_4), Int2ObjectMap.entry(5, TradeSets.WEAPONSMITH_LEVEL_5)}));
+    }
+
+    public ResourceKey<TradeSet> getTrades(final int level) {
+        return (ResourceKey) this.tradeSetsByLevel.get(level);
+    }
+}

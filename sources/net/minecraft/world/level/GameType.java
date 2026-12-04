@@ -1,0 +1,122 @@
+package net.minecraft.world.level;
+
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.OptionalInt;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.player.Abilities;
+import org.jetbrains.annotations.Contract;
+
+/* loaded from: client (1).jar:net/minecraft/world/level/GameType.class */
+public enum GameType implements StringRepresentable {
+    SURVIVAL(0, "survival"),
+    CREATIVE(1, "creative"),
+    ADVENTURE(2, "adventure"),
+    SPECTATOR(3, "spectator");
+    
+    private final int id;
+    private final String name;
+    private final Component shortName;
+    private final Component longName;
+    public static final GameType DEFAULT_MODE = SURVIVAL;
+    public static final StringRepresentable.EnumCodec<GameType> CODEC = StringRepresentable.fromEnum(GameType::values);
+    public static final EnumStreamCodec<GameType> STREAM_CODEC = ByteBufCodecs.enumCodec(GameType.class, (v0) -> {
+        return v0.getId();
+    });
+    public static final StreamCodec<ByteBuf, Optional<GameType>> OPTIONAL_STREAM_CODEC = ByteBufCodecs.OPTIONAL_VAR_INT.map(id -> {
+        return id.isPresent() ? Optional.of(byId(id.getAsInt())) : Optional.empty();
+    }, gameType -> {
+        return gameType.isPresent() ? OptionalInt.of(((GameType) gameType.get()).getId()) : OptionalInt.empty();
+    });
+    @Deprecated
+    public static final Codec<GameType> LEGACY_ID_CODEC = Codec.INT.xmap((v0) -> {
+        return byId(v0);
+    }, (v0) -> {
+        return v0.getId();
+    });
+
+    GameType(final int id, final String name) {
+        this.id = id;
+        this.name = name;
+        this.shortName = Component.translatable("selectWorld.gameMode." + name);
+        this.longName = Component.translatable("gameMode." + name);
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    @Override // net.minecraft.util.StringRepresentable
+    public String getSerializedName() {
+        return this.name;
+    }
+
+    public Component getLongDisplayName() {
+        return this.longName;
+    }
+
+    public Component getShortDisplayName() {
+        return this.shortName;
+    }
+
+    public void updatePlayerAbilities(final Abilities abilities) {
+        if (this == CREATIVE) {
+            abilities.mayfly = true;
+            abilities.instabuild = true;
+            abilities.invulnerable = true;
+        } else if (this == SPECTATOR) {
+            abilities.mayfly = true;
+            abilities.instabuild = false;
+            abilities.invulnerable = true;
+            abilities.flying = true;
+        } else {
+            abilities.mayfly = false;
+            abilities.instabuild = false;
+            abilities.invulnerable = false;
+            abilities.flying = false;
+        }
+        abilities.mayBuild = !isBlockPlacingRestricted();
+    }
+
+    public boolean isBlockPlacingRestricted() {
+        return this == ADVENTURE || this == SPECTATOR;
+    }
+
+    public boolean isCreative() {
+        return this == CREATIVE;
+    }
+
+    public boolean isSurvival() {
+        return this == SURVIVAL || this == ADVENTURE;
+    }
+
+    public static GameType byId(final int id) {
+        return STREAM_CODEC.byId(id);
+    }
+
+    public static GameType byName(final String name) {
+        return byName(name, SURVIVAL);
+    }
+
+    @Contract("_,!null->!null;_,null->_")
+    public static GameType byName(final String name, final GameType defaultMode) {
+        GameType result = (GameType) CODEC.byName(name);
+        return result != null ? result : defaultMode;
+    }
+
+    public static boolean isValidId(final int id) {
+        return Arrays.stream(values()).anyMatch(gameType -> {
+            return gameType.id == id;
+        });
+    }
+}

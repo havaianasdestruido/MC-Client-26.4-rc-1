@@ -1,0 +1,74 @@
+package net.minecraft.util.datafix.fixes;
+
+import com.google.common.collect.ImmutableMap;
+import com.mojang.datafixers.DSL;
+import com.mojang.datafixers.DataFix;
+import com.mojang.datafixers.OpticFinder;
+import com.mojang.datafixers.TypeRewriteRule;
+import com.mojang.datafixers.Typed;
+import com.mojang.datafixers.schemas.Schema;
+import com.mojang.datafixers.types.Type;
+import com.mojang.serialization.Dynamic;
+import java.util.function.Function;
+import net.minecraft.util.datafix.ExtraDataFixUtils;
+import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
+
+/* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/FixProjectileStoredItem.class */
+public class FixProjectileStoredItem extends DataFix {
+    private static final String EMPTY_POTION = "minecraft:empty";
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/FixProjectileStoredItem$SubFixer.class */
+    public interface SubFixer<F> {
+        Typed<F> fix(final Typed<?> input, final Type<F> outputType);
+    }
+
+    public FixProjectileStoredItem(final Schema outputSchema) {
+        super(outputSchema, true);
+    }
+
+    protected TypeRewriteRule makeRule() {
+        Type<?> inputEntityType = getInputSchema().getType(References.ENTITY);
+        Type<?> outputEntityType = getOutputSchema().getType(References.ENTITY);
+        return fixTypeEverywhereTyped("Fix AbstractArrow item type", inputEntityType, outputEntityType, ExtraDataFixUtils.chainAllFilters(fixChoice("minecraft:trident", FixProjectileStoredItem::castUnchecked), fixChoice("minecraft:arrow", FixProjectileStoredItem::fixArrow), fixChoice("minecraft:spectral_arrow", FixProjectileStoredItem::fixSpectralArrow)));
+    }
+
+    private Function<Typed<?>, Typed<?>> fixChoice(final String entityName, final SubFixer<?> fixer) {
+        Type<?> inputEntityChoiceType = getInputSchema().getChoiceType(References.ENTITY, entityName);
+        Type<?> outputEntityChoiceType = getOutputSchema().getChoiceType(References.ENTITY, entityName);
+        return fixChoiceCap(entityName, fixer, inputEntityChoiceType, outputEntityChoiceType);
+    }
+
+    private static <T> Function<Typed<?>, Typed<?>> fixChoiceCap(final String entityName, final SubFixer<?> fixer, final Type<?> inputEntityChoiceType, final Type<T> outputEntityChoiceType) {
+        OpticFinder<?> entityF = DSL.namedChoice(entityName, inputEntityChoiceType);
+        return input -> {
+            return input.updateTyped(entityF, outputEntityChoiceType, typed -> {
+                return fixer.fix(typed, outputEntityChoiceType);
+            });
+        };
+    }
+
+    private static <T> Typed<T> fixArrow(final Typed<?> typed, final Type<T> outputType) {
+        return ExtraDataFixUtils.writeAndReadTypedOrThrow(typed, outputType, input -> {
+            return input.set(DecoratedPotBlockEntity.TAG_ITEM, createItemStack(input, getArrowType(input)));
+        });
+    }
+
+    private static String getArrowType(final Dynamic<?> input) {
+        return input.get("Potion").asString(EMPTY_POTION).equals(EMPTY_POTION) ? "minecraft:arrow" : "minecraft:tipped_arrow";
+    }
+
+    private static <T> Typed<T> fixSpectralArrow(final Typed<?> typed, final Type<T> outputType) {
+        return ExtraDataFixUtils.writeAndReadTypedOrThrow(typed, outputType, input -> {
+            return input.set(DecoratedPotBlockEntity.TAG_ITEM, createItemStack(input, "minecraft:spectral_arrow"));
+        });
+    }
+
+    private static Dynamic<?> createItemStack(final Dynamic<?> input, final String itemName) {
+        return input.createMap(ImmutableMap.of(input.createString("id"), input.createString(itemName), input.createString("Count"), input.createInt(1)));
+    }
+
+    private static <T> Typed<T> castUnchecked(final Typed<?> input, final Type<T> outputType) {
+        return new Typed<>(outputType, input.getOps(), input.getValue());
+    }
+}

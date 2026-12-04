@@ -1,0 +1,38 @@
+package net.minecraft.client.renderer.fog.environment;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.material.FogType;
+import org.joml.Vector3fc;
+
+/* loaded from: client (1).jar:net/minecraft/client/renderer/fog/environment/PowderedSnowFogEnvironment.class */
+public class PowderedSnowFogEnvironment extends FogEnvironment {
+    private static final Vector3fc COLOR = ARGB.vector3fFromRGB24(-6308916);
+
+    @Override // net.minecraft.client.renderer.fog.environment.FogEnvironment
+    public Vector3fc getBaseColor(final ClientLevel level, final Camera camera, final int renderDistance, final float partialTicks) {
+        return COLOR;
+    }
+
+    @Override // net.minecraft.client.renderer.fog.environment.FogEnvironment
+    public void setupFog(final FogData fog, final Camera camera, final ClientLevel level, final float renderDistance, final DeltaTracker deltaTracker) {
+        if (camera.entity().isSpectator()) {
+            fog.environmentalStart = -8.0f;
+            fog.environmentalEnd = renderDistance * 0.5f;
+        } else {
+            fog.environmentalStart = 0.0f;
+            fog.environmentalEnd = 2.0f;
+        }
+        fog.skyEnd = fog.environmentalEnd;
+        fog.cloudEnd = fog.environmentalEnd;
+    }
+
+    @Override // net.minecraft.client.renderer.fog.environment.FogEnvironment
+    public boolean isApplicable(final FogType fogType, final Entity entity) {
+        return fogType == FogType.POWDER_SNOW;
+    }
+}

@@ -1,0 +1,73 @@
+package net.minecraft.commands.arguments;
+
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import java.util.Collection;
+import java.util.List;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.arguments.coordinates.WorldCoordinate;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+
+/* loaded from: client (1).jar:net/minecraft/commands/arguments/AngleArgument.class */
+public class AngleArgument implements SerializableArgument.ContextFree<SingleAngle> {
+    public static final AngleArgument INSTANCE = new AngleArgument();
+    public static final SerializableArgument.Type<AngleArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
+    private static final Collection<String> EXAMPLES = List.of("0", "~", "~-5");
+    public static final SimpleCommandExceptionType ERROR_NOT_COMPLETE = new SimpleCommandExceptionType(Component.translatable("argument.angle.incomplete"));
+    public static final SimpleCommandExceptionType ERROR_INVALID_ANGLE = new SimpleCommandExceptionType(Component.translatable("argument.angle.invalid"));
+
+    private AngleArgument() {
+    }
+
+    @Override // net.minecraft.commands.arguments.SerializableArgument.ContextFree, net.minecraft.commands.arguments.SerializableArgument
+    public SerializableArgument.Type<AngleArgument> type() {
+        return TYPE;
+    }
+
+    public static ArgumentType<SingleAngle> angle() {
+        return INSTANCE.toBrigadier();
+    }
+
+    public static float getAngle(final CommandContext<CommandSourceStack> context, final String name) {
+        return ((SingleAngle) context.getArgument(name, SingleAngle.class)).getAngle((CommandSourceStack) context.getSource());
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // net.minecraft.commands.arguments.SerializableArgument.ContextFree
+    public SingleAngle parse(final StringReader reader) throws CommandSyntaxException {
+        if (!reader.canRead()) {
+            throw ERROR_NOT_COMPLETE.createWithContext(reader);
+        }
+        boolean isRelative = WorldCoordinate.isRelative(reader);
+        float value = (!reader.canRead() || reader.peek() == ' ') ? 0.0f : reader.readFloat();
+        if (Float.isNaN(value) || Float.isInfinite(value)) {
+            throw ERROR_INVALID_ANGLE.createWithContext(reader);
+        }
+        return new SingleAngle(value, isRelative);
+    }
+
+    @Override // net.minecraft.commands.arguments.SerializableArgument
+    public Collection<String> getExamples() {
+        return EXAMPLES;
+    }
+
+    /* loaded from: client (1).jar:net/minecraft/commands/arguments/AngleArgument$SingleAngle.class */
+    public static final class SingleAngle {
+        private final float angle;
+        private final boolean isRelative;
+
+        private SingleAngle(final float angle, final boolean isRelative) {
+            this.angle = angle;
+            this.isRelative = isRelative;
+        }
+
+        public float getAngle(final CommandSourceStack sender) {
+            return Mth.wrapDegrees(this.isRelative ? this.angle + sender.getRotation().y : this.angle);
+        }
+    }
+}
