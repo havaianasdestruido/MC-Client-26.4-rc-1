@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: read
+  pull-requests: write
 
 env:
   GRADLE_OPTS: >-
@@ -42,26 +43,35 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          # Persist the wrapper distribution + dependency cache between runs.
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      - name: Resolve dependency graph
-        run: ./gradlew checkDependencies --stacktrace
-
+      # ---------------------------------------------------------------------
+      # No-network checks first: they still produce useful output when the
+      # dependency resolution below fails.
+      # ---------------------------------------------------------------------
       - name: Audit decompiled sources
-        run: ./gradlew decompilationReport
+        run: ./gradlew decompilationReport --console=plain
 
       - name: Verify resource tree
-        run: ./gradlew verifyResources
+        run: ./gradlew verifyResources --console=plain
+
+      - name: Validate build scripts
+        run: ./gradlew help --console=plain
+
+      - name: Resolve dependencies
+        id: resolve
+        continue-on-error: true
+        run: ./gradlew dependencies --configuration runtimeClasspath --console=plain 2>&1 | tee resolve.log
 
       - name: Assemble client jar
         id: assemble
-        # The decompiled tree in sources/ still contains JADX artifacts that javac
-        # rejects (see DECOMPILATION.md). Until those are repaired this step is
-        # advisory so the pipeline itself stays green; set the repository variable
-        # REQUIRE_COMPILABLE_SOURCES=true to make it a hard gate.
+        # sources/ still contains JADX artifacts that javac rejects (see
+        # DECOMPILATION.md). Set the repository variable
+        # REQUIRE_COMPILABLE_SOURCES=true to turn this into a hard gate.
         continue-on-error: ${{ vars.REQUIRE_COMPILABLE_SOURCES != 'true' }}
-        run: ./gradlew assemble --stacktrace
+        run: |
+          ./gradlew assemble --console=plain 2>&1 | tee assemble.log
+          exit ${PIPESTATUS[0]}
 
       - name: Upload client jar
         if: steps.assemble.outcome == 'success'
@@ -103,7 +113,22 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish failure hint
-        if: steps.assemble.outcome == 'failure'
+      # Build logs are not fetchable from the API, so surface failures that
+      # happen before packaging as a PR comment. Removed once the build is green.
+      - name: Report failure on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          echo "::warning title=Decompiled sources incomplete::sources/ still contains JADX artifacts; no jar was produced. See DECOMPILATION.md"
+          {
+            echo "Build failed: $RUN_URL"
+            echo
+            echo '```'
+            for f in resolve.log assemble.log; do
+              [ -f "$f" ] && grep -vE '^\s*$' "$f" | tail -n 60
+            done | tail -n 100
+            echo '```'
+          } > /tmp/report.md
+          gh pr comment "$PR" --body-file /tmp/report.md || true

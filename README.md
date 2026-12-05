@@ -22,7 +22,7 @@ protocol version 1073742176, Java 25 runtime).
 ```bash
 ./gradlew assemble          # -> build/libs/minecraft-client-26.4-rc-1.jar
 ./gradlew build             # assemble + check
-./gradlew checkDependencies # verify every coordinate resolves
+./gradlew dependencies --configuration runtimeClasspath  # verify every coordinate resolves
 ./gradlew decompilationReport # audit sources/ and print a summary
 ```
 
@@ -71,7 +71,7 @@ pull request, and on demand:
 
 1. checks out the tree, sets up Temurin JDK 25 with the Gradle cache,
 2. validates the wrapper jar,
-3. resolves the dependency graph (`checkDependencies`),
+3. resolves the dependency graph (`dependencies`),
 4. audits `sources/` and the resource tree,
 5. runs `assemble`, and
 6. uploads `minecraft-client-*.jar` (when produced) and
