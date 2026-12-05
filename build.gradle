@@ -144,7 +144,6 @@ dependencies {
     implementation "com.mojang:jtracy:${prop('jtracyVersion')}"
     implementation "com.mojang:text2speech:${prop('text2speechVersion')}"
     implementation "com.mojang:blocklist:${prop('blocklistVersion')}"
-    compileOnly "com.mojang:osx-util:${prop('osxUtilVersion')}"
 
     compileOnly "org.jetbrains:annotations:${prop('jetbrainsAnnotationsVersion')}"
 
