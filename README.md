@@ -27,8 +27,8 @@ protocol version 1073742176, Java 25 runtime).
 ./gradlew verifyRecordRepair # run the record repair on a fixture and compile it
 ```
 
-Repairing the `extends Record` artifact (see [DECOMPILATION.md](DECOMPILATION.md)
-for what it does and does not fix):
+The `extends Record` artifact is already repaired in-tree (1,660 classes are now
+real records, 381 became plain classes with value semantics). To re-apply it:
 
 ```bash
 tools/jadx_repair.py records --dry-run

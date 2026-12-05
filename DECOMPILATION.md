@@ -9,12 +9,10 @@ A scan of the tree (`./gradlew decompilationReport`) reports:
 | Metric | Value |
 | --- | --- |
 | Java files | 6,958 |
-| Files containing JADX artifacts | **1,702** |
+| Files containing JADX artifacts | **1,697** |
 | `JADX ERROR` markers | 12,834 |
 | `Method not decompiled` markers | 6,515 |
-| `class ... extends Record` (invalid Java) | 2,151 |
-
-Breakdown: 1,602 files under `net/minecraft/`, 100 under `com/mojang/`.
+| `class ... extends Record` (invalid Java) | **0** (was 2,151; repaired) |
 
 Because a single broken compilation unit fails the whole `javac` invocation, the
 Gradle build **cannot currently produce a jar from `sources/`**. The build is set
@@ -27,10 +25,9 @@ up so that this is visible and actionable rather than a mystery:
 
 ## The three artifact classes
 
-1. **`class Foo extends Record`** — jadx renders `record Foo(...)` as a normal
-   class with `extends Record` and `final` fields. Javac rejects it
-   (`cannot inherit from final class` / `Record` is not a class you may extend).
-   Fix: rewrite as `record Foo(Type a, Type b) { ... }`, or drop `extends Record`.
+1. **`class Foo extends Record`** — JADX renders `record Foo(...)` as a normal
+   class with `extends Record` and `final` fields. Javac rejects it. **Fixed** —
+   see [Automated repair: records](#automated-repair-records) below.
 
 2. **`throw new UnsupportedOperationException("Method not decompiled: ...")`** —
    JADX could not decode the method body. The file still compiles, but the method
@@ -60,8 +57,10 @@ It makes two decisions per class:
 | constructor does more (validation, normalisation) | keeps the fields, drops `extends Record`, and gains `equals`/`hashCode`/`toString` only where they are missing |
 | component has an initialiser, extra instance fields, or a non-public constructor | left as a class (a record cannot express it) |
 
-A dry run over this tree reports **1,712 classes convertible to records and 436
-kept as classes**. `./gradlew verifyRecordRepair` runs the transformer against
+A dry run over this tree reported **1,712 classes convertible to records and 436
+kept as classes**; the applied run converted **1,660 to records** and **381 to
+classes with value semantics**, touching 1,609 files. Three remaining matches for
+`extends Record` extend `RecordBuilder.*`, which is an ordinary class reference. `./gradlew verifyRecordRepair` runs the transformer against
 `tools/fixtures/RecordShapes.java`, compiles the result with javac and fails the
 build if the output is not valid Java or still contains `extends Record`.
 
@@ -69,18 +68,19 @@ build if the output is not valid Java or still contains `extends Record`.
 
 Fixing records alone does not produce a jar. The numbers:
 
-| | files |
-| --- | --- |
-| contain `extends Record` | 1,612 |
-| ... of those, **also** contain a JADX error block or a decompiled-stub method | **1,607** |
-| contain a JADX error block or a decompiled-stub method (total) | 1,702 |
-| only need the record fix | 5 |
+**1,697 files still contain a JADX error block or a decompiled stub method.** Each
+one carries at least one method whose body JADX could not decode — a
+`throw new UnsupportedOperationException(...)` stub, usually accompanied by the
+`/* JADX ERROR ... */` block that explains why (`invokedynamic` call sites, i.e.
+lambda factories and string concatenation). Those bodies have to be recovered
+before `assemble` can succeed.
 
-So 1,607 files have two independent problems: the record rendering, and a method
-whose body JADX could not decode (`throws new UnsupportedOperationException(...)`
-plus the `/* JADX ERROR ... */` block that explains why — usually an
-`invokedynamic` call site, i.e. string concatenation or a lambda factory). Those
-bodies must be recovered before `assemble` can succeed.
+A second, smaller artifact class then surfaces: JADX emits
+`public static final X F = SomeType::new;` inside an `interface`. That is legal
+since Java 8, but JADX also emits *lambda* bodies there
+(`F = (a, b) -> { ... }`), which javac rejects with *initializers not allowed in
+interfaces*. 15 files contain such an interface member; 4 of them have no other
+problem, so they are the next cheap tranche after the errors above.
 
 ## Turning this into a working jar
 

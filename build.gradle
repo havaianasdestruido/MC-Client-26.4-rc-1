@@ -228,9 +228,9 @@ Map scanDecompiledSources() {
 File writeSourceAudit(Map scan) {
     List<String> affected = scan.issues.collect { it.file }.unique().sort()
     Map<String, Integer> byMarker = new LinkedHashMap<>()
-    for (String marker : decompiledMarkers()) {
-        int count = scan.issues.count { it.marker == marker }
-        byMarker.put(marker, count)
+    for (List<String> marker : decompiledMarkers()) {
+        int count = scan.issues.count { it.marker == marker[0] }
+        byMarker.put(marker[0], count)
     }
     File out = layout.buildDirectory.file('reports/decompilation-audit.txt').get().asFile
     out.parentFile.mkdirs()

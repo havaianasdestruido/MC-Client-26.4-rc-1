@@ -58,24 +58,6 @@ jobs:
       - name: Verify record repair
         run: ci/run-gradle.sh verifyRecordRepair
 
-      - name: TEMP javac diagnostics
-        continue-on-error: true
-        run: |
-          set +e
-          mkdir -p build/diag
-          find sources -name '*.java' > build/diag/files.txt
-          echo "files: $(wc -l < build/diag/files.txt)"
-          javac -d build/diag/classes -encoding UTF-8 -proc:none -nowarn \
-            -Xmaxerrs 100000 -Xmaxwarns 0 @build/diag/files.txt > build/diag/javac.log 2>&1
-          echo "javac exit: $?"
-          echo "--- error totals ---"
-          grep -c ': error:' build/diag/javac.log || true
-          echo "--- top error kinds ---"
-          grep -o 'error: .*' build/diag/javac.log | sed 's/error: //' | \
-            sed 's/[A-Za-z0-9_.$<>()\[\] ,\x27"]\{0,\}$//' | sort | uniq -c | sort -rn | head -25
-          echo "--- first 40 errors ---"
-          grep ': error:' build/diag/javac.log | head -40
-
       - name: Validate build scripts
         run: ci/run-gradle.sh tasks --stacktrace
 
