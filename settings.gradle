@@ -1,0 +1,22 @@
+rootProject.name = 'minecraft-client'
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        mavenCentral()
+        // Minecraft's own libraries: brigadier, datafixerupper, authlib, jtracy, ...
+        maven {
+            name = 'minecraftLibraries'
+            url = 'https://libraries.minecraft.net'
+            content {
+                includeGroupByRegex 'com\\.mojang.*'
+            }
+        }
+    }
+}

@@ -45,30 +45,12 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      - name: Gradle diagnostics
-        continue-on-error: true
-        run: |
-          ci/run-gradle.sh --version
-          ci/run-gradle.sh help --stacktrace
-
-      - name: Inspect build script application
-        continue-on-error: true
-        run: |
-          ci/run-gradle.sh help --info > /dev/null || true
-          d=$(ls -t "$HOME"/.gradle/daemon/9.9.3/daemon-*.out.log 2>/dev/null | head -1)
-          sed -n '60,200p' < <(tr '\r' '\n' < "$d") | cut -c1-500 | head -140 > /tmp/excerpt.txt
-          n=0
-          while IFS= read -r l; do
-            n=$((n+1))
-            echo "::warning title=ex$n::$(printf '%s' "$l")"
-          done < /tmp/excerpt.txt
-
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
       # dependency resolution below fails.
       # ---------------------------------------------------------------------
       - name: Audit decompiled sources
-        run: ci/run-gradle.sh decompilationReport --stacktrace
+        run: ci/run-gradle.sh decompilationReport
 
       - name: Verify resource tree
         run: ci/run-gradle.sh verifyResources

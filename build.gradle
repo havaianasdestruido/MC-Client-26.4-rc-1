@@ -1,0 +1,296 @@
+/*
+ * Build for the Minecraft 26.4 Release Candidate 1 client.
+ *
+ * The repository contains a decompiled client jar:
+ *   sources/   - 6,958 .java files (net/minecraft/** and com/mojang/**)
+ *   resources/ - the original jar content (assets, data, META-INF, ...)
+ *
+ *   ./gradlew assemble   compile + package -> build/libs/minecraft-client-26.4-rc-1.jar
+ *   ./gradlew build      assemble + validation
+ *
+ * `build` runs `verifyDecompiledSources`, which fails as long as sources/ still
+ * contains the JADX artifacts that make a class uncompilable (DECOMPILATION.md).
+ * CI reports that instead of hiding it behind a green check.
+ */
+
+plugins {
+    id 'java'
+}
+
+group = 'net.minecraft'
+version = providers.gradleProperty('minecraftVersion').get()
+
+def javaVersion = providers.gradleProperty('javaVersion').get().toInteger()
+def compileMemory = providers.gradleProperty('compileMemory').getOrElse('4g')
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java {
+            // The decompiled tree is laid out as <root>/<package path>.java
+            srcDirs = ['sources']
+        }
+        resources {
+            srcDirs = ['resources']
+            // META-INF/MOJANGCS.{RSA,SF} sign the *original* Mojang jar. Shipping them
+            // next to recompiled classes makes the JVM throw
+            // "SecurityException: invalid signature file digest for Manifest".
+            exclude 'META-INF/MOJANGCS.RSA', 'META-INF/MOJANGCS.SF'
+            // The original manifest lists a digest per file; ours replaces it.
+            exclude 'META-INF/MANIFEST.MF'
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// LWJGL natives
+// ---------------------------------------------------------------------------
+// Only natives for the host platform are fetched by default. Pass
+// -PlwjglNatives=natives-linux,natives-windows,natives-macos,natives-macos-arm64
+// (or `all`) to assemble a cross-platform artifact.
+def currentOs = org.gradle.internal.os.OperatingSystem.current()
+def hostNatives = currentOs.windows ? 'natives-windows'
+        : currentOs.macOsX ? (System.getProperty('os.arch') == 'aarch64' ? 'natives-macos-arm64' : 'natives-macos')
+        : 'natives-linux'
+def allNatives = ['natives-linux', 'natives-windows', 'natives-macos', 'natives-macos-arm64']
+def lwjglNatives = providers.gradleProperty('lwjglNatives').map { raw ->
+    raw == 'all' ? allNatives : raw.split(',').collect { it.trim() }.findAll { it }
+}.getOrElse([hostNatives])
+
+// Derived from the org.lwjgl.* imports in sources/ (SDL replaced GLFW in 26.x).
+def lwjglModules = [
+        'lwjgl',
+        'lwjgl-sdl',       // windowing, input, clipboard, message boxes
+        'lwjgl-openal',    // sound engine
+        'lwjgl-opengl',    // GL renderer
+        'lwjgl-vulkan',    // Vulkan renderer
+        'lwjgl-stb',       // image / rectangle-pack helpers
+        'lwjgl-freetype',  // font rasterisation
+        'lwjgl-shaderc',   // runtime GLSL -> SPIR-V
+        'lwjgl-spvc',      // SPIR-V cross compiler
+        'lwjgl-vma',       // Vulkan memory allocator
+]
+
+def v = { String name -> providers.gradleProperty(name).get() }
+
+dependencies {
+    lwjglModules.each { module ->
+        implementation "org.lwjgl:${module}:${v('lwjglVersion')}"
+        lwjglNatives.each { platform ->
+            runtimeOnly "org.lwjgl:${module}:${v('lwjglVersion')}:${platform}"
+        }
+    }
+
+    implementation "org.joml:joml:${v('jomlVersion')}"
+
+    implementation "io.netty:netty-buffer:${v('nettyVersion')}"
+    implementation "io.netty:netty-codec:${v('nettyVersion')}"
+    implementation "io.netty:netty-common:${v('nettyVersion')}"
+    implementation "io.netty:netty-handler:${v('nettyVersion')}"
+    implementation "io.netty:netty-transport:${v('nettyVersion')}"
+    implementation "io.netty:netty-transport-native-unix-common:${v('nettyVersion')}"
+
+    implementation "it.unimi.dsi:fastutil:${v('fastutilVersion')}"
+
+    implementation "com.google.guava:guava:${v('guavaVersion')}"
+    implementation "com.google.code.gson:gson:${v('gsonVersion')}"
+    implementation "org.slf4j:slf4j-api:${v('slf4jVersion')}"
+    runtimeOnly "org.slf4j:slf4j-simple:${v('slf4jVersion')}"
+
+    implementation "commons-codec:commons-codec:${v('commonsCodecVersion')}"
+    implementation "org.apache.commons:commons-compress:${v('commonsCompressVersion')}"
+    implementation "commons-io:commons-io:${v('commonsIoVersion')}"
+    implementation "org.apache.commons:commons-lang3:${v('commonsLangVersion')}"
+
+    implementation "com.ibm.icu:icu4j:${v('icuVersion')}"
+    implementation "com.github.oshi:oshi-core:${v('oshiVersion')}"
+    implementation "net.java.dev.jna:jna:${v('jnaVersion')}"
+    implementation "net.java.dev.jna:jna-platform:${v('jnaVersion')}"
+    implementation "net.sf.jopt-simple:jopt-simple:${v('joptSimpleVersion')}"
+
+    // Microsoft device-code authentication used by the account screens.
+    implementation "com.microsoft.azure:msal4j:${v('msal4jVersion')}"
+
+    // Ogg Vorbis decoding for the sound engine.
+    implementation "com.jcraft:jorbis:${v('jorbisVersion')}"
+    implementation "com.jcraft:jogg:${v('joggVersion')}"
+
+    // LZ4 network compression + region file storage.
+    implementation "org.lz4:lz4-java:${v('lz4Version')}"
+
+    // macOS Cocoa bridge (ca.weblite.objc), only reachable on macOS.
+    compileOnly "ca.weblite:java-objc-bridge:${v('objcBridgeVersion')}"
+
+    // com.mojang:* libraries used by the client but not shipped inside the jar.
+    implementation "com.mojang:brigadier:${v('brigadierVersion')}"
+    implementation "com.mojang:datafixerupper:${v('datafixerupperVersion')}"
+    implementation "com.mojang:authlib:${v('authlibVersion')}"
+    implementation "com.mojang:logging:${v('mojangLoggingVersion')}"
+    implementation "com.mojang:jtracy:${v('jtracyVersion')}"
+    implementation "com.mojang:text2speech:${v('text2speechVersion')}"
+    implementation "com.mojang:blocklist:${v('blocklistVersion')}"
+    compileOnly "com.mojang:osx-util:${v('osxUtilVersion')}"
+
+    compileOnly "org.jetbrains:annotations:${v('jetbrainsAnnotationsVersion')}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:${v('junitVersion')}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+    // Decompiled code triggers many benign warnings; only hard errors should fail.
+    options.compilerArgs += ['-Xlint:-options', '-nowarn', '-proc:none']
+    options.fork = true
+    // Gradle 9 moved the compiler heap setting onto the fork options.
+    options.forkOptions.memoryMaximumSize = compileMemory
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+                'Main-Class': 'net.minecraft.client.main.Main',
+                'Implementation-Title': 'Minecraft',
+                'Implementation-Version': project.version,
+                'Enable-Native-Access': 'ALL-UNNAMED'
+        )
+    }
+    archiveFileName = "minecraft-client-${project.version}.jar"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    testLogging {
+        exceptionFormat = 'full'
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Source-tree validation
+// ---------------------------------------------------------------------------
+
+def sourceDir = layout.projectDirectory.dir('sources').asFile
+
+/** JADX artifacts that make a decompiled class uncompilable. */
+def decompiledMarkers = [
+        // JADX could not decode a method body and emitted a throwing stub.
+        'Method not decompiled': ~/Method not decompiled/,
+        // JADX could not scan a call site, leaving a half-translated class.
+        'JADX ERROR'           : ~/JADX ERROR/,
+        // jadx writes records as `extends Record` + final fields, which javac rejects.
+        'extends Record'       : ~/\bclass\s+[\w$]+[^{;]*\bextends\s+Record\b/,
+]
+
+def scanDecompiledSources = {
+    def issues = []
+    def files = fileTree(sourceDir) { include '**/*.java' }.files.sort { it.path }
+    files.each { f ->
+        def lineNo = 0
+        f.readLines('UTF-8').each { line ->
+            lineNo++
+            decompiledMarkers.each { name, regex ->
+                if (line =~ regex) {
+                    issues << [file: f.absolutePath.replace(sourceDir.absolutePath + File.separator, '').replace('\\', '/'),
+                               marker: name, line: lineNo]
+                }
+            }
+        }
+    }
+    [issues: issues, total: files.size()]
+}
+
+def writeSourceAudit = { scan ->
+    def affected = scan.issues.collect { it.file }.unique().sort()
+    def byMarker = scan.issues.groupBy { it.marker }.collectEntries { k, v -> [(k): v.size()] }
+    def out = layout.buildDirectory.file('reports/decompilation-audit.txt').get().asFile
+    out.parentFile.mkdirs()
+    out.text = """Decompiled Minecraft 26.4-rc-1 client - source audit
+===================================================
+
+java files scanned : ${scan.total}
+files with issues  : ${affected.size}
+
+${byMarker.collect { k, count -> "  ${k}: ${count} occurrence(s)" }.join('\n')}
+
+These files cannot be compiled until the JADX artifacts are repaired
+(see DECOMPILATION.md). Affected files:
+
+${affected.collect { "  $it" }.join('\n')}
+"""
+    logger.lifecycle("Source audit: ${affected.size}/${scan.total} files affected -> ${out}")
+    out
+}
+
+def decompilationReport = tasks.register('decompilationReport') {
+    group = 'verification'
+    description = 'Writes a report of the JADX artifacts left in sources/ (never fails).'
+    outputs.file(layout.buildDirectory.file('reports/decompilation-audit.txt'))
+    doLast {
+        writeSourceAudit(scanDecompiledSources())
+    }
+}
+
+def verifyDecompiledSources = tasks.register('verifyDecompiledSources') {
+    group = 'verification'
+    description = 'Fails when sources/ still contains uncompilable JADX artifacts.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def scan = scanDecompiledSources()
+        writeSourceAudit(scan)
+        def affected = scan.issues.collect { it.file }.unique().sort()
+        if (!affected.isEmpty()) {
+            def msg = new StringBuilder()
+            msg << "${affected.size()} of ${scan.total} decompiled source files contain JADX artifacts "
+            msg << 'and cannot be compiled:\n'
+            affected.take(20).each { msg << "  - ${it}\n" }
+            if (affected.size() > 20) msg << "  ... and ${affected.size() - 20} more\n"
+            msg << '\nFull list: build/reports/decompilation-audit.txt  |  See DECOMPILATION.md'
+            throw new GradleException(msg.toString())
+        }
+    }
+}
+
+def verifyResources = tasks.register('verifyResources') {
+    group = 'verification'
+    description = 'Checks that the resource tree carries everything the client jar needs.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def root = layout.projectDirectory.dir('resources').asFile
+        def required = [
+                'version.json',
+                'pack.png',
+                'assets/minecraft',
+                'data/minecraft',
+                'net/minecraft/SharedConstants.class',
+                'net/minecraft/client/main/Main.class',
+        ]
+        def missing = required.findAll { !new File(root, it).exists() }
+        if (!missing.isEmpty()) {
+            throw new GradleException("resources/ is incomplete, missing: ${missing.join(', ')}")
+        }
+        def json = new File(root, 'version.json').text
+        def matcher = json =~ /"id"\s*:\s*"([^"]+)"/
+        def id = matcher.find() ? matcher.group(1) : null
+        if (id != project.version.toString()) {
+            throw new GradleException(
+                    "resources/version.json reports id=${id} but the project version is ${project.version}")
+        }
+        logger.lifecycle("resources/ OK (Minecraft ${id})")
+    }
+}
+
+tasks.named('check') {
+    dependsOn verifyDecompiledSources, verifyResources
+}

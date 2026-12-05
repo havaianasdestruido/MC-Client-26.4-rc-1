@@ -12,8 +12,8 @@ protocol version 1073742176, Java 25 runtime).
 
 ## Requirements
 
-* **JDK 25** — `javaVersion` in `gradle.properties`. Gradle provisions it through
-  the Foojay toolchain resolver if it is not installed locally.
+* **JDK 25** — `javaVersion` in `gradle.properties`. Install it locally, or let
+  CI's `actions/setup-java` provide it.
 * Gradle is *not* required: use the committed wrapper (`./gradlew`), which pins
   Gradle 9.9.3.
 
@@ -42,10 +42,11 @@ Cross-platform artifact (all LWJGL natives instead of just the host's):
 
 | File | Purpose |
 | --- | --- |
-| `settings.gradle.kts` | Repositories (Maven Central + `libraries.minecraft.net` for `com.mojang:*`), toolchain resolver, project name |
-| `build.gradle.kts` | Java 25 toolchain, dependency set, jar packaging, validation tasks |
+| `settings.gradle` | Repositories (Maven Central + `libraries.minecraft.net` for `com.mojang:*`), project name |
+| `build.gradle` | Java 25 toolchain, dependency set, jar packaging, validation tasks |
 | `gradle.properties` | Minecraft version, Java version, every library version, build memory |
 | `gradle/wrapper/` | Wrapper pinned to Gradle 9.9.3 |
+| `ci/run-gradle.sh` | CI helper: runs Gradle, keeps the log, annotates failures |
 
 ### Things the build does on purpose
 
@@ -87,10 +88,11 @@ red check.
 * `gradlew` + `gradle/wrapper/gradle-wrapper.jar` are the stock Gradle 9.9.3
   wrapper; `./gradlew --version` bootstraps and locates the distribution
   correctly (verified offline with a stub distribution).
-* Both Kotlin scripts (`build.gradle.kts`, `settings.gradle.kts`) pass a Kotlin
-  script parse, and every Gradle API call they make was checked against the
-  Gradle 9.9.3 sources (`CompileOptions`, `AbstractArchiveTask`, `TestLogging`,
-  `SourceDirectorySet`, `JavaPluginExtension`, `OperatingSystem`).
+* The build is Groovy DSL (`build.gradle` / `settings.gradle`); an earlier Kotlin
+  DSL version was evaluated but silently registered no tasks on the CI runner,
+  so the plain Groovy DSL is used instead. Every API used (`CompileOptions`,
+  `Jar`, `TestLogging`, `SourceDirectorySet`, `JavaPluginExtension`,
+  `OperatingSystem`) matches the Gradle 9.9.3 sources.
 * The `sources/` audit numbers above were produced by running the same scanning
   logic against this tree.
 * A full `assemble` was **not** run here: the sandbox blocks Maven Central, so
