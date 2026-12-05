@@ -18,6 +18,8 @@ dependencyResolutionManagement {
                 includeGroup 'org.jcraft'
                 includeGroup 'at.yawk.lz4'
                 includeGroup 'ca.weblite'
+                // LWJGL builds Mojang patches for itself (lwjgl-freetype:*-mojang-*)
+                includeGroup 'org.lwjgl'
             }
         }
     }
