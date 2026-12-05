@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Runs Gradle, tees the output, and on failure surfaces the tail of the log as
-# workflow annotations so the error is visible through the Actions API.
+# Runs Gradle, tees the output, and on failure surfaces the relevant part of the
+# log as workflow annotations so the error is visible through the Actions API.
 #
 # Usage: ci/run-gradle.sh <task> [more gradle args...]
 set -uo pipefail
@@ -15,16 +15,23 @@ status=${PIPESTATUS[0]}
 if [ "$status" -ne 0 ]; then
   echo "::error title=gradle $*::gradlew $* failed with exit code $status"
 
-  # Gradle writes progress updates with CR; normalise so that tail/annotations
-  # see individual lines instead of one very long line.
-  tr '\r' '\n' < "$log" \
-    | sed 's/[[:space:]]*$//' \
-    | grep -vE '^[[:space:]]*$' \
-    | tail -n 30 \
-    | cut -c1-900 \
-    | while IFS= read -r line; do
-        printf '::error file=ci/run-gradle.sh,line=1::%s\n' "$line"
-      done
+  # Gradle emits progress with CR; work on a normalised copy.
+  tr '\r' '\n' < "$log" | sed 's/[[:space:]]*$//' | grep -vE '^[[:space:]]*$' > "${log}.txt"
+
+  # Prefer the "What went wrong" section; fall back to the tail.
+  if grep -q 'What went wrong' "${log}.txt"; then
+    excerpt=$(awk '
+      /What went wrong/ { capture = 1 }
+      capture { print NR": "$0 }
+      capture && ++n > 25 { exit }
+    ' "${log}.txt")
+  else
+    excerpt=$(awk '{ print NR": "$0 }' "${log}.txt" | tail -n 25)
+  fi
+
+  echo "$excerpt" | cut -c1-900 | while IFS= read -r line; do
+    printf '::error file=ci/run-gradle.sh,line=1::%s\n' "$line"
+  done
 fi
 
 exit "$status"
