@@ -92,7 +92,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gradle-logs
-          path: .ci-logs/*.log
+          path: ci-logs/*.log
           if-no-files-found: warn
 
       - name: Summarise build
@@ -135,7 +135,7 @@ jobs:
             echo "Build failed: $RUN_URL"
             echo
             echo '```'
-            for f in .ci-logs/*.log; do
+            for f in ci-logs/*.log; do
               [ -f "$f" ] && grep -vE '^\s*$' "$f" | tail -n 40
             done | tail -n 120
             echo '```'
