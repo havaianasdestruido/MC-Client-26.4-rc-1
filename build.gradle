@@ -90,16 +90,18 @@ List<String> lwjglModules = [
 
 dependencies {
     lwjglModules.each { module ->
-        implementation "org.lwjgl:${module}:${prop('lwjglVersion')}"
+        String lwjglVersion = module == 'lwjgl-freetype' ? prop('lwjglFreetypeVersion') : prop('lwjglVersion')
+        implementation "org.lwjgl:${module}:${lwjglVersion}"
         lwjglNatives.each { platform ->
-            runtimeOnly "org.lwjgl:${module}:${prop('lwjglVersion')}:${platform}"
+            runtimeOnly "org.lwjgl:${module}:${lwjglVersion}:${platform}"
         }
     }
 
     implementation "org.joml:joml:${prop('jomlVersion')}"
 
     implementation "io.netty:netty-buffer:${prop('nettyVersion')}"
-    implementation "io.netty:netty-codec:${prop('nettyVersion')}"
+    implementation "io.netty:netty-codec-base:${prop('nettyVersion')}"
+    implementation "io.netty:netty-codec-compression:${prop('nettyVersion')}"
     implementation "io.netty:netty-common:${prop('nettyVersion')}"
     implementation "io.netty:netty-handler:${prop('nettyVersion')}"
     implementation "io.netty:netty-transport:${prop('nettyVersion')}"
@@ -126,12 +128,11 @@ dependencies {
     // Microsoft device-code authentication used by the account screens.
     implementation "com.microsoft.azure:msal4j:${prop('msal4jVersion')}"
 
-    // Ogg Vorbis decoding for the sound engine.
-    implementation "com.jcraft:jorbis:${prop('jorbisVersion')}"
-    implementation "com.jcraft:jogg:${prop('joggVersion')}"
+    // Ogg Vorbis decoding for the sound engine (jogg classes are bundled in jorbis).
+    implementation "org.jcraft:jorbis:${prop('jorbisVersion')}"
 
     // LZ4 network compression + region file storage.
-    implementation "org.lz4:lz4-java:${prop('lz4Version')}"
+    implementation "at.yawk.lz4:lz4-java:${prop('lz4Version')}"
 
     // macOS Cocoa bridge (ca.weblite.objc), only reachable on macOS.
     compileOnly "ca.weblite:java-objc-bridge:${prop('objcBridgeVersion')}"
@@ -144,6 +145,7 @@ dependencies {
     implementation "com.mojang:jtracy:${prop('jtracyVersion')}"
     implementation "com.mojang:text2speech:${prop('text2speechVersion')}"
     implementation "com.mojang:blocklist:${prop('blocklistVersion')}"
+    implementation "com.mojang:patchy:${prop('patchyVersion')}"
 
     compileOnly "org.jetbrains:annotations:${prop('jetbrainsAnnotationsVersion')}"
 

@@ -14,6 +14,10 @@ dependencyResolutionManagement {
             url = 'https://libraries.minecraft.net'
             content {
                 includeGroupByRegex 'com\\.mojang.*'
+                // Minecraft libraries that live in Mojang's repository
+                includeGroup 'org.jcraft'
+                includeGroup 'at.yawk.lz4'
+                includeGroup 'ca.weblite'
             }
         }
     }
