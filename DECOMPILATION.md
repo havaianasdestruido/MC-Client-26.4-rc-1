@@ -9,12 +9,12 @@ A scan of the tree (`./gradlew decompilationReport`) reports:
 | Metric | Value |
 | --- | --- |
 | Java files | 6,958 |
-| Files containing JADX artifacts | **1,701** |
+| Files containing JADX artifacts | **1,702** |
 | `JADX ERROR` markers | 12,834 |
 | `Method not decompiled` markers | 6,515 |
-| `class ... extends Record` (invalid Java) | 2,148 |
+| `class ... extends Record` (invalid Java) | 2,151 |
 
-Breakdown: 1,601 files under `net/minecraft/`, 100 under `com/mojang/`.
+Breakdown: 1,602 files under `net/minecraft/`, 100 under `com/mojang/`.
 
 Because a single broken compilation unit fails the whole `javac` invocation, the
 Gradle build **cannot currently produce a jar from `sources/`**. The build is set

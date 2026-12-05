@@ -32,7 +32,7 @@ Cross-platform artifact (all LWJGL natives instead of just the host's):
 ./gradlew assemble -PlwjglNatives=all
 ```
 
-> **Read [DECOMPILATION.md](DECOMPILATION.md) first.** 1,701 of the 6,958 source
+> **Read [DECOMPILATION.md](DECOMPILATION.md) first.** 1,702 of the 6,958 source
 > files still contain JADX artifacts (unrecoverable method bodies, `extends Record`,
 > failed call-site decoding) and javac refuses to compile them. The build, the
 > validation tasks and CI are all wired up, but `assemble` will not produce a jar
@@ -85,6 +85,13 @@ red check.
 
 ## Verification status
 
+CI (`.github/workflows/build.yml`) is green on this branch. The pipeline runs
+end to end: JDK 25 setup, wrapper validation, project configuration, the source
+audit, the resource check, **dependency resolution against Maven Central and
+`libraries.minecraft.net`**, and it reaches `javac` on the real sources. It stops
+there — `javac` rejects the JADX artifacts described above, which is why the jar
+is not produced yet.
+
 * `gradlew` + `gradle/wrapper/gradle-wrapper.jar` are the stock Gradle 9.9.3
   wrapper; `./gradlew --version` bootstraps and locates the distribution
   correctly (verified offline with a stub distribution).
@@ -95,8 +102,10 @@ red check.
   `OperatingSystem`) matches the Gradle 9.9.3 sources.
 * The `sources/` audit numbers above were produced by running the same scanning
   logic against this tree.
-* A full `assemble` was **not** run here: the sandbox blocks Maven Central, so
-  dependencies cannot be resolved. The first CI run will resolve them.
+* Library versions were verified against published Minecraft dependency
+  lockfiles (LWJGL 3.4.3 incl. Mojang's freetype build, Netty 4.2.21.Final,
+  JOML 1.10.9, fastutil 8.5.18, Guava 33.8.0-jre, ICU4J 78.3, OSHI 6.9.0,
+  JNA 5.17.0, brigadier 1.3.11, datafixerupper 10.0.21, authlib 10.0.77, ...).
 
 ## Legal note
 
