@@ -314,33 +314,6 @@ def verifyResources = tasks.register('verifyResources') {
 }
 
 // ---------------------------------------------------------------------------
-// Unused resources (advisory, never gates the build)
-// ---------------------------------------------------------------------------
-// The client jar must ship the complete resource tree, so this only reports:
-// `./gradlew reportUnusedResources` lists assets/entries no source references.
-def reportUnusedResources = tasks.register('reportUnusedResources') {
-    group = 'verification'
-    description = 'Lists resource files not referenced from sources/ (advisory).'
-    outputs.upToDateWhen { false }
-    doLast {
-        def refs = new StringBuilder()
-        fileTree('sources') { include '**/*.java' }.files.each { f ->
-            refs.append(f.getText('UTF-8'))
-        }
-        String haystack = refs.toString()
-        def candidates = fileTree('resources/assets') { include '**/*.json', '**/*.png' }
-        def unused = candidates.files.findAll { f ->
-            String name = f.name
-            !haystack.contains(name) && !haystack.contains(name.substring(0, name.lastIndexOf('.')))
-        }
-        File out = layout.buildDirectory.file('reports/unused-resources.txt').get().asFile
-        out.parentFile.mkdirs()
-        out.text = unused.collect { it.path.replace(projectDir.path + File.separator, '') }.sort().join('\n') + '\n'
-        logger.lifecycle("${unused.size()} unreferenced resource file(s) -> ${out}")
-    }
-}
-
-// ---------------------------------------------------------------------------
 // Record repair regression check
 // ---------------------------------------------------------------------------
 // tools/jadx_repair.py rewrites `class X extends Record` (JADX's rendering of
