@@ -12,8 +12,6 @@
  * contains the JADX artifacts that make a class uncompilable (DECOMPILATION.md).
  */
 
-import groovy.transform.Field
-
 plugins {
     id 'java'
 }
@@ -192,27 +190,26 @@ tasks.withType(Test).configureEach {
 // Source-tree validation
 // ---------------------------------------------------------------------------
 
-// @Field so that the audit methods below can read them (script methods do not
-// see local variables declared at the top of the script).
-@Field File sourcesDir = new File(project.projectDir, 'sources')
-
-// JADX artifacts that make a decompiled class uncompilable. Plain substring
-// checks keep the scan cheap; the audit report names the matching line.
-@Field List<String> decompiledMarkers = [
-        'Method not decompiled',  // JADX emitted a throwing stub instead of a body
-        'JADX ERROR',             // call-site decoding failed, class is half-translated
-        'extends Record',         // records are emitted as `extends Record`, which javac rejects
-]
+/** JADX artifacts that make a decompiled class uncompilable. */
+List<String> decompiledMarkers() {
+    return [
+            'Method not decompiled',  // JADX emitted a throwing stub instead of a body
+            'JADX ERROR',             // call-site decoding failed, class is half-translated
+            'extends Record',         // records are emitted as `extends Record`, which javac rejects
+    ]
+}
 
 Map scanDecompiledSources() {
-    List<File> files = fileTree(sourcesDir) { include '**/*.java' }.files.sort { it.path }
+    File root = project.file('sources')
+    List<File> files = fileTree(root) { include '**/*.java' }.files.sort { it.path }
+    List<String> markers = decompiledMarkers()
     List<Map> issues = []
     for (File f : files) {
-        String relative = f.absolutePath.substring(sourcesDir.absolutePath.length() + 1).replace('\\', '/')
+        String relative = f.absolutePath.substring(root.absolutePath.length() + 1).replace('\\', '/')
         List<String> lines = f.readLines('UTF-8')
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i)
-            for (String marker : decompiledMarkers) {
+            for (String marker : markers) {
                 if (line.contains(marker)) {
                     issues.add([file: relative, marker: marker, line: i + 1])
                 }
@@ -225,7 +222,7 @@ Map scanDecompiledSources() {
 File writeSourceAudit(Map scan) {
     List<String> affected = scan.issues.collect { it.file }.unique().sort()
     Map<String, Integer> byMarker = new LinkedHashMap<>()
-    for (String marker : decompiledMarkers) {
+    for (String marker : decompiledMarkers()) {
         int count = scan.issues.count { it.marker == marker }
         byMarker.put(marker, count)
     }
