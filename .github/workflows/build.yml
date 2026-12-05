@@ -45,18 +45,24 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
+      - name: Gradle diagnostics
+        continue-on-error: true
+        run: |
+          ci/run-gradle.sh --version
+          ci/run-gradle.sh help --stacktrace
+
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
       # dependency resolution below fails.
       # ---------------------------------------------------------------------
       - name: Audit decompiled sources
-        run: ci/run-gradle.sh decompilationReport
+        run: ci/run-gradle.sh decompilationReport --stacktrace
 
       - name: Verify resource tree
         run: ci/run-gradle.sh verifyResources
 
       - name: Validate build scripts
-        run: ci/run-gradle.sh help
+        run: ci/run-gradle.sh tasks --stacktrace
 
       - name: Resolve dependencies
         continue-on-error: true
