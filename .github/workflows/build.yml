@@ -146,10 +146,15 @@ jobs:
           {
             echo "Build failed: $RUN_URL"
             echo
-            echo '```'
-            for f in ci-logs/*.log; do
-              [ -f "$f" ] && grep -vE '^\s*$' "$f" | tail -n 40
-            done | tail -n 120
-            echo '```'
+            for f in ci-logs/*.txt; do
+              [ -f "$f" ] || continue
+              echo "<details><summary>${f}</summary>"
+              echo
+              echo '```'
+              tail -n 3000 "$f" | cut -c1-2000
+              echo '```'
+              echo
+              echo "</details>"
+            done | tail -c 55000
           } > /tmp/report.md
           gh pr comment "$pr" --body-file /tmp/report.md || true
