@@ -167,9 +167,7 @@ public class PoiSection {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/village/poi/PoiSection$Packed.class */
-    public static final class Packed extends Record {
-        private final boolean isValid;
-        private final List<PoiRecord.Packed> records;
+    public record Packed(boolean isValid, List<PoiRecord.Packed> records) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.BOOL.lenientOptionalFieldOf("Valid", false).forGetter((v0) -> {
                 return v0.isValid();
@@ -317,11 +315,6 @@ public class PoiSection {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.village.poi.PoiSection.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(boolean isValid, List<PoiRecord.Packed> records) {
-            this.isValid = isValid;
-            this.records = records;
         }
 
         public boolean isValid() {

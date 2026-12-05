@@ -7,10 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 /* loaded from: client (1).jar:net/minecraft/references/BlockItemId.class */
-public final class BlockItemId extends Record {
-    private final ResourceKey<Block> block;
-    private final ResourceKey<Item> item;
-
+public record BlockItemId(ResourceKey<Block> block, ResourceKey<Item> item) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class BlockItemId extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.references.BlockItemId.equals(java.lang.Object):boolean");
-    }
-
-    public BlockItemId(ResourceKey<Block> block, ResourceKey<Item> item) {
-        this.block = block;
-        this.item = item;
     }
 
     public ResourceKey<Block> block() {

@@ -10,10 +10,7 @@ import org.lwjgl.vulkan.VkPhysicalDeviceFeatures2;
 import org.lwjgl.vulkan.VkPhysicalDeviceProperties2;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/init/VulkanPNextStruct.class */
-public final class VulkanPNextStruct extends Record {
-    private final Class<?> pNextStructClass;
-    private final int sType;
-    private final int structSize;
+public record VulkanPNextStruct(Class<?> pNextStructClass, int sType, int structSize) {
     private static final int OFFSET_PNEXT = VkPhysicalDeviceProperties2.PNEXT;
     private static final int OFFSET_STYPE = VkPhysicalDeviceProperties2.STYPE;
 
@@ -106,12 +103,6 @@ public final class VulkanPNextStruct extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.init.VulkanPNextStruct.equals(java.lang.Object):boolean");
-    }
-
-    public VulkanPNextStruct(Class<?> pNextStructClass, int sType, int structSize) {
-        this.pNextStructClass = pNextStructClass;
-        this.sType = sType;
-        this.structSize = structSize;
     }
 
     public Class<?> pNextStructClass() {

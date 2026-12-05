@@ -13,9 +13,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.animal.AgeableSoundVariant;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/feline/CatSoundVariant.class */
-public final class CatSoundVariant extends Record implements AgeableSoundVariant<CatSoundSet> {
-    private final CatSoundSet adultSounds;
-    private final CatSoundSet babySounds;
+public record CatSoundVariant(CatSoundSet adultSounds, CatSoundSet babySounds) implements AgeableSoundVariant<CatSoundSet> {
     public static final Codec<CatSoundVariant> DIRECT_CODEC = AgeableSoundVariant.codec(CatSoundSet.CODEC, CatSoundVariant::new);
     public static final Codec<Holder<CatSoundVariant>> CODEC = RegistryCodecs.holder(Registries.CAT_SOUND_VARIANT);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<CatSoundVariant>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.CAT_SOUND_VARIANT);
@@ -156,11 +154,6 @@ public final class CatSoundVariant extends Record implements AgeableSoundVariant
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.feline.CatSoundVariant.equals(java.lang.Object):boolean");
     }
 
-    public CatSoundVariant(CatSoundSet adultSounds, CatSoundSet babySounds) {
-        this.adultSounds = adultSounds;
-        this.babySounds = babySounds;
-    }
-
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // net.minecraft.world.entity.animal.AgeableSoundVariant
     public CatSoundSet adultSounds() {
@@ -174,16 +167,7 @@ public final class CatSoundVariant extends Record implements AgeableSoundVariant
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/feline/CatSoundVariant$CatSoundSet.class */
-    public static final class CatSoundSet extends Record {
-        private final Optional<Holder<SoundEvent>> ambientSound;
-        private final Optional<Holder<SoundEvent>> strayAmbientSound;
-        private final Optional<Holder<SoundEvent>> hissSound;
-        private final Optional<Holder<SoundEvent>> hurtSound;
-        private final Optional<Holder<SoundEvent>> deathSound;
-        private final Optional<Holder<SoundEvent>> eatSound;
-        private final Optional<Holder<SoundEvent>> begForFoodSound;
-        private final Optional<Holder<SoundEvent>> purrSound;
-        private final Optional<Holder<SoundEvent>> purreowSound;
+    public record CatSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> strayAmbientSound, Optional<Holder<SoundEvent>> hissSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> eatSound, Optional<Holder<SoundEvent>> begForFoodSound, Optional<Holder<SoundEvent>> purrSound, Optional<Holder<SoundEvent>> purreowSound) {
         private static final Codec<CatSoundSet> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("ambient_sound").forGetter((v0) -> {
                 return v0.ambientSound();
@@ -343,18 +327,6 @@ public final class CatSoundVariant extends Record implements AgeableSoundVariant
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.feline.CatSoundVariant.CatSoundSet.equals(java.lang.Object):boolean");
-        }
-
-        public CatSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> strayAmbientSound, Optional<Holder<SoundEvent>> hissSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> eatSound, Optional<Holder<SoundEvent>> begForFoodSound, Optional<Holder<SoundEvent>> purrSound, Optional<Holder<SoundEvent>> purreowSound) {
-            this.ambientSound = ambientSound;
-            this.strayAmbientSound = strayAmbientSound;
-            this.hissSound = hissSound;
-            this.hurtSound = hurtSound;
-            this.deathSound = deathSound;
-            this.eatSound = eatSound;
-            this.begForFoodSound = begForFoodSound;
-            this.purrSound = purrSound;
-            this.purreowSound = purreowSound;
         }
 
         public Optional<Holder<SoundEvent>> ambientSound() {

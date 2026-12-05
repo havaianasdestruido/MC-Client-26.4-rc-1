@@ -62,12 +62,7 @@ public abstract class ChunkSectionsToRender {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/ChunkSectionsToRender$DrawSeparateDrawGroup.class */
-    public static final class DrawSeparateDrawGroup extends Record {
-        private final GpuBufferSlice vertexBuffer;
-        private final GpuBufferSlice indexBuffer;
-        private final IndexType indexType;
-        private final List<RenderPass.Draw<GpuBufferSlice[]>> draws;
-
+    public record DrawSeparateDrawGroup(GpuBufferSlice vertexBuffer, GpuBufferSlice indexBuffer, IndexType indexType, List<RenderPass.Draw<GpuBufferSlice[]>> draws) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -207,13 +202,6 @@ public abstract class ChunkSectionsToRender {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.chunk.ChunkSectionsToRender.DrawSeparateDrawGroup.equals(java.lang.Object):boolean");
         }
 
-        public DrawSeparateDrawGroup(GpuBufferSlice vertexBuffer, GpuBufferSlice indexBuffer, IndexType indexType, List<RenderPass.Draw<GpuBufferSlice[]>> draws) {
-            this.vertexBuffer = vertexBuffer;
-            this.indexBuffer = indexBuffer;
-            this.indexType = indexType;
-            this.draws = draws;
-        }
-
         public GpuBufferSlice vertexBuffer() {
             return this.vertexBuffer;
         }
@@ -258,13 +246,7 @@ public abstract class ChunkSectionsToRender {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/ChunkSectionsToRender$GpuMultiDrawIndexedIndirect.class */
-    public static final class GpuMultiDrawIndexedIndirect extends Record {
-        private final GpuBufferSlice vertexBuffer;
-        private final GpuBufferSlice indexBuffer;
-        private final IndexType indexType;
-        private final GpuBufferSlice indirectCommandBuffer;
-        private final int drawCount;
-
+    public record GpuMultiDrawIndexedIndirect(GpuBufferSlice vertexBuffer, GpuBufferSlice indexBuffer, IndexType indexType, GpuBufferSlice indirectCommandBuffer, int drawCount) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -404,14 +386,6 @@ public abstract class ChunkSectionsToRender {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.chunk.ChunkSectionsToRender.GpuMultiDrawIndexedIndirect.equals(java.lang.Object):boolean");
         }
 
-        public GpuMultiDrawIndexedIndirect(GpuBufferSlice vertexBuffer, GpuBufferSlice indexBuffer, IndexType indexType, GpuBufferSlice indirectCommandBuffer, int drawCount) {
-            this.vertexBuffer = vertexBuffer;
-            this.indexBuffer = indexBuffer;
-            this.indexType = indexType;
-            this.indirectCommandBuffer = indirectCommandBuffer;
-            this.drawCount = drawCount;
-        }
-
         public GpuBufferSlice vertexBuffer() {
             return this.vertexBuffer;
         }
@@ -475,11 +449,7 @@ public abstract class ChunkSectionsToRender {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/ChunkSectionsToRender$ImprovedFogTextures.class */
-    public static final class ImprovedFogTextures extends Record {
-        private final GpuTextureView skyView;
-        private final GpuTextureView cloudsView;
-        private final GpuTextureView cloudsDepthView;
-
+    public record ImprovedFogTextures(GpuTextureView skyView, GpuTextureView cloudsView, GpuTextureView cloudsDepthView) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -617,12 +587,6 @@ public abstract class ChunkSectionsToRender {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.chunk.ChunkSectionsToRender.ImprovedFogTextures.equals(java.lang.Object):boolean");
-        }
-
-        public ImprovedFogTextures(GpuTextureView skyView, GpuTextureView cloudsView, GpuTextureView cloudsDepthView) {
-            this.skyView = skyView;
-            this.cloudsView = cloudsView;
-            this.cloudsDepthView = cloudsDepthView;
         }
 
         public GpuTextureView skyView() {

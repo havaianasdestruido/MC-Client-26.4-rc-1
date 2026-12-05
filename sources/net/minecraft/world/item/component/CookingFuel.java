@@ -11,9 +11,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/CookingFuel.class */
-public final class CookingFuel extends Record {
-    private final ResolvableInt burnTime;
-    private final ResolvableFloat speedMultiplier;
+public record CookingFuel(ResolvableInt burnTime, ResolvableFloat speedMultiplier) {
     public static final Codec<CookingFuel> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ResolvableInt.CODEC.fieldOf("burn_time").forGetter((v0) -> {
             return v0.burnTime();
@@ -161,11 +159,6 @@ public final class CookingFuel extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.CookingFuel.equals(java.lang.Object):boolean");
-    }
-
-    public CookingFuel(ResolvableInt burnTime, ResolvableFloat speedMultiplier) {
-        this.burnTime = burnTime;
-        this.speedMultiplier = speedMultiplier;
     }
 
     public ResolvableInt burnTime() {

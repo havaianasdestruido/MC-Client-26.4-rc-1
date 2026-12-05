@@ -1,10 +1,7 @@
 package net.minecraft.client.model.geom.builders;
 
 /* loaded from: client (1).jar:net/minecraft/client/model/geom/builders/UVPair.class */
-public final class UVPair extends Record {
-    private final float u;
-    private final float v;
-
+public record UVPair(float u, float v) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -94,11 +91,6 @@ public final class UVPair extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.geom.builders.UVPair.equals(java.lang.Object):boolean");
-    }
-
-    public UVPair(float u, float v) {
-        this.u = u;
-        this.v = v;
     }
 
     public float u() {

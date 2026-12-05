@@ -5,14 +5,7 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant.class */
-public final class TerrainRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final boolean supportsOit;
-    private final boolean hasAlphaCutout;
-    private final float alphaCutoutThreshold;
-    private final int vertexFaceSize;
-    private final int vertexBakedFaceSize;
+public record TerrainRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, boolean hasAlphaCutout, float alphaCutoutThreshold, int vertexFaceSize, int vertexBakedFaceSize) implements RenderPipelineVariant {
     private static final VariantValuesList<TerrainRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final TerrainRenderPipelineVariant SOLID = VALUES.add(new TerrainRenderPipelineVariant("solid", ColorTargetState.DEFAULT, false, false, 0.0f, 32, 128));
     public static final TerrainRenderPipelineVariant CUTOUT = VALUES.add(new TerrainRenderPipelineVariant("cutout", ColorTargetState.DEFAULT, false, true, 0.5f, 32, 128));
@@ -152,16 +145,6 @@ public final class TerrainRenderPipelineVariant extends Record implements Render
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public TerrainRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, boolean hasAlphaCutout, float alphaCutoutThreshold, int vertexFaceSize, int vertexBakedFaceSize) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.supportsOit = supportsOit;
-        this.hasAlphaCutout = hasAlphaCutout;
-        this.alphaCutoutThreshold = alphaCutoutThreshold;
-        this.vertexFaceSize = vertexFaceSize;
-        this.vertexBakedFaceSize = vertexBakedFaceSize;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

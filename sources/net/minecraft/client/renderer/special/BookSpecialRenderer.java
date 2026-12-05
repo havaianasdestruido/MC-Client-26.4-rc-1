@@ -28,10 +28,7 @@ public class BookSpecialRenderer implements NoDataSpecialModelRenderer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/BookSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
-        private final float openAngle;
-        private final float page1;
-        private final float page2;
+    public record Unbaked(float openAngle, float page1, float page2) implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.fieldOf("open_angle").forGetter((v0) -> {
                 return v0.openAngle();
@@ -181,12 +178,6 @@ public class BookSpecialRenderer implements NoDataSpecialModelRenderer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.BookSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(float openAngle, float page1, float page2) {
-            this.openAngle = openAngle;
-            this.page1 = page1;
-            this.page2 = page2;
         }
 
         public float openAngle() {

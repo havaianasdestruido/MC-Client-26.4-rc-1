@@ -17,9 +17,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.CompilableString;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/SelectorContents.class */
-public final class SelectorContents extends Record implements ComponentContents {
-    private final CompilableString<EntitySelector> selector;
-    private final Optional<Component> separator;
+public record SelectorContents(CompilableString<EntitySelector> selector, Optional<Component> separator) implements ComponentContents {
     public static final MapCodec<SelectorContents> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(EntitySelector.COMPILABLE_CODEC.fieldOf("selector").forGetter((v0) -> {
             return v0.selector();
@@ -117,11 +115,6 @@ public final class SelectorContents extends Record implements ComponentContents 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.SelectorContents.equals(java.lang.Object):boolean");
-    }
-
-    public SelectorContents(CompilableString<EntitySelector> selector, Optional<Component> separator) {
-        this.selector = selector;
-        this.separator = separator;
     }
 
     public CompilableString<EntitySelector> selector() {

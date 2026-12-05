@@ -8,10 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPlaceRecipePacket.class */
-public final class ServerboundPlaceRecipePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int containerId;
-    private final RecipeDisplayId recipe;
-    private final boolean useMaxItems;
+public record ServerboundPlaceRecipePacket(int containerId, RecipeDisplayId recipe, boolean useMaxItems) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundPlaceRecipePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.CONTAINER_ID, (v0) -> {
         return v0.containerId();
     }, RecipeDisplayId.STREAM_CODEC, (v0) -> {
@@ -156,12 +153,6 @@ public final class ServerboundPlaceRecipePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundPlaceRecipePacket(int containerId, RecipeDisplayId recipe, boolean useMaxItems) {
-        this.containerId = containerId;
-        this.recipe = recipe;
-        this.useMaxItems = useMaxItems;
     }
 
     public int containerId() {

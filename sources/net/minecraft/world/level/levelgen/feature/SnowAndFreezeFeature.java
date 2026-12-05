@@ -13,7 +13,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SnowAndFreezeFeature.class */
-public final class SnowAndFreezeFeature extends Record implements Feature {
+public final class SnowAndFreezeFeature implements Feature {
     public static final MapCodec<SnowAndFreezeFeature> CODEC = MapCodec.unit(SnowAndFreezeFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

@@ -53,7 +53,7 @@ public class EncoderCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/EncoderCache$Key.class */
-    public static final class Key<A, T> extends Record {
+    public static final class Key<A, T> {
         private final Codec<A> codec;
         private final A value;
         private final DynamicOps<T> ops;

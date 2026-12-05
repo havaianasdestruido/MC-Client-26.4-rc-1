@@ -28,10 +28,7 @@ public interface CheckpointExtension extends UncheckedAutoCloseable {
     List<QueueCheckpoints> retrieveCheckpoints(boolean isDeviceLost);
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/checkpoints/CheckpointExtension$QueueCheckpoints.class */
-    public static final class QueueCheckpoints extends Record {
-        private final long queue;
-        private final List<StageCheckpoint> checkpoints;
-
+    public record QueueCheckpoints(long queue, List<StageCheckpoint> checkpoints) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -171,11 +168,6 @@ public interface CheckpointExtension extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.checkpoints.CheckpointExtension.QueueCheckpoints.equals(java.lang.Object):boolean");
         }
 
-        public QueueCheckpoints(long queue, List<StageCheckpoint> checkpoints) {
-            this.queue = queue;
-            this.checkpoints = checkpoints;
-        }
-
         public long queue() {
             return this.queue;
         }
@@ -186,11 +178,7 @@ public interface CheckpointExtension extends UncheckedAutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/checkpoints/CheckpointExtension$StageCheckpoint.class */
-    public static final class StageCheckpoint extends Record {
-        private final long stage;
-        private final CheckpointType type;
-        private final String label;
-
+    public record StageCheckpoint(long stage, CheckpointType type, String label) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -328,12 +316,6 @@ public interface CheckpointExtension extends UncheckedAutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.checkpoints.CheckpointExtension.StageCheckpoint.equals(java.lang.Object):boolean");
-        }
-
-        public StageCheckpoint(long stage, CheckpointType type, String label) {
-            this.stage = stage;
-            this.type = type;
-            this.label = label;
         }
 
         public long stage() {

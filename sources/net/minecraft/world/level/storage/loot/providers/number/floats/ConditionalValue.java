@@ -8,10 +8,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConditionalProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/ConditionalValue.class */
-public final class ConditionalValue extends Record implements ContextFloatProvider, ConditionalProvider<ContextFloatProvider> {
-    private final Holder<LootItemCondition> condition;
-    private final Holder<ContextFloatProvider> onTrue;
-    private final Holder<ContextFloatProvider> onFalse;
+public record ConditionalValue(Holder<LootItemCondition> condition, Holder<ContextFloatProvider> onTrue, Holder<ContextFloatProvider> onFalse) implements ContextFloatProvider, ConditionalProvider<ContextFloatProvider> {
     public static final MapCodec<ConditionalValue> MAP_CODEC = ConditionalProvider.mapCodec(ContextFloatProviders.CODEC, ContextFloatProviders.exactly(0.0f), ConditionalValue::new);
     public static final Codec<ConditionalValue> CODEC = MAP_CODEC.codec();
 
@@ -149,12 +146,6 @@ public final class ConditionalValue extends Record implements ContextFloatProvid
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.ConditionalValue.equals(java.lang.Object):boolean");
-    }
-
-    public ConditionalValue(Holder<LootItemCondition> condition, Holder<ContextFloatProvider> onTrue, Holder<ContextFloatProvider> onFalse) {
-        this.condition = condition;
-        this.onTrue = onTrue;
-        this.onFalse = onFalse;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.ConditionalProvider

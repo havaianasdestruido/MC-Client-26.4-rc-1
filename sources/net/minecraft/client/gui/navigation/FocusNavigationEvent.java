@@ -5,9 +5,7 @@ public interface FocusNavigationEvent {
     ScreenDirection getVerticalDirectionForInitialFocus();
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation.class */
-    public static final class TabNavigation extends Record implements FocusNavigationEvent {
-        private final boolean forward;
-
+    public record TabNavigation(boolean forward) implements FocusNavigationEvent {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,10 +145,6 @@ public interface FocusNavigationEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.navigation.FocusNavigationEvent.TabNavigation.equals(java.lang.Object):boolean");
         }
 
-        public TabNavigation(boolean forward) {
-            this.forward = forward;
-        }
-
         public boolean forward() {
             return this.forward;
         }
@@ -170,10 +164,7 @@ public interface FocusNavigationEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation.class */
-    public static final class ArrowNavigation extends Record implements FocusNavigationEvent {
-        private final ScreenDirection direction;
-        private final ScreenRectangle previousFocus;
-
+    public record ArrowNavigation(ScreenDirection direction, ScreenRectangle previousFocus) implements FocusNavigationEvent {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -311,11 +302,6 @@ public interface FocusNavigationEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.navigation.FocusNavigationEvent.ArrowNavigation.equals(java.lang.Object):boolean");
-        }
-
-        public ArrowNavigation(ScreenDirection direction, ScreenRectangle previousFocus) {
-            this.direction = direction;
-            this.previousFocus = previousFocus;
         }
 
         public ScreenDirection direction() {

@@ -11,8 +11,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.RegistryOps;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/status/ClientboundStatusResponsePacket.class */
-public final class ClientboundStatusResponsePacket extends Record implements Packet<ClientStatusPacketListener> {
-    private final ServerStatus status;
+public record ClientboundStatusResponsePacket(ServerStatus status) implements Packet<ClientStatusPacketListener> {
     private static final RegistryOps<JsonElement> OPS = RegistryAccess.EMPTY.createSerializationContext(JsonOps.INSTANCE);
     public static final StreamCodec<ByteBuf, ClientboundStatusResponsePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.lenientJson(32767).apply(ByteBufCodecs.fromCodec(OPS, ServerStatus.CODEC)), (v0) -> {
         return v0.status();
@@ -152,10 +151,6 @@ public final class ClientboundStatusResponsePacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.status.ClientboundStatusResponsePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundStatusResponsePacket(ServerStatus status) {
-        this.status = status;
     }
 
     public ServerStatus status() {

@@ -19,11 +19,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 
 /* loaded from: client (1).jar:net/minecraft/client/telemetry/TelemetryProperty.class */
-public final class TelemetryProperty<T> extends Record {
-    private final String id;
-    private final String exportKey;
-    private final Codec<T> codec;
-    private final Exporter<T> exporter;
+public record TelemetryProperty<T>(String id, String exportKey, Codec<T> codec, Exporter<T> exporter) {
     private static final DateTimeFormatter TIMESTAMP_FORMATTER = DateTimeFormatter.ISO_OFFSET_DATE_TIME.withZone(ZoneId.from(ZoneOffset.UTC));
     public static final TelemetryProperty<String> USER_ID = string("user_id", "userId");
     public static final TelemetryProperty<String> CLIENT_ID = string("client_id", "clientId");
@@ -162,13 +158,6 @@ public final class TelemetryProperty<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.telemetry.TelemetryProperty.equals(java.lang.Object):boolean");
-    }
-
-    public TelemetryProperty(String id, String exportKey, Codec<T> codec, Exporter<T> exporter) {
-        this.id = id;
-        this.exportKey = exportKey;
-        this.codec = codec;
-        this.exporter = exporter;
     }
 
     public String id() {

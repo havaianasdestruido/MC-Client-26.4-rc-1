@@ -15,8 +15,7 @@ import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffe
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/DeathProtection.class */
-public final class DeathProtection extends Record {
-    private final List<ConsumeEffect> deathEffects;
+public record DeathProtection(List<ConsumeEffect> deathEffects) {
     public static final Codec<DeathProtection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ConsumeEffect.CODEC.listOf().optionalFieldOf("death_effects", List.of()).forGetter((v0) -> {
             return v0.deathEffects();
@@ -161,10 +160,6 @@ public final class DeathProtection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.DeathProtection.equals(java.lang.Object):boolean");
-    }
-
-    public DeathProtection(List<ConsumeEffect> deathEffects) {
-        this.deathEffects = deathEffects;
     }
 
     public List<ConsumeEffect> deathEffects() {

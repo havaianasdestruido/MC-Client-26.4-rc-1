@@ -65,7 +65,7 @@ public class ApplyBonusCount extends LootItemConditionalFunction.ContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ApplyBonusCount$FormulaType.class */
-    public static final class FormulaType extends Record {
+    public static final class FormulaType {
         private final Identifier id;
         private final Codec<? extends Formula> codec;
 
@@ -224,7 +224,7 @@ public class ApplyBonusCount extends LootItemConditionalFunction.ContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ApplyBonusCount$BinomialWithBonusCount.class */
-    public static final class BinomialWithBonusCount extends Record implements Formula {
+    public static final class BinomialWithBonusCount implements Formula {
         private final int extraRounds;
         private final float probability;
         private static final Codec<BinomialWithBonusCount> CODEC = RecordCodecBuilder.create(i -> {
@@ -408,7 +408,7 @@ public class ApplyBonusCount extends LootItemConditionalFunction.ContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ApplyBonusCount$UniformBonusCount.class */
-    public static final class UniformBonusCount extends Record implements Formula {
+    public static final class UniformBonusCount implements Formula {
         private final int bonusMultiplier;
         public static final Codec<UniformBonusCount> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.INT.fieldOf("bonusMultiplier").forGetter((v0) -> {
@@ -579,7 +579,7 @@ public class ApplyBonusCount extends LootItemConditionalFunction.ContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ApplyBonusCount$OreDrops.class */
-    public static final class OreDrops extends Record implements Formula {
+    public static final class OreDrops implements Formula {
         public static final OreDrops INSTANCE = new OreDrops();
         public static final Codec<OreDrops> CODEC = MapCodec.unitCodec(INSTANCE);
         public static final FormulaType TYPE = new FormulaType(Identifier.withDefaultNamespace("ore_drops"), CODEC);

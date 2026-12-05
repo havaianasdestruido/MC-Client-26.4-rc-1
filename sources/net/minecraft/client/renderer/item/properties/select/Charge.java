@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/Charge.class */
-public final class Charge extends Record implements SelectItemModelProperty<CrossbowItem.ChargeType> {
+public final class Charge implements SelectItemModelProperty<CrossbowItem.ChargeType> {
     public static final Codec<CrossbowItem.ChargeType> VALUE_CODEC = CrossbowItem.ChargeType.CODEC;
     public static final SelectItemModelProperty.Type<Charge, CrossbowItem.ChargeType> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new Charge()), VALUE_CODEC);
 

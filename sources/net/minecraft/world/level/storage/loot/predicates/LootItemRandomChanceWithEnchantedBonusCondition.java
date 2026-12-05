@@ -17,10 +17,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LootItemRandomChanceWithEnchantedBonusCondition.class */
-public final class LootItemRandomChanceWithEnchantedBonusCondition extends Record implements LootItemCondition {
-    private final float unenchantedChance;
-    private final LevelBasedValue enchantedChance;
-    private final Holder<Enchantment> enchantment;
+public record LootItemRandomChanceWithEnchantedBonusCondition(float unenchantedChance, LevelBasedValue enchantedChance, Holder<Enchantment> enchantment) implements LootItemCondition {
     public static final MapCodec<LootItemRandomChanceWithEnchantedBonusCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.floatRange(0.0f, 1.0f).fieldOf("unenchanted_chance").forGetter((v0) -> {
             return v0.unenchantedChance();
@@ -167,12 +164,6 @@ public final class LootItemRandomChanceWithEnchantedBonusCondition extends Recor
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition.equals(java.lang.Object):boolean");
-    }
-
-    public LootItemRandomChanceWithEnchantedBonusCondition(float unenchantedChance, LevelBasedValue enchantedChance, Holder<Enchantment> enchantment) {
-        this.unenchantedChance = unenchantedChance;
-        this.enchantedChance = enchantedChance;
-        this.enchantment = enchantment;
     }
 
     public float unenchantedChance() {

@@ -13,8 +13,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/WeightedRandomSelectorFeature.class */
-public final class WeightedRandomSelectorFeature extends Record implements Feature {
-    private final WeightedList<Holder<PlacedFeature>> features;
+public record WeightedRandomSelectorFeature(WeightedList<Holder<PlacedFeature>> features) implements Feature {
     public static final MapCodec<WeightedRandomSelectorFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WeightedList.codec(PlacedFeature.CODEC).fieldOf("features").forGetter((v0) -> {
             return v0.features();
@@ -155,10 +154,6 @@ public final class WeightedRandomSelectorFeature extends Record implements Featu
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.WeightedRandomSelectorFeature.equals(java.lang.Object):boolean");
-    }
-
-    public WeightedRandomSelectorFeature(WeightedList<Holder<PlacedFeature>> features) {
-        this.features = features;
     }
 
     public WeightedList<Holder<PlacedFeature>> features() {

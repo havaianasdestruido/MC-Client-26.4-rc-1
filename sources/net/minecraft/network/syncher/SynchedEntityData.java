@@ -116,11 +116,7 @@ public class SynchedEntityData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/syncher/SynchedEntityData$DataValue.class */
-    public static final class DataValue<T> extends Record {
-        private final int id;
-        private final EntityDataSerializer<T> serializer;
-        private final T value;
-
+    public record DataValue<T>(int id, EntityDataSerializer<T> serializer, T value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -258,12 +254,6 @@ public class SynchedEntityData {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.syncher.SynchedEntityData.DataValue.equals(java.lang.Object):boolean");
-        }
-
-        public DataValue(int id, EntityDataSerializer<T> serializer, T value) {
-            this.id = id;
-            this.serializer = serializer;
-            this.value = value;
         }
 
         public int id() {

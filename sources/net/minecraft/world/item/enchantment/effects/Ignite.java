@@ -9,8 +9,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/Ignite.class */
-public final class Ignite extends Record implements EnchantmentEntityEffect {
-    private final LevelBasedValue duration;
+public record Ignite(LevelBasedValue duration) implements EnchantmentEntityEffect {
     public static final MapCodec<Ignite> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("duration").forGetter(e -> {
             return e.duration;
@@ -151,10 +150,6 @@ public final class Ignite extends Record implements EnchantmentEntityEffect {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.Ignite.equals(java.lang.Object):boolean");
-    }
-
-    public Ignite(LevelBasedValue duration) {
-        this.duration = duration;
     }
 
     public LevelBasedValue duration() {

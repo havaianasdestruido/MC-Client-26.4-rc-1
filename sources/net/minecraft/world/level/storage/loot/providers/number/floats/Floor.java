@@ -6,8 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Floor.class */
-public final class Floor extends Record implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> input;
+public record Floor(Holder<ContextFloatProvider> input) implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
     public static final MapCodec<Floor> MAP_CODEC = UnaryProvider.codec(ContextFloatProviders.CODEC, Floor::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,10 +143,6 @@ public final class Floor extends Record implements ContextFloatProvider, UnaryPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Floor.equals(java.lang.Object):boolean");
-    }
-
-    public Floor(Holder<ContextFloatProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

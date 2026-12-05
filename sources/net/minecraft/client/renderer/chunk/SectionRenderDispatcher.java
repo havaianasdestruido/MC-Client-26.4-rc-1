@@ -111,12 +111,7 @@ public class SectionRenderDispatcher {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSectionBufferSlice.class */
-    public static final class RenderSectionBufferSlice extends Record {
-        private final GpuBuffer vertexBuffer;
-        private final long vertexBufferOffset;
-        private final GpuBuffer indexBuffer;
-        private final long indexBufferOffset;
-
+    public record RenderSectionBufferSlice(GpuBuffer vertexBuffer, long vertexBufferOffset, GpuBuffer indexBuffer, long indexBufferOffset) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -254,13 +249,6 @@ public class SectionRenderDispatcher {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSectionBufferSlice.equals(java.lang.Object):boolean");
-        }
-
-        public RenderSectionBufferSlice(GpuBuffer vertexBuffer, long vertexBufferOffset, GpuBuffer indexBuffer, long indexBufferOffset) {
-            this.vertexBuffer = vertexBuffer;
-            this.vertexBufferOffset = vertexBufferOffset;
-            this.indexBuffer = indexBuffer;
-            this.indexBufferOffset = indexBufferOffset;
         }
 
         public GpuBuffer vertexBuffer() {
@@ -778,7 +766,7 @@ public class SectionRenderDispatcher {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.class */
-    public static final class SectionUberBuffers extends Record {
+    public static final class SectionUberBuffers {
         private final UberGpuBuffer<SectionMesh> vertexBuffer;
         private final UberGpuBuffer<SectionMesh> indexBuffer;
 

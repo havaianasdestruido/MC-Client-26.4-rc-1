@@ -13,10 +13,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/DamageEntity.class */
-public final class DamageEntity extends Record implements EnchantmentEntityEffect {
-    private final LevelBasedValue minDamage;
-    private final LevelBasedValue maxDamage;
-    private final Holder<DamageType> damageType;
+public record DamageEntity(LevelBasedValue minDamage, LevelBasedValue maxDamage, Holder<DamageType> damageType) implements EnchantmentEntityEffect {
     public static final MapCodec<DamageEntity> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("min_damage").forGetter((v0) -> {
             return v0.minDamage();
@@ -161,12 +158,6 @@ public final class DamageEntity extends Record implements EnchantmentEntityEffec
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.DamageEntity.equals(java.lang.Object):boolean");
-    }
-
-    public DamageEntity(LevelBasedValue minDamage, LevelBasedValue maxDamage, Holder<DamageType> damageType) {
-        this.minDamage = minDamage;
-        this.maxDamage = maxDamage;
-        this.damageType = damageType;
     }
 
     public LevelBasedValue minDamage() {

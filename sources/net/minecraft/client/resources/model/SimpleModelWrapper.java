@@ -17,10 +17,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/SimpleModelWrapper.class */
-public final class SimpleModelWrapper extends Record implements BlockStateModelPart {
-    private final QuadCollection quads;
-    private final boolean useAmbientOcclusion;
-    private final Material.Baked particleMaterial;
+public record SimpleModelWrapper(QuadCollection quads, boolean useAmbientOcclusion, Material.Baked particleMaterial) implements BlockStateModelPart {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -157,12 +154,6 @@ public final class SimpleModelWrapper extends Record implements BlockStateModelP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.SimpleModelWrapper.equals(java.lang.Object):boolean");
-    }
-
-    public SimpleModelWrapper(QuadCollection quads, boolean useAmbientOcclusion, Material.Baked particleMaterial) {
-        this.quads = quads;
-        this.useAmbientOcclusion = useAmbientOcclusion;
-        this.particleMaterial = particleMaterial;
     }
 
     public QuadCollection quads() {

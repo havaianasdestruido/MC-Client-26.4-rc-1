@@ -10,9 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundCommandSuggestionPacket.class */
-public final class ServerboundCommandSuggestionPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int id;
-    private final String command;
+public record ServerboundCommandSuggestionPacket(int id, String command) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundCommandSuggestionPacket> STREAM_CODEC = createStreamCodec(SharedConstants.MAX_USER_INPUT_COMMAND_LENGTH);
     public static final StreamCodec<ByteBuf, ServerboundCommandSuggestionPacket> CHAT_ONLY_STREAM_CODEC = new StreamCodec<ByteBuf, ServerboundCommandSuggestionPacket>() { // from class: net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket.1
         private final StreamCodec<ByteBuf, ServerboundCommandSuggestionPacket> downstream = ServerboundCommandSuggestionPacket.createStreamCodec(256);
@@ -166,11 +164,6 @@ public final class ServerboundCommandSuggestionPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundCommandSuggestionPacket(int id, String command) {
-        this.id = id;
-        this.command = command;
     }
 
     public int id() {

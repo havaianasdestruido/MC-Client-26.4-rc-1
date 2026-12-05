@@ -15,9 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/PlacedFeature.class */
-public final class PlacedFeature extends Record {
-    private final Holder<Feature> feature;
-    private final List<PlacementModifier> placement;
+public record PlacedFeature(Holder<Feature> feature, List<PlacementModifier> placement) {
     public static final Codec<PlacedFeature> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Feature.CODEC.fieldOf("feature").forGetter(c -> {
             return c.feature;
@@ -118,11 +116,6 @@ public final class PlacedFeature extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.PlacedFeature.equals(java.lang.Object):boolean");
-    }
-
-    public PlacedFeature(Holder<Feature> feature, List<PlacementModifier> placement) {
-        this.feature = feature;
-        this.placement = placement;
     }
 
     public Holder<Feature> feature() {

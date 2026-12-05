@@ -7,8 +7,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/ByteTag.class */
-public final class ByteTag extends Record implements NumericTag {
-    private final byte value;
+public record ByteTag(byte value) implements NumericTag {
     private static final int SELF_SIZE_IN_BYTES = 9;
     public static final TagType<ByteTag> TYPE = new TagType.StaticSize<ByteTag>() { // from class: net.minecraft.nbt.ByteTag.1
         @Override // net.minecraft.nbt.TagType
@@ -155,9 +154,6 @@ public final class ByteTag extends Record implements NumericTag {
     }
 
     @Deprecated(forRemoval = true)
-    public ByteTag(byte value) {
-        this.value = value;
-    }
 
     public static ByteTag valueOf(final byte data) {
         return Cache.cache[128 + data];

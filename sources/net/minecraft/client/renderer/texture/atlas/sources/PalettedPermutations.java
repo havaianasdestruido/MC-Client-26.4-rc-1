@@ -25,11 +25,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/PalettedPermutations.class */
-public final class PalettedPermutations extends Record implements SpriteSource {
-    private final List<Identifier> textures;
-    private final Identifier paletteKey;
-    private final Map<String, Identifier> permutations;
-    private final String separator;
+public record PalettedPermutations(List<Identifier> textures, Identifier paletteKey, Map<String, Identifier> permutations, String separator) implements SpriteSource {
     public static final String DEFAULT_SEPARATOR = "_";
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final MapCodec<PalettedPermutations> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
@@ -180,13 +176,6 @@ public final class PalettedPermutations extends Record implements SpriteSource {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations.equals(java.lang.Object):boolean");
     }
 
-    public PalettedPermutations(List<Identifier> textures, Identifier paletteKey, Map<String, Identifier> permutations, String separator) {
-        this.textures = textures;
-        this.paletteKey = paletteKey;
-        this.permutations = permutations;
-        this.separator = separator;
-    }
-
     public List<Identifier> textures() {
         return this.textures;
     }
@@ -253,7 +242,7 @@ public final class PalettedPermutations extends Record implements SpriteSource {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/PalettedPermutations$PalettedSpriteSupplier.class */
-    private static final class PalettedSpriteSupplier extends Record implements SpriteSource.DiscardableLoader {
+    private static final class PalettedSpriteSupplier implements SpriteSource.DiscardableLoader {
         private final LazyLoadedImage baseImage;
         private final java.util.function.Supplier<PaletteMapping> palette;
         private final Identifier permutationLocation;

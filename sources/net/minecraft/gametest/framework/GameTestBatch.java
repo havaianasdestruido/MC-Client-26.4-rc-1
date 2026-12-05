@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/gametest/framework/GameTestBatch.class */
-public final class GameTestBatch extends Record {
+public final class GameTestBatch {
     private final int index;
     private final Collection<GameTestInfo> gameTestInfos;
     private final Holder<TestEnvironmentDefinition<?>> environment;

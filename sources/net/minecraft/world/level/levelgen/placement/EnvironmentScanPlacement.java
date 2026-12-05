@@ -12,11 +12,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/EnvironmentScanPlacement.class */
-public final class EnvironmentScanPlacement extends Record implements PlacementModifier {
-    private final Direction directionOfSearch;
-    private final BlockPredicate targetCondition;
-    private final BlockPredicate allowedSearchCondition;
-    private final int maxSteps;
+public record EnvironmentScanPlacement(Direction directionOfSearch, BlockPredicate targetCondition, BlockPredicate allowedSearchCondition, int maxSteps) implements PlacementModifier {
     public static final MapCodec<EnvironmentScanPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Direction.VERTICAL_CODEC.fieldOf("direction_of_search").forGetter((v0) -> {
             return v0.directionOfSearch();
@@ -165,13 +161,6 @@ public final class EnvironmentScanPlacement extends Record implements PlacementM
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public EnvironmentScanPlacement(Direction directionOfSearch, BlockPredicate targetCondition, BlockPredicate allowedSearchCondition, int maxSteps) {
-        this.directionOfSearch = directionOfSearch;
-        this.targetCondition = targetCondition;
-        this.allowedSearchCondition = allowedSearchCondition;
-        this.maxSteps = maxSteps;
     }
 
     public Direction directionOfSearch() {

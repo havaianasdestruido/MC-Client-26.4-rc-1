@@ -11,9 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
 /* loaded from: client (1).jar:net/minecraft/client/color/item/CustomModelDataSource.class */
-public final class CustomModelDataSource extends Record implements ItemTintSource {
-    private final int index;
-    private final int defaultColor;
+public record CustomModelDataSource(int index, int defaultColor) implements ItemTintSource {
     public static final MapCodec<CustomModelDataSource> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("index", 0).forGetter((v0) -> {
             return v0.index();
@@ -158,11 +156,6 @@ public final class CustomModelDataSource extends Record implements ItemTintSourc
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.color.item.CustomModelDataSource.equals(java.lang.Object):boolean");
-    }
-
-    public CustomModelDataSource(int index, int defaultColor) {
-        this.index = index;
-        this.defaultColor = defaultColor;
     }
 
     public int index() {

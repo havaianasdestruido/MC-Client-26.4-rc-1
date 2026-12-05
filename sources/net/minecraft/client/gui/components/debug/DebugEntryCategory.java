@@ -4,9 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/components/debug/DebugEntryCategory.class */
-public final class DebugEntryCategory extends Record {
-    private final Component label;
-    private final float sortKey;
+public record DebugEntryCategory(Component label, float sortKey) {
     public static final DebugEntryCategory SCREEN_TEXT = new DebugEntryCategory(Component.translatable("debug.options.category.text").withStyle(ChatFormatting.BOLD, ChatFormatting.UNDERLINE), 1.0f);
     public static final DebugEntryCategory RENDERER = new DebugEntryCategory(Component.translatable("debug.options.category.renderer").withStyle(ChatFormatting.BOLD, ChatFormatting.UNDERLINE), 2.0f);
 
@@ -144,11 +142,6 @@ public final class DebugEntryCategory extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.debug.DebugEntryCategory.equals(java.lang.Object):boolean");
-    }
-
-    public DebugEntryCategory(Component label, float sortKey) {
-        this.label = label;
-        this.sortKey = sortKey;
     }
 
     public Component label() {

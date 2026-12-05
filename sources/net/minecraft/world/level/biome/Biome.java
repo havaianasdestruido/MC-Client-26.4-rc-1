@@ -107,12 +107,7 @@ public final class Biome {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.world.level.biome.Biome$1PlacementError  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Biome$1PlacementError.class */
-    public static final class C1PlacementError extends Record {
-        private final Holder<PlacedFeature> feature;
-        private final int stepIndex;
-        private final int featureIndex;
-        private final InclusiveRange<Integer> domain;
-
+    public record C1PlacementError(Holder<PlacedFeature> feature, int stepIndex, int featureIndex, InclusiveRange<Integer> domain) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -250,13 +245,6 @@ public final class Biome {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.Biome.C1PlacementError.equals(java.lang.Object):boolean");
-        }
-
-        C1PlacementError(Holder<PlacedFeature> feature, int stepIndex, int featureIndex, InclusiveRange<Integer> domain) {
-            this.feature = feature;
-            this.stepIndex = stepIndex;
-            this.featureIndex = featureIndex;
-            this.domain = domain;
         }
 
         public Holder<PlacedFeature> feature() {
@@ -604,7 +592,7 @@ public final class Biome {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Biome$ClimateSettings.class */
-    public static final class ClimateSettings extends Record {
+    public static final class ClimateSettings {
         private final boolean hasPrecipitation;
         private final float temperature;
         private final TemperatureModifier temperatureModifier;

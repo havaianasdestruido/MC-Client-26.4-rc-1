@@ -4,14 +4,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/golem/CopperGolemOxidationLevel.class */
-public final class CopperGolemOxidationLevel extends Record {
-    private final SoundEvent spinHeadSound;
-    private final SoundEvent hurtSound;
-    private final SoundEvent deathSound;
-    private final SoundEvent stepSound;
-    private final Identifier texture;
-    private final Identifier eyeTexture;
-
+public record CopperGolemOxidationLevel(SoundEvent spinHeadSound, SoundEvent hurtSound, SoundEvent deathSound, SoundEvent stepSound, Identifier texture, Identifier eyeTexture) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,15 +139,6 @@ public final class CopperGolemOxidationLevel extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevel.equals(java.lang.Object):boolean");
-    }
-
-    public CopperGolemOxidationLevel(SoundEvent spinHeadSound, SoundEvent hurtSound, SoundEvent deathSound, SoundEvent stepSound, Identifier texture, Identifier eyeTexture) {
-        this.spinHeadSound = spinHeadSound;
-        this.hurtSound = hurtSound;
-        this.deathSound = deathSound;
-        this.stepSound = stepSound;
-        this.texture = texture;
-        this.eyeTexture = eyeTexture;
     }
 
     public SoundEvent spinHeadSound() {

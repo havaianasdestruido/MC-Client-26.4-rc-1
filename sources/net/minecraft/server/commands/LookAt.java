@@ -13,10 +13,7 @@ public interface LookAt {
     void perform(CommandSourceStack source, Entity target);
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/LookAt$LookAtEntity.class */
-    public static final class LookAtEntity extends Record implements LookAt {
-        private final Entity entity;
-        private final EntityAnchorArgument.Anchor anchor;
-
+    public record LookAtEntity(Entity entity, EntityAnchorArgument.Anchor anchor) implements LookAt {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -156,11 +153,6 @@ public interface LookAt {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.LookAt.LookAtEntity.equals(java.lang.Object):boolean");
         }
 
-        public LookAtEntity(Entity entity, EntityAnchorArgument.Anchor anchor) {
-            this.entity = entity;
-            this.anchor = anchor;
-        }
-
         public Entity entity() {
             return this.entity;
         }
@@ -185,9 +177,7 @@ public interface LookAt {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/LookAt$LookAtPosition.class */
-    public static final class LookAtPosition extends Record implements LookAt {
-        private final Vec3 position;
-
+    public record LookAtPosition(Vec3 position) implements LookAt {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -325,10 +315,6 @@ public interface LookAt {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.LookAt.LookAtPosition.equals(java.lang.Object):boolean");
-        }
-
-        public LookAtPosition(Vec3 position) {
-            this.position = position;
         }
 
         public Vec3 position() {

@@ -17,13 +17,7 @@ import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.block.Block;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/ToolMaterial.class */
-public final class ToolMaterial extends Record {
-    private final TagKey<Block> incorrectBlocksForDrops;
-    private final int durability;
-    private final float speed;
-    private final float attackDamageBonus;
-    private final int enchantmentValue;
-    private final TagKey<Item> repairItems;
+public record ToolMaterial(TagKey<Block> incorrectBlocksForDrops, int durability, float speed, float attackDamageBonus, int enchantmentValue, TagKey<Item> repairItems) {
     public static final ToolMaterial WOOD = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 59, 2.0f, 0.0f, 15, ItemTags.WOODEN_TOOL_MATERIALS);
     public static final ToolMaterial STONE = new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 131, 4.0f, 1.0f, 5, ItemTags.STONE_TOOL_MATERIALS);
     public static final ToolMaterial COPPER = new ToolMaterial(BlockTags.INCORRECT_FOR_COPPER_TOOL, 190, 5.0f, 1.0f, 13, ItemTags.COPPER_TOOL_MATERIALS);
@@ -166,15 +160,6 @@ public final class ToolMaterial extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.ToolMaterial.equals(java.lang.Object):boolean");
-    }
-
-    public ToolMaterial(TagKey<Block> incorrectBlocksForDrops, int durability, float speed, float attackDamageBonus, int enchantmentValue, TagKey<Item> repairItems) {
-        this.incorrectBlocksForDrops = incorrectBlocksForDrops;
-        this.durability = durability;
-        this.speed = speed;
-        this.attackDamageBonus = attackDamageBonus;
-        this.enchantmentValue = enchantmentValue;
-        this.repairItems = repairItems;
     }
 
     public TagKey<Block> incorrectBlocksForDrops() {

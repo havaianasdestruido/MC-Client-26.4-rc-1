@@ -7,10 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/commands/functions/PlainTextFunction.class */
-public final class PlainTextFunction<Runtime> extends Record implements CommandFunction<Runtime>, InstantiatedFunction<Runtime> {
-    private final Identifier id;
-    private final List<UnboundEntryAction<Runtime>> entries;
-
+public record PlainTextFunction<Runtime>(Identifier id, List<UnboundEntryAction<Runtime>> entries) implements CommandFunction<Runtime>, InstantiatedFunction<Runtime> {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class PlainTextFunction<Runtime> extends Record implements CommandF
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.functions.PlainTextFunction.equals(java.lang.Object):boolean");
-    }
-
-    public PlainTextFunction(Identifier id, List<UnboundEntryAction<Runtime>> entries) {
-        this.id = id;
-        this.entries = entries;
     }
 
     @Override // net.minecraft.commands.functions.CommandFunction

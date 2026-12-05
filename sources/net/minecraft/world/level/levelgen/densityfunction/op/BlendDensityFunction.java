@@ -12,8 +12,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BlendDensityFunction.class */
-public final class BlendDensityFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
+public record BlendDensityFunction(DensityFunction input) implements DensityFunction {
     public static final MapCodec<BlendDensityFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -156,10 +155,6 @@ public final class BlendDensityFunction extends Record implements DensityFunctio
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BlendDensityFunction.equals(java.lang.Object):boolean");
     }
 
-    public BlendDensityFunction(DensityFunction input) {
-        this.input = input;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -194,7 +189,7 @@ public final class BlendDensityFunction extends Record implements DensityFunctio
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BlendDensityFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler input;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

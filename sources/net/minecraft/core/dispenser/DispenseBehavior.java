@@ -31,9 +31,7 @@ public interface DispenseBehavior {
         boolean shouldStop();
 
         /* loaded from: client (1).jar:net/minecraft/core/dispenser/DispenseBehavior$DispenseResult$Success.class */
-        public static final class Success extends Record implements DispenseResult {
-            private final ItemStack remaining;
-
+        public record Success(ItemStack remaining) implements DispenseResult {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -159,10 +157,6 @@ public interface DispenseBehavior {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.dispenser.DispenseBehavior.DispenseResult.Success.equals(java.lang.Object):boolean");
-            }
-
-            public Success(ItemStack remaining) {
-                this.remaining = remaining;
             }
 
             public ItemStack remaining() {

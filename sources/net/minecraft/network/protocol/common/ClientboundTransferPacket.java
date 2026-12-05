@@ -9,10 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundTransferPacket.class */
-public final class ClientboundTransferPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final String host;
-    private final int port;
-    private final Map<String, String> properties;
+public record ClientboundTransferPacket(String host, int port, Map<String, String> properties) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundTransferPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.host();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -157,12 +154,6 @@ public final class ClientboundTransferPacket extends Record implements Packet<Cl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundTransferPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTransferPacket(String host, int port, Map<String, String> properties) {
-        this.host = host;
-        this.port = port;
-        this.properties = properties;
     }
 
     public String host() {

@@ -8,11 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/GuiMessageTag.class */
-public final class GuiMessageTag extends Record {
-    private final int indicatorColor;
-    private final Icon icon;
-    private final Component text;
-    private final String logTag;
+public record GuiMessageTag(int indicatorColor, Icon icon, Component text, String logTag) {
     private static final int CHAT_MODIFIED_INDICATOR_COLOR = 6316128;
     private static final Component SYSTEM_TEXT = Component.translatable("chat.tag.system");
     private static final Component SYSTEM_TEXT_SINGLE_PLAYER = Component.translatable("chat.tag.system_single_player");
@@ -159,13 +155,6 @@ public final class GuiMessageTag extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.GuiMessageTag.equals(java.lang.Object):boolean");
-    }
-
-    public GuiMessageTag(int indicatorColor, Icon icon, Component text, String logTag) {
-        this.indicatorColor = indicatorColor;
-        this.icon = icon;
-        this.text = text;
-        this.logTag = logTag;
     }
 
     public int indicatorColor() {

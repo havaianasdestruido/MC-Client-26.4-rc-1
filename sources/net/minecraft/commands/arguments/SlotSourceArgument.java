@@ -68,10 +68,7 @@ public class SlotSourceArgument implements SerializableArgument<SlotResult>, Val
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/SlotSourceArgument$SlotResult.class */
-    public static final class SlotResult extends Record {
-        private final ValidationWrapper<SlotSource> value;
-        private final Optional<SlotRange> originalSlotRange;
-
+    public record SlotResult(ValidationWrapper<SlotSource> value, Optional<SlotRange> originalSlotRange) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -209,11 +206,6 @@ public class SlotSourceArgument implements SerializableArgument<SlotResult>, Val
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.SlotSourceArgument.SlotResult.equals(java.lang.Object):boolean");
-        }
-
-        public SlotResult(ValidationWrapper<SlotSource> value, Optional<SlotRange> originalSlotRange) {
-            this.value = value;
-            this.originalSlotRange = originalSlotRange;
         }
 
         public ValidationWrapper<SlotSource> value() {

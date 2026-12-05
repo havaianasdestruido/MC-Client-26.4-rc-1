@@ -7,20 +7,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/state/properties/BlockSetType.class */
-public final class BlockSetType extends Record {
-    private final boolean canOpenByHand;
-    private final boolean canOpenByWindCharge;
-    private final boolean canButtonBeActivatedByArrows;
-    private final PressurePlateSensitivity pressurePlateSensitivity;
-    private final ResourceKey<BlockSoundSet> blockSoundSet;
-    private final SoundEvent doorClose;
-    private final SoundEvent doorOpen;
-    private final SoundEvent trapdoorClose;
-    private final SoundEvent trapdoorOpen;
-    private final SoundEvent pressurePlateClickOff;
-    private final SoundEvent pressurePlateClickOn;
-    private final SoundEvent buttonClickOff;
-    private final SoundEvent buttonClickOn;
+public record BlockSetType(boolean canOpenByHand, boolean canOpenByWindCharge, boolean canButtonBeActivatedByArrows, PressurePlateSensitivity pressurePlateSensitivity, ResourceKey<BlockSoundSet> blockSoundSet, SoundEvent doorClose, SoundEvent doorOpen, SoundEvent trapdoorClose, SoundEvent trapdoorOpen, SoundEvent pressurePlateClickOff, SoundEvent pressurePlateClickOn, SoundEvent buttonClickOff, SoundEvent buttonClickOn) {
     public static final BlockSetType DEFAULT_WOOD = new BlockSetType(true, true, true, PressurePlateSensitivity.EVERYTHING, BlockSoundSets.WOOD, SoundEvents.WOODEN_DOOR_CLOSE, SoundEvents.WOODEN_DOOR_OPEN, SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF, SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON, SoundEvents.WOODEN_BUTTON_CLICK_OFF, SoundEvents.WOODEN_BUTTON_CLICK_ON);
     public static final BlockSetType IRON = new BlockSetType(false, false, false, PressurePlateSensitivity.EVERYTHING, BlockSoundSets.IRON, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
     public static final BlockSetType COPPER = new BlockSetType(true, true, false, PressurePlateSensitivity.EVERYTHING, BlockSoundSets.COPPER, SoundEvents.COPPER_DOOR_CLOSE, SoundEvents.COPPER_DOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE, SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
@@ -172,22 +159,6 @@ public final class BlockSetType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.state.properties.BlockSetType.equals(java.lang.Object):boolean");
-    }
-
-    public BlockSetType(boolean canOpenByHand, boolean canOpenByWindCharge, boolean canButtonBeActivatedByArrows, PressurePlateSensitivity pressurePlateSensitivity, ResourceKey<BlockSoundSet> blockSoundSet, SoundEvent doorClose, SoundEvent doorOpen, SoundEvent trapdoorClose, SoundEvent trapdoorOpen, SoundEvent pressurePlateClickOff, SoundEvent pressurePlateClickOn, SoundEvent buttonClickOff, SoundEvent buttonClickOn) {
-        this.canOpenByHand = canOpenByHand;
-        this.canOpenByWindCharge = canOpenByWindCharge;
-        this.canButtonBeActivatedByArrows = canButtonBeActivatedByArrows;
-        this.pressurePlateSensitivity = pressurePlateSensitivity;
-        this.blockSoundSet = blockSoundSet;
-        this.doorClose = doorClose;
-        this.doorOpen = doorOpen;
-        this.trapdoorClose = trapdoorClose;
-        this.trapdoorOpen = trapdoorOpen;
-        this.pressurePlateClickOff = pressurePlateClickOff;
-        this.pressurePlateClickOn = pressurePlateClickOn;
-        this.buttonClickOff = buttonClickOff;
-        this.buttonClickOn = buttonClickOn;
     }
 
     public boolean canOpenByHand() {

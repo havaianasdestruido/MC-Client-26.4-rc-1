@@ -18,8 +18,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MobEffectsPredicate.class */
-public final class MobEffectsPredicate extends Record implements Predicate<MobEffectInstance> {
-    private final Map<Holder<MobEffect>, MobEffectInstancePredicate> effectMap;
+public record MobEffectsPredicate(Map<Holder<MobEffect>, MobEffectInstancePredicate> effectMap) implements Predicate<MobEffectInstance> {
     public static final Codec<MobEffectsPredicate> CODEC = Codec.unboundedMap(MobEffect.CODEC, MobEffectInstancePredicate.CODEC).xmap(MobEffectsPredicate::new, (v0) -> {
         return v0.effectMap();
     });
@@ -163,10 +162,6 @@ public final class MobEffectsPredicate extends Record implements Predicate<MobEf
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MobEffectsPredicate.equals(java.lang.Object):boolean");
     }
 
-    public MobEffectsPredicate(Map<Holder<MobEffect>, MobEffectInstancePredicate> effectMap) {
-        this.effectMap = effectMap;
-    }
-
     public Map<Holder<MobEffect>, MobEffectInstancePredicate> effectMap() {
         return this.effectMap;
     }
@@ -225,11 +220,7 @@ public final class MobEffectsPredicate extends Record implements Predicate<MobEf
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MobEffectsPredicate$MobEffectInstancePredicate.class */
-    public static final class MobEffectInstancePredicate extends Record {
-        private final MinMaxBounds.Ints amplifier;
-        private final MinMaxBounds.Ints duration;
-        private final Optional<Boolean> ambient;
-        private final Optional<Boolean> visible;
+    public record MobEffectInstancePredicate(MinMaxBounds.Ints amplifier, MinMaxBounds.Ints duration, Optional<Boolean> ambient, Optional<Boolean> visible) {
         public static final Codec<MobEffectInstancePredicate> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("amplifier", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
                 return v0.amplifier();
@@ -389,13 +380,6 @@ public final class MobEffectsPredicate extends Record implements Predicate<MobEf
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MobEffectsPredicate.MobEffectInstancePredicate.equals(java.lang.Object):boolean");
-        }
-
-        public MobEffectInstancePredicate(MinMaxBounds.Ints amplifier, MinMaxBounds.Ints duration, Optional<Boolean> ambient, Optional<Boolean> visible) {
-            this.amplifier = amplifier;
-            this.duration = duration;
-            this.ambient = ambient;
-            this.visible = visible;
         }
 
         public MinMaxBounds.Ints amplifier() {

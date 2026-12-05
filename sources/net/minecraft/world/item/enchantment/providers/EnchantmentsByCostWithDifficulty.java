@@ -17,10 +17,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/providers/EnchantmentsByCostWithDifficulty.class */
-public final class EnchantmentsByCostWithDifficulty extends Record implements EnchantmentProvider {
-    private final HolderSet<Enchantment> enchantments;
-    private final int minCost;
-    private final int maxCostSpan;
+public record EnchantmentsByCostWithDifficulty(HolderSet<Enchantment> enchantments, int minCost, int maxCostSpan) implements EnchantmentProvider {
     public static final int MAX_ALLOWED_VALUE_PART = 10000;
     public static final MapCodec<EnchantmentsByCostWithDifficulty> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ENCHANTMENT).fieldOf("enchantments").forGetter((v0) -> {
@@ -168,12 +165,6 @@ public final class EnchantmentsByCostWithDifficulty extends Record implements En
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.providers.EnchantmentsByCostWithDifficulty.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentsByCostWithDifficulty(HolderSet<Enchantment> enchantments, int minCost, int maxCostSpan) {
-        this.enchantments = enchantments;
-        this.minCost = minCost;
-        this.maxCostSpan = maxCostSpan;
     }
 
     public HolderSet<Enchantment> enchantments() {

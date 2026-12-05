@@ -2229,13 +2229,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/MinecraftServer$ServerResourcePackInfo.class */
-    public static final class ServerResourcePackInfo extends Record {
-        private final UUID id;
-        private final String url;
-        private final String hash;
-        private final boolean isRequired;
-        private final Component prompt;
-
+    public record ServerResourcePackInfo(UUID id, String url, String hash, boolean isRequired, Component prompt) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2375,14 +2369,6 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.MinecraftServer.ServerResourcePackInfo.equals(java.lang.Object):boolean");
         }
 
-        public ServerResourcePackInfo(UUID id, String url, String hash, boolean isRequired, Component prompt) {
-            this.id = id;
-            this.url = url;
-            this.hash = hash;
-            this.isRequired = isRequired;
-            this.prompt = prompt;
-        }
-
         public UUID id() {
             return this.id;
         }
@@ -2406,7 +2392,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/MinecraftServer$ReloadableResources.class */
-    public static final class ReloadableResources extends Record implements AutoCloseable {
+    public static final class ReloadableResources implements AutoCloseable {
         private final CloseableResourceManager resourceManager;
         private final ReloadableServerResources managers;
 

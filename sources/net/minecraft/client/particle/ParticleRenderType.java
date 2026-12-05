@@ -1,9 +1,7 @@
 package net.minecraft.client.particle;
 
 /* loaded from: client (1).jar:net/minecraft/client/particle/ParticleRenderType.class */
-public final class ParticleRenderType extends Record {
-    private final String name;
-    private final String shorthand;
+public record ParticleRenderType(String name, String shorthand) {
     public static final ParticleRenderType SINGLE_QUADS = new ParticleRenderType("SINGLE_QUADS", "SQ");
     public static final ParticleRenderType ITEM_PICKUP = new ParticleRenderType("ITEM_PICKUP", "IP");
     public static final ParticleRenderType ELDER_GUARDIANS = new ParticleRenderType("ELDER_GUARDIANS", "EG");
@@ -143,11 +141,6 @@ public final class ParticleRenderType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.ParticleRenderType.equals(java.lang.Object):boolean");
-    }
-
-    public ParticleRenderType(String name, String shorthand) {
-        this.name = name;
-        this.shorthand = shorthand;
     }
 
     public String name() {

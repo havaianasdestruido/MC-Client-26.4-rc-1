@@ -13,8 +13,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/MatchTool.class */
-public final class MatchTool extends Record implements LootItemCondition.ContextUser {
-    private final Optional<ItemPredicate> predicate;
+public record MatchTool(Optional<ItemPredicate> predicate) implements LootItemCondition.ContextUser {
     public static final MapCodec<MatchTool> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ItemPredicate.CODEC.optionalFieldOf("predicate").forGetter((v0) -> {
             return v0.predicate();
@@ -155,10 +154,6 @@ public final class MatchTool extends Record implements LootItemCondition.Context
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.MatchTool.equals(java.lang.Object):boolean");
-    }
-
-    public MatchTool(Optional<ItemPredicate> predicate) {
-        this.predicate = predicate;
     }
 
     public Optional<ItemPredicate> predicate() {

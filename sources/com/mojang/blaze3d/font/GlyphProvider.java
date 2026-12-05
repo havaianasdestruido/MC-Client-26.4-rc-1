@@ -18,10 +18,7 @@ public interface GlyphProvider extends AutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/font/GlyphProvider$Conditional.class */
-    public static final class Conditional extends Record implements AutoCloseable {
-        private final GlyphProvider provider;
-        private final FontOption.Filter filter;
-
+    public record Conditional(GlyphProvider provider, FontOption.Filter filter) implements AutoCloseable {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -159,11 +156,6 @@ public interface GlyphProvider extends AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.font.GlyphProvider.Conditional.equals(java.lang.Object):boolean");
-        }
-
-        public Conditional(GlyphProvider provider, FontOption.Filter filter) {
-            this.provider = provider;
-            this.filter = filter;
         }
 
         public GlyphProvider provider() {

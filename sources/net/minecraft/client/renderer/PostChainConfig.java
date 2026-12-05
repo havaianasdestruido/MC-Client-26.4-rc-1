@@ -17,9 +17,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/PostChainConfig.class */
-public final class PostChainConfig extends Record {
-    private final Map<Identifier, InternalTarget> internalTargets;
-    private final List<Pass> passes;
+public record PostChainConfig(Map<Identifier, InternalTarget> internalTargets, List<Pass> passes) {
     public static final Codec<PostChainConfig> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.unboundedMap(Identifier.CODEC, InternalTarget.CODEC).optionalFieldOf("targets", Map.of()).forGetter((v0) -> {
             return v0.internalTargets();
@@ -175,11 +173,6 @@ public final class PostChainConfig extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostChainConfig.equals(java.lang.Object):boolean");
     }
 
-    public PostChainConfig(Map<Identifier, InternalTarget> internalTargets, List<Pass> passes) {
-        this.internalTargets = internalTargets;
-        this.passes = passes;
-    }
-
     public Map<Identifier, InternalTarget> internalTargets() {
         return this.internalTargets;
     }
@@ -189,11 +182,7 @@ public final class PostChainConfig extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostChainConfig$InternalTarget.class */
-    public static final class InternalTarget extends Record {
-        private final Optional<Integer> width;
-        private final Optional<Integer> height;
-        private final boolean persistent;
-        private final int clearColor;
+    public record InternalTarget(Optional<Integer> width, Optional<Integer> height, boolean persistent, int clearColor) {
         public static final Codec<InternalTarget> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.POSITIVE_INT.optionalFieldOf(Display.TAG_WIDTH).forGetter((v0) -> {
                 return v0.width();
@@ -347,13 +336,6 @@ public final class PostChainConfig extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostChainConfig.InternalTarget.equals(java.lang.Object):boolean");
         }
 
-        public InternalTarget(Optional<Integer> width, Optional<Integer> height, boolean persistent, int clearColor) {
-            this.width = width;
-            this.height = height;
-            this.persistent = persistent;
-            this.clearColor = clearColor;
-        }
-
         public Optional<Integer> width() {
             return this.width;
         }
@@ -372,12 +354,7 @@ public final class PostChainConfig extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostChainConfig$Pass.class */
-    public static final class Pass extends Record {
-        private final Identifier vertexShaderId;
-        private final Identifier fragmentShaderId;
-        private final List<Input> inputs;
-        private final Identifier outputTarget;
-        private final Map<String, List<UniformValue>> uniforms;
+    public record Pass(Identifier vertexShaderId, Identifier fragmentShaderId, List<Input> inputs, Identifier outputTarget, Map<String, List<UniformValue>> uniforms) {
         private static final Codec<List<Input>> INPUTS_CODEC = Input.CODEC.listOf().validate(inputs -> {
             ObjectArraySet objectArraySet = new ObjectArraySet(inputs.size());
             Iterator i$ = inputs.iterator();
@@ -545,14 +522,6 @@ public final class PostChainConfig extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostChainConfig.Pass.equals(java.lang.Object):boolean");
         }
 
-        public Pass(Identifier vertexShaderId, Identifier fragmentShaderId, List<Input> inputs, Identifier outputTarget, Map<String, List<UniformValue>> uniforms) {
-            this.vertexShaderId = vertexShaderId;
-            this.fragmentShaderId = fragmentShaderId;
-            this.inputs = inputs;
-            this.outputTarget = outputTarget;
-            this.uniforms = uniforms;
-        }
-
         public Identifier vertexShaderId() {
             return this.vertexShaderId;
         }
@@ -581,12 +550,7 @@ public final class PostChainConfig extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostChainConfig$TextureInput.class */
-    public static final class TextureInput extends Record implements Input {
-        private final String samplerName;
-        private final Identifier location;
-        private final int width;
-        private final int height;
-        private final boolean bilinear;
+    public record TextureInput(String samplerName, Identifier location, int width, int height, boolean bilinear) implements Input {
         public static final Codec<TextureInput> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf("sampler_name").forGetter((v0) -> {
                 return v0.samplerName();
@@ -742,14 +706,6 @@ public final class PostChainConfig extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostChainConfig.TextureInput.equals(java.lang.Object):boolean");
         }
 
-        public TextureInput(String samplerName, Identifier location, int width, int height, boolean bilinear) {
-            this.samplerName = samplerName;
-            this.location = location;
-            this.width = width;
-            this.height = height;
-            this.bilinear = bilinear;
-        }
-
         @Override // net.minecraft.client.renderer.PostChainConfig.Input
         public String samplerName() {
             return this.samplerName;
@@ -778,11 +734,7 @@ public final class PostChainConfig extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostChainConfig$TargetInput.class */
-    public static final class TargetInput extends Record implements Input {
-        private final String samplerName;
-        private final Identifier targetId;
-        private final boolean useDepthBuffer;
-        private final boolean bilinear;
+    public record TargetInput(String samplerName, Identifier targetId, boolean useDepthBuffer, boolean bilinear) implements Input {
         public static final Codec<TargetInput> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf("sampler_name").forGetter((v0) -> {
                 return v0.samplerName();
@@ -934,13 +886,6 @@ public final class PostChainConfig extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostChainConfig.TargetInput.equals(java.lang.Object):boolean");
-        }
-
-        public TargetInput(String samplerName, Identifier targetId, boolean useDepthBuffer, boolean bilinear) {
-            this.samplerName = samplerName;
-            this.targetId = targetId;
-            this.useDepthBuffer = useDepthBuffer;
-            this.bilinear = bilinear;
         }
 
         @Override // net.minecraft.client.renderer.PostChainConfig.Input

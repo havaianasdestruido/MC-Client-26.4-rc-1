@@ -2185,7 +2185,7 @@ public class BlockModelGenerators {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/data/models/BlockModelGenerators$BookSlotModelCacheKey.class */
-    public static final class BookSlotModelCacheKey extends Record {
+    public static final class BookSlotModelCacheKey {
         private final ModelTemplate template;
         private final String modelSuffix;
 

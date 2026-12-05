@@ -8,8 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/SurfaceWaterDepthFilter.class */
-public final class SurfaceWaterDepthFilter extends Record implements PlacementFilter {
-    private final int maxWaterDepth;
+public record SurfaceWaterDepthFilter(int maxWaterDepth) implements PlacementFilter {
     public static final MapCodec<SurfaceWaterDepthFilter> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("max_water_depth").forGetter((v0) -> {
             return v0.maxWaterDepth();
@@ -152,10 +151,6 @@ public final class SurfaceWaterDepthFilter extends Record implements PlacementFi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter.equals(java.lang.Object):boolean");
-    }
-
-    public SurfaceWaterDepthFilter(int maxWaterDepth) {
-        this.maxWaterDepth = maxWaterDepth;
     }
 
     public int maxWaterDepth() {

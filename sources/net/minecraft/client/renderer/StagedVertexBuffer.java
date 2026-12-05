@@ -315,7 +315,7 @@ public class StagedVertexBuffer implements AutoCloseable {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool$PendingRecycle.class */
-        public static final class PendingRecycle extends Record implements AutoCloseable {
+        public static final class PendingRecycle implements AutoCloseable {
             private final List<GpuBuffer> buffers;
             private final GpuFence fence;
 
@@ -527,15 +527,7 @@ public class StagedVertexBuffer implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/StagedVertexBuffer$ExecuteInfo.class */
-    public static final class ExecuteInfo extends Record {
-        private final GpuBuffer vertexBuffer;
-        private final GpuBuffer customIndexBuffer;
-        private final IndexType indexType;
-        private final int baseVertex;
-        private final int firstIndex;
-        private final int indexCount;
-        private final PrimitiveTopology topology;
-
+    public record ExecuteInfo(GpuBuffer vertexBuffer, GpuBuffer customIndexBuffer, IndexType indexType, int baseVertex, int firstIndex, int indexCount, PrimitiveTopology topology) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -673,16 +665,6 @@ public class StagedVertexBuffer implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo.equals(java.lang.Object):boolean");
-        }
-
-        public ExecuteInfo(GpuBuffer vertexBuffer, GpuBuffer customIndexBuffer, IndexType indexType, int baseVertex, int firstIndex, int indexCount, PrimitiveTopology topology) {
-            this.vertexBuffer = vertexBuffer;
-            this.customIndexBuffer = customIndexBuffer;
-            this.indexType = indexType;
-            this.baseVertex = baseVertex;
-            this.firstIndex = firstIndex;
-            this.indexCount = indexCount;
-            this.topology = topology;
         }
 
         public GpuBuffer vertexBuffer() {

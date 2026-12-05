@@ -4,9 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /* loaded from: client (1).jar:net/minecraft/util/Brightness.class */
-public final class Brightness extends Record {
-    private final int block;
-    private final int sky;
+public record Brightness(int block, int sky) {
     public static final Codec<Integer> LIGHT_VALUE_CODEC = ExtraCodecs.intRange(0, 15);
     public static final Codec<Brightness> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(LIGHT_VALUE_CODEC.fieldOf("block").forGetter((v0) -> {
@@ -153,11 +151,6 @@ public final class Brightness extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.Brightness.equals(java.lang.Object):boolean");
-    }
-
-    public Brightness(int block, int sky) {
-        this.block = block;
-        this.sky = sky;
     }
 
     public int block() {

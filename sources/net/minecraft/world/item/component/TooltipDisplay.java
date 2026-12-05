@@ -12,10 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/TooltipDisplay.class */
-public final class TooltipDisplay extends Record {
-    private final boolean splitLines;
-    private final boolean hideTooltip;
-    private final SequencedSet<DataComponentType<?>> hiddenComponents;
+public record TooltipDisplay(boolean splitLines, boolean hideTooltip, SequencedSet<DataComponentType<?>> hiddenComponents) {
     private static final Codec<SequencedSet<DataComponentType<?>>> COMPONENT_SET_CODEC = DataComponentType.CODEC.listOf().xmap((v1) -> {
         return new ReferenceLinkedOpenHashSet(v1);
     }, (v0) -> {
@@ -177,12 +174,6 @@ public final class TooltipDisplay extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.TooltipDisplay.equals(java.lang.Object):boolean");
-    }
-
-    public TooltipDisplay(boolean splitLines, boolean hideTooltip, SequencedSet<DataComponentType<?>> hiddenComponents) {
-        this.splitLines = splitLines;
-        this.hideTooltip = hideTooltip;
-        this.hiddenComponents = hiddenComponents;
     }
 
     public boolean splitLines() {

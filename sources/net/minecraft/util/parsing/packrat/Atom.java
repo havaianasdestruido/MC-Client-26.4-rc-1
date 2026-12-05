@@ -1,9 +1,7 @@
 package net.minecraft.util.parsing.packrat;
 
 /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Atom.class */
-public final class Atom<T> extends Record {
-    private final String name;
-
+public record Atom<T>(String name) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -93,10 +91,6 @@ public final class Atom<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Atom.equals(java.lang.Object):boolean");
-    }
-
-    public Atom(String name) {
-        this.name = name;
     }
 
     public String name() {

@@ -29,78 +29,27 @@ from dataclasses import dataclass, field
 
 SOURCES = "sources"
 
+# Comments and literals, used to blank out everything that is not code.
+BLANK = re.compile(r"[^\n]")
+TOKEN = re.compile(
+    r"""//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'""",
+    re.DOTALL,
+)
+
 
 # ---------------------------------------------------------------------------
 # Masking helpers
 # ---------------------------------------------------------------------------
 def mask_code(text: str) -> str:
-    """Return ``text`` with comments and string/char literals blanked out.
-
-    Offsets and newlines are preserved, so the result can be used for regex
-    searches while edits are applied to the original text.
-    """
-    out = list(text)
-    i, n = 0, len(text)
-    state = None  # 'line', 'block', 'str', 'char'
-    while i < n:
-        c = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if state is None:
-            if c == "/" and nxt == "/":
-                state = "line"
-                out[i] = out[i + 1] = " "
-                i += 2
-                continue
-            if c == "/" and nxt == "*":
-                state = "block"
-                out[i] = out[i + 1] = " "
-                i += 2
-                continue
-            if c == '"':
-                state = "str"
-                out[i] = " "
-                i += 1
-                continue
-            if c == "'":
-                state = "char"
-                out[i] = " "
-                i += 1
-                continue
-            i += 1
-            continue
-        # inside a comment or literal
-        if state == "line":
-            if c == "\n":
-                state = None
-            else:
-                out[i] = " "
-            i += 1
-            continue
-        if state == "block":
-            if c == "*" and nxt == "/":
-                out[i] = out[i + 1] = " "
-                i += 2
-                state = None
-                continue
-            if c != "\n":
-                out[i] = " "
-            i += 1
-            continue
-        # string / char literal
-        if c == "\\":
-            out[i] = " "
-            if i + 1 < n and text[i + 1] != "\n":
-                out[i + 1] = " "
-            i += 2
-            continue
-        if (state == "str" and c == '"') or (state == "char" and c == "'"):
-            out[i] = " "
-            state = None
-            i += 1
-            continue
-        if c != "\n":
-            out[i] = " "
-        i += 1
+    """Blank out comments and string/char literals, preserving offsets."""
+    out = []
+    last = 0
+    for m in TOKEN.finditer(text):
+        out.append(text[last:m.start()])
+        # keep every offset stable: newlines are preserved, everything else blanks
+        out.append(BLANK.sub(" ", m.group(0)))
+        last = m.end()
+    out.append(text[last:])
     return "".join(out)
 
 
@@ -119,70 +68,79 @@ def match_brace(masked: str, open_index: int) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Model
+# Patterns
 # ---------------------------------------------------------------------------
+MODS = r"(?:(?:public|protected|private|static|final|abstract|sealed|non-sealed|strictfp)\s+)*"
+
 CLASS_HEADER = re.compile(
     r"""^(?P<indent>[ \t]*)
-        (?P<mods>(?:(?:public|protected|private|static|final|abstract|sealed|non-sealed)\s+)*)
+        (?P<mods>""" + MODS + r""")
         class\s+
         (?P<name>[\w$]+)
         (?P<gens>\s*<[^{]*?>)?
-        (?P<extends>\s*extends\s+Record\b)
+        \s*extends\s+Record\b
         (?P<rest>[^{]*)
         \{
     """,
     re.VERBOSE | re.MULTILINE,
 )
 
-RECORD_HEADER = re.compile(
-    r"""^(?P<indent>[ \t]*)
-        (?P<mods>(?:(?:public|protected|private|static|final)\s+)*)
-        record\s+
-        (?P<name>[\w$]+)
-        [^{]*\{
+TYPE_HEADER = re.compile(
+    r"""^(?P<indent>[ \t]*)(?P<mods>""" + MODS + r""")
+        (?P<kind>class|record|interface|enum|@interface)\s+
+        (?P<name>[\w$]+)[^{]*\{
     """,
     re.VERBOSE | re.MULTILINE,
 )
 
-ANY_HEADER = re.compile(
-    r"""^(?P<indent>[ \t]*)
-        (?P<mods>(?:(?:public|protected|private|static|final|abstract|sealed|non-sealed)\s+)*)
-        (?P<kind>class|record|interface|enum)\s+
-        (?P<name>[\w$]+)
-        [^{]*\{
+FIELD_CHUNK = re.compile(
+    r"""^\s*(?P<mods>(?:(?:public|protected|private|static|final|transient|volatile)\s+)*)
+        (?P<type>[^=;]+?)\s+
+        (?P<name>[\w$]+)\s*
+        (?:=[^;]*)?;
     """,
-    re.VERBOSE | re.MULTILINE,
-)
-
-FIELD = re.compile(
-    r"""^(?P<indent>[ \t]*)
-        (?P<mods>(?:(?:public|protected|private|static|final|transient|volatile)\s+)+)
-        (?P<type>[\w$.<>,\[\]\s?]+?)
-        \s+(?P<name>[\w$]+)
-        (?P<init>\s*=\s*[^;]*)?
-        ;
-    """,
-    re.VERBOSE | re.MULTILINE,
+    re.VERBOSE | re.DOTALL,
 )
 
 CTOR = re.compile(
     r"""^(?P<indent>[ \t]*)
         (?P<mods>(?:(?:public|protected|private)\s+)*)
-        (?P<name>[\w$]+)\s*
-        \((?P<params>[^)]*)\)\s*\{
+        (?P<name>[\w$]+)\s*\((?P<params>[^)]*)\)\s*\{
     """,
     re.VERBOSE | re.MULTILINE,
 )
 
-METHOD_SIG = re.compile(
-    r"""^(?P<indent>[ \t]*)
-        (?:(?:public|protected|private|static|final|synchronized|native|default|abstract)\s+)*
+MEMBER_START = re.compile(
+    r"""^[ \t]*(?:(?:public|protected|private|static|final|abstract|synchronized|native|default|strictfp)\s+)*
         (?:<[^>]*>\s*)?
-        [\w$.<>,\[\]\s?]+?\s+
-        (?P<name>[\w$]+)\s*\(
+        [\w$.<>,\[\]\s?]*?\s*
+        (?P<name>[\w$]+)\s*[\(;]
     """,
     re.VERBOSE | re.MULTILINE,
 )
+
+ASSIGN = re.compile(r"^\s*this\s*\.\s*(?P<field>[\w$]+)\s*=\s*(?P<value>[\w$.]+)\s*$")
+
+
+# ---------------------------------------------------------------------------
+# Model
+# ---------------------------------------------------------------------------
+@dataclass
+class TypeSpan:
+    start: int          # first character of the declaration line
+    indent: str
+    name: str
+    mods: str
+    body_open: int
+    body_close: int
+
+
+@dataclass
+class RecordClass(TypeSpan):
+    path: str = ""
+    header_end: int = 0     # index of '{'
+    generics: str = ""
+    rest: str = ""          # text between `extends Record` and '{'
 
 
 @dataclass
@@ -192,36 +150,10 @@ class Component:
 
 
 @dataclass
-class FieldDecl:
-    start: int
-    end: int
-    indent: str
-    mods: str
-    type: str
-    name: str
-    has_init: bool
-
-
-@dataclass
-class RecordClass:
-    path: str
-    start: int          # start of the class header line
-    body_open: int      # index of '{'
-    body_close: int     # index of matching '}'
-    header_end: int     # index of '{'
-    indent: str
-    mods: str
-    name: str
-    generics: str
-    rest: str           # everything after `extends Record` up to '{'
-    raw_header: str
-
-
-@dataclass
-class Repair:
+class Decision:
     path: str
     class_name: str
-    mode: str                       # 'record' or 'class'
+    mode: str                       # 'record' | 'class'
     components: list = field(default_factory=list)
     reason: str = ""
 
@@ -229,25 +161,27 @@ class Repair:
 # ---------------------------------------------------------------------------
 # Parsing
 # ---------------------------------------------------------------------------
-def split_top_level(text: str, sep: str = ",") -> list:
-    parts, depth, cur = [], 0, []
-    for ch in text:
-        if ch in "<([":
-            depth += 1
-        elif ch in ">)]":
-            depth -= 1
-        if ch == sep and depth == 0:
-            parts.append("".join(cur))
-            cur = []
-        else:
-            cur.append(ch)
-    parts.append("".join(cur))
-    return [p.strip() for p in parts if p.strip()]
+def parse_types(masked: str) -> list:
+    spans = []
+    for m in TYPE_HEADER.finditer(masked):
+        brace = m.end() - 1
+        close = match_brace(masked, brace)
+        if close < 0:
+            continue
+        spans.append(
+            TypeSpan(
+                start=m.start(),
+                indent=m.group("indent"),
+                name=m.group("name"),
+                mods=(m.group("mods") or "").strip(),
+                body_open=brace,
+                body_close=close,
+            )
+        )
+    return spans
 
 
-def find_record_classes(path: str) -> list:
-    text = open(path, encoding="utf-8", errors="replace").read()
-    masked = mask_code(text)
+def parse_record_classes(path: str, masked: str) -> list:
     found = []
     for m in CLASS_HEADER.finditer(masked):
         brace = m.end() - 1
@@ -258,368 +192,292 @@ def find_record_classes(path: str) -> list:
             RecordClass(
                 path=path,
                 start=m.start(),
+                indent=m.group("indent"),
+                name=m.group("name"),
+                mods=(m.group("mods") or "").strip(),
                 body_open=brace,
                 body_close=close,
                 header_end=brace,
-                indent=m.group("indent"),
-                mods=(m.group("mods") or "").strip(),
-                name=m.group("name"),
                 generics=(m.group("gens") or "").strip(),
                 rest=m.group("rest").strip(),
-                raw_header=text[m.start():masked.index("{", m.start("extends"))],
             )
         )
     return found
 
 
-def instance_fields(masked_body: str, base: int) -> list:
-    """Instance field declarations that appear before the first method/ctor."""
-    fields = []
-    for m in FIELD.finditer(masked_body):
-        mods = m.group("mods")
-        if "static" in mods:
-            # static state is allowed in a record; skip it
-            continue
-        fields.append(
-            FieldDecl(
-                start=base + m.start(),
-                end=base + m.end(),
-                indent=m.group("indent"),
-                mods=mods.strip(),
-                type=m.group("type").strip(),
-                name=m.group("name"),
-                has_init=m.group("init") is not None,
-            )
-        )
-    return fields
+def body_span(cls: TypeSpan) -> tuple:
+    return cls.body_open + 1, cls.body_close
 
 
-def body_without_nested(masked: str, cls: "RecordClass") -> str:
+def blank_nested(masked: str, cls: TypeSpan, types: list) -> str:
     """Class body with nested type bodies blanked out, offsets preserved."""
     body = list(masked[cls.body_open + 1:cls.body_close])
-    for nested in parse_class_headers(masked):
-        if nested.start <= cls.body_open or nested.body_close >= cls.body_close:
+    for other in types:
+        if other is cls:
             continue
-        for i in range(cls.body_open + 1 + (nested.start - cls.body_open - 1), nested.body_close):
-            idx = i - cls.body_open - 1
-            if 0 <= idx < len(body) and body[idx] != "\n":
+        if other.body_open <= cls.body_open or other.body_close >= cls.body_close:
+            continue
+        lo = max(other.body_open, cls.body_open + 1)
+        hi = min(other.body_close, cls.body_close)
+        for idx in range(lo - cls.body_open - 1, hi - cls.body_open - 1):
+            if body[idx] != "\n":
                 body[idx] = " "
     return "".join(body)
 
 
-def first_member_offset(masked_body: str) -> int:
-    """Offset of the first non-field, non-blank member in a class body."""
-    for m in re.finditer(r"^[ \t]*\S", masked_body, re.MULTILINE):
-        start = m.start()
-        stripped = masked_body[start:].lstrip()
-        if not stripped:
+def class_level_chunks(body: str) -> list:
+    """Linear scan of a class body: (start, end) of every class-level member.
+
+    The body level is depth 0. A member ends at the ';' of a field declaration
+    or at the '{' opening a method/constructor/initialiser body; nested bodies
+    are skipped, so locals inside methods are never mistaken for fields.
+    """
+    chunks = []
+    depth = 0
+    cur = None
+    for i, ch in enumerate(body):
+        if ch == "{":
+            if depth == 0 and cur is not None:
+                chunks.append((cur, i + 1))
+                cur = None
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                break
             continue
-        line_start = start
-        # skip comments (already blanked) and find the first line that starts a
-        # constructor or method signature
-        if CTOR.match(masked_body, line_start) or METHOD_SIG.match(masked_body, line_start):
-            return line_start
-        if re.match(r"^[ \t]*(?:@|\})", masked_body[line_start:]):
-            return line_start
-    return len(masked_body)
+        elif ch == ";" and depth == 0:
+            if cur is not None:
+                chunks.append((cur, i + 1))
+                cur = None
+            continue
+        if depth == 0 and cur is None and not ch.isspace():
+            cur = i
+    return chunks
 
 
-def canonical_ctor(masked_body: str, name: str) -> tuple:
-    """(start, end, params, body) of the canonical constructor inside the body."""
-    for m in CTOR.finditer(masked_body):
+def instance_fields(body: str) -> list:
+    """Instance field declarations at class level: (start, end, type, name, init)."""
+    fields = []
+    for start, end in class_level_chunks(body):
+        chunk = body[start:end]
+        if not chunk.rstrip().endswith(";"):
+            continue
+        m = FIELD_CHUNK.match(chunk)
+        if not m:
+            continue
+        if "static" in m.group("mods"):
+            continue
+        fields.append((start, end, m.group("type").strip(), m.group("name"), "=" in chunk))
+    return fields
+
+
+def canonical_ctor(body: str, name: str) -> tuple | None:
+    for m in CTOR.finditer(body):
         if m.group("name") != name:
             continue
-        brace = m.end() - 1
-        close = match_brace(masked_body, brace)
+        close = match_brace(body, m.end() - 1)
         if close < 0:
             return None
-        body = masked_body[brace + 1:close]
-        return (m.start(), close + 1, m.group("params"), body, m.group("mods"))
+        return m.start(), close + 1, m.group("params"), body[m.end():close], m.group("mods")
     return None
 
 
-ASSIGN = re.compile(r"^\s*this\s*\.\s*(?P<field>[\w$]+)\s*=\s*(?P<value>[\w$.]+)\s*;\s*$")
-
-
-def ctor_is_plain_assignments(body: str, components: list) -> bool:
-    """True when the constructor only assigns its parameters to the components."""
+def ctor_is_plain(body: str, components: list) -> bool:
     stmts = [s for s in body.replace("\n", " ").split(";") if s.strip()]
     if len(stmts) != len(components):
         return False
     seen = {}
     for stmt in stmts:
-        m = ASSIGN.match(stmt + ";")
+        m = ASSIGN.match(stmt)
         if not m:
             return False
         seen[m.group("field")] = m.group("value")
     return seen == {c.name: c.name for c in components}
 
 
-def declares_member(masked_body: str, method_name: str) -> bool:
-    pattern = re.compile(
-        r"""^[ \t]*(?:(?:public|protected|private|static|final)\s+)*
-            [\w$.<>,\[\]\s?]+?\s+%s\s*\(""" % re.escape(method_name),
-        re.VERBOSE | re.MULTILINE,
-    )
-    return bool(pattern.search(masked_body))
+METHOD_NAME = re.compile(r"([\w$]+)\s*\(")
 
 
-# ---------------------------------------------------------------------------
-# Repair
-# ---------------------------------------------------------------------------
-def plan_for(path: str) -> list:
-    """Work out repair actions for every record class in ``path``."""
-    text = open(path, encoding="utf-8", errors="replace").read()
-    masked = mask_code(text)
-    repairs = []
-    # innermost classes first keeps offsets valid when several are nested
-    for cls in sorted(find_record_classes(path), key=lambda c: -c.start):
-        body = body_without_nested(masked, cls)
-        members_end = first_member_offset(body)
-        fields = instance_fields(body[:members_end], cls.body_open + 1)
-        ctor = canonical_ctor(body, cls.name)
-
-        if not fields:
-            repairs.append(Repair(path, cls.name, "class", [], "no instance fields"))
-            continue
-
-        components = [Component(f.type, f.name) for f in fields]
-        simple = all(not f.has_init for f in fields)
-        plain_ctor = bool(ctor) and ctor_is_plain_assignments(ctor[3], components)
-        extra_fields = bool(instance_fields(body[members_end:], cls.body_open + 1 + members_end))
-        ctor_public = bool(ctor) and ("private" not in (ctor[4] or ""))
-
-        if simple and plain_ctor and not extra_fields and ctor_public:
-            repairs.append(Repair(path, cls.name, "record", components, "canonical constructor"))
+def declares_member(body: str, name: str) -> bool:
+    """True if the class body declares a method/field called ``name``."""
+    for start, _ in class_level_chunks(body):
+        chunk = body[start:start + 400]
+        head = chunk.split("{", 1)[0].split(";", 1)[0]
+        if "(" in head:
+            m = METHOD_NAME.search(head)
+            if m and m.group(1) == name:
+                return True
         else:
-            reasons = []
-            if not simple:
-                reasons.append("field initialisers")
-            if not plain_ctor:
-                reasons.append("constructor logic")
-            if extra_fields:
-                reasons.append("extra instance fields")
-            if ctor and not ctor_public:
-                reasons.append("non-public constructor")
-            repairs.append(Repair(path, cls.name, "class", components, ", ".join(reasons) or "fallback"))
-    return repairs
+            parts = head.split()
+            if parts and parts[-1] == name:
+                return True
+    return False
 
 
-def apply_record(text: str, cls: RecordClass, components: list) -> str:
-    masked = mask_code(text)
-    body = body_without_nested(masked, cls)
-    members_end = first_member_offset(body)
+# ---------------------------------------------------------------------------
+# Planning
+# ---------------------------------------------------------------------------
+def decide(path: str, cls: RecordClass, masked: str, types: list) -> tuple:
+    body = blank_nested(masked, cls, types)
+    fields = instance_fields(body)
     ctor = canonical_ctor(body, cls.name)
+    components = [Component(t, n) for (_, _, t, n, _) in fields]
 
-    # 1. class header -> record header
-    comp_list = ", ".join(f"{c.type} {c.name}" for c in components)
-    record_mods = " ".join(
-        m for m in (cls.mods or "").split() if m in ("public", "protected", "private")
-    )
-    header = f"{record_mods} record {cls.name}{cls.generics}({comp_list})".replace("  ", " ")
-    # normalise "public  record" -> "public record"
-    header = re.sub(r"\b(public|protected|private|static|final)\s+", r"\1 ", header)
+    if not fields:
+        return Decision(path, cls.name, "class", components, "no instance fields"), body
+
+    reasons = []
+    if any(init for (_, _, _, _, init) in fields):
+        reasons.append("field initialisers")
+    if not ctor:
+        reasons.append("no canonical constructor")
+    elif not ctor_is_plain(ctor[3], components):
+        reasons.append("constructor logic")
+    elif "private" in (ctor[4] or ""):
+        reasons.append("non-public constructor")
+    if ctor and len(fields) > len([p for p in ctor[2].split(",") if p.strip()]):
+        reasons.append("extra instance fields")
+
+    mode = "record" if not reasons else "class"
+    return Decision(path, cls.name, mode, components, ", ".join(reasons)), body
+
+
+# ---------------------------------------------------------------------------
+# Editing
+# ---------------------------------------------------------------------------
+def line_span(text: str, start: int, end: int) -> tuple:
+    """Span covering a whole line, including its indentation and newline."""
+    begin = text.rfind("\n", 0, start) + 1
+    nl = text.find("\n", end)
+    return begin, (len(text) if nl < 0 else nl + 1)
+
+
+def record_header(cls: RecordClass, components: list) -> str:
+    mods = " ".join(m for m in cls.mods.split() if m in ("public", "protected", "private"))
+    comps = ", ".join(f"{c.type} {c.name}" for c in components)
+    generics = cls.generics
+    if generics and not generics.startswith("<"):
+        generics = " " + generics
+    header = f"{mods + ' ' if mods else ''}record {cls.name}{generics}({comps})"
     if cls.rest:
         header += " " + cls.rest
-    header = re.sub(r"\s+", " ", header).strip() + " "
-    text = text[:cls.start] + cls.indent + header + text[cls.header_end:]
-
-    # 2. delete the component field declarations and the canonical constructor.
-    #    Recompute offsets, the header changed length.
-    masked = mask_code(text)
-    cls2 = [c for c in parse_class_headers(masked)
-            if c.name == cls.name and c.indent == cls.indent]
-    if not cls2:
-        raise RuntimeError(f"lost track of {cls.name}")
-    cls2 = cls2[0]
-    body2 = masked[cls2.body_open + 1:cls2.body_close]
-    members_end2 = first_member_offset(body2)
-    fields2 = instance_fields(body2[:members_end2], cls2.body_open + 1)
-    ctor2 = canonical_ctor(body2, cls2.name)
-
-    spans = [(f.start, f.end) for f in fields2]
-    if ctor2:
-        spans.append((cls2.body_open + 1 + ctor2[0], cls2.body_open + 1 + ctor2[1]))
-    for start, end in sorted(spans, reverse=True):
-        # swallow the rest of the line and one following blank line
-        line_end = text.find("\n", end)
-        if line_end == -1:
-            line_end = end
-        text = text[:start] + text[line_end + 1:]
-    return text
+    return f"{cls.indent}{header} {{"
 
 
-def parse_class_headers(masked: str, record_only: bool = False) -> list:
-    """Locate class/record declarations in already-masked source text."""
-    pattern = RECORD_HEADER if record_only else ANY_HEADER
-    found = []
-    for m in pattern.finditer(masked):
-        brace = m.end() - 1
-        close = match_brace(masked, brace)
-        if close < 0:
-            continue
-        found.append(
-            RecordClass(
-                path="",
-                start=m.start(),
-                body_open=brace,
-                body_close=close,
-                header_end=brace,
-                indent=m.group("indent"),
-                mods=(m.group("mods") or "").strip(),
-                name=m.group("name"),
-                generics=(m.group("gens") or "").strip() if "gens" in (m.groupdict() or {}) else "",
-                rest="",
-                raw_header="",
-            )
-        )
-    return found
-
-
-VALUE_EQ = """
-{indent}@Override
-{indent}public boolean equals(final Object o) {{
-{indent}    if (this == o) {{
-{indent}        return true;
-{indent}    }}
-{indent}    if (!(o instanceof {name})) {{
-{indent}        return false;
-{indent}    }}
-{indent}    {name} other = ({name}) o;
-{indent}    return {eq};
-{indent}}}
-
-{indent}@Override
-{indent}public int hashCode() {{
-{indent}    return Objects.hash({names});
-{indent}}}
-
-{indent}@Override
-{indent}public String toString() {{
-{indent}    return "{name}[" + {tostr} + "]";
-{indent}}}
-"""
-
-
-def apply_class_fallback(text: str, cls: RecordClass, components: list) -> str:
-    """Drop ``extends Record`` and add value semantics when they are missing."""
-    masked = mask_code(text)
-    body = masked[cls.body_open + 1:cls.body_close]
-    header = text[cls.start:cls.header_end]
-    new_header = re.sub(r"\s*extends\s+Record\b", "", header)
-    text = text[:cls.start] + new_header + text[cls.header_end:]
-
-    masked = mask_code(text)
-    cls2 = [c for c in parse_class_headers(masked)
-            if c.name == cls.name and c.indent == cls.indent]
-    if not cls2:
-        raise RuntimeError(f"lost track of {cls.name}")
-    cls2 = cls2[0]
-    body2 = masked[cls2.body_open + 1:cls2.body_close]
-
-    need_eq = not declares_member(body2, "equals")
-    need_hash = not declares_member(body2, "hashCode")
-    need_str = not declares_member(body2, "toString")
-    if not (need_eq or need_hash or need_str):
-        return text
-
-    indent = cls2.indent + "    "
+def value_members(cls: RecordClass, components: list, body: str) -> str:
+    indent = cls.indent + "    "
     names = [c.name for c in components]
-    eq = " && ".join(f"Objects.equals(this.{n}, other.{n})" for n in names) or "true"
-    tostr = ' + ", " + '.join(f'"{n}=" + this.{n}' for n in names) or '""'
-    snippet = []
-    snippet.append(f"{indent}@Override")
-    if need_eq:
-        snippet.append(f"{indent}public boolean equals(final Object o) {{")
-        snippet.append(f"{indent}    if (this == o) {{")
-        snippet.append(f"{indent}        return true;")
-        snippet.append(f"{indent}    }}")
-        snippet.append(f"{indent}    if (!(o instanceof {cls.name})) {{")
-        snippet.append(f"{indent}        return false;")
-        snippet.append(f"{indent}    }}")
-        snippet.append(f"{indent}    {cls.name} other = ({cls.name}) o;")
-        snippet.append(f"{indent}    return {eq};")
-        snippet.append(f"{indent}}}")
-        snippet.append("")
-    if need_hash:
-        snippet.append(f"{indent}@Override")
-        snippet.append(f"{indent}public int hashCode() {{")
-        snippet.append(f"{indent}    return Objects.hash({', '.join(names)});")
-        snippet.append(f"{indent}}}")
-        snippet.append("")
-    if need_str:
-        snippet.append(f"{indent}@Override")
-        snippet.append(f"{indent}public String toString() {{")
-        snippet.append(f"{indent}    return \"{cls.name}[\" + {tostr} + \"]\";")
-        snippet.append(f"{indent}}}")
-        snippet.append("")
-
-    # insert before the class' closing brace, keeping it on its own line and
-    # separated from the previous member by a blank line
-    block = "\n".join(snippet).rstrip("\n")
-    close = cls2.body_close
-    line_start = text.rfind("\n", 0, close) + 1
-    if text[line_start:close].strip() == "":
-        text = text[:line_start] + "\n" + block + "\n" + text[line_start:]
-    else:
-        text = text[:close] + "\n\n" + block + "\n" + text[close:]
-    return text
+    lines = []
+    if not declares_member(body, "equals"):
+        eq = " && ".join(f"Objects.equals(this.{n}, other.{n})" for n in names) or "true"
+        lines += [
+            f"{indent}@Override",
+            f"{indent}public boolean equals(final Object o) {{",
+            f"{indent}    if (this == o) {{",
+            f"{indent}        return true;",
+            f"{indent}    }}",
+            f"{indent}    if (!(o instanceof {cls.name})) {{",
+            f"{indent}        return false;",
+            f"{indent}    }}",
+            f"{indent}    {cls.name} other = ({cls.name}) o;",
+            f"{indent}    return {eq};",
+            f"{indent}}}",
+            "",
+        ]
+    if not declares_member(body, "hashCode"):
+        lines += [
+            f"{indent}@Override",
+            f"{indent}public int hashCode() {{",
+            f"{indent}    return Objects.hash({', '.join(names)});",
+            f"{indent}}}",
+            "",
+        ]
+    if not declares_member(body, "toString"):
+        tostr = ' + ", " + '.join(f'"{n}=" + this.{n}' for n in names) or '""'
+        lines += [
+            f"{indent}@Override",
+            f"{indent}public String toString() {{",
+            f'{indent}    return "{cls.name}[" + {tostr} + "]";',
+            f"{indent}}}",
+            "",
+        ]
+    return "\n".join(lines).rstrip("\n")
 
 
-def needs_objects_import(text: str) -> bool:
-    masked = mask_code(text)
-    return "Objects." in masked and not re.search(r"^import\s+java\.util\.Objects\s*;", masked, re.MULTILINE)
+def plan_file(path: str, text: str, masked: str) -> tuple:
+    """Return (edits, decisions) for one file. Edits are (start, end, text)."""
+    types = parse_types(masked)
+    classes = parse_record_classes(path, masked)
+    edits, decisions = [], []
+    for cls in sorted(classes, key=lambda c: -c.start):
+        decision, body = decide(path, cls, masked, types)
+        decisions.append(decision)
+        body_abs = cls.body_open + 1
+
+        if decision.mode == "record":
+            fields = instance_fields(body)
+            ctor = canonical_ctor(body, cls.name)
+            edits.append((cls.start, cls.header_end + 1, record_header(cls, decision.components)))
+            for start, end, _, _, _ in fields:
+                edits.append((*line_span(text, body_abs + start, body_abs + end), ""))
+            if ctor:
+                start, end = line_span(text, body_abs + ctor[0], body_abs + ctor[1])
+                edits.append((start, end, ""))
+        else:
+            header = text[cls.start:cls.header_end]
+            edits.append((cls.start, cls.header_end, re.sub(r"\s*extends\s+Record\b", "", header)))
+            members = value_members(cls, decision.components, body)
+            if members:
+                close = cls.body_close
+                line_start = text.rfind("\n", 0, close) + 1
+                edits.append((line_start, line_start, "\n" + members + "\n"))
+    return edits, decisions
 
 
 def add_objects_import(text: str) -> str:
-    if not needs_objects_import(text):
+    if "Objects." not in mask_code(text):
+        return text
+    if re.search(r"^import\s+java\.util\.Objects\s*;", text, re.MULTILINE):
         return text
     lines = text.split("\n")
-    last_import = -1
-    for i, line in enumerate(lines):
-        if line.startswith("import "):
-            last_import = i
+    last_import = max((i for i, l in enumerate(lines) if l.startswith("import ")), default=-1)
     if last_import >= 0:
         lines.insert(last_import + 1, "import java.util.Objects;")
     else:
-        # insert after the package declaration
-        for i, line in enumerate(lines):
-            if line.startswith("package "):
-                lines.insert(i + 1, "")
-                lines.insert(i + 2, "import java.util.Objects;")
-                break
+        pkg = next((i for i, l in enumerate(lines) if l.startswith("package ")), None)
+        if pkg is None:
+            lines.insert(0, "import java.util.Objects;")
+            lines.insert(1, "")
+        else:
+            lines.insert(pkg + 1, "")
+            lines.insert(pkg + 2, "import java.util.Objects;")
     return "\n".join(lines)
 
 
 def repair_file(path: str, dry_run: bool) -> list:
-    repairs = plan_for(path)
-    if not repairs or dry_run:
-        return repairs
-    text = open(path, encoding="utf-8", errors="replace").read()
-    for repair in repairs:
-        masked = mask_code(text)
-        targets = find_record_classes(path) if repair.mode == "record" else find_record_classes(path)
-        # find the specific class by name, innermost-first order already applied
-        target = None
-        for cls in sorted(targets, key=lambda c: -c.start):
-            if cls.name == repair.class_name and (repair.mode == "class" or True):
-                target = cls
-                break
-        if target is None:
-            continue
-        if repair.mode == "record":
-            text = apply_record(text, target, repair.components)
-        else:
-            text = apply_class_fallback(text, target, repair.components)
+    with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+        text = fh.read()
+    if "extends Record" not in text:
+        return []
+    masked = mask_code(text)
+    edits, decisions = plan_file(path, text, masked)
+    if dry_run or not edits:
+        return decisions
+
+    for start, end, replacement in sorted(edits, key=lambda e: -e[0]):
+        text = text[:start] + replacement + text[end:]
+
+    text = add_objects_import(text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     text = re.sub(r"(record [^{]*\{)\n\n", r"\1\n", text)
-    text = add_objects_import(text)
-    open(path, "w", encoding="utf-8").write(text)
-    return repairs
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    return decisions
 
 
 # ---------------------------------------------------------------------------
-# Report
+# Commands
 # ---------------------------------------------------------------------------
 MARKERS = [
     ("extends Record", "class extends Record"),
@@ -638,13 +496,17 @@ def iter_sources():
 def cmd_report(_args) -> int:
     totals = {label: 0 for _, label in MARKERS}
     files_affected = set()
+    total = 0
     for path in iter_sources():
-        text = open(path, encoding="utf-8", errors="replace").read()
+        total += 1
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
         for marker, label in MARKERS:
-            if marker in text:
-                totals[label] += text.count(marker)
+            count = text.count(marker)
+            if count:
+                totals[label] += count
                 files_affected.add(path)
-    print(f"java files      : {sum(1 for _ in iter_sources())}")
+    print(f"java files      : {total}")
     print(f"files affected  : {len(files_affected)}")
     for _, label in MARKERS:
         print(f"  {label}: {totals[label]}")
@@ -657,17 +519,17 @@ def cmd_records(args) -> int:
     reasons = {}
     for path in targets:
         try:
-            repairs = repair_file(path, args.dry_run)
+            decisions = repair_file(path, args.dry_run)
         except Exception as exc:  # noqa: BLE001 - report and continue
             failed += 1
             print(f"FAILED {path}: {exc}", file=sys.stderr)
             continue
-        for repair in repairs:
-            if repair.mode == "record":
+        for decision in decisions:
+            if decision.mode == "record":
                 converted += 1
             else:
                 fallback += 1
-                reasons[repair.reason] = reasons.get(repair.reason, 0) + 1
+                reasons[decision.reason] = reasons.get(decision.reason, 0) + 1
     verb = "would convert" if args.dry_run else "converted"
     print(f"{verb} {converted} classes to records, {fallback} to plain classes, {failed} files failed")
     for reason, count in sorted(reasons.items(), key=lambda kv: -kv[1]):
@@ -676,7 +538,9 @@ def cmd_records(args) -> int:
 
 
 def main(argv) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_records = sub.add_parser("records", help="rewrite `class X extends Record`")

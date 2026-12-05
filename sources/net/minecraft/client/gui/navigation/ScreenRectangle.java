@@ -5,10 +5,7 @@ import org.joml.Matrix3x2fc;
 import org.joml.Vector2f;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/navigation/ScreenRectangle.class */
-public final class ScreenRectangle extends Record {
-    private final ScreenPosition position;
-    private final int width;
-    private final int height;
+public record ScreenRectangle(ScreenPosition position, int width, int height) {
     private static final ScreenRectangle EMPTY = new ScreenRectangle(0, 0, 0, 0);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,12 +142,6 @@ public final class ScreenRectangle extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.navigation.ScreenRectangle.equals(java.lang.Object):boolean");
-    }
-
-    public ScreenRectangle(ScreenPosition position, int width, int height) {
-        this.position = position;
-        this.width = width;
-        this.height = height;
     }
 
     public ScreenPosition position() {

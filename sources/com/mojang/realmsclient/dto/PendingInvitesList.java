@@ -10,8 +10,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/PendingInvitesList.class */
-public final class PendingInvitesList extends Record {
-    private final List<PendingInvite> pendingInvites;
+public record PendingInvitesList(List<PendingInvite> pendingInvites) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -148,10 +147,6 @@ public final class PendingInvitesList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.PendingInvitesList.equals(java.lang.Object):boolean");
-    }
-
-    public PendingInvitesList(List<PendingInvite> pendingInvites) {
-        this.pendingInvites = pendingInvites;
     }
 
     public List<PendingInvite> pendingInvites() {

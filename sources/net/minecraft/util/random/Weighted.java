@@ -13,7 +13,7 @@ import net.minecraft.util.ExtraCodecs;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/util/random/Weighted.class */
-public final class Weighted<T> extends Record {
+public final class Weighted<T> {
     private final T value;
     private final int weight;
     private static final Logger LOGGER = LogUtils.getLogger();

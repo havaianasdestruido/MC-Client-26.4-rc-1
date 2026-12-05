@@ -103,11 +103,7 @@ public abstract class RegistryLoadTask<T> {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/resources/RegistryLoadTask$PendingRegistration.class */
-    public static final class PendingRegistration<T> extends Record {
-        private final ResourceKey<T> key;
-        private final Either<T, Exception> value;
-        private final RegistrationInfo registrationInfo;
-
+    public record PendingRegistration<T>(ResourceKey<T> key, Either<T, Exception> value, RegistrationInfo registrationInfo) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -248,11 +244,6 @@ public abstract class RegistryLoadTask<T> {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        public PendingRegistration(ResourceKey<T> key, Either<T, Exception> value, RegistrationInfo registrationInfo) {
-            this.key = key;
-            this.value = value;
-            this.registrationInfo = registrationInfo;
-        }
 
         public ResourceKey<T> key() {
             return this.key;

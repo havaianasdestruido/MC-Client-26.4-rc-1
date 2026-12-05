@@ -30,11 +30,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/AdvancementRewards.class */
-public final class AdvancementRewards extends Record {
-    private final int experience;
-    private final HolderSet<LootTable> loot;
-    private final List<ResourceKey<Recipe<?>>> recipes;
-    private final Optional<CacheableFunction> function;
+public record AdvancementRewards(int experience, HolderSet<LootTable> loot, List<ResourceKey<Recipe<?>>> recipes, Optional<CacheableFunction> function) {
     public static final Codec<AdvancementRewards> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.INT.optionalFieldOf("experience", 0).forGetter((v0) -> {
             return v0.experience();
@@ -184,13 +180,6 @@ public final class AdvancementRewards extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.AdvancementRewards.equals(java.lang.Object):boolean");
-    }
-
-    public AdvancementRewards(int experience, HolderSet<LootTable> loot, List<ResourceKey<Recipe<?>>> recipes, Optional<CacheableFunction> function) {
-        this.experience = experience;
-        this.loot = loot;
-        this.recipes = recipes;
-        this.function = function;
     }
 
     public int experience() {

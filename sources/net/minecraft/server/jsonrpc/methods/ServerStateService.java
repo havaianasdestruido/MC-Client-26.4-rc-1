@@ -14,10 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class ServerStateService {
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/ServerStateService$ServerState.class */
-    public static final class ServerState extends Record {
-        private final boolean started;
-        private final List<PlayerDto> players;
-        private final ServerStatus.Version version;
+    public record ServerState(boolean started, List<PlayerDto> players, ServerStatus.Version version) {
         public static final Codec<ServerState> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.BOOL.fieldOf("started").forGetter((v0) -> {
                 return v0.started();
@@ -170,12 +167,6 @@ public class ServerStateService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.ServerStateService.ServerState.equals(java.lang.Object):boolean");
         }
 
-        public ServerState(boolean started, List<PlayerDto> players, ServerStatus.Version version) {
-            this.started = started;
-            this.players = players;
-            this.version = version;
-        }
-
         public boolean started() {
             return this.started;
         }
@@ -208,10 +199,7 @@ public class ServerStateService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/ServerStateService$SystemMessage.class */
-    public static final class SystemMessage extends Record {
-        private final Message message;
-        private final boolean overlay;
-        private final Optional<List<PlayerDto>> receivingPlayers;
+    public record SystemMessage(Message message, boolean overlay, Optional<List<PlayerDto>> receivingPlayers) {
         public static final Codec<SystemMessage> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Message.CODEC.fieldOf("message").forGetter((v0) -> {
                 return v0.message();
@@ -361,12 +349,6 @@ public class ServerStateService {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.ServerStateService.SystemMessage.equals(java.lang.Object):boolean");
-        }
-
-        public SystemMessage(Message message, boolean overlay, Optional<List<PlayerDto>> receivingPlayers) {
-            this.message = message;
-            this.overlay = overlay;
-            this.receivingPlayers = receivingPlayers;
         }
 
         public Message message() {

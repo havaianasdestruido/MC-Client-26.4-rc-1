@@ -17,13 +17,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/HugeFungusFeature.class */
-public final class HugeFungusFeature extends Record implements Feature {
-    private final BlockState validBaseState;
-    private final BlockState stemState;
-    private final BlockState hatState;
-    private final BlockState decorState;
-    private final BlockPredicate replaceableBlocks;
-    private final boolean planted;
+public record HugeFungusFeature(BlockState validBaseState, BlockState stemState, BlockState hatState, BlockState decorState, BlockPredicate replaceableBlocks, boolean planted) implements Feature {
     private static final float HUGE_PROBABILITY = 0.06f;
     public static final MapCodec<HugeFungusFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf("valid_base_block").forGetter((v0) -> {
@@ -177,15 +171,6 @@ public final class HugeFungusFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.HugeFungusFeature.equals(java.lang.Object):boolean");
-    }
-
-    public HugeFungusFeature(BlockState validBaseState, BlockState stemState, BlockState hatState, BlockState decorState, BlockPredicate replaceableBlocks, boolean planted) {
-        this.validBaseState = validBaseState;
-        this.stemState = stemState;
-        this.hatState = hatState;
-        this.decorState = decorState;
-        this.replaceableBlocks = replaceableBlocks;
-        this.planted = planted;
     }
 
     public BlockState validBaseState() {

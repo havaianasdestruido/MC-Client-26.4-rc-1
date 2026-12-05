@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.GameType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChangeGameModePacket.class */
-public final class ServerboundChangeGameModePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final GameType mode;
+public record ServerboundChangeGameModePacket(GameType mode) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundChangeGameModePacket> STREAM_CODEC = StreamCodec.composite(GameType.STREAM_CODEC, (v0) -> {
         return v0.mode();
     }, ServerboundChangeGameModePacket::new);
@@ -147,10 +146,6 @@ public final class ServerboundChangeGameModePacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChangeGameModePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChangeGameModePacket(GameType mode) {
-        this.mode = mode;
     }
 
     public GameType mode() {

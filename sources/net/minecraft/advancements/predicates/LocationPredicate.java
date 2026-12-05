@@ -21,16 +21,7 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/LocationPredicate.class */
-public final class LocationPredicate extends Record {
-    private final Optional<PositionPredicate> position;
-    private final Optional<HolderSet<Biome>> biomes;
-    private final Optional<HolderSet<Structure>> structures;
-    private final Optional<ResourceKey<Level>> dimension;
-    private final Optional<Boolean> smokey;
-    private final Optional<LightPredicate> light;
-    private final Optional<BlockPredicate> block;
-    private final Optional<FluidPredicate> fluid;
-    private final Optional<Boolean> canSeeSky;
+public record LocationPredicate(Optional<PositionPredicate> position, Optional<HolderSet<Biome>> biomes, Optional<HolderSet<Structure>> structures, Optional<ResourceKey<Level>> dimension, Optional<Boolean> smokey, Optional<LightPredicate> light, Optional<BlockPredicate> block, Optional<FluidPredicate> fluid, Optional<Boolean> canSeeSky) {
     public static final Codec<LocationPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(PositionPredicate.CODEC.optionalFieldOf("position").forGetter((v0) -> {
             return v0.position();
@@ -189,18 +180,6 @@ public final class LocationPredicate extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.LocationPredicate.equals(java.lang.Object):boolean");
     }
 
-    public LocationPredicate(Optional<PositionPredicate> position, Optional<HolderSet<Biome>> biomes, Optional<HolderSet<Structure>> structures, Optional<ResourceKey<Level>> dimension, Optional<Boolean> smokey, Optional<LightPredicate> light, Optional<BlockPredicate> block, Optional<FluidPredicate> fluid, Optional<Boolean> canSeeSky) {
-        this.position = position;
-        this.biomes = biomes;
-        this.structures = structures;
-        this.dimension = dimension;
-        this.smokey = smokey;
-        this.light = light;
-        this.block = block;
-        this.fluid = fluid;
-        this.canSeeSky = canSeeSky;
-    }
-
     public Optional<PositionPredicate> position() {
         return this.position;
     }
@@ -272,7 +251,7 @@ public final class LocationPredicate extends Record {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/LocationPredicate$PositionPredicate.class */
-    public static final class PositionPredicate extends Record {
+    public static final class PositionPredicate {
         private final MinMaxBounds.Doubles x;
         private final MinMaxBounds.Doubles y;
         private final MinMaxBounds.Doubles z;

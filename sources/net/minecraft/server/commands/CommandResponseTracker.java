@@ -133,10 +133,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$Dispatch.class */
-    public static final class Dispatch<Result, Element> extends Record {
-        private final SingleHandler<Result, Element> onSingle;
-        private final MultipleHandler<Result> onMultiple;
-
+    public record Dispatch<Result, Element>(SingleHandler<Result, Element> onSingle, MultipleHandler<Result> onMultiple) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -276,11 +273,6 @@ public class CommandResponseTracker<Element> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.Dispatch.equals(java.lang.Object):boolean");
         }
 
-        public Dispatch(SingleHandler<Result, Element> onSingle, MultipleHandler<Result> onMultiple) {
-            this.onSingle = onSingle;
-            this.onMultiple = onMultiple;
-        }
-
         public SingleHandler<Result, Element> onSingle() {
             return this.onSingle;
         }
@@ -291,10 +283,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$Messages.class */
-    public static final class Messages<Element> extends Record {
-        private final ErrorHandler onZero;
-        private final Dispatch<Component, Element> onSuccess;
-
+    public record Messages<Element>(ErrorHandler onZero, Dispatch<Component, Element> onSuccess) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -434,11 +423,6 @@ public class CommandResponseTracker<Element> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.Messages.equals(java.lang.Object):boolean");
         }
 
-        public Messages(ErrorHandler onZero, Dispatch<Component, Element> onSuccess) {
-            this.onZero = onZero;
-            this.onSuccess = onSuccess;
-        }
-
         public ErrorHandler onZero() {
             return this.onZero;
         }
@@ -488,10 +472,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$DispatchWithArg.class */
-    public static final class DispatchWithArg<Result, Element, Arg> extends Record {
-        private final SingleHandlerWithArg<Result, Element, Arg> onSingle;
-        private final MultipleHandlerWithArg<Result, Arg> onMultiple;
-
+    public record DispatchWithArg<Result, Element, Arg>(SingleHandlerWithArg<Result, Element, Arg> onSingle, MultipleHandlerWithArg<Result, Arg> onMultiple) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -631,11 +612,6 @@ public class CommandResponseTracker<Element> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.DispatchWithArg.equals(java.lang.Object):boolean");
         }
 
-        public DispatchWithArg(SingleHandlerWithArg<Result, Element, Arg> onSingle, MultipleHandlerWithArg<Result, Arg> onMultiple) {
-            this.onSingle = onSingle;
-            this.onMultiple = onMultiple;
-        }
-
         public SingleHandlerWithArg<Result, Element, Arg> onSingle() {
             return this.onSingle;
         }
@@ -646,10 +622,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$MessagesWithArg.class */
-    public static final class MessagesWithArg<Element, Arg> extends Record {
-        private final ErrorHandlerWithArg<Arg> onZero;
-        private final DispatchWithArg<Component, Element, Arg> onSuccess;
-
+    public record MessagesWithArg<Element, Arg>(ErrorHandlerWithArg<Arg> onZero, DispatchWithArg<Component, Element, Arg> onSuccess) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -789,11 +762,6 @@ public class CommandResponseTracker<Element> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.MessagesWithArg.equals(java.lang.Object):boolean");
         }
 
-        public MessagesWithArg(ErrorHandlerWithArg<Arg> onZero, DispatchWithArg<Component, Element, Arg> onSuccess) {
-            this.onZero = onZero;
-            this.onSuccess = onSuccess;
-        }
-
         public ErrorHandlerWithArg<Arg> onZero() {
             return this.onZero;
         }
@@ -844,10 +812,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$DispatchWithArgs.class */
-    public static final class DispatchWithArgs<Result, Element, Arg0, Arg1> extends Record {
-        private final SingleHandlerWithArgs<Result, Element, Arg0, Arg1> onSingle;
-        private final MultipleHandlerWithArgs<Result, Arg0, Arg1> onMultiple;
-
+    public record DispatchWithArgs<Result, Element, Arg0, Arg1>(SingleHandlerWithArgs<Result, Element, Arg0, Arg1> onSingle, MultipleHandlerWithArgs<Result, Arg0, Arg1> onMultiple) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -987,11 +952,6 @@ public class CommandResponseTracker<Element> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.DispatchWithArgs.equals(java.lang.Object):boolean");
         }
 
-        public DispatchWithArgs(SingleHandlerWithArgs<Result, Element, Arg0, Arg1> onSingle, MultipleHandlerWithArgs<Result, Arg0, Arg1> onMultiple) {
-            this.onSingle = onSingle;
-            this.onMultiple = onMultiple;
-        }
-
         public SingleHandlerWithArgs<Result, Element, Arg0, Arg1> onSingle() {
             return this.onSingle;
         }
@@ -1002,10 +962,7 @@ public class CommandResponseTracker<Element> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/commands/CommandResponseTracker$MessagesWithArgs.class */
-    public static final class MessagesWithArgs<Element, Arg0, Arg1> extends Record {
-        private final ErrorHandlerWithArgs<Arg0, Arg1> onZero;
-        private final DispatchWithArgs<Component, Element, Arg0, Arg1> onSuccess;
-
+    public record MessagesWithArgs<Element, Arg0, Arg1>(ErrorHandlerWithArgs<Arg0, Arg1> onZero, DispatchWithArgs<Component, Element, Arg0, Arg1> onSuccess) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1143,11 +1100,6 @@ public class CommandResponseTracker<Element> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.CommandResponseTracker.MessagesWithArgs.equals(java.lang.Object):boolean");
-        }
-
-        public MessagesWithArgs(ErrorHandlerWithArgs<Arg0, Arg1> onZero, DispatchWithArgs<Component, Element, Arg0, Arg1> onSuccess) {
-            this.onZero = onZero;
-            this.onSuccess = onSuccess;
         }
 
         public ErrorHandlerWithArgs<Arg0, Arg1> onZero() {

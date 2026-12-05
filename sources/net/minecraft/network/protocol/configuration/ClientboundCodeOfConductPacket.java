@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/configuration/ClientboundCodeOfConductPacket.class */
-public final class ClientboundCodeOfConductPacket extends Record implements Packet<ClientConfigurationPacketListener> {
-    private final String codeOfConduct;
+public record ClientboundCodeOfConductPacket(String codeOfConduct) implements Packet<ClientConfigurationPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundCodeOfConductPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.codeOfConduct();
     }, ClientboundCodeOfConductPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundCodeOfConductPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCodeOfConductPacket(String codeOfConduct) {
-        this.codeOfConduct = codeOfConduct;
     }
 
     public String codeOfConduct() {

@@ -323,7 +323,7 @@ public class SPIRVModule implements SpvModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/renderpearl/frontend/shaders/SPIRVModule$TypeHandle.class */
-    public static final class TypeHandle extends Record implements SpvModule.Reflection.Type {
+    public static final class TypeHandle implements SpvModule.Reflection.Type {
         private final long typeHandle;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

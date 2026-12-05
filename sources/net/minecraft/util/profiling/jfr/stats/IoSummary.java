@@ -44,9 +44,7 @@ public final class IoSummary<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/IoSummary$CountAndSize.class */
-    public static final class CountAndSize extends Record {
-        private final long totalCount;
-        private final long totalSize;
+    public record CountAndSize(long totalCount, long totalSize) {
         private static final Comparator<CountAndSize> SIZE_THEN_COUNT = (Comparator<T>) Comparator.comparing((v0) -> {
             return v0.totalSize();
         }).thenComparing((v0) -> {
@@ -190,11 +188,6 @@ public final class IoSummary<T> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.IoSummary.CountAndSize.equals(java.lang.Object):boolean");
-        }
-
-        public CountAndSize(long totalCount, long totalSize) {
-            this.totalCount = totalCount;
-            this.totalSize = totalSize;
         }
 
         public long totalCount() {

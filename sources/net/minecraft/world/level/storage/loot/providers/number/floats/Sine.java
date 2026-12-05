@@ -7,8 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Sine.class */
-public final class Sine extends Record implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> input;
+public record Sine(Holder<ContextFloatProvider> input) implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
     public static final MapCodec<Sine> MAP_CODEC = UnaryProvider.codec(ContextFloatProviders.CODEC, Sine::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,10 +144,6 @@ public final class Sine extends Record implements ContextFloatProvider, UnaryPro
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Sine.equals(java.lang.Object):boolean");
-    }
-
-    public Sine(Holder<ContextFloatProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

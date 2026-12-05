@@ -8,8 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/BubbleColumnUpParticleOptions.class */
-public final class BubbleColumnUpParticleOptions extends Record implements ParticleOptions {
-    private final float popChance;
+public record BubbleColumnUpParticleOptions(float popChance) implements ParticleOptions {
     public static final BubbleColumnUpParticleOptions HALF_POP = new BubbleColumnUpParticleOptions(0.5f);
     public static final MapCodec<BubbleColumnUpParticleOptions> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.floatRange(0.0f, 1.0f).optionalFieldOf("pop_chance", Float.valueOf(0.0f)).forGetter((v0) -> {
@@ -158,10 +157,6 @@ public final class BubbleColumnUpParticleOptions extends Record implements Parti
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.BubbleColumnUpParticleOptions.equals(java.lang.Object):boolean");
-    }
-
-    public BubbleColumnUpParticleOptions(float popChance) {
-        this.popChance = popChance;
     }
 
     public float popChance() {

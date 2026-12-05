@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/FishingRodCast.class */
-public final class FishingRodCast extends Record implements ConditionalItemModelProperty {
+public final class FishingRodCast implements ConditionalItemModelProperty {
     public static final MapCodec<FishingRodCast> MAP_CODEC = MapCodec.unit(new FishingRodCast());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

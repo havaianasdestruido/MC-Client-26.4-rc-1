@@ -9,9 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/DirectoryLister.class */
-public final class DirectoryLister extends Record implements SpriteSource {
-    private final String sourcePath;
-    private final String idPrefix;
+public record DirectoryLister(String sourcePath, String idPrefix) implements SpriteSource {
     public static final MapCodec<DirectoryLister> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.STRING.fieldOf("source").forGetter((v0) -> {
             return v0.sourcePath();
@@ -154,11 +152,6 @@ public final class DirectoryLister extends Record implements SpriteSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister.equals(java.lang.Object):boolean");
-    }
-
-    public DirectoryLister(String sourcePath, String idPrefix) {
-        this.sourcePath = sourcePath;
-        this.idPrefix = idPrefix;
     }
 
     public String sourcePath() {

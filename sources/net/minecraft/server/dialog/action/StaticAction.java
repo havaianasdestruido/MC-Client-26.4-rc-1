@@ -10,8 +10,7 @@ import net.minecraft.server.dialog.action.Action;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/action/StaticAction.class */
-public final class StaticAction extends Record implements Action {
-    private final ClickEvent value;
+public record StaticAction(ClickEvent value) implements Action {
     public static final Map<ClickEvent.Action, MapCodec<StaticAction>> WRAPPED_CODECS = (Map) Util.make(() -> {
         Map<ClickEvent.Action, MapCodec<StaticAction>> result = new EnumMap<>(ClickEvent.Action.class);
         ClickEvent.Action[] arr$ = (ClickEvent.Action[]) ClickEvent.Action.class.getEnumConstants();
@@ -159,10 +158,6 @@ public final class StaticAction extends Record implements Action {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.action.StaticAction.equals(java.lang.Object):boolean");
-    }
-
-    public StaticAction(ClickEvent value) {
-        this.value = value;
     }
 
     public ClickEvent value() {

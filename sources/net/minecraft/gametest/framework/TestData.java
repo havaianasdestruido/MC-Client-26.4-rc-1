@@ -14,19 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
 
 /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestData.class */
-public final class TestData<EnvironmentType> extends Record {
-    private final EnvironmentType environment;
-    private final ResourceKey<Level> dimension;
-    private final Identifier structure;
-    private final int maxTicks;
-    private final int setupTicks;
-    private final boolean required;
-    private final Rotation rotation;
-    private final boolean manualOnly;
-    private final int maxAttempts;
-    private final int requiredSuccesses;
-    private final boolean skyAccess;
-    private final int padding;
+public record TestData<EnvironmentType>(EnvironmentType environment, ResourceKey<Level> dimension, Identifier structure, int maxTicks, int setupTicks, boolean required, Rotation rotation, boolean manualOnly, int maxAttempts, int requiredSuccesses, boolean skyAccess, int padding) {
     public static final MapCodec<TestData<Holder<TestEnvironmentDefinition<?>>>> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(TestEnvironmentDefinition.CODEC.fieldOf("environment").forGetter((v0) -> {
             return v0.environment();
@@ -191,21 +179,6 @@ public final class TestData<EnvironmentType> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestData.equals(java.lang.Object):boolean");
-    }
-
-    public TestData(EnvironmentType environment, ResourceKey<Level> dimension, Identifier structure, int maxTicks, int setupTicks, boolean required, Rotation rotation, boolean manualOnly, int maxAttempts, int requiredSuccesses, boolean skyAccess, int padding) {
-        this.environment = environment;
-        this.dimension = dimension;
-        this.structure = structure;
-        this.maxTicks = maxTicks;
-        this.setupTicks = setupTicks;
-        this.required = required;
-        this.rotation = rotation;
-        this.manualOnly = manualOnly;
-        this.maxAttempts = maxAttempts;
-        this.requiredSuccesses = requiredSuccesses;
-        this.skyAccess = skyAccess;
-        this.padding = padding;
     }
 
     public EnvironmentType environment() {

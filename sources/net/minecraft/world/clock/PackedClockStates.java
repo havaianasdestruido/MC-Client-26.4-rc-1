@@ -5,8 +5,7 @@ import java.util.Map;
 import net.minecraft.core.Holder;
 
 /* loaded from: client (1).jar:net/minecraft/world/clock/PackedClockStates.class */
-public final class PackedClockStates extends Record {
-    private final Map<Holder<WorldClock>, ClockState> clocks;
+public record PackedClockStates(Map<Holder<WorldClock>, ClockState> clocks) {
     public static final PackedClockStates EMPTY = new PackedClockStates(Map.of());
     public static final Codec<PackedClockStates> CODEC = Codec.unboundedMap(WorldClock.CODEC, ClockState.CODEC).xmap(PackedClockStates::new, (v0) -> {
         return v0.clocks();
@@ -146,10 +145,6 @@ public final class PackedClockStates extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.clock.PackedClockStates.equals(java.lang.Object):boolean");
-    }
-
-    public PackedClockStates(Map<Holder<WorldClock>, ClockState> clocks) {
-        this.clocks = clocks;
     }
 
     public Map<Holder<WorldClock>, ClockState> clocks() {

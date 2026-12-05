@@ -43,16 +43,7 @@ public interface Upscaler {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/Upscaler$AxisPlan.class */
-    public static final class AxisPlan extends Record {
-        private final UpscaleFunction.Mode mode;
-        private final boolean exactlyAligned;
-        private final int cellSampleCount;
-        private final int cellSampleMinBlock;
-        private final int cellSampleStep;
-        private final int cellOutputCount;
-        private final int minCellOutput;
-        private final int cellSize;
-
+    public record AxisPlan(UpscaleFunction.Mode mode, boolean exactlyAligned, int cellSampleCount, int cellSampleMinBlock, int cellSampleStep, int cellOutputCount, int minCellOutput, int cellSize) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -192,17 +183,6 @@ public interface Upscaler {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler.AxisPlan.equals(java.lang.Object):boolean");
         }
 
-        public AxisPlan(UpscaleFunction.Mode mode, boolean exactlyAligned, int cellSampleCount, int cellSampleMinBlock, int cellSampleStep, int cellOutputCount, int minCellOutput, int cellSize) {
-            this.mode = mode;
-            this.exactlyAligned = exactlyAligned;
-            this.cellSampleCount = cellSampleCount;
-            this.cellSampleMinBlock = cellSampleMinBlock;
-            this.cellSampleStep = cellSampleStep;
-            this.cellOutputCount = cellOutputCount;
-            this.minCellOutput = minCellOutput;
-            this.cellSize = cellSize;
-        }
-
         public UpscaleFunction.Mode mode() {
             return this.mode;
         }
@@ -305,7 +285,7 @@ public interface Upscaler {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/Upscaler$Coefficients$Nearest.class */
-        public static final class Nearest extends Record implements Coefficients {
+        public static final class Nearest implements Coefficients {
             private static final float[] ARRAY = {1.0f};
 
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -447,10 +427,7 @@ public interface Upscaler {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/Upscaler$Coefficients$Linear.class */
-        public static final class Linear extends Record implements Coefficients {
-            private final float c1;
-            private final float c2;
-
+        public record Linear(float c1, float c2) implements Coefficients {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -578,11 +555,6 @@ public interface Upscaler {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler.Coefficients.Linear.equals(java.lang.Object):boolean");
             }
 
-            public Linear(float c1, float c2) {
-                this.c1 = c1;
-                this.c2 = c2;
-            }
-
             public float c1() {
                 return this.c1;
             }
@@ -603,12 +575,7 @@ public interface Upscaler {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/Upscaler$Coefficients$Cubic.class */
-        public static final class Cubic extends Record implements Coefficients {
-            private final float c1;
-            private final float c2;
-            private final float c3;
-            private final float c4;
-
+        public record Cubic(float c1, float c2, float c3, float c4) implements Coefficients {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -736,13 +703,6 @@ public interface Upscaler {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler.Coefficients.Cubic.equals(java.lang.Object):boolean");
             }
 
-            public Cubic(float c1, float c2, float c3, float c4) {
-                this.c1 = c1;
-                this.c2 = c2;
-                this.c3 = c3;
-                this.c4 = c4;
-            }
-
             public float c1() {
                 return this.c1;
             }
@@ -772,14 +732,7 @@ public interface Upscaler {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/Upscaler$Parameters.class */
-    public static final class Parameters extends Record {
-        private final UpscaleFunction.Mode modeX;
-        private final UpscaleFunction.Mode modeY;
-        private final UpscaleFunction.Mode modeZ;
-        private final int cellSizeX;
-        private final int cellSizeY;
-        private final int cellSizeZ;
-
+    public record Parameters(UpscaleFunction.Mode modeX, UpscaleFunction.Mode modeY, UpscaleFunction.Mode modeZ, int cellSizeX, int cellSizeY, int cellSizeZ) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -917,15 +870,6 @@ public interface Upscaler {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler.Parameters.equals(java.lang.Object):boolean");
-        }
-
-        public Parameters(UpscaleFunction.Mode modeX, UpscaleFunction.Mode modeY, UpscaleFunction.Mode modeZ, int cellSizeX, int cellSizeY, int cellSizeZ) {
-            this.modeX = modeX;
-            this.modeY = modeY;
-            this.modeZ = modeZ;
-            this.cellSizeX = cellSizeX;
-            this.cellSizeY = cellSizeY;
-            this.cellSizeZ = cellSizeZ;
         }
 
         public UpscaleFunction.Mode modeX() {

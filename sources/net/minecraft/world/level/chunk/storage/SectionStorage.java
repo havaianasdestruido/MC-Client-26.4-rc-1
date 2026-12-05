@@ -287,7 +287,7 @@ public class SectionStorage<R, P> implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/SectionStorage$PackedChunk.class */
-    public static final class PackedChunk<T> extends Record {
+    public static final class PackedChunk<T> {
         private final Int2ObjectMap<T> sectionsByY;
         private final boolean versionChanged;
 

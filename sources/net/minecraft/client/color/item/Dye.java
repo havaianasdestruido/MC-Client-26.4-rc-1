@@ -9,8 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 
 /* loaded from: client (1).jar:net/minecraft/client/color/item/Dye.class */
-public final class Dye extends Record implements ItemTintSource {
-    private final int defaultColor;
+public record Dye(int defaultColor) implements ItemTintSource {
     public static final MapCodec<Dye> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.RGB_COLOR_CODEC.fieldOf("default").forGetter((v0) -> {
             return v0.defaultColor();
@@ -153,10 +152,6 @@ public final class Dye extends Record implements ItemTintSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.color.item.Dye.equals(java.lang.Object):boolean");
-    }
-
-    public Dye(int defaultColor) {
-        this.defaultColor = defaultColor;
     }
 
     public int defaultColor() {

@@ -7,12 +7,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/font/GlyphRenderTypes.class */
-public final class GlyphRenderTypes extends Record {
-    private final RenderType normal;
-    private final RenderType seeThrough;
-    private final RenderType polygonOffset;
-    private final GuiPipeline guiPipeline;
-
+public record GlyphRenderTypes(RenderType normal, RenderType seeThrough, RenderType polygonOffset, GuiPipeline guiPipeline) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,13 +142,6 @@ public final class GlyphRenderTypes extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.GlyphRenderTypes.equals(java.lang.Object):boolean");
-    }
-
-    public GlyphRenderTypes(RenderType normal, RenderType seeThrough, RenderType polygonOffset, GuiPipeline guiPipeline) {
-        this.normal = normal;
-        this.seeThrough = seeThrough;
-        this.polygonOffset = polygonOffset;
-        this.guiPipeline = guiPipeline;
     }
 
     public RenderType normal() {

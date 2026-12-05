@@ -10,9 +10,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/LightningBoltPredicate.class */
-public final class LightningBoltPredicate extends Record implements EntitySubPredicate {
-    private final MinMaxBounds.Ints blocksSetOnFire;
-    private final Optional<EntityPredicate> entityStruck;
+public record LightningBoltPredicate(MinMaxBounds.Ints blocksSetOnFire, Optional<EntityPredicate> entityStruck) implements EntitySubPredicate {
     public static final Codec<LightningBoltPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("blocks_set_on_fire", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
             return v0.blocksSetOnFire();
@@ -155,11 +153,6 @@ public final class LightningBoltPredicate extends Record implements EntitySubPre
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.LightningBoltPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public LightningBoltPredicate(MinMaxBounds.Ints blocksSetOnFire, Optional<EntityPredicate> entityStruck) {
-        this.blocksSetOnFire = blocksSetOnFire;
-        this.entityStruck = entityStruck;
     }
 
     public MinMaxBounds.Ints blocksSetOnFire() {

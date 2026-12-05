@@ -5,10 +5,8 @@ import java.math.BigDecimal;
 import java.util.Set;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/UploadSessionResponseDto.class */
-public final class UploadSessionResponseDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("result")
-    private final Result result;
-
+public record UploadSessionResponseDto(@SerializedName(        )
+    private final Result result) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,46 +143,27 @@ public final class UploadSessionResponseDto extends Record implements Reflection
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.UploadSessionResponseDto.equals(java.lang.Object):boolean");
     }
 
-    public UploadSessionResponseDto(Result result) {
-        this.result = result;
-    }
-
     @SerializedName("result")
     public Result result() {
         return this.result;
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/UploadSessionResponseDto$Result.class */
-    public static final class Result extends Record implements ReflectionBasedSerialization {
-        @SerializedName("token")
-        private final String token;
-        @SerializedName("uploadUrl")
-        private final String uploadUrl;
-        @SerializedName("statusUrl")
-        private final String statusUrl;
-        @SerializedName("completeUrl")
-        private final String completeUrl;
-        @SerializedName("cancelUrl")
-        private final String cancelUrl;
-        @SerializedName("renewUrl")
-        private final String renewUrl;
-        @SerializedName("expiresAtUtc")
-        private final String expiresAtUtc;
-        @SerializedName("supportsBlockUpload")
-        private final Boolean supportsBlockUpload;
-        @SerializedName("maxSinglePutSizeBytes")
-        private final BigDecimal maxSinglePutSizeBytes;
-        @SerializedName("recommendedBlockSizeBytes")
-        private final BigDecimal recommendedBlockSizeBytes;
-        @SerializedName("maxBlockCount")
-        private final BigDecimal maxBlockCount;
-        @SerializedName("maxUploadSizeBytes")
-        private final BigDecimal maxUploadSizeBytes;
-        @SerializedName("maxParallelPuts")
-        private final BigDecimal maxParallelPuts;
-        @SerializedName("acceptedArchiveFormats")
-        private final Set<String> acceptedArchiveFormats;
-
+    public record Result(@SerializedName(       )
+        private final String token, @SerializedName(           )
+        private final String uploadUrl, @SerializedName(           )
+        private final String statusUrl, @SerializedName(             )
+        private final String completeUrl, @SerializedName(           )
+        private final String cancelUrl, @SerializedName(          )
+        private final String renewUrl, @SerializedName(              )
+        private final String expiresAtUtc, @SerializedName(                     )
+        private final Boolean supportsBlockUpload, @SerializedName(                       )
+        private final BigDecimal maxSinglePutSizeBytes, @SerializedName(                           )
+        private final BigDecimal recommendedBlockSizeBytes, @SerializedName(               )
+        private final BigDecimal maxBlockCount, @SerializedName(                    )
+        private final BigDecimal maxUploadSizeBytes, @SerializedName(                 )
+        private final BigDecimal maxParallelPuts, @SerializedName(                        )
+        private final Set<String> acceptedArchiveFormats) implements ReflectionBasedSerialization {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -322,23 +301,6 @@ public final class UploadSessionResponseDto extends Record implements Reflection
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.UploadSessionResponseDto.Result.equals(java.lang.Object):boolean");
-        }
-
-        public Result(String token, String uploadUrl, String statusUrl, String completeUrl, String cancelUrl, String renewUrl, String expiresAtUtc, Boolean supportsBlockUpload, BigDecimal maxSinglePutSizeBytes, BigDecimal recommendedBlockSizeBytes, BigDecimal maxBlockCount, BigDecimal maxUploadSizeBytes, BigDecimal maxParallelPuts, Set<String> acceptedArchiveFormats) {
-            this.token = token;
-            this.uploadUrl = uploadUrl;
-            this.statusUrl = statusUrl;
-            this.completeUrl = completeUrl;
-            this.cancelUrl = cancelUrl;
-            this.renewUrl = renewUrl;
-            this.expiresAtUtc = expiresAtUtc;
-            this.supportsBlockUpload = supportsBlockUpload;
-            this.maxSinglePutSizeBytes = maxSinglePutSizeBytes;
-            this.recommendedBlockSizeBytes = recommendedBlockSizeBytes;
-            this.maxBlockCount = maxBlockCount;
-            this.maxUploadSizeBytes = maxUploadSizeBytes;
-            this.maxParallelPuts = maxParallelPuts;
-            this.acceptedArchiveFormats = acceptedArchiveFormats;
         }
 
         @SerializedName("token")

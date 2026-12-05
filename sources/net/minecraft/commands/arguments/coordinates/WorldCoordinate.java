@@ -7,9 +7,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.network.chat.Component;
 
 /* loaded from: client (1).jar:net/minecraft/commands/arguments/coordinates/WorldCoordinate.class */
-public final class WorldCoordinate extends Record {
-    private final boolean relative;
-    private final double value;
+public record WorldCoordinate(boolean relative, double value) {
     private static final char PREFIX_RELATIVE = '~';
     public static final SimpleCommandExceptionType ERROR_EXPECTED_DOUBLE = new SimpleCommandExceptionType(Component.translatable("argument.pos.missing.double"));
     public static final SimpleCommandExceptionType ERROR_EXPECTED_INT = new SimpleCommandExceptionType(Component.translatable("argument.pos.missing.int"));
@@ -161,11 +159,6 @@ public final class WorldCoordinate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.coordinates.WorldCoordinate.equals(java.lang.Object):boolean");
-    }
-
-    public WorldCoordinate(boolean relative, double value) {
-        this.relative = relative;
-        this.value = value;
     }
 
     public boolean relative() {

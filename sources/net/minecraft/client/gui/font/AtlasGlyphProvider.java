@@ -68,7 +68,7 @@ public class AtlasGlyphProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/AtlasGlyphProvider$Instance.class */
-    private static final class Instance extends Record implements PlainTextRenderable {
+    private static final class Instance implements PlainTextRenderable {
         private final GlyphRenderTypes renderTypes;
         private final GpuTextureView textureView;
         private final TextureAtlasSprite sprite;

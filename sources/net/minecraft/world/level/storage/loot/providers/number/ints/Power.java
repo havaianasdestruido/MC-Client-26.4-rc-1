@@ -6,9 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.PowerProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/Power.class */
-public final class Power extends Record implements ContextIntProvider, PowerProvider<ContextIntProvider> {
-    private final Holder<ContextIntProvider> base;
-    private final Holder<ContextIntProvider> exponent;
+public record Power(Holder<ContextIntProvider> base, Holder<ContextIntProvider> exponent) implements ContextIntProvider, PowerProvider<ContextIntProvider> {
     public static final MapCodec<Power> MAP_CODEC = PowerProvider.mapCodec(ContextIntProviders.CODEC, Power::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,11 +143,6 @@ public final class Power extends Record implements ContextIntProvider, PowerProv
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.Power.equals(java.lang.Object):boolean");
-    }
-
-    public Power(Holder<ContextIntProvider> base, Holder<ContextIntProvider> exponent) {
-        this.base = base;
-        this.exponent = exponent;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.PowerProvider

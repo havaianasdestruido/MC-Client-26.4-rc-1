@@ -85,9 +85,7 @@ public interface SerializableArgument<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/SerializableArgument$ContextfulBrigadierWrapper.class */
-    public static final class ContextfulBrigadierWrapper<T> extends Record implements BrigadierWrapper<T> {
-        private final SerializableArgument<T> argument;
-
+    public record ContextfulBrigadierWrapper<T>(SerializableArgument<T> argument) implements BrigadierWrapper<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -227,10 +225,6 @@ public interface SerializableArgument<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.SerializableArgument.ContextfulBrigadierWrapper.equals(java.lang.Object):boolean");
         }
 
-        public ContextfulBrigadierWrapper(SerializableArgument<T> argument) {
-            this.argument = argument;
-        }
-
         @Override // net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper
         public SerializableArgument<T> argument() {
             return this.argument;
@@ -250,9 +244,7 @@ public interface SerializableArgument<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/SerializableArgument$ContextFreeBrigadierWrapper.class */
-    public static final class ContextFreeBrigadierWrapper<T> extends Record implements BrigadierWrapper<T> {
-        private final ContextFree<T> argument;
-
+    public record ContextFreeBrigadierWrapper<T>(ContextFree<T> argument) implements BrigadierWrapper<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -392,10 +384,6 @@ public interface SerializableArgument<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.SerializableArgument.ContextFreeBrigadierWrapper.equals(java.lang.Object):boolean");
         }
 
-        public ContextFreeBrigadierWrapper(ContextFree<T> argument) {
-            this.argument = argument;
-        }
-
         @Override // net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper
         public ContextFree<T> argument() {
             return this.argument;
@@ -411,10 +399,7 @@ public interface SerializableArgument<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/SerializableArgument$Type.class */
-    public static final class Type<A extends SerializableArgument<?>> extends Record {
-        private final MapCodec<A> codec;
-        private final StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec;
-
+    public record Type<A extends SerializableArgument<?>>(MapCodec<A> codec, StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -552,11 +537,6 @@ public interface SerializableArgument<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.SerializableArgument.Type.equals(java.lang.Object):boolean");
-        }
-
-        public Type(MapCodec<A> codec, StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec) {
-            this.codec = codec;
-            this.streamCodec = streamCodec;
         }
 
         public MapCodec<A> codec() {

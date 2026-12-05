@@ -100,7 +100,7 @@ public class DensityFunctionCompiler {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler$PreparedCache.class */
-    public static final class PreparedCache extends Record implements DensityFunction {
+    public static final class PreparedCache implements DensityFunction {
         private final int id;
         private final Interval range;
         private final int domainAxes;

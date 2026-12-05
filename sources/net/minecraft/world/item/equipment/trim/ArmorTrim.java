@@ -18,9 +18,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/equipment/trim/ArmorTrim.class */
-public final class ArmorTrim extends Record implements TooltipProvider {
-    private final Holder<TrimMaterial> material;
-    private final Holder<TrimPattern> pattern;
+public record ArmorTrim(Holder<TrimMaterial> material, Holder<TrimPattern> pattern) implements TooltipProvider {
     public static final Codec<ArmorTrim> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(TrimMaterial.CODEC.fieldOf("material").forGetter((v0) -> {
             return v0.material();
@@ -169,11 +167,6 @@ public final class ArmorTrim extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.equipment.trim.ArmorTrim.equals(java.lang.Object):boolean");
-    }
-
-    public ArmorTrim(Holder<TrimMaterial> material, Holder<TrimPattern> pattern) {
-        this.material = material;
-        this.pattern = pattern;
     }
 
     public Holder<TrimMaterial> material() {

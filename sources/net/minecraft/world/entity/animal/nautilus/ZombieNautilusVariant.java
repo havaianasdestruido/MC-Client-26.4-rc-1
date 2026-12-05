@@ -17,9 +17,7 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/nautilus/ZombieNautilusVariant.class */
-public final class ZombieNautilusVariant extends Record implements PriorityProvider<SpawnContext, SpawnCondition> {
-    private final ModelAndTexture<ModelType> modelAndTexture;
-    private final SpawnPrioritySelectors spawnConditions;
+public record ZombieNautilusVariant(ModelAndTexture<ModelType> modelAndTexture, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<ZombieNautilusVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ModelAndTexture.codec(ModelType.CODEC, ModelType.NORMAL).forGetter((v0) -> {
             return v0.modelAndTexture();
@@ -169,11 +167,6 @@ public final class ZombieNautilusVariant extends Record implements PriorityProvi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.equals(java.lang.Object):boolean");
-    }
-
-    public ZombieNautilusVariant(ModelAndTexture<ModelType> modelAndTexture, SpawnPrioritySelectors spawnConditions) {
-        this.modelAndTexture = modelAndTexture;
-        this.spawnConditions = spawnConditions;
     }
 
     public ModelAndTexture<ModelType> modelAndTexture() {

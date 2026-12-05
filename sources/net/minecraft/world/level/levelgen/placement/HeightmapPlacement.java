@@ -9,8 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/HeightmapPlacement.class */
-public final class HeightmapPlacement extends Record implements PlacementModifier {
-    private final Heightmap.Types heightmap;
+public record HeightmapPlacement(Heightmap.Types heightmap) implements PlacementModifier {
     public static final MapCodec<HeightmapPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Heightmap.Types.CODEC.fieldOf("heightmap").forGetter((v0) -> {
             return v0.heightmap();
@@ -151,10 +150,6 @@ public final class HeightmapPlacement extends Record implements PlacementModifie
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.HeightmapPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public HeightmapPlacement(Heightmap.Types heightmap) {
-        this.heightmap = heightmap;
     }
 
     public Heightmap.Types heightmap() {

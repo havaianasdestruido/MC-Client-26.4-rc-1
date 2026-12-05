@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundPostEffectsPacket.class */
-public final class ClientboundPostEffectsPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final List<Identifier> postEffects;
+public record ClientboundPostEffectsPacket(List<Identifier> postEffects) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundPostEffectsPacket> STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.postEffects();
     }, ClientboundPostEffectsPacket::new);
@@ -149,10 +148,6 @@ public final class ClientboundPostEffectsPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundPostEffectsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPostEffectsPacket(List<Identifier> postEffects) {
-        this.postEffects = postEffects;
     }
 
     public List<Identifier> postEffects() {

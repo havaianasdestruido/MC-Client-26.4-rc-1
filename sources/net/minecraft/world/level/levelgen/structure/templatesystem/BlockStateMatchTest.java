@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/BlockStateMatchTest.class */
-public final class BlockStateMatchTest extends Record implements RuleTest {
-    private final BlockState blockState;
+public record BlockStateMatchTest(BlockState blockState) implements RuleTest {
     public static final MapCodec<BlockStateMatchTest> CODEC = BlockState.CODEC.fieldOf(Display.BlockDisplay.TAG_BLOCK_STATE).xmap(BlockStateMatchTest::new, t -> {
         return t.blockState;
     });
@@ -147,10 +146,6 @@ public final class BlockStateMatchTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.BlockStateMatchTest.equals(java.lang.Object):boolean");
-    }
-
-    public BlockStateMatchTest(BlockState blockState) {
-        this.blockState = blockState;
     }
 
     public BlockState blockState() {

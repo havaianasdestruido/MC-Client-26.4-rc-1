@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket.class */
-public final class ServerboundContainerButtonClickPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int containerId;
-    private final int buttonId;
+public record ServerboundContainerButtonClickPacket(int containerId, int buttonId) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundContainerButtonClickPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.CONTAINER_ID, (v0) -> {
         return v0.containerId();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -152,11 +150,6 @@ public final class ServerboundContainerButtonClickPacket extends Record implemen
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundContainerButtonClickPacket(int containerId, int buttonId) {
-        this.containerId = containerId;
-        this.buttonId = buttonId;
     }
 
     public int containerId() {

@@ -6,11 +6,7 @@ import net.minecraft.client.renderer.texture.MipmapStrategy;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/texture/TextureMetadataSection.class */
-public final class TextureMetadataSection extends Record {
-    private final boolean blur;
-    private final boolean clamp;
-    private final MipmapStrategy mipmapStrategy;
-    private final float alphaCutoffBias;
+public record TextureMetadataSection(boolean blur, boolean clamp, MipmapStrategy mipmapStrategy, float alphaCutoffBias) {
     public static final boolean DEFAULT_BLUR = false;
     public static final boolean DEFAULT_CLAMP = false;
     public static final float DEFAULT_ALPHA_CUTOFF_BIAS = 0.0f;
@@ -163,13 +159,6 @@ public final class TextureMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.texture.TextureMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public TextureMetadataSection(boolean blur, boolean clamp, MipmapStrategy mipmapStrategy, float alphaCutoffBias) {
-        this.blur = blur;
-        this.clamp = clamp;
-        this.mipmapStrategy = mipmapStrategy;
-        this.alphaCutoffBias = alphaCutoffBias;
     }
 
     public boolean blur() {

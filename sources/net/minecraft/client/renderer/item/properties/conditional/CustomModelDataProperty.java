@@ -11,8 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/CustomModelDataProperty.class */
-public final class CustomModelDataProperty extends Record implements ConditionalItemModelProperty {
-    private final int index;
+public record CustomModelDataProperty(int index) implements ConditionalItemModelProperty {
     public static final MapCodec<CustomModelDataProperty> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("index", 0).forGetter((v0) -> {
             return v0.index();
@@ -155,10 +154,6 @@ public final class CustomModelDataProperty extends Record implements Conditional
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.conditional.CustomModelDataProperty.equals(java.lang.Object):boolean");
-    }
-
-    public CustomModelDataProperty(int index) {
-        this.index = index;
     }
 
     public int index() {

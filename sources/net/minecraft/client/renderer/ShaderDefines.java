@@ -10,9 +10,7 @@ import java.util.Set;
 import net.minecraft.util.crypto.SigningCryptoUtils;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/ShaderDefines.class */
-public final class ShaderDefines extends Record {
-    private final Map<String, String> values;
-    private final Set<String> flags;
+public record ShaderDefines(Map<String, String> values, Set<String> flags) {
     public static final ShaderDefines EMPTY = new ShaderDefines(Map.of(), Set.of());
     public static final Codec<ShaderDefines> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("values", Map.of()).forGetter((v0) -> {
@@ -160,11 +158,6 @@ public final class ShaderDefines extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.ShaderDefines.equals(java.lang.Object):boolean");
-    }
-
-    public ShaderDefines(Map<String, String> values, Set<String> flags) {
-        this.values = values;
-        this.flags = flags;
     }
 
     public Map<String, String> values() {

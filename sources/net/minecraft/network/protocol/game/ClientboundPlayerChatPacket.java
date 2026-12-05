@@ -16,15 +16,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerChatPacket.class */
-public final class ClientboundPlayerChatPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int globalIndex;
-    private final UUID sender;
-    private final int index;
-    private final Optional<MessageSignature> signature;
-    private final SignedMessageBody.Packed body;
-    private final Optional<Component> unsignedContent;
-    private final FilterMask filterMask;
-    private final ChatType.Bound chatType;
+public record ClientboundPlayerChatPacket(int globalIndex, UUID sender, int index, Optional<MessageSignature> signature, SignedMessageBody.Packed body, Optional<Component> unsignedContent, FilterMask filterMask, ChatType.Bound chatType) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundPlayerChatPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.globalIndex();
     }, UUIDUtil.STREAM_CODEC, (v0) -> {
@@ -179,17 +171,6 @@ public final class ClientboundPlayerChatPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerChatPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlayerChatPacket(int globalIndex, UUID sender, int index, Optional<MessageSignature> signature, SignedMessageBody.Packed body, Optional<Component> unsignedContent, FilterMask filterMask, ChatType.Bound chatType) {
-        this.globalIndex = globalIndex;
-        this.sender = sender;
-        this.index = index;
-        this.signature = signature;
-        this.body = body;
-        this.unsignedContent = unsignedContent;
-        this.filterMask = filterMask;
-        this.chatType = chatType;
     }
 
     public int globalIndex() {

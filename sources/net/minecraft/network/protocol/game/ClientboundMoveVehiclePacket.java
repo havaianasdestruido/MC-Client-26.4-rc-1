@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.entity.Entity;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundMoveVehiclePacket.class */
-public final class ClientboundMoveVehiclePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final PositionAndRotation movingTo;
+public record ClientboundMoveVehiclePacket(PositionAndRotation movingTo) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundMoveVehiclePacket> STREAM_CODEC = PositionAndRotation.STREAM_CODEC.map(ClientboundMoveVehiclePacket::new, (v0) -> {
         return v0.movingTo();
     });
@@ -148,10 +147,6 @@ public final class ClientboundMoveVehiclePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundMoveVehiclePacket(PositionAndRotation movingTo) {
-        this.movingTo = movingTo;
     }
 
     public PositionAndRotation movingTo() {

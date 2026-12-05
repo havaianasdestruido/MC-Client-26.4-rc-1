@@ -128,7 +128,7 @@ public class Stitcher<T extends Entry> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/Stitcher$Holder.class */
-    public static final class Holder<T extends Entry> extends Record {
+    public static final class Holder<T extends Entry> {
         private final T entry;
         private final int width;
         private final int height;

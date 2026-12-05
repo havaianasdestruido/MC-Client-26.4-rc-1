@@ -6,12 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/EnchantedItemInUse.class */
-public final class EnchantedItemInUse extends Record {
-    private final ItemStack itemStack;
-    private final EquipmentSlot inSlot;
-    private final LivingEntity owner;
-    private final Consumer<ItemStack> onBreak;
-
+public record EnchantedItemInUse(ItemStack itemStack, EquipmentSlot inSlot, LivingEntity owner, Consumer<ItemStack> onBreak) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,13 +141,6 @@ public final class EnchantedItemInUse extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.EnchantedItemInUse.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantedItemInUse(ItemStack itemStack, EquipmentSlot inSlot, LivingEntity owner, Consumer<ItemStack> onBreak) {
-        this.itemStack = itemStack;
-        this.inSlot = inSlot;
-        this.owner = owner;
-        this.onBreak = onBreak;
     }
 
     public ItemStack itemStack() {

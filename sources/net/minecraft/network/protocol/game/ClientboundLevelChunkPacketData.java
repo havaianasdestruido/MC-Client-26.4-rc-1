@@ -114,7 +114,7 @@ public class ClientboundLevelChunkPacketData {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData$BlockEntityInfo.class */
-    public static final class BlockEntityInfo extends Record {
+    public static final class BlockEntityInfo {
         private final byte packedXZ;
         private final short y;
         private final BlockEntityType<?> type;

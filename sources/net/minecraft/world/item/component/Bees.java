@@ -14,8 +14,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Bees.class */
-public final class Bees extends Record implements TooltipProvider {
-    private final List<BeehiveBlockEntity.Occupant> bees;
+public record Bees(List<BeehiveBlockEntity.Occupant> bees) implements TooltipProvider {
     public static final Codec<Bees> CODEC = BeehiveBlockEntity.Occupant.LIST_CODEC.xmap(Bees::new, (v0) -> {
         return v0.bees();
     });
@@ -158,10 +157,6 @@ public final class Bees extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Bees.equals(java.lang.Object):boolean");
-    }
-
-    public Bees(List<BeehiveBlockEntity.Occupant> bees) {
-        this.bees = bees;
     }
 
     public List<BeehiveBlockEntity.Occupant> bees() {

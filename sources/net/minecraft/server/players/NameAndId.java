@@ -9,9 +9,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/players/NameAndId.class */
-public final class NameAndId extends Record {
-    private final UUID id;
-    private final String name;
+public record NameAndId(UUID id, String name) {
     public static final Codec<NameAndId> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(UUIDUtil.STRING_CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -154,11 +152,6 @@ public final class NameAndId extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.players.NameAndId.equals(java.lang.Object):boolean");
-    }
-
-    public NameAndId(UUID id, String name) {
-        this.id = id;
-        this.name = name;
     }
 
     public UUID id() {

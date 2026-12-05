@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundDisconnectPacket.class */
-public final class ClientboundDisconnectPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Component reason;
+public record ClientboundDisconnectPacket(Component reason) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundDisconnectPacket> STREAM_CODEC = ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.map(ClientboundDisconnectPacket::new, (v0) -> {
         return v0.reason();
     });
@@ -148,10 +147,6 @@ public final class ClientboundDisconnectPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundDisconnectPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDisconnectPacket(Component reason) {
-        this.reason = reason;
     }
 
     public Component reason() {

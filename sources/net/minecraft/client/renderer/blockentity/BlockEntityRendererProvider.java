@@ -18,16 +18,7 @@ public interface BlockEntityRendererProvider<T extends BlockEntity, S extends Bl
     BlockEntityRenderer<T, S> create(Context context);
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/blockentity/BlockEntityRendererProvider$Context.class */
-    public static final class Context extends Record {
-        private final BlockEntityRenderDispatcher blockEntityRenderDispatcher;
-        private final BlockModelResolver blockModelResolver;
-        private final ItemModelResolver itemModelResolver;
-        private final EntityRenderDispatcher entityRenderer;
-        private final EntityModelSet entityModelSet;
-        private final Font font;
-        private final SpriteGetter sprites;
-        private final PlayerSkinRenderCache playerSkinRenderCache;
-
+    public record Context(BlockEntityRenderDispatcher blockEntityRenderDispatcher, BlockModelResolver blockModelResolver, ItemModelResolver itemModelResolver, EntityRenderDispatcher entityRenderer, EntityModelSet entityModelSet, Font font, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -165,17 +156,6 @@ public interface BlockEntityRendererProvider<T extends BlockEntity, S extends Bl
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context.equals(java.lang.Object):boolean");
-        }
-
-        public Context(BlockEntityRenderDispatcher blockEntityRenderDispatcher, BlockModelResolver blockModelResolver, ItemModelResolver itemModelResolver, EntityRenderDispatcher entityRenderer, EntityModelSet entityModelSet, Font font, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache) {
-            this.blockEntityRenderDispatcher = blockEntityRenderDispatcher;
-            this.blockModelResolver = blockModelResolver;
-            this.itemModelResolver = itemModelResolver;
-            this.entityRenderer = entityRenderer;
-            this.entityModelSet = entityModelSet;
-            this.font = font;
-            this.sprites = sprites;
-            this.playerSkinRenderCache = playerSkinRenderCache;
         }
 
         public BlockEntityRenderDispatcher blockEntityRenderDispatcher() {

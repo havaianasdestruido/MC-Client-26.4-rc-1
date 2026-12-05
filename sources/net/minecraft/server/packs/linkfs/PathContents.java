@@ -18,9 +18,7 @@ public interface PathContents {
     };
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/linkfs/PathContents$FileContents.class */
-    public static final class FileContents extends Record implements PathContents {
-        private final Path contents;
-
+    public record FileContents(Path contents) implements PathContents {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -160,19 +158,13 @@ public interface PathContents {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.linkfs.PathContents.FileContents.equals(java.lang.Object):boolean");
         }
 
-        public FileContents(Path contents) {
-            this.contents = contents;
-        }
-
         public Path contents() {
             return this.contents;
         }
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/linkfs/PathContents$DirectoryContents.class */
-    public static final class DirectoryContents extends Record implements PathContents {
-        private final Map<String, LinkFSPath> children;
-
+    public record DirectoryContents(Map<String, LinkFSPath> children) implements PathContents {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -310,10 +302,6 @@ public interface PathContents {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.linkfs.PathContents.DirectoryContents.equals(java.lang.Object):boolean");
-        }
-
-        public DirectoryContents(Map<String, LinkFSPath> children) {
-            this.children = children;
         }
 
         public Map<String, LinkFSPath> children() {

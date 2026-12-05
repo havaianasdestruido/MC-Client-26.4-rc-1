@@ -10,10 +10,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.block.entity.SignTextSlot;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSignUpdatePacket.class */
-public final class ServerboundSignUpdatePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final BlockPos pos;
-    private final List<String> lines;
-    private final SignTextSlot slot;
+public record ServerboundSignUpdatePacket(BlockPos pos, List<String> lines, SignTextSlot slot) implements Packet<ServerGamePacketListener> {
     public static final int MAX_STRING_LENGTH = 384;
     public static final StreamCodec<ByteBuf, ServerboundSignUpdatePacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.pos();
@@ -157,12 +154,6 @@ public final class ServerboundSignUpdatePacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSignUpdatePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSignUpdatePacket(BlockPos pos, List<String> lines, SignTextSlot slot) {
-        this.pos = pos;
-        this.lines = lines;
-        this.slot = slot;
     }
 
     public BlockPos pos() {

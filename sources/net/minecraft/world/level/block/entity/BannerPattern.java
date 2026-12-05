@@ -11,9 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BannerPattern.class */
-public final class BannerPattern extends Record {
-    private final Identifier assetId;
-    private final String translationKey;
+public record BannerPattern(Identifier assetId, String translationKey) {
     public static final Codec<BannerPattern> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("asset_id").forGetter((v0) -> {
             return v0.assetId();
@@ -163,11 +161,6 @@ public final class BannerPattern extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.BannerPattern.equals(java.lang.Object):boolean");
-    }
-
-    public BannerPattern(Identifier assetId, String translationKey) {
-        this.assetId = assetId;
-        this.translationKey = translationKey;
     }
 
     public Identifier assetId() {

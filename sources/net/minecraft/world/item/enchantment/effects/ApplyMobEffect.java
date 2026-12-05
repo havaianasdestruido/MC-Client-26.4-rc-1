@@ -19,12 +19,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ApplyMobEffect.class */
-public final class ApplyMobEffect extends Record implements EnchantmentEntityEffect {
-    private final HolderSet<MobEffect> toApply;
-    private final LevelBasedValue minDuration;
-    private final LevelBasedValue maxDuration;
-    private final LevelBasedValue minAmplifier;
-    private final LevelBasedValue maxAmplifier;
+public record ApplyMobEffect(HolderSet<MobEffect> toApply, LevelBasedValue minDuration, LevelBasedValue maxDuration, LevelBasedValue minAmplifier, LevelBasedValue maxAmplifier) implements EnchantmentEntityEffect {
     public static final MapCodec<ApplyMobEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.MOB_EFFECT).fieldOf("to_apply").forGetter((v0) -> {
             return v0.toApply();
@@ -173,14 +168,6 @@ public final class ApplyMobEffect extends Record implements EnchantmentEntityEff
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ApplyMobEffect.equals(java.lang.Object):boolean");
-    }
-
-    public ApplyMobEffect(HolderSet<MobEffect> toApply, LevelBasedValue minDuration, LevelBasedValue maxDuration, LevelBasedValue minAmplifier, LevelBasedValue maxAmplifier) {
-        this.toApply = toApply;
-        this.minDuration = minDuration;
-        this.maxDuration = maxDuration;
-        this.minAmplifier = minAmplifier;
-        this.maxAmplifier = maxAmplifier;
     }
 
     public HolderSet<MobEffect> toApply() {

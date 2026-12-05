@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ServerboundHelloPacket.class */
-public final class ServerboundHelloPacket extends Record implements Packet<ServerLoginPacketListener> {
-    private final String name;
-    private final UUID profileId;
+public record ServerboundHelloPacket(String name, UUID profileId) implements Packet<ServerLoginPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundHelloPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundHelloPacket::new);
@@ -148,11 +146,6 @@ public final class ServerboundHelloPacket extends Record implements Packet<Serve
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ServerboundHelloPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundHelloPacket(String name, UUID profileId) {
-        this.name = name;
-        this.profileId = profileId;
     }
 
     public String name() {

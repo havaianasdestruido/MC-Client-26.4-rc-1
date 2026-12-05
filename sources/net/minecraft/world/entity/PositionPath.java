@@ -27,8 +27,7 @@ public interface PositionPath {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/PositionPath$Linear.class */
-    public static final class Linear extends Record implements PositionPath {
-        private final Vec3 endPosition;
+    public record Linear(Vec3 endPosition) implements PositionPath {
         public static final StreamCodec<ByteBuf, Linear> STREAM_CODEC = Vec3.STREAM_CODEC.map(Linear::new, (v0) -> {
             return v0.endPosition();
         });
@@ -172,10 +171,6 @@ public interface PositionPath {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.PositionPath.Linear.equals(java.lang.Object):boolean");
         }
 
-        public Linear(Vec3 endPosition) {
-            this.endPosition = endPosition;
-        }
-
         @Override // net.minecraft.world.entity.PositionPath
         public Vec3 endPosition() {
             return this.endPosition;
@@ -188,10 +183,7 @@ public interface PositionPath {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/PositionPath$Stepped.class */
-    public static final class Stepped extends Record implements PositionPath {
-        private final Vec3 endPosition;
-        private final List<PositionStep> steps;
-        private final boolean startImmediately;
+    public record Stepped(Vec3 endPosition, List<PositionStep> steps, boolean startImmediately) implements PositionPath {
         public static final StreamCodec<ByteBuf, Stepped> STREAM_CODEC = StreamCodec.composite(PositionStep.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
             return v0.steps();
         }, ByteBufCodecs.BOOL, (v0) -> {
@@ -337,12 +329,6 @@ public interface PositionPath {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.PositionPath.Stepped.equals(java.lang.Object):boolean");
-        }
-
-        public Stepped(Vec3 endPosition, List<PositionStep> steps, boolean startImmediately) {
-            this.endPosition = endPosition;
-            this.steps = steps;
-            this.startImmediately = startImmediately;
         }
 
         @Override // net.minecraft.world.entity.PositionPath

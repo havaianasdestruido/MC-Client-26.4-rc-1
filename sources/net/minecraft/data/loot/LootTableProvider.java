@@ -25,10 +25,7 @@ public class LootTableProvider implements SingleRegistryBootstrap<LootTable> {
     private final List<SubProviderEntry> subProviders;
 
     /* loaded from: client (1).jar:net/minecraft/data/loot/LootTableProvider$SubProviderEntry.class */
-    public static final class SubProviderEntry extends Record {
-        private final LootTableSubProvider.Factory bootstrap;
-        private final ContextKeySet paramSet;
-
+    public record SubProviderEntry(LootTableSubProvider.Factory bootstrap, ContextKeySet paramSet) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -166,11 +163,6 @@ public class LootTableProvider implements SingleRegistryBootstrap<LootTable> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.data.loot.LootTableProvider.SubProviderEntry.equals(java.lang.Object):boolean");
-        }
-
-        public SubProviderEntry(LootTableSubProvider.Factory bootstrap, ContextKeySet paramSet) {
-            this.bootstrap = bootstrap;
-            this.paramSet = paramSet;
         }
 
         public LootTableSubProvider.Factory bootstrap() {

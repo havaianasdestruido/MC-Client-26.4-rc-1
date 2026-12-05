@@ -4,11 +4,7 @@ import com.mojang.renderpearl.api.GpuFormat;
 import java.util.Locale;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/vertex/VertexFormatElement.class */
-public final class VertexFormatElement extends Record {
-    private final String name;
-    private final int offset;
-    private final GpuFormat format;
-
+public record VertexFormatElement(String name, int offset, GpuFormat format) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -98,12 +94,6 @@ public final class VertexFormatElement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.vertex.VertexFormatElement.equals(java.lang.Object):boolean");
-    }
-
-    public VertexFormatElement(String name, int offset, GpuFormat format) {
-        this.name = name;
-        this.offset = offset;
-        this.format = format;
     }
 
     public String name() {

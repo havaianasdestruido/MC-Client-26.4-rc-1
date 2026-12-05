@@ -9,8 +9,7 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/FishingHookPredicate.class */
-public final class FishingHookPredicate extends Record implements EntitySubPredicate {
-    private final Optional<Boolean> inOpenWater;
+public record FishingHookPredicate(Optional<Boolean> inOpenWater) implements EntitySubPredicate {
     public static final FishingHookPredicate ANY = new FishingHookPredicate(Optional.empty());
     public static final Codec<FishingHookPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("in_open_water").forGetter((v0) -> {
@@ -152,10 +151,6 @@ public final class FishingHookPredicate extends Record implements EntitySubPredi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.FishingHookPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public FishingHookPredicate(Optional<Boolean> inOpenWater) {
-        this.inOpenWater = inOpenWater;
     }
 
     public Optional<Boolean> inOpenWater() {

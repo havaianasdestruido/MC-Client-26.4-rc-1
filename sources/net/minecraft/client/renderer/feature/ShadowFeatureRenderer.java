@@ -54,11 +54,7 @@ public class ShadowFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/ShadowFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final Matrix4fc pose;
-        private final float radius;
-        private final List<EntityRenderState.ShadowPiece> pieces;
-
+    public record Submit(Matrix4fc pose, float radius, List<EntityRenderState.ShadowPiece> pieces) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -196,12 +192,6 @@ public class ShadowFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.ShadowFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(Matrix4fc pose, float radius, List<EntityRenderState.ShadowPiece> pieces) {
-            this.pose = pose;
-            this.radius = radius;
-            this.pieces = pieces;
         }
 
         public Matrix4fc pose() {

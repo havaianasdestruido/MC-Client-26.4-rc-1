@@ -10,10 +10,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/SelectableRecipe.class */
-public final class SelectableRecipe<T extends Recipe<?>> extends Record {
-    private final SlotDisplay optionDisplay;
-    private final Optional<RecipeHolder<T>> recipe;
-
+public record SelectableRecipe<T extends Recipe<?>>(SlotDisplay optionDisplay, Optional<RecipeHolder<T>> recipe) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,11 +147,6 @@ public final class SelectableRecipe<T extends Recipe<?>> extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.SelectableRecipe.equals(java.lang.Object):boolean");
     }
 
-    public SelectableRecipe(SlotDisplay optionDisplay, Optional<RecipeHolder<T>> recipe) {
-        this.optionDisplay = optionDisplay;
-        this.recipe = recipe;
-    }
-
     public SlotDisplay optionDisplay() {
         return this.optionDisplay;
     }
@@ -172,10 +164,7 @@ public final class SelectableRecipe<T extends Recipe<?>> extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/SelectableRecipe$SingleInputEntry.class */
-    public static final class SingleInputEntry<T extends Recipe<?>> extends Record {
-        private final Ingredient input;
-        private final SelectableRecipe<T> recipe;
-
+    public record SingleInputEntry<T extends Recipe<?>>(Ingredient input, SelectableRecipe<T> recipe) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -315,11 +304,6 @@ public final class SelectableRecipe<T extends Recipe<?>> extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.SelectableRecipe.SingleInputEntry.equals(java.lang.Object):boolean");
         }
 
-        public SingleInputEntry(Ingredient input, SelectableRecipe<T> recipe) {
-            this.input = input;
-            this.recipe = recipe;
-        }
-
         public Ingredient input() {
             return this.input;
         }
@@ -338,9 +322,7 @@ public final class SelectableRecipe<T extends Recipe<?>> extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/SelectableRecipe$SingleInputSet.class */
-    public static final class SingleInputSet<T extends Recipe<?>> extends Record {
-        private final List<SingleInputEntry<T>> entries;
-
+    public record SingleInputSet<T extends Recipe<?>>(List<SingleInputEntry<T>> entries) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -478,10 +460,6 @@ public final class SelectableRecipe<T extends Recipe<?>> extends Record {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.SelectableRecipe.SingleInputSet.equals(java.lang.Object):boolean");
-        }
-
-        public SingleInputSet(List<SingleInputEntry<T>> entries) {
-            this.entries = entries;
         }
 
         public List<SingleInputEntry<T>> entries() {

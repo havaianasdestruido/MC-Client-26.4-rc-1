@@ -9,11 +9,7 @@ import java.nio.ByteOrder;
 import java.util.HexFormat;
 
 /* loaded from: client (1).jar:net/minecraft/util/PngInfo.class */
-public final class PngInfo extends Record {
-    private final int width;
-    private final int height;
-    private final byte bitDepth;
-    private final byte colorType;
+public record PngInfo(int width, int height, byte bitDepth, byte colorType) {
     private static final HexFormat FORMAT = HexFormat.of().withUpperCase().withPrefix("0x");
     private static final int PNG_HEADER_SIZE = 8;
     private static final long PNG_HEADER = -8552249625308161526L;
@@ -161,13 +157,6 @@ public final class PngInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.PngInfo.equals(java.lang.Object):boolean");
-    }
-
-    public PngInfo(int width, int height, byte bitDepth, byte colorType) {
-        this.width = width;
-        this.height = height;
-        this.bitDepth = bitDepth;
-        this.colorType = colorType;
     }
 
     public int width() {

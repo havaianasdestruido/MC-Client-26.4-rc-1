@@ -156,10 +156,7 @@ public class ServerRecipeBook extends RecipeBook {
     }
 
     /* loaded from: client (1).jar:net/minecraft/stats/ServerRecipeBook$Packed.class */
-    public static final class Packed extends Record {
-        private final RecipeBookSettings settings;
-        private final List<ResourceKey<Recipe<?>>> known;
-        private final List<ResourceKey<Recipe<?>>> highlight;
+    public record Packed(RecipeBookSettings settings, List<ResourceKey<Recipe<?>>> known, List<ResourceKey<Recipe<?>>> highlight) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(RecipeBookSettings.MAP_CODEC.forGetter((v0) -> {
                 return v0.settings();
@@ -307,12 +304,6 @@ public class ServerRecipeBook extends RecipeBook {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.stats.ServerRecipeBook.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(RecipeBookSettings settings, List<ResourceKey<Recipe<?>>> known, List<ResourceKey<Recipe<?>>> highlight) {
-            this.settings = settings;
-            this.known = known;
-            this.highlight = highlight;
         }
 
         public RecipeBookSettings settings() {

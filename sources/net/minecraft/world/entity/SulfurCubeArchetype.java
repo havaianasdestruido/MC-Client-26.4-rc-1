@@ -26,15 +26,7 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffe
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype.class */
-public final class SulfurCubeArchetype extends Record {
-    private final HolderSet<Item> items;
-    private final List<AttributeEntry> attributeModifiers;
-    private final boolean buoyant;
-    private final Optional<ExplosionData> explosion;
-    private final Optional<ContactDamage> contactDamage;
-    private final KnockbackModifiers knockbackModifiers;
-    private final SoundSettings soundSettings;
-    private final List<ConditionalEffect<EnchantmentLocationBasedEffect>> locationBasedEffects;
+public record SulfurCubeArchetype(HolderSet<Item> items, List<AttributeEntry> attributeModifiers, boolean buoyant, Optional<ExplosionData> explosion, Optional<ContactDamage> contactDamage, KnockbackModifiers knockbackModifiers, SoundSettings soundSettings, List<ConditionalEffect<EnchantmentLocationBasedEffect>> locationBasedEffects) {
     public static final Codec<SulfurCubeArchetype> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ITEM).fieldOf("items").forGetter((v0) -> {
             return v0.items();
@@ -195,17 +187,6 @@ public final class SulfurCubeArchetype extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.equals(java.lang.Object):boolean");
     }
 
-    public SulfurCubeArchetype(HolderSet<Item> items, List<AttributeEntry> attributeModifiers, boolean buoyant, Optional<ExplosionData> explosion, Optional<ContactDamage> contactDamage, KnockbackModifiers knockbackModifiers, SoundSettings soundSettings, List<ConditionalEffect<EnchantmentLocationBasedEffect>> locationBasedEffects) {
-        this.items = items;
-        this.attributeModifiers = attributeModifiers;
-        this.buoyant = buoyant;
-        this.explosion = explosion;
-        this.contactDamage = contactDamage;
-        this.knockbackModifiers = knockbackModifiers;
-        this.soundSettings = soundSettings;
-        this.locationBasedEffects = locationBasedEffects;
-    }
-
     public HolderSet<Item> items() {
         return this.items;
     }
@@ -239,9 +220,7 @@ public final class SulfurCubeArchetype extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype$AttributeEntry.class */
-    public static final class AttributeEntry extends Record {
-        private final Holder<Attribute> attribute;
-        private final AttributeModifier modifier;
+    public record AttributeEntry(Holder<Attribute> attribute, AttributeModifier modifier) {
         public static final Codec<AttributeEntry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Attribute.CODEC.fieldOf("attribute").forGetter((v0) -> {
                 return v0.attribute();
@@ -389,11 +368,6 @@ public final class SulfurCubeArchetype extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.AttributeEntry.equals(java.lang.Object):boolean");
         }
 
-        public AttributeEntry(Holder<Attribute> attribute, AttributeModifier modifier) {
-            this.attribute = attribute;
-            this.modifier = modifier;
-        }
-
         public Holder<Attribute> attribute() {
             return this.attribute;
         }
@@ -412,10 +386,7 @@ public final class SulfurCubeArchetype extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype$ExplosionData.class */
-    public static final class ExplosionData extends Record {
-        private final int power;
-        private final boolean causesFire;
-        private final int fuse;
+    public record ExplosionData(int power, boolean causesFire, int fuse) {
         public static final Codec<ExplosionData> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("power").forGetter((v0) -> {
                 return v0.power();
@@ -567,12 +538,6 @@ public final class SulfurCubeArchetype extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.ExplosionData.equals(java.lang.Object):boolean");
         }
 
-        public ExplosionData(int power, boolean causesFire, int fuse) {
-            this.power = power;
-            this.causesFire = causesFire;
-            this.fuse = fuse;
-        }
-
         public int power() {
             return this.power;
         }
@@ -587,10 +552,7 @@ public final class SulfurCubeArchetype extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype$ContactDamage.class */
-    public static final class ContactDamage extends Record {
-        private final Holder<DamageType> damageType;
-        private final FloatProvider amount;
-        private final boolean attributeToSource;
+    public record ContactDamage(Holder<DamageType> damageType, FloatProvider amount, boolean attributeToSource) {
         public static final Codec<ContactDamage> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(DamageType.CODEC.fieldOf("damage_type").forGetter((v0) -> {
                 return v0.damageType();
@@ -742,12 +704,6 @@ public final class SulfurCubeArchetype extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.ContactDamage.equals(java.lang.Object):boolean");
         }
 
-        public ContactDamage(Holder<DamageType> damageType, FloatProvider amount, boolean attributeToSource) {
-            this.damageType = damageType;
-            this.amount = amount;
-            this.attributeToSource = attributeToSource;
-        }
-
         public Holder<DamageType> damageType() {
             return this.damageType;
         }
@@ -762,9 +718,7 @@ public final class SulfurCubeArchetype extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype$KnockbackModifiers.class */
-    public static final class KnockbackModifiers extends Record {
-        private final float horizontalPower;
-        private final float verticalPower;
+    public record KnockbackModifiers(float horizontalPower, float verticalPower) {
         public static final Codec<KnockbackModifiers> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.FLOAT.fieldOf("horizontal_power").forGetter((v0) -> {
                 return v0.horizontalPower();
@@ -914,11 +868,6 @@ public final class SulfurCubeArchetype extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.KnockbackModifiers.equals(java.lang.Object):boolean");
         }
 
-        public KnockbackModifiers(float horizontalPower, float verticalPower) {
-            this.horizontalPower = horizontalPower;
-            this.verticalPower = verticalPower;
-        }
-
         public float horizontalPower() {
             return this.horizontalPower;
         }
@@ -929,11 +878,7 @@ public final class SulfurCubeArchetype extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/SulfurCubeArchetype$SoundSettings.class */
-    public static final class SoundSettings extends Record {
-        private final Optional<Holder<SoundEvent>> hitSound;
-        private final Optional<Holder<SoundEvent>> pushSound;
-        private final float pushSoundImpulseThreshold;
-        private final float pushSoundCooldown;
+    public record SoundSettings(Optional<Holder<SoundEvent>> hitSound, Optional<Holder<SoundEvent>> pushSound, float pushSoundImpulseThreshold, float pushSoundCooldown) {
         public static final Codec<SoundSettings> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("hit_sound").forGetter((v0) -> {
                 return v0.hitSound();
@@ -1085,13 +1030,6 @@ public final class SulfurCubeArchetype extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.SulfurCubeArchetype.SoundSettings.equals(java.lang.Object):boolean");
-        }
-
-        public SoundSettings(Optional<Holder<SoundEvent>> hitSound, Optional<Holder<SoundEvent>> pushSound, float pushSoundImpulseThreshold, float pushSoundCooldown) {
-            this.hitSound = hitSound;
-            this.pushSound = pushSound;
-            this.pushSoundImpulseThreshold = pushSoundImpulseThreshold;
-            this.pushSoundCooldown = pushSoundCooldown;
         }
 
         public Optional<Holder<SoundEvent>> hitSound() {

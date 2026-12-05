@@ -7,9 +7,7 @@ import java.util.Optional;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/animation/AnimationFrame.class */
-public final class AnimationFrame extends Record {
-    private final int index;
-    private final Optional<Integer> time;
+public record AnimationFrame(int index, Optional<Integer> time) {
     public static final Codec<AnimationFrame> FULL_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("index").forGetter((v0) -> {
             return v0.index();
@@ -163,11 +161,6 @@ public final class AnimationFrame extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.animation.AnimationFrame.equals(java.lang.Object):boolean");
-    }
-
-    public AnimationFrame(int index, Optional<Integer> time) {
-        this.index = index;
-        this.time = time;
     }
 
     public int index() {

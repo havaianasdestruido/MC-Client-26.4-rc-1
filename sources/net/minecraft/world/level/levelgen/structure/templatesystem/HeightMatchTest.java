@@ -9,9 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/HeightMatchTest.class */
-public final class HeightMatchTest extends Record implements RuleTest {
-    private final int minInclusive;
-    private final int maxInclusive;
+public record HeightMatchTest(int minInclusive, int maxInclusive) implements RuleTest {
     public static final MapCodec<HeightMatchTest> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("min_inclusive").forGetter(c -> {
             return Integer.valueOf(c.minInclusive);
@@ -156,11 +154,6 @@ public final class HeightMatchTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.HeightMatchTest.equals(java.lang.Object):boolean");
-    }
-
-    public HeightMatchTest(int minInclusive, int maxInclusive) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     public int minInclusive() {

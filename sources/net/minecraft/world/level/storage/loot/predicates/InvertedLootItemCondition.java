@@ -10,8 +10,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/InvertedLootItemCondition.class */
-public final class InvertedLootItemCondition extends Record implements LootItemCondition {
-    private final Holder<LootItemCondition> term;
+public record InvertedLootItemCondition(Holder<LootItemCondition> term) implements LootItemCondition {
     public static final MapCodec<InvertedLootItemCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LootItemCondition.CODEC.fieldOf("term").forGetter((v0) -> {
             return v0.term();
@@ -152,10 +151,6 @@ public final class InvertedLootItemCondition extends Record implements LootItemC
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition.equals(java.lang.Object):boolean");
-    }
-
-    public InvertedLootItemCondition(Holder<LootItemCondition> term) {
-        this.term = term;
     }
 
     public Holder<LootItemCondition> term() {

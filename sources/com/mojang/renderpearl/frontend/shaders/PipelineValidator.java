@@ -314,7 +314,7 @@ public class PipelineValidator {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/renderpearl/frontend/shaders/PipelineValidator$InterfaceVariableInfo.class */
-    public static final class InterfaceVariableInfo extends Record {
+    public static final class InterfaceVariableInfo {
         private final int baseType;
         private final int vectorLength;
         private final boolean flatInterpolated;

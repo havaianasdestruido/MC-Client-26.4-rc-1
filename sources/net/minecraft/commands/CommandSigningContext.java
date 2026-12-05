@@ -15,9 +15,7 @@ public interface CommandSigningContext {
     PlayerChatMessage getArgument(String name);
 
     /* loaded from: client (1).jar:net/minecraft/commands/CommandSigningContext$SignedArguments.class */
-    public static final class SignedArguments extends Record implements CommandSigningContext {
-        private final Map<String, PlayerChatMessage> arguments;
-
+    public record SignedArguments(Map<String, PlayerChatMessage> arguments) implements CommandSigningContext {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,10 +153,6 @@ public interface CommandSigningContext {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.CommandSigningContext.SignedArguments.equals(java.lang.Object):boolean");
-        }
-
-        public SignedArguments(Map<String, PlayerChatMessage> arguments) {
-            this.arguments = arguments;
         }
 
         public Map<String, PlayerChatMessage> arguments() {

@@ -24,9 +24,7 @@ public class EntityHurtPlayerTrigger extends SimpleCriterionTrigger<TriggerInsta
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/EntityHurtPlayerTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<DamagePredicate> damage;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<DamagePredicate> damage) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -172,11 +170,6 @@ public class EntityHurtPlayerTrigger extends SimpleCriterionTrigger<TriggerInsta
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.EntityHurtPlayerTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<DamagePredicate> damage) {
-            this.player = player;
-            this.damage = damage;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

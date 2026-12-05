@@ -4,30 +4,18 @@ import com.google.gson.annotations.SerializedName;
 import com.mojang.realmsclient.dto.RealmsServer;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsSlotUpdateDto.class */
-public final class RealmsSlotUpdateDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("slotId")
-    private final int slotId;
-    @SerializedName("spawnProtection")
-    private final int spawnProtection;
-    @SerializedName("forceGameMode")
-    private final boolean forceGameMode;
-    @SerializedName("difficulty")
-    private final int difficulty;
-    @SerializedName("gameMode")
-    private final int gameMode;
-    @SerializedName("slotName")
-    private final String slotName;
-    @SerializedName("version")
-    private final String version;
-    @SerializedName("compatibility")
-    private final RealmsServer.Compatibility compatibility;
-    @SerializedName("worldTemplateId")
-    private final long templateId;
-    @SerializedName("worldTemplateImage")
-    private final String templateImage;
-    @SerializedName("hardcore")
-    private final boolean hardcore;
-
+public record RealmsSlotUpdateDto(@SerializedName(        )
+    private final int slotId, @SerializedName(                 )
+    private final int spawnProtection, @SerializedName(               )
+    private final boolean forceGameMode, @SerializedName(            )
+    private final int difficulty, @SerializedName(          )
+    private final int gameMode, @SerializedName(          )
+    private final String slotName, @SerializedName(         )
+    private final String version, @SerializedName(               )
+    private final RealmsServer.Compatibility compatibility, @SerializedName(                 )
+    private final long templateId, @SerializedName(                    )
+    private final String templateImage, @SerializedName(          )
+    private final boolean hardcore) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -162,20 +150,6 @@ public final class RealmsSlotUpdateDto extends Record implements ReflectionBased
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsSlotUpdateDto.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsSlotUpdateDto(int slotId, int spawnProtection, boolean forceGameMode, int difficulty, int gameMode, String slotName, String version, RealmsServer.Compatibility compatibility, long templateId, String templateImage, boolean hardcore) {
-        this.slotId = slotId;
-        this.spawnProtection = spawnProtection;
-        this.forceGameMode = forceGameMode;
-        this.difficulty = difficulty;
-        this.gameMode = gameMode;
-        this.slotName = slotName;
-        this.version = version;
-        this.compatibility = compatibility;
-        this.templateId = templateId;
-        this.templateImage = templateImage;
-        this.hardcore = hardcore;
     }
 
     @SerializedName("slotId")

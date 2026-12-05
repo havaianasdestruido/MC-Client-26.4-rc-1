@@ -177,7 +177,7 @@ public class PopupScreen extends Screen {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/PopupScreen$ButtonOption.class */
-    public static final class ButtonOption extends Record {
+    public static final class ButtonOption {
         private final Component message;
         private final Consumer<PopupScreen> action;
 

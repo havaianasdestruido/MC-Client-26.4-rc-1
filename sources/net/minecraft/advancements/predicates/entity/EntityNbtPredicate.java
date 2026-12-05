@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityNbtPredicate.class */
-public final class EntityNbtPredicate extends Record implements EntitySubPredicate {
-    private final NbtPredicate nbt;
+public record EntityNbtPredicate(NbtPredicate nbt) implements EntitySubPredicate {
     public static final Codec<EntityNbtPredicate> CODEC = NbtPredicate.CODEC.xmap(EntityNbtPredicate::new, (v0) -> {
         return v0.nbt();
     });
@@ -147,10 +146,6 @@ public final class EntityNbtPredicate extends Record implements EntitySubPredica
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityNbtPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityNbtPredicate(NbtPredicate nbt) {
-        this.nbt = nbt;
     }
 
     public NbtPredicate nbt() {

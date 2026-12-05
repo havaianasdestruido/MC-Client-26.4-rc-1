@@ -17,7 +17,7 @@ public class GameTestBlockHighlightRenderer {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/debug/GameTestBlockHighlightRenderer$Marker.class */
-    public static final class Marker extends Record {
+    public static final class Marker {
         private final int color;
         private final String text;
         private final long removeAtTime;

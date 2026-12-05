@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/DamageImmunity.class */
-public final class DamageImmunity extends Record {
+public final class DamageImmunity {
     public static final DamageImmunity INSTANCE = new DamageImmunity();
     public static final Codec<DamageImmunity> CODEC = MapCodec.unitCodec(INSTANCE);
 

@@ -21,11 +21,7 @@ import net.minecraft.world.entity.Display;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/Unstitcher.class */
-public final class Unstitcher extends Record implements SpriteSource {
-    private final Identifier resource;
-    private final List<Region> regions;
-    private final double xDivisor;
-    private final double yDivisor;
+public record Unstitcher(Identifier resource, List<Region> regions, double xDivisor, double yDivisor) implements SpriteSource {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final MapCodec<Unstitcher> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("resource").forGetter((v0) -> {
@@ -177,13 +173,6 @@ public final class Unstitcher extends Record implements SpriteSource {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.atlas.sources.Unstitcher.equals(java.lang.Object):boolean");
     }
 
-    public Unstitcher(Identifier resource, List<Region> regions, double xDivisor, double yDivisor) {
-        this.resource = resource;
-        this.regions = regions;
-        this.xDivisor = xDivisor;
-        this.yDivisor = yDivisor;
-    }
-
     public Identifier resource() {
         return this.resource;
     }
@@ -220,12 +209,7 @@ public final class Unstitcher extends Record implements SpriteSource {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/Unstitcher$Region.class */
-    public static final class Region extends Record {
-        private final Identifier sprite;
-        private final double x;
-        private final double y;
-        private final double width;
-        private final double height;
+    public record Region(Identifier sprite, double x, double y, double width, double height) {
         public static final Codec<Region> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Identifier.CODEC.fieldOf("sprite").forGetter((v0) -> {
                 return v0.sprite();
@@ -379,14 +363,6 @@ public final class Unstitcher extends Record implements SpriteSource {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.atlas.sources.Unstitcher.Region.equals(java.lang.Object):boolean");
-        }
-
-        public Region(Identifier sprite, double x, double y, double width, double height) {
-            this.sprite = sprite;
-            this.x = x;
-            this.y = y;
-            this.width = width;
-            this.height = height;
         }
 
         public Identifier sprite() {

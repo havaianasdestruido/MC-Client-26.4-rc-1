@@ -7,9 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/VeryBiasedToBottomInt.class */
-public final class VeryBiasedToBottomInt extends Record implements IntProvider {
-    private final int minInclusive;
-    private final int maxInclusive;
+public record VeryBiasedToBottomInt(int minInclusive, int maxInclusive) implements IntProvider {
     public static final MapCodec<VeryBiasedToBottomInt> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("min_inclusive").forGetter((v0) -> {
             return v0.minInclusive();
@@ -116,11 +114,6 @@ public final class VeryBiasedToBottomInt extends Record implements IntProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.VeryBiasedToBottomInt.equals(java.lang.Object):boolean");
-    }
-
-    public VeryBiasedToBottomInt(int minInclusive, int maxInclusive) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     @Override // net.minecraft.util.valueproviders.IntProvider

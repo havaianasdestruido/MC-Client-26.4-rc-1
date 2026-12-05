@@ -24,11 +24,7 @@ public class CompositeBlockModel implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/model/CompositeBlockModel$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockModel.Unbaked {
-        private final BlockModel.Unbaked normal;
-        private final BlockModel.Unbaked custom;
-        private final Optional<Transformation> transformation;
-
+    public record Unbaked(BlockModel.Unbaked normal, BlockModel.Unbaked custom, Optional<Transformation> transformation) implements BlockModel.Unbaked {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -166,12 +162,6 @@ public class CompositeBlockModel implements BlockModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.model.CompositeBlockModel.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(BlockModel.Unbaked normal, BlockModel.Unbaked custom, Optional<Transformation> transformation) {
-            this.normal = normal;
-            this.custom = custom;
-            this.transformation = transformation;
         }
 
         public BlockModel.Unbaked normal() {

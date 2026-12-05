@@ -56,9 +56,7 @@ public class ExternalTextureProvider implements TextureProvider<ExternalTexture,
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/ExternalTextureProvider$ExternalTexture.class */
-    public static final class ExternalTexture extends Record implements TextureProvider.IntermediaryResources {
-        private final TextureHandle handle;
-
+    public record ExternalTexture(TextureHandle handle) implements TextureProvider.IntermediaryResources {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -196,10 +194,6 @@ public class ExternalTextureProvider implements TextureProvider<ExternalTexture,
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.ExternalTextureProvider.ExternalTexture.equals(java.lang.Object):boolean");
-        }
-
-        public ExternalTexture(TextureHandle handle) {
-            this.handle = handle;
         }
 
         public TextureHandle handle() {

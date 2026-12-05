@@ -704,7 +704,7 @@ public class WoodlandMansionPieces {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$MansionGrid$GridPos.class */
-        public static final class GridPos extends Record {
+        public static final class GridPos {
             private final int x;
             private final int y;
 

@@ -13,9 +13,7 @@ import net.minecraft.world.item.crafting.SelectableRecipe;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundUpdateRecipesPacket.class */
-public final class ClientboundUpdateRecipesPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Map<ResourceKey<RecipePropertySet>, RecipePropertySet> itemSets;
-    private final SelectableRecipe.SingleInputSet<StonecutterRecipe> stonecutterRecipes;
+public record ClientboundUpdateRecipesPacket(Map<ResourceKey<RecipePropertySet>, RecipePropertySet> itemSets, SelectableRecipe.SingleInputSet<StonecutterRecipe> stonecutterRecipes) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundUpdateRecipesPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, ResourceKey.streamCodec(RecipePropertySet.TYPE_KEY), RecipePropertySet.STREAM_CODEC), (v0) -> {
         return v0.itemSets();
     }, SelectableRecipe.SingleInputSet.noRecipeCodec(), (v0) -> {
@@ -156,11 +154,6 @@ public final class ClientboundUpdateRecipesPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundUpdateRecipesPacket(Map<ResourceKey<RecipePropertySet>, RecipePropertySet> itemSets, SelectableRecipe.SingleInputSet<StonecutterRecipe> stonecutterRecipes) {
-        this.itemSets = itemSets;
-        this.stonecutterRecipes = stonecutterRecipes;
     }
 
     public Map<ResourceKey<RecipePropertySet>, RecipePropertySet> itemSets() {

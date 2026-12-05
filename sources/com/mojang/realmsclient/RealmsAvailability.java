@@ -69,10 +69,7 @@ public class RealmsAvailability {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/RealmsAvailability$Result.class */
-    public static final class Result extends Record {
-        private final Type type;
-        private final RealmsServiceException exception;
-
+    public record Result(Type type, RealmsServiceException exception) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -210,11 +207,6 @@ public class RealmsAvailability {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.RealmsAvailability.Result.equals(java.lang.Object):boolean");
-        }
-
-        public Result(Type type, RealmsServiceException exception) {
-            this.type = type;
-            this.exception = exception;
         }
 
         public Type type() {

@@ -106,7 +106,7 @@ public class DataComponentInitializers {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentInitializers$InitializerEntry.class */
-    public static final class InitializerEntry<T> extends Record {
+    public static final class InitializerEntry<T> {
         private final ResourceKey<T> key;
         private final Initializer<T> initializer;
 
@@ -269,7 +269,7 @@ public class DataComponentInitializers {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentInitializers$BakedEntry.class */
-    public static final class BakedEntry<T> extends Record {
+    public static final class BakedEntry<T> {
         private final Holder.Reference<T> element;
         private final DataComponentMap components;
 
@@ -463,7 +463,7 @@ public class DataComponentInitializers {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentInitializers$PendingComponentBuilders.class */
-    public static final class PendingComponentBuilders<T> extends Record {
+    public static final class PendingComponentBuilders<T> {
         private final ResourceKey<? extends Registry<T>> registryKey;
         private final Map<ResourceKey<T>, DataComponentMap.Builder> builders;
 

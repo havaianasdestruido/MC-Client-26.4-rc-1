@@ -12,8 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagNetworkSerialization;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundUpdateTagsPacket.class */
-public final class ClientboundUpdateTagsPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags;
+public record ClientboundUpdateTagsPacket(Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundUpdateTagsPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(IdentityHashMap::new, ResourceKey.REGISTRY_STREAM_CODEC, TagNetworkSerialization.NetworkPayload.STREAM_CODEC), (v0) -> {
         return v0.tags();
     }, ClientboundUpdateTagsPacket::new);
@@ -152,10 +151,6 @@ public final class ClientboundUpdateTagsPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundUpdateTagsPacket(Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags) {
-        this.tags = tags;
     }
 
     public Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags() {

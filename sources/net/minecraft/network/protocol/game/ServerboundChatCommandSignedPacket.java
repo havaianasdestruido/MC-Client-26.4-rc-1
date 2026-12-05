@@ -10,12 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChatCommandSignedPacket.class */
-public final class ServerboundChatCommandSignedPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final String command;
-    private final Instant timeStamp;
-    private final long salt;
-    private final ArgumentSignatures argumentSignatures;
-    private final LastSeenMessages.Update lastSeenMessages;
+public record ServerboundChatCommandSignedPacket(String command, Instant timeStamp, long salt, ArgumentSignatures argumentSignatures, LastSeenMessages.Update lastSeenMessages) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundChatCommandSignedPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.command();
     }, ByteBufCodecs.INSTANT, (v0) -> {
@@ -164,14 +159,6 @@ public final class ServerboundChatCommandSignedPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChatCommandSignedPacket(String command, Instant timeStamp, long salt, ArgumentSignatures argumentSignatures, LastSeenMessages.Update lastSeenMessages) {
-        this.command = command;
-        this.timeStamp = timeStamp;
-        this.salt = salt;
-        this.argumentSignatures = argumentSignatures;
-        this.lastSeenMessages = lastSeenMessages;
     }
 
     public String command() {

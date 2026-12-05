@@ -338,10 +338,7 @@ public class PlayerAdvancements {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/PlayerAdvancements$TriggerInstanceKey.class */
-    public static final class TriggerInstanceKey extends Record {
-        private final AdvancementHolder advancement;
-        private final String criterion;
-
+    public record TriggerInstanceKey(AdvancementHolder advancement, String criterion) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -481,11 +478,6 @@ public class PlayerAdvancements {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.PlayerAdvancements.TriggerInstanceKey.equals(java.lang.Object):boolean");
         }
 
-        public TriggerInstanceKey(AdvancementHolder advancement, String criterion) {
-            this.advancement = advancement;
-            this.criterion = criterion;
-        }
-
         public AdvancementHolder advancement() {
             return this.advancement;
         }
@@ -497,7 +489,7 @@ public class PlayerAdvancements {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/PlayerAdvancements$Data.class */
-    public static final class Data extends Record {
+    public static final class Data {
         private final Map<Identifier, AdvancementProgress> map;
         public static final Codec<Data> CODEC = Codec.unboundedMap(Identifier.CODEC, AdvancementProgress.CODEC).xmap(Data::new, (v0) -> {
             return v0.map();

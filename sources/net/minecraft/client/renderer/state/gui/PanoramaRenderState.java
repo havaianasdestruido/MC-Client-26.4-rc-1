@@ -1,9 +1,7 @@
 package net.minecraft.client.renderer.state.gui;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/PanoramaRenderState.class */
-public final class PanoramaRenderState extends Record {
-    private final float spin;
-
+public record PanoramaRenderState(float spin) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -138,10 +136,6 @@ public final class PanoramaRenderState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.PanoramaRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public PanoramaRenderState(float spin) {
-        this.spin = spin;
     }
 
     public float spin() {

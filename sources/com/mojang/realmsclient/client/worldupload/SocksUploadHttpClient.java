@@ -161,7 +161,7 @@ final class SocksUploadHttpClient implements UploadHttpClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/worldupload/SocksUploadHttpClient$ByteSubscriber.class */
-    public static final class ByteSubscriber<T> extends Record implements Flow.Subscriber<ByteBuffer> {
+    public static final class ByteSubscriber<T> implements Flow.Subscriber<ByteBuffer> {
         private final HttpResponse.BodySubscriber<T> subscriber;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -334,7 +334,7 @@ final class SocksUploadHttpClient implements UploadHttpClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/worldupload/SocksUploadHttpClient$Response.class */
-    public static final class Response<T> extends Record implements HttpResponse<T>, HttpResponse.ResponseInfo {
+    public static final class Response<T> implements HttpResponse<T>, HttpResponse.ResponseInfo {
         private final int statusCode;
         private final HttpRequest request;
         private final HttpHeaders headers;

@@ -15,8 +15,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 @Deprecated
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/CountOnEveryLayerPlacement.class */
-public final class CountOnEveryLayerPlacement extends Record implements PlacementModifier {
-    private final IntProvider count;
+public record CountOnEveryLayerPlacement(IntProvider count) implements PlacementModifier {
     public static final MapCodec<CountOnEveryLayerPlacement> CODEC = IntProviders.codec(0, 256).fieldOf(ItemInstance.FIELD_COUNT).xmap(CountOnEveryLayerPlacement::new, (v0) -> {
         return v0.count();
     });
@@ -159,10 +158,6 @@ public final class CountOnEveryLayerPlacement extends Record implements Placemen
 
     public IntProvider count() {
         return this.count;
-    }
-
-    public CountOnEveryLayerPlacement(IntProvider count) {
-        this.count = count;
     }
 
     public static CountOnEveryLayerPlacement of(final IntProvider count) {

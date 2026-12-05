@@ -15,11 +15,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket.class */
-public final class ClientboundCommandSuggestionsPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final int start;
-    private final int length;
-    private final List<Entry> suggestions;
+public record ClientboundCommandSuggestionsPacket(int id, int start, int length, List<Entry> suggestions) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundCommandSuggestionsPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -168,13 +164,6 @@ public final class ClientboundCommandSuggestionsPacket extends Record implements
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket.equals(java.lang.Object):boolean");
     }
 
-    public ClientboundCommandSuggestionsPacket(int id, int start, int length, List<Entry> suggestions) {
-        this.id = id;
-        this.start = start;
-        this.length = length;
-        this.suggestions = suggestions;
-    }
-
     public int id() {
         return this.id;
     }
@@ -215,9 +204,7 @@ public final class ClientboundCommandSuggestionsPacket extends Record implements
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket$Entry.class */
-    public static final class Entry extends Record {
-        private final String text;
-        private final Optional<Component> tooltip;
+    public record Entry(String text, Optional<Component> tooltip) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Entry> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
             return v0.text();
         }, ComponentSerialization.TRUSTED_OPTIONAL_STREAM_CODEC, (v0) -> {
@@ -361,11 +348,6 @@ public final class ClientboundCommandSuggestionsPacket extends Record implements
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(String text, Optional<Component> tooltip) {
-            this.text = text;
-            this.tooltip = tooltip;
         }
 
         public String text() {

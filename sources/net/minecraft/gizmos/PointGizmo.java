@@ -4,11 +4,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/PointGizmo.class */
-public final class PointGizmo extends Record implements Gizmo {
-    private final Vec3 pos;
-    private final int color;
-    private final float size;
-
+public record PointGizmo(Vec3 pos, int color, float size) implements Gizmo {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class PointGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.PointGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public PointGizmo(Vec3 pos, int color, float size) {
-        this.pos = pos;
-        this.color = color;
-        this.size = size;
     }
 
     public Vec3 pos() {

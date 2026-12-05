@@ -11,9 +11,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/RandomBooleanSelectorFeature.class */
-public final class RandomBooleanSelectorFeature extends Record implements Feature {
-    private final Holder<PlacedFeature> featureTrue;
-    private final Holder<PlacedFeature> featureFalse;
+public record RandomBooleanSelectorFeature(Holder<PlacedFeature> featureTrue, Holder<PlacedFeature> featureFalse) implements Feature {
     public static final MapCodec<RandomBooleanSelectorFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(PlacedFeature.CODEC.fieldOf("feature_true").forGetter((v0) -> {
             return v0.featureTrue();
@@ -156,11 +154,6 @@ public final class RandomBooleanSelectorFeature extends Record implements Featur
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.RandomBooleanSelectorFeature.equals(java.lang.Object):boolean");
-    }
-
-    public RandomBooleanSelectorFeature(Holder<PlacedFeature> featureTrue, Holder<PlacedFeature> featureFalse) {
-        this.featureTrue = featureTrue;
-        this.featureFalse = featureFalse;
     }
 
     public Holder<PlacedFeature> featureTrue() {

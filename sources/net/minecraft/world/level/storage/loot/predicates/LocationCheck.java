@@ -16,9 +16,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LocationCheck.class */
-public final class LocationCheck extends Record implements LootItemCondition.ContextUser {
-    private final Optional<LocationPredicate> predicate;
-    private final Vec3i offset;
+public record LocationCheck(Optional<LocationPredicate> predicate, Vec3i offset) implements LootItemCondition.ContextUser {
     private static final MapCodec<Vec3i> OFFSET_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.optionalFieldOf("offsetX", 0).forGetter((v0) -> {
             return v0.getX();
@@ -172,11 +170,6 @@ public final class LocationCheck extends Record implements LootItemCondition.Con
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.LocationCheck.equals(java.lang.Object):boolean");
-    }
-
-    public LocationCheck(Optional<LocationPredicate> predicate, Vec3i offset) {
-        this.predicate = predicate;
-        this.offset = offset;
     }
 
     public Optional<LocationPredicate> predicate() {

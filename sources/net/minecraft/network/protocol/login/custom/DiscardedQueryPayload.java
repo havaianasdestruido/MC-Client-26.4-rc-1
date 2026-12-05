@@ -4,9 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/custom/DiscardedQueryPayload.class */
-public final class DiscardedQueryPayload extends Record implements CustomQueryPayload {
-    private final Identifier id;
-
+public record DiscardedQueryPayload(Identifier id) implements CustomQueryPayload {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,10 +139,6 @@ public final class DiscardedQueryPayload extends Record implements CustomQueryPa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.custom.DiscardedQueryPayload.equals(java.lang.Object):boolean");
-    }
-
-    public DiscardedQueryPayload(Identifier id) {
-        this.id = id;
     }
 
     @Override // net.minecraft.network.protocol.login.custom.CustomQueryPayload

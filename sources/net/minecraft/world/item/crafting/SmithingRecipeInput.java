@@ -3,11 +3,7 @@ package net.minecraft.world.item.crafting;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/SmithingRecipeInput.class */
-public final class SmithingRecipeInput extends Record implements RecipeInput {
-    private final ItemStack template;
-    private final ItemStack base;
-    private final ItemStack addition;
-
+public record SmithingRecipeInput(ItemStack template, ItemStack base, ItemStack addition) implements RecipeInput {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,12 +138,6 @@ public final class SmithingRecipeInput extends Record implements RecipeInput {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.SmithingRecipeInput.equals(java.lang.Object):boolean");
-    }
-
-    public SmithingRecipeInput(ItemStack template, ItemStack base, ItemStack addition) {
-        this.template = template;
-        this.base = base;
-        this.addition = addition;
     }
 
     public ItemStack template() {

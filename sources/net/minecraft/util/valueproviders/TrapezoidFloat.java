@@ -7,10 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/TrapezoidFloat.class */
-public final class TrapezoidFloat extends Record implements FloatProvider {
-    private final float min;
-    private final float max;
-    private final float plateau;
+public record TrapezoidFloat(float min, float max, float plateau) implements FloatProvider {
     public static final MapCodec<TrapezoidFloat> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("min").forGetter((v0) -> {
             return v0.min();
@@ -124,12 +121,6 @@ public final class TrapezoidFloat extends Record implements FloatProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.TrapezoidFloat.equals(java.lang.Object):boolean");
-    }
-
-    public TrapezoidFloat(float min, float max, float plateau) {
-        this.min = min;
-        this.max = max;
-        this.plateau = plateau;
     }
 
     @Override // net.minecraft.util.valueproviders.FloatProvider

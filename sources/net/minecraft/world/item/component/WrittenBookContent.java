@@ -32,7 +32,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/WrittenBookContent.class */
-public final class WrittenBookContent extends Record implements BookContent<Component, WrittenBookContent>, TooltipProvider {
+public final class WrittenBookContent implements BookContent<Component, WrittenBookContent>, TooltipProvider {
     private final Filterable<String> title;
     private final String author;
     private final int generation;

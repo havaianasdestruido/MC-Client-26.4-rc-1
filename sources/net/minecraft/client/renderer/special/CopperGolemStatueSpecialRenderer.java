@@ -29,9 +29,7 @@ public class CopperGolemStatueSpecialRenderer implements NoDataSpecialModelRende
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/CopperGolemStatueSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
-        private final Identifier texture;
-        private final CopperGolemStatueBlock.Pose pose;
+    public record Unbaked(Identifier texture, CopperGolemStatueBlock.Pose pose) implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("texture").forGetter((v0) -> {
                 return v0.texture();
@@ -177,11 +175,6 @@ public class CopperGolemStatueSpecialRenderer implements NoDataSpecialModelRende
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.CopperGolemStatueSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Identifier texture, CopperGolemStatueBlock.Pose pose) {
-            this.texture = texture;
-            this.pose = pose;
         }
 
         public Identifier texture() {

@@ -11,9 +11,7 @@ import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pools/alias/DirectPoolAlias.class */
-public final class DirectPoolAlias extends Record implements PoolAliasBinding {
-    private final ResourceKey<StructureTemplatePool> alias;
-    private final ResourceKey<StructureTemplatePool> target;
+public record DirectPoolAlias(ResourceKey<StructureTemplatePool> alias, ResourceKey<StructureTemplatePool> target) implements PoolAliasBinding {
     public static final MapCodec<DirectPoolAlias> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ResourceKey.codec(Registries.TEMPLATE_POOL).fieldOf("alias").forGetter((v0) -> {
             return v0.alias();
@@ -156,11 +154,6 @@ public final class DirectPoolAlias extends Record implements PoolAliasBinding {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.pools.alias.DirectPoolAlias.equals(java.lang.Object):boolean");
-    }
-
-    public DirectPoolAlias(ResourceKey<StructureTemplatePool> alias, ResourceKey<StructureTemplatePool> target) {
-        this.alias = alias;
-        this.target = target;
     }
 
     public ResourceKey<StructureTemplatePool> alias() {

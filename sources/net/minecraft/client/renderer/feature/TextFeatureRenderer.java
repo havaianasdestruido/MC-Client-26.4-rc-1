@@ -177,15 +177,7 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     public interface Content {
 
         /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/TextFeatureRenderer$Content$Text.class */
-        public static final class Text extends Record implements Content {
-            private final float x;
-            private final float y;
-            private final FormattedCharSequence string;
-            private final boolean dropShadow;
-            private final int color;
-            private final int backgroundColor;
-            private final int outlineColor;
-
+        public record Text(float x, float y, FormattedCharSequence string, boolean dropShadow, int color, int backgroundColor, int outlineColor) implements Content {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -313,16 +305,6 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.TextFeatureRenderer.Content.Text.equals(java.lang.Object):boolean");
             }
 
-            public Text(float x, float y, FormattedCharSequence string, boolean dropShadow, int color, int backgroundColor, int outlineColor) {
-                this.x = x;
-                this.y = y;
-                this.string = string;
-                this.dropShadow = dropShadow;
-                this.color = color;
-                this.backgroundColor = backgroundColor;
-                this.outlineColor = outlineColor;
-            }
-
             public float x() {
                 return this.x;
             }
@@ -353,13 +335,7 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
         }
 
         /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/TextFeatureRenderer$Content$StandaloneBackground.class */
-        public static final class StandaloneBackground extends Record implements Content {
-            private final float x0;
-            private final float y0;
-            private final float x1;
-            private final float y1;
-            private final int color;
-
+        public record StandaloneBackground(float x0, float y0, float x1, float y1, int color) implements Content {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -487,14 +463,6 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.TextFeatureRenderer.Content.StandaloneBackground.equals(java.lang.Object):boolean");
             }
 
-            public StandaloneBackground(float x0, float y0, float x1, float y1, int color) {
-                this.x0 = x0;
-                this.y0 = y0;
-                this.x1 = x1;
-                this.y1 = y1;
-                this.color = color;
-            }
-
             public float x0() {
                 return this.x0;
             }
@@ -518,12 +486,7 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/TextFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements TranslucentSubmit {
-        private final Matrix4fc pose;
-        private final Font.DisplayMode displayMode;
-        private final int lightCoords;
-        private final Content content;
-
+    public record Submit(Matrix4fc pose, Font.DisplayMode displayMode, int lightCoords, Content content) implements TranslucentSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -661,13 +624,6 @@ public class TextFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(Matrix4fc pose, Font.DisplayMode displayMode, int lightCoords, Content content) {
-            this.pose = pose;
-            this.displayMode = displayMode;
-            this.lightCoords = lightCoords;
-            this.content = content;
         }
 
         public Matrix4fc pose() {

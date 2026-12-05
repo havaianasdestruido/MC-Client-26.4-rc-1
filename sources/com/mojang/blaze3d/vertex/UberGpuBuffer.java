@@ -43,7 +43,7 @@ public class UberGpuBuffer<T> implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/blaze3d/vertex/UberGpuBuffer$StagedAllocationEntry.class */
-    public static final class StagedAllocationEntry<T> extends Record implements AutoCloseable {
+    public static final class StagedAllocationEntry<T> implements AutoCloseable {
         private final StagingBuffer.BufferHandle buffer;
         private final UploadCallback<T> callback;
 

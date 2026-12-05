@@ -341,10 +341,7 @@ public final class ModelPart {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/model/geom/ModelPart$Polygon.class */
-    public static final class Polygon extends Record {
-        private final Vertex[] vertices;
-        private final Vector3fc normal;
-
+    public record Polygon(Vertex[] vertices, Vector3fc normal) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -484,11 +481,6 @@ public final class ModelPart {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.geom.ModelPart.Polygon.equals(java.lang.Object):boolean");
         }
 
-        public Polygon(Vertex[] vertices, Vector3fc normal) {
-            this.vertices = vertices;
-            this.normal = normal;
-        }
-
         public Vertex[] vertices() {
             return this.vertices;
         }
@@ -521,12 +513,7 @@ public final class ModelPart {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/model/geom/ModelPart$Vertex.class */
-    public static final class Vertex extends Record {
-        private final float x;
-        private final float y;
-        private final float z;
-        private final float u;
-        private final float v;
+    public record Vertex(float x, float y, float z, float u, float v) {
         public static final float SCALE_FACTOR = 16.0f;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -666,14 +653,6 @@ public final class ModelPart {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.geom.ModelPart.Vertex.equals(java.lang.Object):boolean");
-        }
-
-        public Vertex(float x, float y, float z, float u, float v) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
-            this.u = u;
-            this.v = v;
         }
 
         public float x() {

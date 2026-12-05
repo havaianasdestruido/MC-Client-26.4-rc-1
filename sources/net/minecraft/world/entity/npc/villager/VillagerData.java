@@ -14,7 +14,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/npc/villager/VillagerData.class */
-public final class VillagerData extends Record {
+public final class VillagerData {
     private final Holder<VillagerType> type;
     private final Holder<VillagerProfession> profession;
     private final int level;

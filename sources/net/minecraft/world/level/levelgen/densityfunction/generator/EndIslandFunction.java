@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/EndIslandFunction.class */
-public final class EndIslandFunction extends Record implements DensityFunction {
+public final class EndIslandFunction implements DensityFunction {
     public static final MapCodec<EndIslandFunction> CODEC = MapCodec.unit(new EndIslandFunction());
     private static final float ISLAND_THRESHOLD = -0.9f;
 
@@ -205,7 +205,7 @@ public final class EndIslandFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/EndIslandFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final SimplexNoise islandNoise;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

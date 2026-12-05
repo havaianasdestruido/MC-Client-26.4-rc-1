@@ -7,10 +7,7 @@ import java.util.Objects;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/WaterCondition.class */
-public final class WaterCondition extends Record implements MaterialCondition {
-    private final int offset;
-    private final int surfaceDepthMultiplier;
-    private final boolean addStoneDepth;
+public record WaterCondition(int offset, int surfaceDepthMultiplier, boolean addStoneDepth) implements MaterialCondition {
     public static final MapCodec<WaterCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("offset").forGetter((v0) -> {
             return v0.offset();
@@ -157,12 +154,6 @@ public final class WaterCondition extends Record implements MaterialCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.WaterCondition.equals(java.lang.Object):boolean");
-    }
-
-    public WaterCondition(int offset, int surfaceDepthMultiplier, boolean addStoneDepth) {
-        this.offset = offset;
-        this.surfaceDepthMultiplier = surfaceDepthMultiplier;
-        this.addStoneDepth = addStoneDepth;
     }
 
     public int offset() {

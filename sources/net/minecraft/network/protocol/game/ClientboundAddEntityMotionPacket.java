@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundAddEntityMotionPacket.class */
-public final class ClientboundAddEntityMotionPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final Vec3 impulse;
+public record ClientboundAddEntityMotionPacket(int id, Vec3 impulse) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundAddEntityMotionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, Vec3.LP_STREAM_CODEC, (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundAddEntityMotionPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundAddEntityMotionPacket(int id, Vec3 impulse) {
-        this.id = id;
-        this.impulse = impulse;
     }
 
     public int id() {

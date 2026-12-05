@@ -6,11 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/sounds/Music.class */
-public final class Music extends Record {
-    private final Holder<SoundEvent> sound;
-    private final int minDelay;
-    private final int maxDelay;
-    private final boolean replaceCurrentMusic;
+public record Music(Holder<SoundEvent> sound, int minDelay, int maxDelay, boolean replaceCurrentMusic) {
     public static final Codec<Music> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound").forGetter((v0) -> {
             return v0.sound();
@@ -159,13 +155,6 @@ public final class Music extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.sounds.Music.equals(java.lang.Object):boolean");
-    }
-
-    public Music(Holder<SoundEvent> sound, int minDelay, int maxDelay, boolean replaceCurrentMusic) {
-        this.sound = sound;
-        this.minDelay = minDelay;
-        this.maxDelay = maxDelay;
-        this.replaceCurrentMusic = replaceCurrentMusic;
     }
 
     public Holder<SoundEvent> sound() {

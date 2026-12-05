@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityLocationPredicate.class */
-public final class EntityLocationPredicate extends Record implements EntitySubPredicate {
-    private final LocationPredicate predicate;
+public record EntityLocationPredicate(LocationPredicate predicate) implements EntitySubPredicate {
     public static final Codec<EntityLocationPredicate> CODEC = LocationPredicate.CODEC.xmap(EntityLocationPredicate::new, (v0) -> {
         return v0.predicate();
     });
@@ -147,10 +146,6 @@ public final class EntityLocationPredicate extends Record implements EntitySubPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityLocationPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityLocationPredicate(LocationPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public LocationPredicate predicate() {

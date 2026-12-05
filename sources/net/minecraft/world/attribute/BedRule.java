@@ -10,12 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/BedRule.class */
-public final class BedRule extends Record {
-    private final Rule canSleep;
-    private final Rule canSetSpawn;
-    private final boolean destroyOnUse;
-    private final boolean destroyOnLeave;
-    private final Optional<Component> errorMessage;
+public record BedRule(Rule canSleep, Rule canSetSpawn, boolean destroyOnUse, boolean destroyOnLeave, Optional<Component> errorMessage) {
     public static final BedRule CAN_SLEEP_WHEN_DARK = new BedRule(Rule.WHEN_DARK, Rule.ALWAYS, false, false, Optional.of(Component.translatable("block.minecraft.bed.no_sleep")));
     public static final BedRule DESTROY_ON_USE = new BedRule(Rule.NEVER, Rule.NEVER, true, false, Optional.empty());
     public static final BedRule DESTROY_ON_LEAVE = new BedRule(Rule.WHEN_DARK, Rule.NEVER, false, true, Optional.of(Component.translatable("block.minecraft.bed.no_sleep")));
@@ -169,14 +164,6 @@ public final class BedRule extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.BedRule.equals(java.lang.Object):boolean");
-    }
-
-    public BedRule(Rule canSleep, Rule canSetSpawn, boolean destroyOnUse, boolean destroyOnLeave, Optional<Component> errorMessage) {
-        this.canSleep = canSleep;
-        this.canSetSpawn = canSetSpawn;
-        this.destroyOnUse = destroyOnUse;
-        this.destroyOnLeave = destroyOnLeave;
-        this.errorMessage = errorMessage;
     }
 
     public Rule canSleep() {

@@ -206,7 +206,7 @@ public class ClientboundBossEventPacket implements Packet<ClientGamePacketListen
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundBossEventPacket$UpdateProgressOperation.class */
-    private static final class UpdateProgressOperation extends Record implements Operation {
+    private static final class UpdateProgressOperation implements Operation {
         private final float progress;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -377,7 +377,7 @@ public class ClientboundBossEventPacket implements Packet<ClientGamePacketListen
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundBossEventPacket$UpdateNameOperation.class */
-    private static final class UpdateNameOperation extends Record implements Operation {
+    private static final class UpdateNameOperation implements Operation {
         private final Component name;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

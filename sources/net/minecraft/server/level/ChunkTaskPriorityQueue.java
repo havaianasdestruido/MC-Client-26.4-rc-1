@@ -88,10 +88,7 @@ public class ChunkTaskPriorityQueue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ChunkTaskPriorityQueue$TasksForChunk.class */
-    public static final class TasksForChunk extends Record {
-        private final long chunkPos;
-        private final List<Runnable> tasks;
-
+    public record TasksForChunk(long chunkPos, List<Runnable> tasks) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -229,11 +226,6 @@ public class ChunkTaskPriorityQueue {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ChunkTaskPriorityQueue.TasksForChunk.equals(java.lang.Object):boolean");
-        }
-
-        public TasksForChunk(long chunkPos, List<Runnable> tasks) {
-            this.chunkPos = chunkPos;
-            this.tasks = tasks;
         }
 
         public long chunkPos() {

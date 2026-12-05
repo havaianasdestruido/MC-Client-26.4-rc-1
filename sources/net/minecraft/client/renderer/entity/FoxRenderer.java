@@ -72,7 +72,7 @@ public class FoxRenderer extends AgeableMobRenderer<Fox, FoxRenderState, FoxMode
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/FoxRenderer$FoxTexturesByAge.class */
-    public static final class FoxTexturesByAge extends Record {
+    public static final class FoxTexturesByAge {
         private final Identifier adult;
         private final Identifier baby;
 
@@ -231,7 +231,7 @@ public class FoxRenderer extends AgeableMobRenderer<Fox, FoxRenderState, FoxMode
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/FoxRenderer$FoxTexturesByState.class */
-    public static final class FoxTexturesByState extends Record {
+    public static final class FoxTexturesByState {
         private final FoxTexturesByAge idle;
         private final FoxTexturesByAge sleeping;
 

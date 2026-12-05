@@ -28,7 +28,7 @@ public class ProtocolInfoBuilder<T extends PacketListener, B extends ByteBuf, C>
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/ProtocolInfoBuilder$CodecEntry.class */
-    public static final class CodecEntry<T extends PacketListener, P extends Packet<? super T>, B extends ByteBuf, C> extends Record {
+    public static final class CodecEntry<T extends PacketListener, P extends Packet<? super T>, B extends ByteBuf, C> {
         private final PacketType<P> type;
         private final StreamCodec<? super B, P> serializer;
         private final CodecModifier<B, P, C> modifier;
@@ -328,7 +328,7 @@ public class ProtocolInfoBuilder<T extends PacketListener, B extends ByteBuf, C>
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/ProtocolInfoBuilder$Implementation.class */
-    private static final class Implementation<L extends PacketListener> extends Record implements ProtocolInfo<L> {
+    private static final class Implementation<L extends PacketListener> implements ProtocolInfo<L> {
         private final ConnectionProtocol id;
         private final PacketFlow flow;
         private final StreamCodec<ByteBuf, Packet<? super L>> codec;

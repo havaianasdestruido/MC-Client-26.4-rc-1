@@ -494,7 +494,7 @@ public class RenderSystem {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask.class */
-    public static final class GpuAsyncTask extends Record {
+    public static final class GpuAsyncTask {
         private final Runnable callback;
         private final GpuFence fence;
 

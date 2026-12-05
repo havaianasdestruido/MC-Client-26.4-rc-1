@@ -4,12 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/BlockEventData.class */
-public final class BlockEventData extends Record {
-    private final BlockPos pos;
-    private final Block block;
-    private final int paramA;
-    private final int paramB;
-
+public record BlockEventData(BlockPos pos, Block block, int paramA, int paramB) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,13 +139,6 @@ public final class BlockEventData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.BlockEventData.equals(java.lang.Object):boolean");
-    }
-
-    public BlockEventData(BlockPos pos, Block block, int paramA, int paramB) {
-        this.pos = pos;
-        this.block = block;
-        this.paramA = paramA;
-        this.paramB = paramB;
     }
 
     public BlockPos pos() {

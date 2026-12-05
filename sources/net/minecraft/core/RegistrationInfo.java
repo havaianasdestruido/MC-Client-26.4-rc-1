@@ -5,9 +5,7 @@ import java.util.Optional;
 import net.minecraft.server.packs.repository.KnownPack;
 
 /* loaded from: client (1).jar:net/minecraft/core/RegistrationInfo.class */
-public final class RegistrationInfo extends Record {
-    private final Optional<KnownPack> knownPackInfo;
-    private final Lifecycle lifecycle;
+public record RegistrationInfo(Optional<KnownPack> knownPackInfo, Lifecycle lifecycle) {
     public static final RegistrationInfo BUILT_IN = new RegistrationInfo(Optional.empty(), Lifecycle.stable());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,11 +142,6 @@ public final class RegistrationInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.RegistrationInfo.equals(java.lang.Object):boolean");
-    }
-
-    public RegistrationInfo(Optional<KnownPack> knownPackInfo, Lifecycle lifecycle) {
-        this.knownPackInfo = knownPackInfo;
-        this.lifecycle = lifecycle;
     }
 
     public Optional<KnownPack> knownPackInfo() {

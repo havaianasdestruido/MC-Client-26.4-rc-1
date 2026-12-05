@@ -99,7 +99,7 @@ public class TrialSpawnerConfigs {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/trialspawner/TrialSpawnerConfigs$Keys.class */
-    public static final class Keys extends Record {
+    public static final class Keys {
         private final ResourceKey<TrialSpawnerConfig> normal;
         private final ResourceKey<TrialSpawnerConfig> ominous;
 

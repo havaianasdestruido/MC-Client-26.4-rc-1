@@ -235,10 +235,7 @@ public class OptionsList extends ContainerObjectSelectionList<AbstractEntry> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/OptionsList$OptionInstanceWidget.class */
-    public static final class OptionInstanceWidget extends Record {
-        private final AbstractWidget widget;
-        private final OptionInstance<?> optionInstance;
-
+    public record OptionInstanceWidget(AbstractWidget widget, OptionInstance<?> optionInstance) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -376,11 +373,6 @@ public class OptionsList extends ContainerObjectSelectionList<AbstractEntry> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.OptionsList.OptionInstanceWidget.equals(java.lang.Object):boolean");
-        }
-
-        public OptionInstanceWidget(AbstractWidget widget, OptionInstance<?> optionInstance) {
-            this.widget = widget;
-            this.optionInstance = optionInstance;
         }
 
         public AbstractWidget widget() {

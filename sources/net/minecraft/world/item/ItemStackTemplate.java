@@ -16,7 +16,7 @@ import net.minecraft.util.ExtraCodecs;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/ItemStackTemplate.class */
-public final class ItemStackTemplate extends Record implements ItemInstance {
+public final class ItemStackTemplate implements ItemInstance {
     private final Holder<Item> item;
     private final int count;
     private final DataComponentPatch components;

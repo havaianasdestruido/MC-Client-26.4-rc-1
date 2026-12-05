@@ -11,9 +11,7 @@ import net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundMoveMinecartPacket.class */
-public final class ClientboundMoveMinecartPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int entityId;
-    private final List<NewMinecartBehavior.MinecartStep> lerpSteps;
+public record ClientboundMoveMinecartPacket(int entityId, List<NewMinecartBehavior.MinecartStep> lerpSteps) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundMoveMinecartPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, NewMinecartBehavior.MinecartStep.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
@@ -156,11 +154,6 @@ public final class ClientboundMoveMinecartPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundMoveMinecartPacket(int entityId, List<NewMinecartBehavior.MinecartStep> lerpSteps) {
-        this.entityId = entityId;
-        this.lerpSteps = lerpSteps;
     }
 
     public int entityId() {

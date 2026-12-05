@@ -6,10 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.pathfinder.Path;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugPathInfo.class */
-public final class DebugPathInfo extends Record {
-    private final Path path;
-    private final float maxNodeDistance;
-    private final int stuckCountdown;
+public record DebugPathInfo(Path path, float maxNodeDistance, int stuckCountdown) {
     public static final StreamCodec<FriendlyByteBuf, DebugPathInfo> STREAM_CODEC = StreamCodec.composite(Path.DEBUG_STREAM_CODEC, (v0) -> {
         return v0.path();
     }, ByteBufCodecs.FLOAT, (v0) -> {
@@ -154,12 +151,6 @@ public final class DebugPathInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugPathInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugPathInfo(Path path, float maxNodeDistance, int stuckCountdown) {
-        this.path = path;
-        this.maxNodeDistance = maxNodeDistance;
-        this.stuckCountdown = stuckCountdown;
     }
 
     public Path path() {

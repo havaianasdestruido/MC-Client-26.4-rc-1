@@ -176,7 +176,7 @@ public class RotatingSectionStorage<T extends Value> implements Iterable<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/RotatingSectionStorage$Node.class */
-    public static final class Node<T> extends Record {
+    public static final class Node<T> {
         private final T value;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

@@ -14,9 +14,7 @@ public interface Suggestion {
     SuggestionContext.Provider asCommandSuggestions();
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Suggestion$Literals.class */
-    public static final class Literals extends Record implements Suggestion {
-        private final Set<String> values;
-
+    public record Literals(Set<String> values) implements Suggestion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -156,10 +154,6 @@ public interface Suggestion {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Suggestion.Literals.equals(java.lang.Object):boolean");
         }
 
-        public Literals(Set<String> values) {
-            this.values = values;
-        }
-
         public Set<String> values() {
             return this.values;
         }
@@ -173,9 +167,7 @@ public interface Suggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Suggestion$Identifiers.class */
-    public static final class Identifiers extends Record implements Suggestion {
-        private final Set<Identifier> values;
-
+    public record Identifiers(Set<Identifier> values) implements Suggestion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -315,10 +307,6 @@ public interface Suggestion {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Suggestion.Identifiers.equals(java.lang.Object):boolean");
         }
 
-        public Identifiers(Set<Identifier> values) {
-            this.values = values;
-        }
-
         public Set<Identifier> values() {
             return this.values;
         }
@@ -332,10 +320,7 @@ public interface Suggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Suggestion$RegistryElements.class */
-    public static final class RegistryElements<T> extends Record implements Suggestion {
-        private final ResourceKey<? extends Registry<T>> registry;
-        private final Predicate<T> predicate;
-
+    public record RegistryElements<T>(ResourceKey<? extends Registry<T>> registry, Predicate<T> predicate) implements Suggestion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -475,11 +460,6 @@ public interface Suggestion {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Suggestion.RegistryElements.equals(java.lang.Object):boolean");
         }
 
-        public RegistryElements(ResourceKey<? extends Registry<T>> registry, Predicate<T> predicate) {
-            this.registry = registry;
-            this.predicate = predicate;
-        }
-
         public ResourceKey<? extends Registry<T>> registry() {
             return this.registry;
         }
@@ -503,9 +483,7 @@ public interface Suggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Suggestion$RegistryTags.class */
-    public static final class RegistryTags<T> extends Record implements Suggestion {
-        private final ResourceKey<? extends Registry<T>> registry;
-
+    public record RegistryTags<T>(ResourceKey<? extends Registry<T>> registry) implements Suggestion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -645,10 +623,6 @@ public interface Suggestion {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Suggestion.RegistryTags.equals(java.lang.Object):boolean");
         }
 
-        public RegistryTags(ResourceKey<? extends Registry<T>> registry) {
-            this.registry = registry;
-        }
-
         public ResourceKey<? extends Registry<T>> registry() {
             return this.registry;
         }
@@ -662,10 +636,7 @@ public interface Suggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Suggestion$Composite.class */
-    public static final class Composite extends Record implements Suggestion {
-        private final Suggestion first;
-        private final Suggestion second;
-
+    public record Composite(Suggestion first, Suggestion second) implements Suggestion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -803,11 +774,6 @@ public interface Suggestion {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Suggestion.Composite.equals(java.lang.Object):boolean");
-        }
-
-        public Composite(Suggestion first, Suggestion second) {
-            this.first = first;
-            this.second = second;
         }
 
         public Suggestion first() {

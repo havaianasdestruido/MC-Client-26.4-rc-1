@@ -21,13 +21,7 @@ public interface BlockModel {
     void update(BlockModelRenderState output, BlockState blockState, BlockDisplayContext displayContext, long seed);
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/model/BlockModel$BakingContext.class */
-    public static final class BakingContext extends Record implements SpecialModelRenderer.BakingContext {
-        private final EntityModelSet entityModelSet;
-        private final SpriteGetter sprites;
-        private final PlayerSkinRenderCache playerSkinRenderCache;
-        private final Function<BlockState, BlockStateModel> modelGetter;
-        private final BlockModel missingBlockModel;
-
+    public record BakingContext(EntityModelSet entityModelSet, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache, Function<BlockState, BlockStateModel> modelGetter, BlockModel missingBlockModel) implements SpecialModelRenderer.BakingContext {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -165,14 +159,6 @@ public interface BlockModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.model.BlockModel.BakingContext.equals(java.lang.Object):boolean");
-        }
-
-        public BakingContext(EntityModelSet entityModelSet, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache, Function<BlockState, BlockStateModel> modelGetter, BlockModel missingBlockModel) {
-            this.entityModelSet = entityModelSet;
-            this.sprites = sprites;
-            this.playerSkinRenderCache = playerSkinRenderCache;
-            this.modelGetter = modelGetter;
-            this.missingBlockModel = missingBlockModel;
         }
 
         @Override // net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext

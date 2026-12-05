@@ -7,9 +7,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/StructureSpawnOverride.class */
-public final class StructureSpawnOverride extends Record {
-    private final BoundingBoxType boundingBox;
-    private final WeightedList<MobSpawnSettings.SpawnerData> spawns;
+public record StructureSpawnOverride(BoundingBoxType boundingBox, WeightedList<MobSpawnSettings.SpawnerData> spawns) {
     public static final Codec<StructureSpawnOverride> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(BoundingBoxType.CODEC.fieldOf("bounding_box").forGetter((v0) -> {
             return v0.boundingBox();
@@ -152,11 +150,6 @@ public final class StructureSpawnOverride extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.StructureSpawnOverride.equals(java.lang.Object):boolean");
-    }
-
-    public StructureSpawnOverride(BoundingBoxType boundingBox, WeightedList<MobSpawnSettings.SpawnerData> spawns) {
-        this.boundingBox = boundingBox;
-        this.spawns = spawns;
     }
 
     public BoundingBoxType boundingBox() {

@@ -84,10 +84,7 @@ public class CrashReportCategory {
     }
 
     /* loaded from: client (1).jar:net/minecraft/CrashReportCategory$Entry.class */
-    public static final class Entry extends Record {
-        private final String key;
-        private final String value;
-
+    public record Entry(String key, String value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -225,11 +222,6 @@ public class CrashReportCategory {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.CrashReportCategory.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(String key, String value) {
-            this.key = key;
-            this.value = value;
         }
 
         public String key() {

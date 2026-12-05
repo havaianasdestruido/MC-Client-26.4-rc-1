@@ -16,12 +16,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.material.FluidState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SpringFeature.class */
-public final class SpringFeature extends Record implements Feature {
-    private final FluidState state;
-    private final boolean requiresBlockBelow;
-    private final int rockCount;
-    private final int holeCount;
-    private final HolderSet<Block> validBlocks;
+public record SpringFeature(FluidState state, boolean requiresBlockBelow, int rockCount, int holeCount, HolderSet<Block> validBlocks) implements Feature {
     public static final MapCodec<SpringFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(FluidState.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).forGetter((v0) -> {
             return v0.state();
@@ -172,14 +167,6 @@ public final class SpringFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SpringFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SpringFeature(FluidState state, boolean requiresBlockBelow, int rockCount, int holeCount, HolderSet<Block> validBlocks) {
-        this.state = state;
-        this.requiresBlockBelow = requiresBlockBelow;
-        this.rockCount = rockCount;
-        this.holeCount = holeCount;
-        this.validBlocks = validBlocks;
     }
 
     public FluidState state() {

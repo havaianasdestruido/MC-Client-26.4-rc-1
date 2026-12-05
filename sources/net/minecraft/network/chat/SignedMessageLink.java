@@ -11,10 +11,7 @@ import net.minecraft.util.SignatureUpdater;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/SignedMessageLink.class */
-public final class SignedMessageLink extends Record {
-    private final int index;
-    private final UUID sender;
-    private final UUID sessionId;
+public record SignedMessageLink(int index, UUID sender, UUID sessionId) {
     public static final Codec<SignedMessageLink> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("index").forGetter((v0) -> {
             return v0.index();
@@ -161,12 +158,6 @@ public final class SignedMessageLink extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.SignedMessageLink.equals(java.lang.Object):boolean");
-    }
-
-    public SignedMessageLink(int index, UUID sender, UUID sessionId) {
-        this.index = index;
-        this.sender = sender;
-        this.sessionId = sessionId;
     }
 
     public int index() {

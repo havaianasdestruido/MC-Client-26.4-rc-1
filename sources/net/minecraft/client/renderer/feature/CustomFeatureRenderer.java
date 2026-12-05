@@ -20,11 +20,7 @@ public class CustomFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/CustomFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements BatchableSubmit {
-        private final PoseStack.Pose pose;
-        private final RenderType renderType;
-        private final SubmitNodeCollector.CustomGeometryRenderer customGeometryRenderer;
-
+    public record Submit(PoseStack.Pose pose, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer customGeometryRenderer) implements BatchableSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -162,12 +158,6 @@ public class CustomFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.CustomFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(PoseStack.Pose pose, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer customGeometryRenderer) {
-            this.pose = pose;
-            this.renderType = renderType;
-            this.customGeometryRenderer = customGeometryRenderer;
         }
 
         public PoseStack.Pose pose() {

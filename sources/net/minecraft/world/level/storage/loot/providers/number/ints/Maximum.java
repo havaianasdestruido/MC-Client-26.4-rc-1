@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.AggregateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/Maximum.class */
-public final class Maximum extends Record implements ContextIntProvider, AggregateProvider<ContextIntProvider> {
-    private final HolderSet<ContextIntProvider> inputs;
+public record Maximum(HolderSet<ContextIntProvider> inputs) implements ContextIntProvider, AggregateProvider<ContextIntProvider> {
     public static final MapCodec<Maximum> MAP_CODEC = AggregateProvider.mapCodec(ContextIntProviders.LIST_CODEC, Maximum::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class Maximum extends Record implements ContextIntProvider, Aggrega
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.Maximum.equals(java.lang.Object):boolean");
-    }
-
-    public Maximum(HolderSet<ContextIntProvider> inputs) {
-        this.inputs = inputs;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.AggregateProvider

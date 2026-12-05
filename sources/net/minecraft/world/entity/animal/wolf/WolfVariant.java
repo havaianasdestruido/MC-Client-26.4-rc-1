@@ -16,10 +16,7 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/wolf/WolfVariant.class */
-public final class WolfVariant extends Record implements PriorityProvider<SpawnContext, SpawnCondition> {
-    private final AssetInfo adultInfo;
-    private final AssetInfo babyInfo;
-    private final SpawnPrioritySelectors spawnConditions;
+public record WolfVariant(AssetInfo adultInfo, AssetInfo babyInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<WolfVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(AssetInfo.CODEC.fieldOf("assets").forGetter((v0) -> {
             return v0.adultInfo();
@@ -175,12 +172,6 @@ public final class WolfVariant extends Record implements PriorityProvider<SpawnC
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.wolf.WolfVariant.equals(java.lang.Object):boolean");
     }
 
-    public WolfVariant(AssetInfo adultInfo, AssetInfo babyInfo, SpawnPrioritySelectors spawnConditions) {
-        this.adultInfo = adultInfo;
-        this.babyInfo = babyInfo;
-        this.spawnConditions = spawnConditions;
-    }
-
     public AssetInfo adultInfo() {
         return this.adultInfo;
     }
@@ -203,10 +194,7 @@ public final class WolfVariant extends Record implements PriorityProvider<SpawnC
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/wolf/WolfVariant$AssetInfo.class */
-    public static final class AssetInfo extends Record {
-        private final ClientAsset.ResourceTexture wild;
-        private final ClientAsset.ResourceTexture tame;
-        private final ClientAsset.ResourceTexture angry;
+    public record AssetInfo(ClientAsset.ResourceTexture wild, ClientAsset.ResourceTexture tame, ClientAsset.ResourceTexture angry) {
         public static final Codec<AssetInfo> CODEC = RecordCodecBuilder.create(instance -> {
             return instance.group(ClientAsset.ResourceTexture.CODEC.fieldOf("wild").forGetter((v0) -> {
                 return v0.wild();
@@ -354,12 +342,6 @@ public final class WolfVariant extends Record implements PriorityProvider<SpawnC
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.wolf.WolfVariant.AssetInfo.equals(java.lang.Object):boolean");
-        }
-
-        public AssetInfo(ClientAsset.ResourceTexture wild, ClientAsset.ResourceTexture tame, ClientAsset.ResourceTexture angry) {
-            this.wild = wild;
-            this.tame = tame;
-            this.angry = angry;
         }
 
         public ClientAsset.ResourceTexture wild() {

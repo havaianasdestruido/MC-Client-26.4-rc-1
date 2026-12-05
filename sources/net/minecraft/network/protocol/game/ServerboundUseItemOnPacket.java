@@ -9,10 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundUseItemOnPacket.class */
-public final class ServerboundUseItemOnPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final InteractionHand hand;
-    private final BlockHitResult hitResult;
-    private final int sequence;
+public record ServerboundUseItemOnPacket(InteractionHand hand, BlockHitResult hitResult, int sequence) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundUseItemOnPacket> STREAM_CODEC = StreamCodec.composite(InteractionHand.STREAM_CODEC, (v0) -> {
         return v0.hand();
     }, BlockHitResult.STREAM_CODEC, (v0) -> {
@@ -157,12 +154,6 @@ public final class ServerboundUseItemOnPacket extends Record implements Packet<S
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundUseItemOnPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundUseItemOnPacket(InteractionHand hand, BlockHitResult hitResult, int sequence) {
-        this.hand = hand;
-        this.hitResult = hitResult;
-        this.sequence = sequence;
     }
 
     public InteractionHand hand() {

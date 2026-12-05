@@ -14,12 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDamageEventPacket.class */
-public final class ClientboundDamageEventPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int entityId;
-    private final Holder<DamageType> sourceType;
-    private final int sourceCauseId;
-    private final int sourceDirectId;
-    private final Optional<Vec3> sourcePosition;
+public record ClientboundDamageEventPacket(int entityId, Holder<DamageType> sourceType, int sourceCauseId, int sourceDirectId, Optional<Vec3> sourcePosition) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundDamageEventPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundDamageEventPacket::new);
@@ -158,14 +153,6 @@ public final class ClientboundDamageEventPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDamageEventPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDamageEventPacket(int entityId, Holder<DamageType> sourceType, int sourceCauseId, int sourceDirectId, Optional<Vec3> sourcePosition) {
-        this.entityId = entityId;
-        this.sourceType = sourceType;
-        this.sourceCauseId = sourceCauseId;
-        this.sourceDirectId = sourceDirectId;
-        this.sourcePosition = sourcePosition;
     }
 
     public int entityId() {

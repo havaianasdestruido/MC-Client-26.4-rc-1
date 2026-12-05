@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetActionBarTextPacket.class */
-public final class ClientboundSetActionBarTextPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component text;
+public record ClientboundSetActionBarTextPacket(Component text) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetActionBarTextPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
         return v0.text();
     }, ClientboundSetActionBarTextPacket::new);
@@ -148,10 +147,6 @@ public final class ClientboundSetActionBarTextPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetActionBarTextPacket(Component text) {
-        this.text = text;
     }
 
     public Component text() {

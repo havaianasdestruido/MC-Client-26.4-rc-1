@@ -430,7 +430,7 @@ public class MouseHandler {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/MouseHandler$LastClick.class */
-    private static final class LastClick extends Record {
+    private static final class LastClick {
         private final long time;
         private final Screen screen;
 

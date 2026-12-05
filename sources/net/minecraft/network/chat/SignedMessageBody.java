@@ -17,11 +17,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.SignatureUpdater;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/SignedMessageBody.class */
-public final class SignedMessageBody extends Record {
-    private final String content;
-    private final Instant timeStamp;
-    private final long salt;
-    private final LastSeenMessages lastSeen;
+public record SignedMessageBody(String content, Instant timeStamp, long salt, LastSeenMessages lastSeen) {
     public static final MapCodec<SignedMessageBody> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.STRING.fieldOf("content").forGetter((v0) -> {
             return v0.content();
@@ -172,13 +168,6 @@ public final class SignedMessageBody extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.SignedMessageBody.equals(java.lang.Object):boolean");
     }
 
-    public SignedMessageBody(String content, Instant timeStamp, long salt, LastSeenMessages lastSeen) {
-        this.content = content;
-        this.timeStamp = timeStamp;
-        this.salt = salt;
-        this.lastSeen = lastSeen;
-    }
-
     public String content() {
         return this.content;
     }
@@ -213,11 +202,7 @@ public final class SignedMessageBody extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/SignedMessageBody$Packed.class */
-    public static final class Packed extends Record {
-        private final String content;
-        private final Instant timeStamp;
-        private final long salt;
-        private final LastSeenMessages.Packed lastSeen;
+    public record Packed(String content, Instant timeStamp, long salt, LastSeenMessages.Packed lastSeen) {
         public static final StreamCodec<ByteBuf, Packed> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(256), (v0) -> {
             return v0.content();
         }, ByteBufCodecs.INSTANT, (v0) -> {
@@ -367,13 +352,6 @@ public final class SignedMessageBody extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.SignedMessageBody.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(String content, Instant timeStamp, long salt, LastSeenMessages.Packed lastSeen) {
-            this.content = content;
-            this.timeStamp = timeStamp;
-            this.salt = salt;
-            this.lastSeen = lastSeen;
         }
 
         public String content() {

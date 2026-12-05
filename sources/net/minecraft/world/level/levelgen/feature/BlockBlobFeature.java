@@ -11,9 +11,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlockBlobFeature.class */
-public final class BlockBlobFeature extends Record implements Feature {
-    private final BlockState state;
-    private final BlockPredicate canPlaceOn;
+public record BlockBlobFeature(BlockState state, BlockPredicate canPlaceOn) implements Feature {
     public static final MapCodec<BlockBlobFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).forGetter((v0) -> {
             return v0.state();
@@ -156,11 +154,6 @@ public final class BlockBlobFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BlockBlobFeature.equals(java.lang.Object):boolean");
-    }
-
-    public BlockBlobFeature(BlockState state, BlockPredicate canPlaceOn) {
-        this.state = state;
-        this.canPlaceOn = canPlaceOn;
     }
 
     public BlockState state() {

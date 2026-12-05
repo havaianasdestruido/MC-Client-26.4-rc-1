@@ -83,7 +83,7 @@ public class ScreenNarrationCollector {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/narration/ScreenNarrationCollector$EntryKey.class */
-    public static final class EntryKey extends Record {
+    public static final class EntryKey {
         private final NarratedElementType type;
         private final int depth;
 

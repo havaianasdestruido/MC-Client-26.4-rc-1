@@ -32,10 +32,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.phys.AABB;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/EndSpikeFeature.class */
-public final class EndSpikeFeature extends Record implements Feature {
-    private final List<EndSpike> spikes;
-    private final boolean crystalInvulnerable;
-    private final Optional<BlockPos> crystalBeamTarget;
+public record EndSpikeFeature(List<EndSpike> spikes, boolean crystalInvulnerable, Optional<BlockPos> crystalBeamTarget) implements Feature {
     private static final int NUMBER_OF_SPIKES = 10;
     private static final int SPIKE_DISTANCE = 42;
     private static final LoadingCache<Long, List<EndSpike>> SPIKE_CACHE = CacheBuilder.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).build(new SpikeCacheLoader());
@@ -185,12 +182,6 @@ public final class EndSpikeFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.EndSpikeFeature.equals(java.lang.Object):boolean");
-    }
-
-    public EndSpikeFeature(List<EndSpike> spikes, boolean crystalInvulnerable, Optional<BlockPos> crystalBeamTarget) {
-        this.spikes = spikes;
-        this.crystalInvulnerable = crystalInvulnerable;
-        this.crystalBeamTarget = crystalBeamTarget;
     }
 
     public List<EndSpike> spikes() {

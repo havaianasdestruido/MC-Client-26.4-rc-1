@@ -16,11 +16,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ReplaceBlock.class */
-public final class ReplaceBlock extends Record implements EnchantmentEntityEffect {
-    private final Vec3i offset;
-    private final Optional<BlockPredicate> predicate;
-    private final Holder<BlockStateProvider> blockState;
-    private final Optional<Holder<GameEvent>> triggerGameEvent;
+public record ReplaceBlock(Vec3i offset, Optional<BlockPredicate> predicate, Holder<BlockStateProvider> blockState, Optional<Holder<GameEvent>> triggerGameEvent) implements EnchantmentEntityEffect {
     public static final MapCodec<ReplaceBlock> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3i.CODEC.optionalFieldOf("offset", Vec3i.ZERO).forGetter((v0) -> {
             return v0.offset();
@@ -167,13 +163,6 @@ public final class ReplaceBlock extends Record implements EnchantmentEntityEffec
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ReplaceBlock.equals(java.lang.Object):boolean");
-    }
-
-    public ReplaceBlock(Vec3i offset, Optional<BlockPredicate> predicate, Holder<BlockStateProvider> blockState, Optional<Holder<GameEvent>> triggerGameEvent) {
-        this.offset = offset;
-        this.predicate = predicate;
-        this.blockState = blockState;
-        this.triggerGameEvent = triggerGameEvent;
     }
 
     public Vec3i offset() {

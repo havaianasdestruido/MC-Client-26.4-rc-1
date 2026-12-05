@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemLore.class */
-public final class ItemLore extends Record implements TooltipProvider {
+public final class ItemLore implements TooltipProvider {
     private final List<Component> lines;
     private final List<Component> styledLines;
     public static final int MAX_LINES = 256;

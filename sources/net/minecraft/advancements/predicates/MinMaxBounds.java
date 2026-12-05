@@ -30,9 +30,7 @@ public interface MinMaxBounds<T extends Comparable<T>> {
     Bounds<T> bounds();
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MinMaxBounds$Ints.class */
-    public static final class Ints extends Record implements MinMaxBounds<Integer> {
-        private final Bounds<Integer> bounds;
-        private final Bounds<Long> boundsSqr;
+    public record Ints(Bounds<Integer> bounds, Bounds<Long> boundsSqr) implements MinMaxBounds<Integer> {
         public static final Ints ANY = new Ints(Bounds.any());
         public static final Codec<Ints> CODEC = Bounds.createCodec(Codec.INT).validate((v0) -> {
             return v0.validateSwappedBoundsInCodec();
@@ -182,11 +180,6 @@ public interface MinMaxBounds<T extends Comparable<T>> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MinMaxBounds.Ints.equals(java.lang.Object):boolean");
         }
 
-        public Ints(Bounds<Integer> bounds, Bounds<Long> boundsSqr) {
-            this.bounds = bounds;
-            this.boundsSqr = boundsSqr;
-        }
-
         @Override // net.minecraft.advancements.predicates.MinMaxBounds
         public Bounds<Integer> bounds() {
             return this.bounds;
@@ -247,9 +240,7 @@ public interface MinMaxBounds<T extends Comparable<T>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MinMaxBounds$Doubles.class */
-    public static final class Doubles extends Record implements MinMaxBounds<Double> {
-        private final Bounds<Double> bounds;
-        private final Bounds<Double> boundsSqr;
+    public record Doubles(Bounds<Double> bounds, Bounds<Double> boundsSqr) implements MinMaxBounds<Double> {
         public static final Doubles ANY = new Doubles(Bounds.any());
         public static final Codec<Doubles> CODEC = Bounds.createCodec(Codec.DOUBLE).validate((v0) -> {
             return v0.validateSwappedBoundsInCodec();
@@ -399,11 +390,6 @@ public interface MinMaxBounds<T extends Comparable<T>> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MinMaxBounds.Doubles.equals(java.lang.Object):boolean");
         }
 
-        public Doubles(Bounds<Double> bounds, Bounds<Double> boundsSqr) {
-            this.bounds = bounds;
-            this.boundsSqr = boundsSqr;
-        }
-
         @Override // net.minecraft.advancements.predicates.MinMaxBounds
         public Bounds<Double> bounds() {
             return this.bounds;
@@ -464,8 +450,7 @@ public interface MinMaxBounds<T extends Comparable<T>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MinMaxBounds$FloatDegrees.class */
-    public static final class FloatDegrees extends Record implements MinMaxBounds<Float> {
-        private final Bounds<Float> bounds;
+    public record FloatDegrees(Bounds<Float> bounds) implements MinMaxBounds<Float> {
         public static final FloatDegrees ANY = new FloatDegrees(Bounds.any());
         public static final Codec<FloatDegrees> CODEC = Bounds.createCodec(Codec.FLOAT).xmap(FloatDegrees::new, (v0) -> {
             return v0.bounds();
@@ -613,10 +598,6 @@ public interface MinMaxBounds<T extends Comparable<T>> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MinMaxBounds.FloatDegrees.equals(java.lang.Object):boolean");
         }
 
-        public FloatDegrees(Bounds<Float> bounds) {
-            this.bounds = bounds;
-        }
-
         @Override // net.minecraft.advancements.predicates.MinMaxBounds
         public Bounds<Float> bounds() {
             return this.bounds;
@@ -657,10 +638,7 @@ public interface MinMaxBounds<T extends Comparable<T>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/MinMaxBounds$Bounds.class */
-    public static final class Bounds<T extends Comparable<T>> extends Record {
-        private final Optional<T> min;
-        private final Optional<T> max;
-
+    public record Bounds<T extends Comparable<T>>(Optional<T> min, Optional<T> max) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -798,11 +776,6 @@ public interface MinMaxBounds<T extends Comparable<T>> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.MinMaxBounds.Bounds.equals(java.lang.Object):boolean");
-        }
-
-        public Bounds(Optional<T> min, Optional<T> max) {
-            this.min = min;
-            this.max = max;
         }
 
         public Optional<T> min() {

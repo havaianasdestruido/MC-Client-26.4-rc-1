@@ -94,7 +94,7 @@ public class EquipmentLayerRenderer {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$LayerTextureKey.class */
-    public static final class LayerTextureKey extends Record {
+    public static final class LayerTextureKey {
         private final EquipmentClientInfo.LayerType layerType;
         private final EquipmentClientInfo.Layer layer;
 
@@ -253,7 +253,7 @@ public class EquipmentLayerRenderer {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$TrimTextureKey.class */
-    public static final class TrimTextureKey extends Record {
+    public static final class TrimTextureKey {
         private final ArmorTrim trim;
         private final EquipmentClientInfo.LayerType layerType;
         private final EquipmentClientInfo equipmentInfo;

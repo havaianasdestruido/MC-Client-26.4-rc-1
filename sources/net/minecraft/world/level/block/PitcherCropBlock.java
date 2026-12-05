@@ -181,7 +181,7 @@ public class PitcherCropBlock extends DoublePlantBlock implements BonemealableBl
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/PitcherCropBlock$PosAndState.class */
-    public static final class PosAndState extends Record {
+    public static final class PosAndState {
         private final BlockPos pos;
         private final BlockState state;
 

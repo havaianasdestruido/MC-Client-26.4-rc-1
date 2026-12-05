@@ -5,8 +5,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/custom/BrandPayload.class */
-public final class BrandPayload extends Record implements CustomPacketPayload {
-    private final String brand;
+public record BrandPayload(String brand) implements CustomPacketPayload {
     public static final StreamCodec<FriendlyByteBuf, BrandPayload> STREAM_CODEC = CustomPacketPayload.codec((v0, v1) -> {
         v0.write(v1);
     }, BrandPayload::new);
@@ -146,10 +145,6 @@ public final class BrandPayload extends Record implements CustomPacketPayload {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.custom.BrandPayload.equals(java.lang.Object):boolean");
-    }
-
-    public BrandPayload(String brand) {
-        this.brand = brand;
     }
 
     public String brand() {

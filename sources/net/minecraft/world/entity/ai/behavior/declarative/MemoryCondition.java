@@ -19,9 +19,7 @@ public interface MemoryCondition<F extends K1, Value> {
     MemoryAccessor<F, Value> createAccessor(Brain<?> brain, final Optional<Value> value);
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/behavior/declarative/MemoryCondition$Registered.class */
-    public static final class Registered<Value> extends Record implements MemoryCondition<OptionalBox.Mu, Value> {
-        private final MemoryModuleType<Value> memory;
-
+    public record Registered<Value>(MemoryModuleType<Value> memory) implements MemoryCondition<OptionalBox.Mu, Value> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -161,10 +159,6 @@ public interface MemoryCondition<F extends K1, Value> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition.Registered.equals(java.lang.Object):boolean");
         }
 
-        public Registered(MemoryModuleType<Value> memory) {
-            this.memory = memory;
-        }
-
         @Override // net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition
         public MemoryModuleType<Value> memory() {
             return this.memory;
@@ -182,9 +176,7 @@ public interface MemoryCondition<F extends K1, Value> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/behavior/declarative/MemoryCondition$Present.class */
-    public static final class Present<Value> extends Record implements MemoryCondition<IdF.Mu, Value> {
-        private final MemoryModuleType<Value> memory;
-
+    public record Present<Value>(MemoryModuleType<Value> memory) implements MemoryCondition<IdF.Mu, Value> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -324,10 +316,6 @@ public interface MemoryCondition<F extends K1, Value> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition.Present.equals(java.lang.Object):boolean");
         }
 
-        public Present(MemoryModuleType<Value> memory) {
-            this.memory = memory;
-        }
-
         @Override // net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition
         public MemoryModuleType<Value> memory() {
             return this.memory;
@@ -348,9 +336,7 @@ public interface MemoryCondition<F extends K1, Value> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/behavior/declarative/MemoryCondition$Absent.class */
-    public static final class Absent<Value> extends Record implements MemoryCondition<Const.Mu<Unit>, Value> {
-        private final MemoryModuleType<Value> memory;
-
+    public record Absent<Value>(MemoryModuleType<Value> memory) implements MemoryCondition<Const.Mu<Unit>, Value> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -488,10 +474,6 @@ public interface MemoryCondition<F extends K1, Value> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition.Absent.equals(java.lang.Object):boolean");
-        }
-
-        public Absent(MemoryModuleType<Value> memory) {
-            this.memory = memory;
         }
 
         @Override // net.minecraft.world.entity.ai.behavior.declarative.MemoryCondition

@@ -23,7 +23,7 @@ public interface GuiSpriteScaling {
     Type type();
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/gui/GuiSpriteScaling$Stretch.class */
-    public static final class Stretch extends Record implements GuiSpriteScaling {
+    public static final class Stretch implements GuiSpriteScaling {
         public static final MapCodec<Stretch> CODEC = MapCodec.unit(Stretch::new);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -172,9 +172,7 @@ public interface GuiSpriteScaling {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/gui/GuiSpriteScaling$Tile.class */
-    public static final class Tile extends Record implements GuiSpriteScaling {
-        private final int width;
-        private final int height;
+    public record Tile(int width, int height) implements GuiSpriteScaling {
         public static final MapCodec<Tile> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.POSITIVE_INT.fieldOf(Display.TAG_WIDTH).forGetter((v0) -> {
                 return v0.width();
@@ -324,11 +322,6 @@ public interface GuiSpriteScaling {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.Tile.equals(java.lang.Object):boolean");
         }
 
-        public Tile(int width, int height) {
-            this.width = width;
-            this.height = height;
-        }
-
         public int width() {
             return this.width;
         }
@@ -344,11 +337,7 @@ public interface GuiSpriteScaling {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice.class */
-    public static final class NineSlice extends Record implements GuiSpriteScaling {
-        private final int width;
-        private final int height;
-        private final Border border;
-        private final boolean stretchInner;
+    public record NineSlice(int width, int height, Border border, boolean stretchInner) implements GuiSpriteScaling {
         public static final MapCodec<NineSlice> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.POSITIVE_INT.fieldOf(Display.TAG_WIDTH).forGetter((v0) -> {
                 return v0.width();
@@ -502,13 +491,6 @@ public interface GuiSpriteScaling {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice.equals(java.lang.Object):boolean");
         }
 
-        public NineSlice(int width, int height, Border border, boolean stretchInner) {
-            this.width = width;
-            this.height = height;
-            this.border = border;
-            this.stretchInner = stretchInner;
-        }
-
         public int width() {
             return this.width;
         }
@@ -546,11 +528,7 @@ public interface GuiSpriteScaling {
         }
 
         /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice$Border.class */
-        public static final class Border extends Record {
-            private final int left;
-            private final int top;
-            private final int right;
-            private final int bottom;
+        public record Border(int left, int top, int right, int bottom) {
             private static final Codec<Border> VALUE_CODEC = ExtraCodecs.POSITIVE_INT.flatComapMap(size -> {
                 return new Border(size.intValue(), size.intValue(), size.intValue(), size.intValue());
             }, border -> {
@@ -707,13 +685,6 @@ public interface GuiSpriteScaling {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice.Border.equals(java.lang.Object):boolean");
-            }
-
-            public Border(int left, int top, int right, int bottom) {
-                this.left = left;
-                this.top = top;
-                this.right = right;
-                this.bottom = bottom;
             }
 
             public int left() {

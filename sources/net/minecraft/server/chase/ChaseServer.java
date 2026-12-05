@@ -138,7 +138,7 @@ public class ChaseServer {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/chase/ChaseServer$PlayerPosition.class */
-    public static final class PlayerPosition extends Record {
+    public static final class PlayerPosition {
         private final String dimensionName;
         private final double x;
         private final double y;

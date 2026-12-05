@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerCombatKillPacket.class */
-public final class ClientboundPlayerCombatKillPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int playerId;
-    private final Component message;
+public record ClientboundPlayerCombatKillPacket(int playerId, Component message) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundPlayerCombatKillPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.playerId();
     }, ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
@@ -154,11 +152,6 @@ public final class ClientboundPlayerCombatKillPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlayerCombatKillPacket(int playerId, Component message) {
-        this.playerId = playerId;
-        this.message = message;
     }
 
     public int playerId() {

@@ -29,9 +29,7 @@ public interface AbuseReportSender {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/AbuseReportSender$Services.class */
-    public static final class Services extends Record implements AbuseReportSender {
-        private final ReportEnvironment environment;
-        private final UserApiService userApiService;
+    public record Services(ReportEnvironment environment, UserApiService userApiService) implements AbuseReportSender {
         private static final Component SERVICE_UNAVAILABLE_TEXT = Component.translatable("gui.abuseReport.send.service_unavailable");
         private static final Component HTTP_ERROR_TEXT = Component.translatable("gui.abuseReport.send.http_error");
         private static final Component JSON_ERROR_TEXT = Component.translatable("gui.abuseReport.send.json_error");
@@ -173,11 +171,6 @@ public interface AbuseReportSender {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.AbuseReportSender.Services.equals(java.lang.Object):boolean");
-        }
-
-        public Services(ReportEnvironment environment, UserApiService userApiService) {
-            this.environment = environment;
-            this.userApiService = userApiService;
         }
 
         public ReportEnvironment environment() {

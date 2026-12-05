@@ -1,10 +1,7 @@
 package com.mojang.renderpearl.api.pipeline;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/StencilTest.class */
-public final class StencilTest extends Record {
-    private final PerFace front;
-    private final PerFace back;
-
+public record StencilTest(PerFace front, PerFace back) {
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/StencilTest$Op.class */
     public enum Op {
         KEEP,
@@ -153,11 +150,6 @@ public final class StencilTest extends Record {
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.StencilTest.equals(java.lang.Object):boolean");
     }
 
-    public StencilTest(PerFace front, PerFace back) {
-        this.front = front;
-        this.back = back;
-    }
-
     public PerFace front() {
         return this.front;
     }
@@ -167,15 +159,7 @@ public final class StencilTest extends Record {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/StencilTest$PerFace.class */
-    public static final class PerFace extends Record {
-        private final Op fail;
-        private final Op pass;
-        private final Op depthFail;
-        private final CompareOp compare;
-        private final byte compareMask;
-        private final byte writeMask;
-        private final byte reference;
-
+    public record PerFace(Op fail, Op pass, Op depthFail, CompareOp compare, byte compareMask, byte writeMask, byte reference) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -313,16 +297,6 @@ public final class StencilTest extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.StencilTest.PerFace.equals(java.lang.Object):boolean");
-        }
-
-        public PerFace(Op fail, Op pass, Op depthFail, CompareOp compare, byte compareMask, byte writeMask, byte reference) {
-            this.fail = fail;
-            this.pass = pass;
-            this.depthFail = depthFail;
-            this.compare = compare;
-            this.compareMask = compareMask;
-            this.writeMask = writeMask;
-            this.reference = reference;
         }
 
         public Op fail() {

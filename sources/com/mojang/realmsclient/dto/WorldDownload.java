@@ -8,10 +8,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/WorldDownload.class */
-public final class WorldDownload extends Record {
-    private final String downloadLink;
-    private final String resourcePackUrl;
-    private final String resourcePackHash;
+public record WorldDownload(String downloadLink, String resourcePackUrl, String resourcePackHash) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -148,12 +145,6 @@ public final class WorldDownload extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.WorldDownload.equals(java.lang.Object):boolean");
-    }
-
-    public WorldDownload(String downloadLink, String resourcePackUrl, String resourcePackHash) {
-        this.downloadLink = downloadLink;
-        this.resourcePackUrl = resourcePackUrl;
-        this.resourcePackHash = resourcePackHash;
     }
 
     public String downloadLink() {

@@ -8,9 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Weapon.class */
-public final class Weapon extends Record {
-    private final int itemDamagePerAttack;
-    private final float disableBlockingForSeconds;
+public record Weapon(int itemDamagePerAttack, float disableBlockingForSeconds) {
     public static final float AXE_DISABLES_BLOCKING_FOR_SECONDS = 5.0f;
     public static final Codec<Weapon> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("item_damage_per_attack", 1).forGetter((v0) -> {
@@ -163,11 +161,6 @@ public final class Weapon extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Weapon.equals(java.lang.Object):boolean");
-    }
-
-    public Weapon(int itemDamagePerAttack, float disableBlockingForSeconds) {
-        this.itemDamagePerAttack = itemDamagePerAttack;
-        this.disableBlockingForSeconds = disableBlockingForSeconds;
     }
 
     public int itemDamagePerAttack() {

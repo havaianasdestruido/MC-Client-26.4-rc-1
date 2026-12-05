@@ -10,10 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapDecorationType.class */
-public final class MapDecorationType extends Record {
-    private final Identifier assetId;
-    private final boolean showOnItemFrame;
-    private final boolean trackCount;
+public record MapDecorationType(Identifier assetId, boolean showOnItemFrame, boolean trackCount) {
     public static final Codec<Holder<MapDecorationType>> CODEC = BuiltInRegistries.MAP_DECORATION_TYPE.holderByNameCodec();
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<MapDecorationType>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.MAP_DECORATION_TYPE);
 
@@ -151,12 +148,6 @@ public final class MapDecorationType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.saveddata.maps.MapDecorationType.equals(java.lang.Object):boolean");
-    }
-
-    public MapDecorationType(Identifier assetId, boolean showOnItemFrame, boolean trackCount) {
-        this.assetId = assetId;
-        this.showOnItemFrame = showOnItemFrame;
-        this.trackCount = trackCount;
     }
 
     public Identifier assetId() {

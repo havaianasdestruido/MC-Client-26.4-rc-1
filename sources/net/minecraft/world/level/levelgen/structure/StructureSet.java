@@ -28,9 +28,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/StructureSet.class */
-public final class StructureSet extends Record {
-    private final List<StructureSelectionEntry> structures;
-    private final StructurePlacement placement;
+public record StructureSet(List<StructureSelectionEntry> structures, StructurePlacement placement) {
     public static final Codec<StructureSet> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(StructureSelectionEntry.CODEC.listOf().fieldOf("structures").forGetter((v0) -> {
             return v0.structures();
@@ -176,11 +174,6 @@ public final class StructureSet extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.StructureSet.equals(java.lang.Object):boolean");
     }
 
-    public StructureSet(List<StructureSelectionEntry> structures, StructurePlacement placement) {
-        this.structures = structures;
-        this.placement = placement;
-    }
-
     public List<StructureSelectionEntry> structures() {
         return this.structures;
     }
@@ -194,9 +187,7 @@ public final class StructureSet extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/StructureSet$StructureSelectionEntry.class */
-    public static final class StructureSelectionEntry extends Record {
-        private final Holder<Structure> structure;
-        private final int weight;
+    public record StructureSelectionEntry(Holder<Structure> structure, int weight) {
         public static final Codec<StructureSelectionEntry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Structure.CODEC.fieldOf("structure").forGetter((v0) -> {
                 return v0.structure();
@@ -344,11 +335,6 @@ public final class StructureSet extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.StructureSet.StructureSelectionEntry.equals(java.lang.Object):boolean");
-        }
-
-        public StructureSelectionEntry(Holder<Structure> structure, int weight) {
-            this.structure = structure;
-            this.weight = weight;
         }
 
         public Holder<Structure> structure() {

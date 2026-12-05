@@ -289,7 +289,7 @@ public class SectionOcclusionGraph {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/SectionOcclusionGraph$GraphState.class */
-    public static final class GraphState extends Record {
+    public static final class GraphState {
         private final GraphStorage storage;
         private final BlockingQueue<SectionRenderDispatcher.RenderSection> sectionsToPropagateFrom;
 

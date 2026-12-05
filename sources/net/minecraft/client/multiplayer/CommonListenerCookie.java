@@ -13,23 +13,7 @@ import net.minecraft.server.ServerLinks;
 import net.minecraft.world.flag.FeatureFlagSet;
 
 /* loaded from: client (1).jar:net/minecraft/client/multiplayer/CommonListenerCookie.class */
-public final class CommonListenerCookie extends Record {
-    private final LevelLoadTracker levelLoadTracker;
-    private final GameProfile localGameProfile;
-    private final WorldSessionTelemetryManager telemetryManager;
-    private final RegistryAccess.Frozen receivedRegistries;
-    private final FeatureFlagSet enabledFeatures;
-    private final String serverBrand;
-    private final ServerData serverData;
-    private final Screen postDisconnectScreen;
-    private final Map<Identifier, byte[]> serverCookies;
-    private final ChatComponent.State chatState;
-    private final Map<String, String> customReportDetails;
-    private final ServerLinks serverLinks;
-    private final Map<UUID, PlayerInfo> seenPlayers;
-    private final boolean seenInsecureChatWarning;
-    private final SuggestionBox commandSuggestions;
-
+public record CommonListenerCookie(LevelLoadTracker levelLoadTracker, GameProfile localGameProfile, WorldSessionTelemetryManager telemetryManager, RegistryAccess.Frozen receivedRegistries, FeatureFlagSet enabledFeatures, String serverBrand, ServerData serverData, Screen postDisconnectScreen, Map<Identifier, byte[]> serverCookies, ChatComponent.State chatState, Map<String, String> customReportDetails, ServerLinks serverLinks, Map<UUID, PlayerInfo> seenPlayers, boolean seenInsecureChatWarning, SuggestionBox commandSuggestions) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -164,24 +148,6 @@ public final class CommonListenerCookie extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.CommonListenerCookie.equals(java.lang.Object):boolean");
-    }
-
-    public CommonListenerCookie(LevelLoadTracker levelLoadTracker, GameProfile localGameProfile, WorldSessionTelemetryManager telemetryManager, RegistryAccess.Frozen receivedRegistries, FeatureFlagSet enabledFeatures, String serverBrand, ServerData serverData, Screen postDisconnectScreen, Map<Identifier, byte[]> serverCookies, ChatComponent.State chatState, Map<String, String> customReportDetails, ServerLinks serverLinks, Map<UUID, PlayerInfo> seenPlayers, boolean seenInsecureChatWarning, SuggestionBox commandSuggestions) {
-        this.levelLoadTracker = levelLoadTracker;
-        this.localGameProfile = localGameProfile;
-        this.telemetryManager = telemetryManager;
-        this.receivedRegistries = receivedRegistries;
-        this.enabledFeatures = enabledFeatures;
-        this.serverBrand = serverBrand;
-        this.serverData = serverData;
-        this.postDisconnectScreen = postDisconnectScreen;
-        this.serverCookies = serverCookies;
-        this.chatState = chatState;
-        this.customReportDetails = customReportDetails;
-        this.serverLinks = serverLinks;
-        this.seenPlayers = seenPlayers;
-        this.seenInsecureChatWarning = seenInsecureChatWarning;
-        this.commandSuggestions = commandSuggestions;
     }
 
     public LevelLoadTracker levelLoadTracker() {

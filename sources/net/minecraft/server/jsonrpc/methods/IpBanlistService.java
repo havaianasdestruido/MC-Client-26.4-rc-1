@@ -23,12 +23,7 @@ public class IpBanlistService {
     private static final String BAN_SOURCE = "Management server";
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/IpBanlistService$IncomingIpBanDto.class */
-    public static final class IncomingIpBanDto extends Record {
-        private final Optional<PlayerDto> player;
-        private final Optional<String> ip;
-        private final Optional<String> reason;
-        private final Optional<String> source;
-        private final Optional<Instant> expires;
+    public record IncomingIpBanDto(Optional<PlayerDto> player, Optional<String> ip, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
         public static final MapCodec<IncomingIpBanDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PlayerDto.CODEC.codec().optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -182,14 +177,6 @@ public class IpBanlistService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.IpBanlistService.IncomingIpBanDto.equals(java.lang.Object):boolean");
         }
 
-        public IncomingIpBanDto(Optional<PlayerDto> player, Optional<String> ip, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
-            this.player = player;
-            this.ip = ip;
-            this.reason = reason;
-            this.source = source;
-            this.expires = expires;
-        }
-
         public Optional<PlayerDto> player() {
             return this.player;
         }
@@ -223,11 +210,7 @@ public class IpBanlistService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/IpBanlistService$IpBanDto.class */
-    public static final class IpBanDto extends Record {
-        private final String ip;
-        private final Optional<String> reason;
-        private final Optional<String> source;
-        private final Optional<Instant> expires;
+    public record IpBanDto(String ip, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
         public static final MapCodec<IpBanDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.STRING.fieldOf("ip").forGetter((v0) -> {
                 return v0.ip();
@@ -379,13 +362,6 @@ public class IpBanlistService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.IpBanlistService.IpBanDto.equals(java.lang.Object):boolean");
         }
 
-        public IpBanDto(String ip, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
-            this.ip = ip;
-            this.reason = reason;
-            this.source = source;
-            this.expires = expires;
-        }
-
         public String ip() {
             return this.ip;
         }
@@ -417,7 +393,7 @@ public class IpBanlistService {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/IpBanlistService$IpBan.class */
-    public static final class IpBan extends Record {
+    public static final class IpBan {
         private final String ip;
         private final String reason;
         private final String source;

@@ -133,11 +133,7 @@ public class NativeModuleLister {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/NativeModuleLister$NativeModuleVersion.class */
-    public static final class NativeModuleVersion extends Record {
-        private final String description;
-        private final String version;
-        private final String company;
-
+    public record NativeModuleVersion(String description, String version, String company) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -231,12 +227,6 @@ public class NativeModuleLister {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.NativeModuleLister.NativeModuleVersion.equals(java.lang.Object):boolean");
         }
 
-        public NativeModuleVersion(String description, String version, String company) {
-            this.description = description;
-            this.version = version;
-            this.company = company;
-        }
-
         public String description() {
             return this.description;
         }
@@ -255,10 +245,7 @@ public class NativeModuleLister {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/NativeModuleLister$NativeModuleInfo.class */
-    public static final class NativeModuleInfo extends Record {
-        private final String name;
-        private final Optional<NativeModuleVersion> version;
-
+    public record NativeModuleInfo(String name, Optional<NativeModuleVersion> version) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -350,11 +337,6 @@ public class NativeModuleLister {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.NativeModuleLister.NativeModuleInfo.equals(java.lang.Object):boolean");
-        }
-
-        public NativeModuleInfo(String name, Optional<NativeModuleVersion> version) {
-            this.name = name;
-            this.version = version;
         }
 
         public String name() {

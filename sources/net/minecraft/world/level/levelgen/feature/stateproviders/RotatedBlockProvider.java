@@ -13,9 +13,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/RotatedBlockProvider.class */
-public final class RotatedBlockProvider extends Record implements BlockStateProvider {
-    private final Holder<BlockStateProvider> state;
-    private final Optional<Direction> direction;
+public record RotatedBlockProvider(Holder<BlockStateProvider> state, Optional<Direction> direction) implements BlockStateProvider {
     public static final MapCodec<RotatedBlockProvider> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).forGetter((v0) -> {
             return v0.state();
@@ -158,11 +156,6 @@ public final class RotatedBlockProvider extends Record implements BlockStateProv
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.RotatedBlockProvider.equals(java.lang.Object):boolean");
-    }
-
-    public RotatedBlockProvider(Holder<BlockStateProvider> state, Optional<Direction> direction) {
-        this.state = state;
-        this.direction = direction;
     }
 
     public Holder<BlockStateProvider> state() {

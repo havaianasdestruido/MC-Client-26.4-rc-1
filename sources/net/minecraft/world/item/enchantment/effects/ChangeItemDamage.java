@@ -13,8 +13,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ChangeItemDamage.class */
-public final class ChangeItemDamage extends Record implements EnchantmentEntityEffect {
-    private final LevelBasedValue amount;
+public record ChangeItemDamage(LevelBasedValue amount) implements EnchantmentEntityEffect {
     public static final MapCodec<ChangeItemDamage> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("amount").forGetter(e -> {
             return e.amount;
@@ -155,10 +154,6 @@ public final class ChangeItemDamage extends Record implements EnchantmentEntityE
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ChangeItemDamage.equals(java.lang.Object):boolean");
-    }
-
-    public ChangeItemDamage(LevelBasedValue amount) {
-        this.amount = amount;
     }
 
     public LevelBasedValue amount() {

@@ -20,9 +20,7 @@ import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/PotionsPredicate.class */
-public final class PotionsPredicate extends Record implements SingleComponentItemPredicate<PotionContents> {
-    private final Optional<HolderSet<Potion>> potions;
-    private final Optional<CollectionPredicate<MobEffectInstance, MobEffectsPredicate>> effects;
+public record PotionsPredicate(Optional<HolderSet<Potion>> potions, Optional<CollectionPredicate<MobEffectInstance, MobEffectsPredicate>> effects) implements SingleComponentItemPredicate<PotionContents> {
     public static final Codec<PotionsPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.POTION).optionalFieldOf("potions").forGetter((v0) -> {
             return v0.potions();
@@ -170,11 +168,6 @@ public final class PotionsPredicate extends Record implements SingleComponentIte
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.PotionsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public PotionsPredicate(Optional<HolderSet<Potion>> potions, Optional<CollectionPredicate<MobEffectInstance, MobEffectsPredicate>> effects) {
-        this.potions = potions;
-        this.effects = effects;
     }
 
     public Optional<HolderSet<Potion>> potions() {

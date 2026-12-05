@@ -91,11 +91,7 @@ public class ItemPredicateArgument extends ParserBasedArgument<Context, Result> 
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/item/ItemPredicateArgument$ComponentWrapper.class */
-    public static final class ComponentWrapper extends Record {
-        private final Identifier id;
-        private final Predicate<ItemStack> presenceChecker;
-        private final Decoder<? extends Predicate<ItemStack>> valueChecker;
-
+    public record ComponentWrapper(Identifier id, Predicate<ItemStack> presenceChecker, Decoder<? extends Predicate<ItemStack>> valueChecker) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -235,12 +231,6 @@ public class ItemPredicateArgument extends ParserBasedArgument<Context, Result> 
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.item.ItemPredicateArgument.ComponentWrapper.equals(java.lang.Object):boolean");
         }
 
-        public ComponentWrapper(Identifier id, Predicate<ItemStack> presenceChecker, Decoder<? extends Predicate<ItemStack>> valueChecker) {
-            this.id = id;
-            this.presenceChecker = presenceChecker;
-            this.valueChecker = valueChecker;
-        }
-
         public Identifier id() {
             return this.id;
         }
@@ -276,10 +266,7 @@ public class ItemPredicateArgument extends ParserBasedArgument<Context, Result> 
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/item/ItemPredicateArgument$PredicateWrapper.class */
-    public static final class PredicateWrapper extends Record {
-        private final Identifier id;
-        private final Decoder<? extends Predicate<ItemStack>> type;
-
+    public record PredicateWrapper(Identifier id, Decoder<? extends Predicate<ItemStack>> type) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -417,11 +404,6 @@ public class ItemPredicateArgument extends ParserBasedArgument<Context, Result> 
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.item.ItemPredicateArgument.PredicateWrapper.equals(java.lang.Object):boolean");
-        }
-
-        public PredicateWrapper(Identifier id, Decoder<? extends Predicate<ItemStack>> type) {
-            this.id = id;
-            this.type = type;
         }
 
         public Identifier id() {

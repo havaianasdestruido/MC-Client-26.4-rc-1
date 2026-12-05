@@ -5,10 +5,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/clock/ClockNetworkState.class */
-public final class ClockNetworkState extends Record {
-    private final long totalTicks;
-    private final float partialTick;
-    private final float rate;
+public record ClockNetworkState(long totalTicks, float partialTick, float rate) {
     public static final StreamCodec<ByteBuf, ClockNetworkState> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_LONG, (v0) -> {
         return v0.totalTicks();
     }, ByteBufCodecs.FLOAT, (v0) -> {
@@ -153,12 +150,6 @@ public final class ClockNetworkState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.clock.ClockNetworkState.equals(java.lang.Object):boolean");
-    }
-
-    public ClockNetworkState(long totalTicks, float partialTick, float rate) {
-        this.totalTicks = totalTicks;
-        this.partialTick = partialTick;
-        this.rate = rate;
     }
 
     public long totalTicks() {

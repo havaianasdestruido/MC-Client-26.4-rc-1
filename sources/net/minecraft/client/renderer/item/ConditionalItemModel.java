@@ -37,11 +37,7 @@ public class ConditionalItemModel implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/ConditionalItemModel$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final Optional<Transformation> transformation;
-        private final ConditionalItemModelProperty property;
-        private final ItemModel.Unbaked onTrue;
-        private final ItemModel.Unbaked onFalse;
+    public record Unbaked(Optional<Transformation> transformation, ConditionalItemModelProperty property, ItemModel.Unbaked onTrue, ItemModel.Unbaked onFalse) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Transformation.EXTENDED_CODEC.optionalFieldOf(Display.TAG_TRANSFORMATION).forGetter((v0) -> {
                 return v0.transformation();
@@ -191,13 +187,6 @@ public class ConditionalItemModel implements ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.ConditionalItemModel.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Optional<Transformation> transformation, ConditionalItemModelProperty property, ItemModel.Unbaked onTrue, ItemModel.Unbaked onFalse) {
-            this.transformation = transformation;
-            this.property = property;
-            this.onTrue = onTrue;
-            this.onFalse = onFalse;
         }
 
         public Optional<Transformation> transformation() {

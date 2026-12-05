@@ -21,15 +21,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SteppedColumnClusterFeature.class */
-public final class SteppedColumnClusterFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> block;
-    private final BlockPredicate continueThrough;
-    private final BlockPredicate canReplace;
-    private final HolderSet<Block> cannotPlaceOn;
-    private final IntProvider clusterReach;
-    private final IntProvider columnCount;
-    private final IntProvider columnReach;
-    private final IntProvider height;
+public record SteppedColumnClusterFeature(Holder<BlockStateProvider> block, BlockPredicate continueThrough, BlockPredicate canReplace, HolderSet<Block> cannotPlaceOn, IntProvider clusterReach, IntProvider columnCount, IntProvider columnReach, IntProvider height) implements Feature {
     public static final MapCodec<SteppedColumnClusterFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("block").forGetter((v0) -> {
             return v0.block();
@@ -184,17 +176,6 @@ public final class SteppedColumnClusterFeature extends Record implements Feature
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SteppedColumnClusterFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SteppedColumnClusterFeature(Holder<BlockStateProvider> block, BlockPredicate continueThrough, BlockPredicate canReplace, HolderSet<Block> cannotPlaceOn, IntProvider clusterReach, IntProvider columnCount, IntProvider columnReach, IntProvider height) {
-        this.block = block;
-        this.continueThrough = continueThrough;
-        this.canReplace = canReplace;
-        this.cannotPlaceOn = cannotPlaceOn;
-        this.clusterReach = clusterReach;
-        this.columnCount = columnCount;
-        this.columnReach = columnReach;
-        this.height = height;
     }
 
     public Holder<BlockStateProvider> block() {

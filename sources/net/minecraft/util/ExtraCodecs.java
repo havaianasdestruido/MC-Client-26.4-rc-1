@@ -581,10 +581,7 @@ public class ExtraCodecs {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ExtraCodecs$StrictUnboundedMapCodec.class */
-    public static final class StrictUnboundedMapCodec<K, V> extends Record implements BaseMapCodec<K, V>, Codec<Map<K, V>> {
-        private final Codec<K> keyCodec;
-        private final Codec<V> elementCodec;
-
+    public record StrictUnboundedMapCodec<K, V>(Codec<K> keyCodec, Codec<V> elementCodec) implements BaseMapCodec<K, V>, Codec<Map<K, V>> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -676,11 +673,6 @@ public class ExtraCodecs {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ExtraCodecs.StrictUnboundedMapCodec.equals(java.lang.Object):boolean");
-        }
-
-        public StrictUnboundedMapCodec(Codec<K> keyCodec, Codec<V> elementCodec) {
-            this.keyCodec = keyCodec;
-            this.elementCodec = elementCodec;
         }
 
         public Codec<K> keyCodec() {
@@ -909,10 +901,7 @@ public class ExtraCodecs {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ExtraCodecs$TagOrElementLocation.class */
-    public static final class TagOrElementLocation extends Record {
-        private final Identifier id;
-        private final boolean tag;
-
+    public record TagOrElementLocation(Identifier id, boolean tag) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1004,11 +993,6 @@ public class ExtraCodecs {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ExtraCodecs.TagOrElementLocation.equals(java.lang.Object):boolean");
-        }
-
-        public TagOrElementLocation(Identifier id, boolean tag) {
-            this.id = id;
-            this.tag = tag;
         }
 
         public Identifier id() {

@@ -3,13 +3,7 @@ package com.mojang.blaze3d.platform;
 import java.util.OptionalInt;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/platform/DisplayData.class */
-public final class DisplayData extends Record {
-    private final int width;
-    private final int height;
-    private final OptionalInt fullscreenWidth;
-    private final OptionalInt fullscreenHeight;
-    private final boolean isFullscreen;
-
+public record DisplayData(int width, int height, OptionalInt fullscreenWidth, OptionalInt fullscreenHeight, boolean isFullscreen) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,14 +138,6 @@ public final class DisplayData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.platform.DisplayData.equals(java.lang.Object):boolean");
-    }
-
-    public DisplayData(int width, int height, OptionalInt fullscreenWidth, OptionalInt fullscreenHeight, boolean isFullscreen) {
-        this.width = width;
-        this.height = height;
-        this.fullscreenWidth = fullscreenWidth;
-        this.fullscreenHeight = fullscreenHeight;
-        this.isFullscreen = isFullscreen;
     }
 
     public int width() {

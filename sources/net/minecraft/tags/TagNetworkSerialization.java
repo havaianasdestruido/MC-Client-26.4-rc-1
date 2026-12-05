@@ -68,8 +68,7 @@ public class TagNetworkSerialization {
     }
 
     /* loaded from: client (1).jar:net/minecraft/tags/TagNetworkSerialization$NetworkPayload.class */
-    public static final class NetworkPayload extends Record {
-        private final Map<Identifier, IntList> tags;
+    public record NetworkPayload(Map<Identifier, IntList> tags) {
         public static final NetworkPayload EMPTY = new NetworkPayload(Map.of());
         private static final StreamCodec<ByteBuf, IntList> ID_LIST_STREAM_CODEC = ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.collection(IntArrayList::new));
         public static final StreamCodec<ByteBuf, NetworkPayload> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, Identifier.STREAM_CODEC, ID_LIST_STREAM_CODEC), (v0) -> {
@@ -213,10 +212,6 @@ public class TagNetworkSerialization {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.tags.TagNetworkSerialization.NetworkPayload.equals(java.lang.Object):boolean");
-        }
-
-        public NetworkPayload(Map<Identifier, IntList> tags) {
-            this.tags = tags;
         }
 
         public Map<Identifier, IntList> tags() {

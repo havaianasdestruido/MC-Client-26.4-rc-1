@@ -51,16 +51,7 @@ public class BlockModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit>
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/BlockModelFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements TranslucentSubmit {
-        private final PoseStack.Pose pose;
-        private final RenderType renderType;
-        private final List<BlockStateModelPart> modelParts;
-        private final int[] tintLayers;
-        private final int lightCoords;
-        private final int overlayCoords;
-        private final int tintColor;
-        private final PoseStack.Pose sheetedDecalPose;
-
+    public record Submit(PoseStack.Pose pose, RenderType renderType, List<BlockStateModelPart> modelParts, int[] tintLayers, int lightCoords, int overlayCoords, int tintColor, PoseStack.Pose sheetedDecalPose) implements TranslucentSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -198,17 +189,6 @@ public class BlockModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit>
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.BlockModelFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(PoseStack.Pose pose, RenderType renderType, List<BlockStateModelPart> modelParts, int[] tintLayers, int lightCoords, int overlayCoords, int tintColor, PoseStack.Pose sheetedDecalPose) {
-            this.pose = pose;
-            this.renderType = renderType;
-            this.modelParts = modelParts;
-            this.tintLayers = tintLayers;
-            this.lightCoords = lightCoords;
-            this.overlayCoords = overlayCoords;
-            this.tintColor = tintColor;
-            this.sheetedDecalPose = sheetedDecalPose;
         }
 
         public PoseStack.Pose pose() {

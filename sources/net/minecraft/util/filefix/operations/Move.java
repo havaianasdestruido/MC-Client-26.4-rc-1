@@ -6,10 +6,7 @@ import net.minecraft.util.filefix.FileFixUtil;
 import net.minecraft.util.worldupdate.UpgradeProgress;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/operations/Move.class */
-public final class Move extends Record implements FileFixOperation {
-    private final String from;
-    private final String to;
-
+public record Move(String from, String to) implements FileFixOperation {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class Move extends Record implements FileFixOperation {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.operations.Move.equals(java.lang.Object):boolean");
-    }
-
-    public Move(String from, String to) {
-        this.from = from;
-        this.to = to;
     }
 
     public String from() {

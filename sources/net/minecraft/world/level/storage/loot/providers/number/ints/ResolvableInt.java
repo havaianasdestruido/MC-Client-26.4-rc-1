@@ -105,8 +105,7 @@ public interface ResolvableInt {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/ResolvableInt$Constant.class */
-    public static final class Constant extends Record implements ResolvableInt {
-        private final int value;
+    public record Constant(int value) implements ResolvableInt {
         private static final Codec<Constant> CODEC = Codec.INT.xmap((v1) -> {
             return new Constant(v1);
         }, (v0) -> {
@@ -257,10 +256,6 @@ public interface ResolvableInt {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Constant.equals(java.lang.Object):boolean");
         }
 
-        public Constant(int value) {
-            this.value = value;
-        }
-
         public int value() {
             return this.value;
         }
@@ -272,8 +267,7 @@ public interface ResolvableInt {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/ResolvableInt$Reference.class */
-    public static final class Reference extends Record implements ResolvableInt {
-        private final ResourceKey<ContextIntProvider> key;
+    public record Reference(ResourceKey<ContextIntProvider> key) implements ResolvableInt {
         private static final Codec<Reference> CODEC = ResourceKey.codec(Registries.CONTEXT_INT_PROVIDER).xmap(Reference::new, (v0) -> {
             return v0.key();
         });
@@ -418,10 +412,6 @@ public interface ResolvableInt {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Reference.equals(java.lang.Object):boolean");
-        }
-
-        public Reference(ResourceKey<ContextIntProvider> key) {
-            this.key = key;
         }
 
         public ResourceKey<ContextIntProvider> key() {

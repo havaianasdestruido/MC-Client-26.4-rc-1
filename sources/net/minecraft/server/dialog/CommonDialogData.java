@@ -12,14 +12,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.dialog.body.DialogBody;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/CommonDialogData.class */
-public final class CommonDialogData extends Record {
-    private final Component title;
-    private final Optional<Component> externalTitle;
-    private final boolean canCloseWithEscape;
-    private final boolean pause;
-    private final DialogAction afterAction;
-    private final List<DialogBody> body;
-    private final List<Input> inputs;
+public record CommonDialogData(Component title, Optional<Component> externalTitle, boolean canCloseWithEscape, boolean pause, DialogAction afterAction, List<DialogBody> body, List<Input> inputs) {
     public static final MapCodec<CommonDialogData> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("title").forGetter((v0) -> {
             return v0.title();
@@ -181,16 +174,6 @@ public final class CommonDialogData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.CommonDialogData.equals(java.lang.Object):boolean");
-    }
-
-    public CommonDialogData(Component title, Optional<Component> externalTitle, boolean canCloseWithEscape, boolean pause, DialogAction afterAction, List<DialogBody> body, List<Input> inputs) {
-        this.title = title;
-        this.externalTitle = externalTitle;
-        this.canCloseWithEscape = canCloseWithEscape;
-        this.pause = pause;
-        this.afterAction = afterAction;
-        this.body = body;
-        this.inputs = inputs;
     }
 
     public Component title() {

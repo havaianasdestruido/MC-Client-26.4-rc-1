@@ -30,12 +30,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import org.apache.commons.lang3.mutable.MutableInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/FossilFeature.class */
-public final class FossilFeature extends Record implements Feature {
-    private final List<Identifier> fossilStructures;
-    private final List<Identifier> overlayStructures;
-    private final Holder<StructureProcessorList> fossilProcessors;
-    private final Holder<StructureProcessorList> overlayProcessors;
-    private final int maxEmptyCornersAllowed;
+public record FossilFeature(List<Identifier> fossilStructures, List<Identifier> overlayStructures, Holder<StructureProcessorList> fossilProcessors, Holder<StructureProcessorList> overlayProcessors, int maxEmptyCornersAllowed) implements Feature {
     public static final MapCodec<FossilFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.nonEmptyList(Identifier.CODEC.listOf()).fieldOf("fossil_structures").forGetter((v0) -> {
             return v0.fossilStructures();
@@ -193,14 +188,6 @@ public final class FossilFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.FossilFeature.equals(java.lang.Object):boolean");
-    }
-
-    public FossilFeature(List<Identifier> fossilStructures, List<Identifier> overlayStructures, Holder<StructureProcessorList> fossilProcessors, Holder<StructureProcessorList> overlayProcessors, int maxEmptyCornersAllowed) {
-        this.fossilStructures = fossilStructures;
-        this.overlayStructures = overlayStructures;
-        this.fossilProcessors = fossilProcessors;
-        this.overlayProcessors = overlayProcessors;
-        this.maxEmptyCornersAllowed = maxEmptyCornersAllowed;
     }
 
     public List<Identifier> fossilStructures() {

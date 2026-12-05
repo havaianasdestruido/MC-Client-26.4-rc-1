@@ -9,11 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundContainerSetContentPacket.class */
-public final class ClientboundContainerSetContentPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int containerId;
-    private final int stateId;
-    private final List<ItemStack> items;
-    private final ItemStack carriedItem;
+public record ClientboundContainerSetContentPacket(int containerId, int stateId, List<ItemStack> items, ItemStack carriedItem) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundContainerSetContentPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.CONTAINER_ID, (v0) -> {
         return v0.containerId();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -160,13 +156,6 @@ public final class ClientboundContainerSetContentPacket extends Record implement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundContainerSetContentPacket(int containerId, int stateId, List<ItemStack> items, ItemStack carriedItem) {
-        this.containerId = containerId;
-        this.stateId = stateId;
-        this.items = items;
-        this.carriedItem = carriedItem;
     }
 
     public int containerId() {

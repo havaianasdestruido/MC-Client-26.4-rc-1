@@ -7,9 +7,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/Material.class */
-public final class Material extends Record {
-    private final Identifier sprite;
-    private final boolean forceTranslucent;
+public record Material(Identifier sprite, boolean forceTranslucent) {
     private static final Codec<Material> SIMPLE_CODEC = Identifier.CODEC.xmap(Material::new, (v0) -> {
         return v0.sprite();
     });
@@ -162,11 +160,6 @@ public final class Material extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.sprite.Material.equals(java.lang.Object):boolean");
     }
 
-    public Material(Identifier sprite, boolean forceTranslucent) {
-        this.sprite = sprite;
-        this.forceTranslucent = forceTranslucent;
-    }
-
     public Identifier sprite() {
         return this.sprite;
     }
@@ -188,10 +181,7 @@ public final class Material extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/Material$Baked.class */
-    public static final class Baked extends Record {
-        private final TextureAtlasSprite sprite;
-        private final boolean forceTranslucent;
-
+    public record Baked(TextureAtlasSprite sprite, boolean forceTranslucent) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -329,11 +319,6 @@ public final class Material extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.sprite.Material.Baked.equals(java.lang.Object):boolean");
-        }
-
-        public Baked(TextureAtlasSprite sprite, boolean forceTranslucent) {
-            this.sprite = sprite;
-            this.forceTranslucent = forceTranslucent;
         }
 
         public TextureAtlasSprite sprite() {

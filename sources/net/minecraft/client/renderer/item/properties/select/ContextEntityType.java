@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/ContextEntityType.class */
-public final class ContextEntityType extends Record implements SelectItemModelProperty<ResourceKey<EntityType<?>>> {
+public final class ContextEntityType implements SelectItemModelProperty<ResourceKey<EntityType<?>>> {
     public static final Codec<ResourceKey<EntityType<?>>> VALUE_CODEC = ResourceKey.codec(Registries.ENTITY_TYPE);
     public static final SelectItemModelProperty.Type<ContextEntityType, ResourceKey<EntityType<?>>> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new ContextEntityType()), VALUE_CODEC);
 

@@ -29,10 +29,7 @@ public interface LevelData {
     boolean isDifficultyLocked();
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelData$RespawnData.class */
-    public static final class RespawnData extends Record {
-        private final GlobalPos globalPos;
-        private final float yaw;
-        private final float pitch;
+    public record RespawnData(GlobalPos globalPos, float yaw, float pitch) {
         public static final RespawnData DEFAULT = new RespawnData(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO), 0.0f, 0.0f);
         public static final MapCodec<RespawnData> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(GlobalPos.MAP_CODEC.forGetter((v0) -> {
@@ -193,12 +190,6 @@ public interface LevelData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelData.RespawnData.equals(java.lang.Object):boolean");
-        }
-
-        public RespawnData(GlobalPos globalPos, float yaw, float pitch) {
-            this.globalPos = globalPos;
-            this.yaw = yaw;
-            this.pitch = pitch;
         }
 
         public GlobalPos globalPos() {

@@ -8,16 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityFlagsPredicate.class */
-public final class EntityFlagsPredicate extends Record implements EntitySubPredicate {
-    private final Optional<Boolean> isOnGround;
-    private final Optional<Boolean> isOnFire;
-    private final Optional<Boolean> isCrouching;
-    private final Optional<Boolean> isSprinting;
-    private final Optional<Boolean> isSwimming;
-    private final Optional<Boolean> isFlying;
-    private final Optional<Boolean> isBaby;
-    private final Optional<Boolean> isInWater;
-    private final Optional<Boolean> isFallFlying;
+public record EntityFlagsPredicate(Optional<Boolean> isOnGround, Optional<Boolean> isOnFire, Optional<Boolean> isCrouching, Optional<Boolean> isSprinting, Optional<Boolean> isSwimming, Optional<Boolean> isFlying, Optional<Boolean> isBaby, Optional<Boolean> isInWater, Optional<Boolean> isFallFlying) implements EntitySubPredicate {
     public static final Codec<EntityFlagsPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("is_on_ground").forGetter((v0) -> {
             return v0.isOnGround();
@@ -174,18 +165,6 @@ public final class EntityFlagsPredicate extends Record implements EntitySubPredi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityFlagsPredicate(Optional<Boolean> isOnGround, Optional<Boolean> isOnFire, Optional<Boolean> isCrouching, Optional<Boolean> isSprinting, Optional<Boolean> isSwimming, Optional<Boolean> isFlying, Optional<Boolean> isBaby, Optional<Boolean> isInWater, Optional<Boolean> isFallFlying) {
-        this.isOnGround = isOnGround;
-        this.isOnFire = isOnFire;
-        this.isCrouching = isCrouching;
-        this.isSprinting = isSprinting;
-        this.isSwimming = isSwimming;
-        this.isFlying = isFlying;
-        this.isBaby = isBaby;
-        this.isInWater = isInWater;
-        this.isFallFlying = isFallFlying;
     }
 
     public Optional<Boolean> isOnGround() {

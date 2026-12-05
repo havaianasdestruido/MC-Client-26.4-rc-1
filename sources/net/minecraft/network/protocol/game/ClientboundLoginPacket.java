@@ -12,19 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLoginPacket.class */
-public final class ClientboundLoginPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int playerId;
-    private final boolean hardcore;
-    private final Set<ResourceKey<Level>> levels;
-    private final int maxPlayers;
-    private final int chunkRadius;
-    private final int simulationDistance;
-    private final boolean reducedDebugInfo;
-    private final boolean showDeathScreen;
-    private final boolean doLimitedCrafting;
-    private final CommonPlayerSpawnInfo commonPlayerSpawnInfo;
-    private final boolean onlineMode;
-    private final boolean enforcesSecureChat;
+public record ClientboundLoginPacket(int playerId, boolean hardcore, Set<ResourceKey<Level>> levels, int maxPlayers, int chunkRadius, int simulationDistance, boolean reducedDebugInfo, boolean showDeathScreen, boolean doLimitedCrafting, CommonPlayerSpawnInfo commonPlayerSpawnInfo, boolean onlineMode, boolean enforcesSecureChat) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundLoginPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.INT, (v0) -> {
         return v0.playerId();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -187,21 +175,6 @@ public final class ClientboundLoginPacket extends Record implements Packet<Clien
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundLoginPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLoginPacket(int playerId, boolean hardcore, Set<ResourceKey<Level>> levels, int maxPlayers, int chunkRadius, int simulationDistance, boolean reducedDebugInfo, boolean showDeathScreen, boolean doLimitedCrafting, CommonPlayerSpawnInfo commonPlayerSpawnInfo, boolean onlineMode, boolean enforcesSecureChat) {
-        this.playerId = playerId;
-        this.hardcore = hardcore;
-        this.levels = levels;
-        this.maxPlayers = maxPlayers;
-        this.chunkRadius = chunkRadius;
-        this.simulationDistance = simulationDistance;
-        this.reducedDebugInfo = reducedDebugInfo;
-        this.showDeathScreen = showDeathScreen;
-        this.doLimitedCrafting = doLimitedCrafting;
-        this.commonPlayerSpawnInfo = commonPlayerSpawnInfo;
-        this.onlineMode = onlineMode;
-        this.enforcesSecureChat = enforcesSecureChat;
     }
 
     public int playerId() {

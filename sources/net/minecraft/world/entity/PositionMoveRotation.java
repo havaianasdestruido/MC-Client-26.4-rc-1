@@ -10,11 +10,7 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/PositionMoveRotation.class */
-public final class PositionMoveRotation extends Record {
-    private final Vec3 position;
-    private final Vec3 deltaMovement;
-    private final float yRot;
-    private final float xRot;
+public record PositionMoveRotation(Vec3 position, Vec3 deltaMovement, float yRot, float xRot) {
     public static final StreamCodec<FriendlyByteBuf, PositionMoveRotation> STREAM_CODEC = StreamCodec.composite(Vec3.STREAM_CODEC, (v0) -> {
         return v0.position();
     }, Vec3.STREAM_CODEC, (v0) -> {
@@ -161,13 +157,6 @@ public final class PositionMoveRotation extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.PositionMoveRotation.equals(java.lang.Object):boolean");
-    }
-
-    public PositionMoveRotation(Vec3 position, Vec3 deltaMovement, float yRot, float xRot) {
-        this.position = position;
-        this.deltaMovement = deltaMovement;
-        this.yRot = yRot;
-        this.xRot = xRot;
     }
 
     public Vec3 position() {

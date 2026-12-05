@@ -65,10 +65,7 @@ public class TropicalFish extends AbstractSchoolingFish {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/fish/TropicalFish$Variant.class */
-    public static final class Variant extends Record {
-        private final Pattern pattern;
-        private final DyeColor baseColor;
-        private final DyeColor patternColor;
+    public record Variant(Pattern pattern, DyeColor baseColor, DyeColor patternColor) {
         public static final Codec<Variant> CODEC = Codec.INT.xmap((v1) -> {
             return new Variant(v1);
         }, (v0) -> {
@@ -212,12 +209,6 @@ public class TropicalFish extends AbstractSchoolingFish {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.fish.TropicalFish.Variant.equals(java.lang.Object):boolean");
-        }
-
-        public Variant(Pattern pattern, DyeColor baseColor, DyeColor patternColor) {
-            this.pattern = pattern;
-            this.baseColor = baseColor;
-            this.patternColor = patternColor;
         }
 
         public Pattern pattern() {

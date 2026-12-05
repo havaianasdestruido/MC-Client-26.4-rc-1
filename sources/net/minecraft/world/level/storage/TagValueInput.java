@@ -734,11 +734,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$DecodeFromFieldFailedProblem.class */
-    public static final class DecodeFromFieldFailedProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final Tag tag;
-        private final DataResult.Error<?> error;
-
+    public record DecodeFromFieldFailedProblem(String name, Tag tag, DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -878,12 +874,6 @@ public class TagValueInput implements ValueInput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.DecodeFromFieldFailedProblem.equals(java.lang.Object):boolean");
         }
 
-        public DecodeFromFieldFailedProblem(String name, Tag tag, DataResult.Error<?> error) {
-            this.name = name;
-            this.tag = tag;
-            this.error = error;
-        }
-
         public String name() {
             return this.name;
         }
@@ -903,12 +893,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$DecodeFromListFailedProblem.class */
-    public static final class DecodeFromListFailedProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final int index;
-        private final Tag tag;
-        private final DataResult.Error<?> error;
-
+    public record DecodeFromListFailedProblem(String name, int index, Tag tag, DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1048,13 +1033,6 @@ public class TagValueInput implements ValueInput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.DecodeFromListFailedProblem.equals(java.lang.Object):boolean");
         }
 
-        public DecodeFromListFailedProblem(String name, int index, Tag tag, DataResult.Error<?> error) {
-            this.name = name;
-            this.index = index;
-            this.tag = tag;
-            this.error = error;
-        }
-
         public String name() {
             return this.name;
         }
@@ -1078,9 +1056,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$DecodeFromMapFailedProblem.class */
-    public static final class DecodeFromMapFailedProblem extends Record implements ProblemReporter.Warning {
-        private final DataResult.Error<?> error;
-
+    public record DecodeFromMapFailedProblem(DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1220,10 +1196,6 @@ public class TagValueInput implements ValueInput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.DecodeFromMapFailedProblem.equals(java.lang.Object):boolean");
         }
 
-        public DecodeFromMapFailedProblem(DataResult.Error<?> error) {
-            this.error = error;
-        }
-
         public DataResult.Error<?> error() {
             return this.error;
         }
@@ -1235,11 +1207,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$UnexpectedTypeProblem.class */
-    public static final class UnexpectedTypeProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final TagType<?> expected;
-        private final TagType<?> actual;
-
+    public record UnexpectedTypeProblem(String name, TagType<?> expected, TagType<?> actual) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1379,12 +1347,6 @@ public class TagValueInput implements ValueInput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.UnexpectedTypeProblem.equals(java.lang.Object):boolean");
         }
 
-        public UnexpectedTypeProblem(String name, TagType<?> expected, TagType<?> actual) {
-            this.name = name;
-            this.expected = expected;
-            this.actual = actual;
-        }
-
         public String name() {
             return this.name;
         }
@@ -1404,10 +1366,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$UnexpectedNonNumberProblem.class */
-    public static final class UnexpectedNonNumberProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final TagType<?> actual;
-
+    public record UnexpectedNonNumberProblem(String name, TagType<?> actual) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1547,11 +1506,6 @@ public class TagValueInput implements ValueInput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.UnexpectedNonNumberProblem.equals(java.lang.Object):boolean");
         }
 
-        public UnexpectedNonNumberProblem(String name, TagType<?> actual) {
-            this.name = name;
-            this.actual = actual;
-        }
-
         public String name() {
             return this.name;
         }
@@ -1567,12 +1521,7 @@ public class TagValueInput implements ValueInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueInput$UnexpectedListElementTypeProblem.class */
-    public static final class UnexpectedListElementTypeProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final int index;
-        private final TagType<?> expected;
-        private final TagType<?> actual;
-
+    public record UnexpectedListElementTypeProblem(String name, int index, TagType<?> expected, TagType<?> actual) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1710,13 +1659,6 @@ public class TagValueInput implements ValueInput {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueInput.UnexpectedListElementTypeProblem.equals(java.lang.Object):boolean");
-        }
-
-        public UnexpectedListElementTypeProblem(String name, int index, TagType<?> expected, TagType<?> actual) {
-            this.name = name;
-            this.index = index;
-            this.expected = expected;
-            this.actual = actual;
         }
 
         public String name() {

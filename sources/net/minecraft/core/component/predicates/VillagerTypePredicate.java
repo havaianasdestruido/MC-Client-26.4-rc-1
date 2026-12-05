@@ -11,8 +11,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/VillagerTypePredicate.class */
-public final class VillagerTypePredicate extends Record implements SingleComponentItemPredicate<Holder<VillagerType>> {
-    private final HolderSet<VillagerType> villagerTypes;
+public record VillagerTypePredicate(HolderSet<VillagerType> villagerTypes) implements SingleComponentItemPredicate<Holder<VillagerType>> {
     public static final Codec<VillagerTypePredicate> CODEC = RegistryCodecs.holderSet(Registries.VILLAGER_TYPE).xmap(VillagerTypePredicate::new, (v0) -> {
         return v0.villagerTypes();
     });
@@ -151,10 +150,6 @@ public final class VillagerTypePredicate extends Record implements SingleCompone
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.VillagerTypePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public VillagerTypePredicate(HolderSet<VillagerType> villagerTypes) {
-        this.villagerTypes = villagerTypes;
     }
 
     public HolderSet<VillagerType> villagerTypes() {

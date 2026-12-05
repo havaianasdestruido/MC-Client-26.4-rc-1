@@ -38,8 +38,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations;
 
 /* loaded from: client (1).jar:net/minecraft/util/monomorphizer/MonomorphicDelegateTemplate.class */
-final class MonomorphicDelegateTemplate<Target> extends Record {
-    private final byte[] classBytes;
+record MonomorphicDelegateTemplate<Target>(byte[] classBytes) {
     private static final MethodType CONSTRUCTOR_TYPE = MethodType.methodType(Void.TYPE);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -180,10 +179,6 @@ final class MonomorphicDelegateTemplate<Target> extends Record {
 
     public byte[] classBytes() {
         return this.classBytes;
-    }
-
-    MonomorphicDelegateTemplate(byte[] classBytes) {
-        this.classBytes = classBytes;
     }
 
     public static <Target> MonomorphicDelegateTemplate<Target> createTemplate(final Class<Target> targetClass) {
@@ -657,7 +652,7 @@ final class MonomorphicDelegateTemplate<Target> extends Record {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/util/monomorphizer/MonomorphicDelegateTemplate$DelegateClassTransform$DispatcherStub.class */
-        public static final class DispatcherStub extends Record {
+        public static final class DispatcherStub {
             private final String targetName;
             private final MethodTypeDesc targetDesc;
 

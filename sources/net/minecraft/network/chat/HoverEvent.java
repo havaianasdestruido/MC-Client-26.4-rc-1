@@ -28,8 +28,7 @@ public interface HoverEvent {
     Action action();
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/HoverEvent$ShowText.class */
-    public static final class ShowText extends Record implements HoverEvent {
-        private final Component value;
+    public record ShowText(Component value) implements HoverEvent {
         public static final MapCodec<ShowText> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ComponentSerialization.CODEC.fieldOf("value").forGetter((v0) -> {
                 return v0.value();
@@ -175,10 +174,6 @@ public interface HoverEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.HoverEvent.ShowText.equals(java.lang.Object):boolean");
         }
 
-        public ShowText(Component value) {
-            this.value = value;
-        }
-
         public Component value() {
             return this.value;
         }
@@ -190,8 +185,7 @@ public interface HoverEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/HoverEvent$ShowItem.class */
-    public static final class ShowItem extends Record implements HoverEvent {
-        private final ItemStackTemplate item;
+    public record ShowItem(ItemStackTemplate item) implements HoverEvent {
         public static final MapCodec<ShowItem> CODEC = ItemStackTemplate.MAP_CODEC.xmap(ShowItem::new, (v0) -> {
             return v0.item();
         });
@@ -335,10 +329,6 @@ public interface HoverEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.HoverEvent.ShowItem.equals(java.lang.Object):boolean");
         }
 
-        public ShowItem(ItemStackTemplate item) {
-            this.item = item;
-        }
-
         public ItemStackTemplate item() {
             return this.item;
         }
@@ -350,8 +340,7 @@ public interface HoverEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/HoverEvent$ShowEntity.class */
-    public static final class ShowEntity extends Record implements HoverEvent {
-        private final EntityTooltipInfo entity;
+    public record ShowEntity(EntityTooltipInfo entity) implements HoverEvent {
         public static final MapCodec<ShowEntity> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(EntityTooltipInfo.CODEC.forGetter((v0) -> {
                 return v0.entity();
@@ -495,10 +484,6 @@ public interface HoverEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.HoverEvent.ShowEntity.equals(java.lang.Object):boolean");
-        }
-
-        public ShowEntity(EntityTooltipInfo entity) {
-            this.entity = entity;
         }
 
         public EntityTooltipInfo entity() {

@@ -8,13 +8,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/ChunkGenStat.class */
-public final class ChunkGenStat extends Record implements TimedStat {
-    private final Duration duration;
-    private final ChunkPos chunkPos;
-    private final ColumnPos worldPos;
-    private final ChunkStatus status;
-    private final String level;
-
+public record ChunkGenStat(Duration duration, ChunkPos chunkPos, ColumnPos worldPos, ChunkStatus status, String level) implements TimedStat {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,14 +143,6 @@ public final class ChunkGenStat extends Record implements TimedStat {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.ChunkGenStat.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkGenStat(Duration duration, ChunkPos chunkPos, ColumnPos worldPos, ChunkStatus status, String level) {
-        this.duration = duration;
-        this.chunkPos = chunkPos;
-        this.worldPos = worldPos;
-        this.status = status;
-        this.level = level;
     }
 
     @Override // net.minecraft.util.profiling.jfr.stats.TimedStat

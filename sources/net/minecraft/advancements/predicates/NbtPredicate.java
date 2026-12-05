@@ -20,8 +20,7 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/NbtPredicate.class */
-public final class NbtPredicate extends Record {
-    private final CompoundTag tag;
+public record NbtPredicate(CompoundTag tag) {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<NbtPredicate> CODEC = TagParser.LENIENT_CODEC.xmap(NbtPredicate::new, (v0) -> {
         return v0.tag();
@@ -165,10 +164,6 @@ public final class NbtPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.NbtPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public NbtPredicate(CompoundTag tag) {
-        this.tag = tag;
     }
 
     public CompoundTag tag() {

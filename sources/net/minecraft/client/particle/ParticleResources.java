@@ -298,10 +298,7 @@ public class ParticleResources implements PreparableReloadListener {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.client.particle.ParticleResources$1ParticleDefinition  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/client/particle/ParticleResources$1ParticleDefinition.class */
-    public static final class C1ParticleDefinition extends Record {
-        private final ResourceKey<ParticleProvider<?>> id;
-        private final Optional<List<Identifier>> sprites;
-
+    public record C1ParticleDefinition(ResourceKey<ParticleProvider<?>> id, Optional<List<Identifier>> sprites) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -439,11 +436,6 @@ public class ParticleResources implements PreparableReloadListener {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.ParticleResources.C1ParticleDefinition.equals(java.lang.Object):boolean");
-        }
-
-        C1ParticleDefinition(ResourceKey<ParticleProvider<?>> id, Optional<List<Identifier>> sprites) {
-            this.id = id;
-            this.sprites = sprites;
         }
 
         public ResourceKey<ParticleProvider<?>> id() {

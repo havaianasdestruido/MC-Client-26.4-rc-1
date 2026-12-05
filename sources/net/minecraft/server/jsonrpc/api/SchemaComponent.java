@@ -4,11 +4,7 @@ import java.net.URI;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/SchemaComponent.class */
-public final class SchemaComponent<T> extends Record {
-    private final String name;
-    private final URI ref;
-    private final Schema<T> schema;
-
+public record SchemaComponent<T>(String name, URI ref, Schema<T> schema) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class SchemaComponent<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.SchemaComponent.equals(java.lang.Object):boolean");
-    }
-
-    public SchemaComponent(String name, URI ref, Schema<T> schema) {
-        this.name = name;
-        this.ref = ref;
-        this.schema = schema;
     }
 
     public String name() {

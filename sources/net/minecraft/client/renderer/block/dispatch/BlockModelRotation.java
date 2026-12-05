@@ -54,7 +54,7 @@ public class BlockModelRotation implements ModelState {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/BlockModelRotation$WithUvLock.class */
-    public static final class WithUvLock extends Record implements ModelState {
+    public static final class WithUvLock implements ModelState {
         private final BlockModelRotation parent;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

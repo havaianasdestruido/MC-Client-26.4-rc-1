@@ -22,10 +22,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/IntervalSelectFunction.class */
-public final class IntervalSelectFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
-    private final FloatList thresholds;
-    private final List<DensityFunction> functions;
+public record IntervalSelectFunction(DensityFunction input, FloatList thresholds, List<DensityFunction> functions) implements DensityFunction {
     private static final Codec<FloatList> THRESHOLDS_CODEC = DensityFunctions.NOISE_VALUE_CODEC.listOf().xmap((v1) -> {
         return new FloatArrayList(v1);
     }, Function.identity());
@@ -177,12 +174,6 @@ public final class IntervalSelectFunction extends Record implements DensityFunct
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.IntervalSelectFunction.equals(java.lang.Object):boolean");
     }
 
-    public IntervalSelectFunction(DensityFunction input, FloatList thresholds, List<DensityFunction> functions) {
-        this.input = input;
-        this.thresholds = thresholds;
-        this.functions = functions;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -266,7 +257,7 @@ public final class IntervalSelectFunction extends Record implements DensityFunct
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/IntervalSelectFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler input;
         private final float[] thresholds;
         private final DensitySampler[] samplers;
@@ -497,7 +488,7 @@ public final class IntervalSelectFunction extends Record implements DensityFunct
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/IntervalSelectFunction$SingleThresholdSampler.class */
-    private static final class SingleThresholdSampler extends Record implements DensitySampler {
+    private static final class SingleThresholdSampler implements DensitySampler {
         private final DensitySampler input;
         private final float threshold;
         private final DensitySampler ifBelow;

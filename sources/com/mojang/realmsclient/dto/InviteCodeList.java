@@ -11,8 +11,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/InviteCodeList.class */
-public final class InviteCodeList extends Record {
-    private final List<InviteCode> inviteCodes;
+public record InviteCodeList(List<InviteCode> inviteCodes) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -149,10 +148,6 @@ public final class InviteCodeList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.InviteCodeList.equals(java.lang.Object):boolean");
-    }
-
-    public InviteCodeList(List<InviteCode> inviteCodes) {
-        this.inviteCodes = inviteCodes;
     }
 
     public List<InviteCode> inviteCodes() {

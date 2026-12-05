@@ -12,11 +12,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/cow/CowSoundVariant.class */
-public final class CowSoundVariant extends Record {
-    private final Optional<Holder<SoundEvent>> ambientSound;
-    private final Optional<Holder<SoundEvent>> hurtSound;
-    private final Optional<Holder<SoundEvent>> deathSound;
-    private final Optional<Holder<SoundEvent>> stepSound;
+public record CowSoundVariant(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound) {
     public static final Codec<CowSoundVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.optionalFieldOf("ambient_sound").forGetter((v0) -> {
             return v0.ambientSound();
@@ -165,13 +161,6 @@ public final class CowSoundVariant extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.cow.CowSoundVariant.equals(java.lang.Object):boolean");
-    }
-
-    public CowSoundVariant(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound) {
-        this.ambientSound = ambientSound;
-        this.hurtSound = hurtSound;
-        this.deathSound = deathSound;
-        this.stepSound = stepSound;
     }
 
     public Optional<Holder<SoundEvent>> ambientSound() {

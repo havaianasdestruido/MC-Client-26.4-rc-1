@@ -10,8 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/CopyPropertiesProvider.class */
-public final class CopyPropertiesProvider extends Record implements BlockStateProvider {
-    private final Holder<BlockStateProvider> source;
+public record CopyPropertiesProvider(Holder<BlockStateProvider> source) implements BlockStateProvider {
     public static final MapCodec<CopyPropertiesProvider> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("source").forGetter((v0) -> {
             return v0.source();
@@ -152,10 +151,6 @@ public final class CopyPropertiesProvider extends Record implements BlockStatePr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider.equals(java.lang.Object):boolean");
-    }
-
-    public CopyPropertiesProvider(Holder<BlockStateProvider> source) {
-        this.source = source;
     }
 
     public Holder<BlockStateProvider> source() {

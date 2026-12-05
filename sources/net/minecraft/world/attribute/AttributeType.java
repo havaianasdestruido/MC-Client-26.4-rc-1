@@ -13,17 +13,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.attribute.modifier.AttributeModifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/AttributeType.class */
-public final class AttributeType<Value> extends Record {
-    private final Codec<Value> valueCodec;
-    private final Map<AttributeModifier.OperationId, AttributeModifier<Value, ?>> modifierLibrary;
-    private final Codec<AttributeModifier<Value, ?>> modifierCodec;
-    private final LerpFunction<Value> keyframeLerp;
-    private final LerpFunction<Value> stateChangeLerp;
-    private final LerpFunction<Value> spatialLerp;
-    private final LerpFunction<Value> partialTickLerp;
-    private final ToFloatFunction<Value> toFloat;
-    private final ToIntFunction<Value> toInt;
-
+public record AttributeType<Value>(Codec<Value> valueCodec, Map<AttributeModifier.OperationId, AttributeModifier<Value, ?>> modifierLibrary, Codec<AttributeModifier<Value, ?>> modifierCodec, LerpFunction<Value> keyframeLerp, LerpFunction<Value> stateChangeLerp, LerpFunction<Value> spatialLerp, LerpFunction<Value> partialTickLerp, ToFloatFunction<Value> toFloat, ToIntFunction<Value> toInt) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -113,18 +103,6 @@ public final class AttributeType<Value> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.AttributeType.equals(java.lang.Object):boolean");
-    }
-
-    public AttributeType(Codec<Value> valueCodec, Map<AttributeModifier.OperationId, AttributeModifier<Value, ?>> modifierLibrary, Codec<AttributeModifier<Value, ?>> modifierCodec, LerpFunction<Value> keyframeLerp, LerpFunction<Value> stateChangeLerp, LerpFunction<Value> spatialLerp, LerpFunction<Value> partialTickLerp, ToFloatFunction<Value> toFloat, ToIntFunction<Value> toInt) {
-        this.valueCodec = valueCodec;
-        this.modifierLibrary = modifierLibrary;
-        this.modifierCodec = modifierCodec;
-        this.keyframeLerp = keyframeLerp;
-        this.stateChangeLerp = stateChangeLerp;
-        this.spatialLerp = spatialLerp;
-        this.partialTickLerp = partialTickLerp;
-        this.toFloat = toFloat;
-        this.toInt = toInt;
     }
 
     public Codec<Value> valueCodec() {

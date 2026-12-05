@@ -30,10 +30,7 @@ public class TargetBlockTrigger extends SimpleCriterionTrigger<TriggerInstance> 
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/TargetBlockTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final MinMaxBounds.Ints signalStrength;
-        private final Optional<Holder<LootItemCondition>> projectile;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, MinMaxBounds.Ints signalStrength, Optional<Holder<LootItemCondition>> projectile) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -181,12 +178,6 @@ public class TargetBlockTrigger extends SimpleCriterionTrigger<TriggerInstance> 
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.TargetBlockTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, MinMaxBounds.Ints signalStrength, Optional<Holder<LootItemCondition>> projectile) {
-            this.player = player;
-            this.signalStrength = signalStrength;
-            this.projectile = projectile;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

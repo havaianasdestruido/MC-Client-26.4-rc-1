@@ -60,7 +60,7 @@ public class ResourceOrTagArgument implements SerializableArgument<Result<?>> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/ResourceOrTagArgument$ResourceResult.class */
-    public static final class ResourceResult<T> extends Record implements Result<T> {
+    public static final class ResourceResult<T> implements Result<T> {
         private final Holder.Reference<T> value;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -237,7 +237,7 @@ public class ResourceOrTagArgument implements SerializableArgument<Result<?>> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/ResourceOrTagArgument$TagResult.class */
-    public static final class TagResult<T> extends Record implements Result<T> {
+    public static final class TagResult<T> implements Result<T> {
         private final HolderSet.Named<T> tag;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

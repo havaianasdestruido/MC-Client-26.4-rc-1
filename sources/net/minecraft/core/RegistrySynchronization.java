@@ -76,9 +76,7 @@ public class RegistrySynchronization {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/RegistrySynchronization$PackedRegistryEntry.class */
-    public static final class PackedRegistryEntry extends Record {
-        private final Identifier id;
-        private final Optional<Tag> data;
+    public record PackedRegistryEntry(Identifier id, Optional<Tag> data) {
         public static final StreamCodec<ByteBuf, PackedRegistryEntry> STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, (v0) -> {
             return v0.id();
         }, ByteBufCodecs.TAG.apply(ByteBufCodecs::optional), (v0) -> {
@@ -222,11 +220,6 @@ public class RegistrySynchronization {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.RegistrySynchronization.PackedRegistryEntry.equals(java.lang.Object):boolean");
-        }
-
-        public PackedRegistryEntry(Identifier id, Optional<Tag> data) {
-            this.id = id;
-            this.data = data;
         }
 
         public Identifier id() {

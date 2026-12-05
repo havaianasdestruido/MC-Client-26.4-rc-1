@@ -20,10 +20,7 @@ public interface ItemOwner {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ItemOwner$OffsetFromOwner.class */
-    public static final class OffsetFromOwner extends Record implements ItemOwner {
-        private final ItemOwner owner;
-        private final Vec3 offset;
-
+    public record OffsetFromOwner(ItemOwner owner, Vec3 offset) implements ItemOwner {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -161,11 +158,6 @@ public interface ItemOwner {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ItemOwner.OffsetFromOwner.equals(java.lang.Object):boolean");
-        }
-
-        public OffsetFromOwner(ItemOwner owner, Vec3 offset) {
-            this.owner = owner;
-            this.offset = offset;
         }
 
         public ItemOwner owner() {

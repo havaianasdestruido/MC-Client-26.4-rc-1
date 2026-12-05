@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChatAckPacket.class */
-public final class ServerboundChatAckPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int offset;
+public record ServerboundChatAckPacket(int offset) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundChatAckPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundChatAckPacket::new);
@@ -146,10 +145,6 @@ public final class ServerboundChatAckPacket extends Record implements Packet<Ser
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChatAckPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChatAckPacket(int offset) {
-        this.offset = offset;
     }
 
     public int offset() {

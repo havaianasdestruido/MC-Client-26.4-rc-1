@@ -27,11 +27,7 @@ import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/BlockPredicate.class */
-public final class BlockPredicate extends Record {
-    private final Optional<HolderSet<Block>> blocks;
-    private final Optional<StatePropertiesPredicate> properties;
-    private final Optional<NbtPredicate> nbt;
-    private final DataComponentMatchers components;
+public record BlockPredicate(Optional<HolderSet<Block>> blocks, Optional<StatePropertiesPredicate> properties, Optional<NbtPredicate> nbt, DataComponentMatchers components) {
     public static final MapCodec<BlockPredicate> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BLOCK).optionalFieldOf(StructureTemplate.BLOCKS_TAG).forGetter((v0) -> {
             return v0.blocks();
@@ -188,13 +184,6 @@ public final class BlockPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.BlockPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public BlockPredicate(Optional<HolderSet<Block>> blocks, Optional<StatePropertiesPredicate> properties, Optional<NbtPredicate> nbt, DataComponentMatchers components) {
-        this.blocks = blocks;
-        this.properties = properties;
-        this.nbt = nbt;
-        this.components = components;
     }
 
     public Optional<HolderSet<Block>> blocks() {

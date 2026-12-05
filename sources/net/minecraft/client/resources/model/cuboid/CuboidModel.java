@@ -25,7 +25,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidModel.class */
-public final class CuboidModel extends Record implements UnbakedModel {
+public final class CuboidModel implements UnbakedModel {
     private final UnbakedGeometry geometry;
     private final UnbakedModel.GuiLight guiLight;
     private final Boolean ambientOcclusion;

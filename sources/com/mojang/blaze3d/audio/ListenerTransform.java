@@ -4,10 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/audio/ListenerTransform.class */
-public final class ListenerTransform extends Record {
-    private final Vec3 position;
-    private final Vec3 forward;
-    private final Vec3 up;
+public record ListenerTransform(Vec3 position, Vec3 forward, Vec3 up) {
     public static final ListenerTransform INITIAL = new ListenerTransform(Vec3.ZERO, new Vec3(RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, -1.0d), new Vec3(RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 1.0d, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE));
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,12 +141,6 @@ public final class ListenerTransform extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.audio.ListenerTransform.equals(java.lang.Object):boolean");
-    }
-
-    public ListenerTransform(Vec3 position, Vec3 forward, Vec3 up) {
-        this.position = position;
-        this.forward = forward;
-        this.up = up;
     }
 
     public Vec3 position() {

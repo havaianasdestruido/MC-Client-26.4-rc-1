@@ -15,13 +15,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundExplodePacket.class */
-public final class ClientboundExplodePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Vec3 center;
-    private final float radius;
-    private final int blockCount;
-    private final Optional<ParticleOptions> explosionParticle;
-    private final Optional<Holder<SoundEvent>> explosionSound;
-    private final WeightedList<ExplosionParticleInfo> blockParticles;
+public record ClientboundExplodePacket(Vec3 center, float radius, int blockCount, Optional<ParticleOptions> explosionParticle, Optional<Holder<SoundEvent>> explosionSound, WeightedList<ExplosionParticleInfo> blockParticles) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundExplodePacket> STREAM_CODEC = StreamCodec.composite(Vec3.STREAM_CODEC, (v0) -> {
         return v0.center();
     }, ByteBufCodecs.FLOAT, (v0) -> {
@@ -172,15 +166,6 @@ public final class ClientboundExplodePacket extends Record implements Packet<Cli
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundExplodePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundExplodePacket(Vec3 center, float radius, int blockCount, Optional<ParticleOptions> explosionParticle, Optional<Holder<SoundEvent>> explosionSound, WeightedList<ExplosionParticleInfo> blockParticles) {
-        this.center = center;
-        this.radius = radius;
-        this.blockCount = blockCount;
-        this.explosionParticle = explosionParticle;
-        this.explosionSound = explosionSound;
-        this.blockParticles = blockParticles;
     }
 
     public Vec3 center() {

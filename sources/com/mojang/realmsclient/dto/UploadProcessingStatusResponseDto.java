@@ -3,10 +3,8 @@ package com.mojang.realmsclient.dto;
 import com.google.gson.annotations.SerializedName;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/UploadProcessingStatusResponseDto.class */
-public final class UploadProcessingStatusResponseDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("result")
-    private final Result result;
-
+public record UploadProcessingStatusResponseDto(@SerializedName(        )
+    private final Result result) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,20 +141,14 @@ public final class UploadProcessingStatusResponseDto extends Record implements R
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.UploadProcessingStatusResponseDto.equals(java.lang.Object):boolean");
     }
 
-    public UploadProcessingStatusResponseDto(Result result) {
-        this.result = result;
-    }
-
     @SerializedName("result")
     public Result result() {
         return this.result;
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/UploadProcessingStatusResponseDto$Result.class */
-    public static final class Result extends Record implements ReflectionBasedSerialization {
-        @SerializedName("status")
-        private final String status;
-
+    public record Result(@SerializedName(        )
+        private final String status) implements ReflectionBasedSerialization {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -294,10 +286,6 @@ public final class UploadProcessingStatusResponseDto extends Record implements R
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.UploadProcessingStatusResponseDto.Result.equals(java.lang.Object):boolean");
-        }
-
-        public Result(String status) {
-            this.status = status;
         }
 
         @SerializedName("status")

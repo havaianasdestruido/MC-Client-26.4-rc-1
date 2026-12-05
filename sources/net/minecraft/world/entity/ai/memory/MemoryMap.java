@@ -67,10 +67,7 @@ public final class MemoryMap implements Iterable<Value<?>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/memory/MemoryMap$Value.class */
-    public static final class Value<U> extends Record {
-        private final MemoryModuleType<U> type;
-        private final ExpirableValue<U> value;
-
+    public record Value<U>(MemoryModuleType<U> type, ExpirableValue<U> value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -208,11 +205,6 @@ public final class MemoryMap implements Iterable<Value<?>> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.memory.MemoryMap.Value.equals(java.lang.Object):boolean");
-        }
-
-        public Value(MemoryModuleType<U> type, ExpirableValue<U> value) {
-            this.type = type;
-            this.value = value;
         }
 
         public MemoryModuleType<U> type() {

@@ -194,15 +194,7 @@ public class WeatherEffectRenderer implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.class */
-    public static final class ColumnInstance extends Record {
-        private final int x;
-        private final int z;
-        private final int bottomY;
-        private final int topY;
-        private final float uOffset;
-        private final float vOffset;
-        private final int lightCoords;
-
+    public record ColumnInstance(int x, int z, int bottomY, int topY, float uOffset, float vOffset, int lightCoords) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -340,16 +332,6 @@ public class WeatherEffectRenderer implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.WeatherEffectRenderer.ColumnInstance.equals(java.lang.Object):boolean");
-        }
-
-        public ColumnInstance(int x, int z, int bottomY, int topY, float uOffset, float vOffset, int lightCoords) {
-            this.x = x;
-            this.z = z;
-            this.bottomY = bottomY;
-            this.topY = topY;
-            this.uOffset = uOffset;
-            this.vOffset = vOffset;
-            this.lightCoords = lightCoords;
         }
 
         public int x() {

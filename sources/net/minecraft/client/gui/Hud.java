@@ -646,11 +646,7 @@ public class Hud implements Renderable, Updatable {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.client.gui.Hud$1DisplayEntry  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/client/gui/Hud$1DisplayEntry.class */
-    public static final class C1DisplayEntry extends Record {
-        private final Component name;
-        private final Component score;
-        private final int scoreWidth;
-
+    public record C1DisplayEntry(Component name, Component score, int scoreWidth) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -788,12 +784,6 @@ public class Hud implements Renderable, Updatable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.Hud.C1DisplayEntry.equals(java.lang.Object):boolean");
-        }
-
-        C1DisplayEntry(Component name, Component score, int scoreWidth) {
-            this.name = name;
-            this.score = score;
-            this.scoreWidth = scoreWidth;
         }
 
         public Component name() {

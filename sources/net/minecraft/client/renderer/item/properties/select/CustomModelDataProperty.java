@@ -13,8 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/CustomModelDataProperty.class */
-public final class CustomModelDataProperty extends Record implements SelectItemModelProperty<String> {
-    private final int index;
+public record CustomModelDataProperty(int index) implements SelectItemModelProperty<String> {
     public static final PrimitiveCodec<String> VALUE_CODEC = Codec.STRING;
     public static final SelectItemModelProperty.Type<CustomModelDataProperty, String> TYPE = SelectItemModelProperty.Type.create(RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("index", 0).forGetter((v0) -> {
@@ -158,10 +157,6 @@ public final class CustomModelDataProperty extends Record implements SelectItemM
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.select.CustomModelDataProperty.equals(java.lang.Object):boolean");
-    }
-
-    public CustomModelDataProperty(int index) {
-        this.index = index;
     }
 
     public int index() {

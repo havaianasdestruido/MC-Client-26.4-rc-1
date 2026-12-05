@@ -17,8 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/RunFunction.class */
-public final class RunFunction extends Record implements EnchantmentEntityEffect {
-    private final Identifier function;
+public record RunFunction(Identifier function) implements EnchantmentEntityEffect {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final MapCodec<RunFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("function").forGetter((v0) -> {
@@ -160,10 +159,6 @@ public final class RunFunction extends Record implements EnchantmentEntityEffect
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.RunFunction.equals(java.lang.Object):boolean");
-    }
-
-    public RunFunction(Identifier function) {
-        this.function = function;
     }
 
     public Identifier function() {

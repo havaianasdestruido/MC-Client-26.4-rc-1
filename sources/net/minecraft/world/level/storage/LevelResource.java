@@ -3,8 +3,7 @@ package net.minecraft.world.level.storage;
 import net.minecraft.util.DirectoryLock;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelResource.class */
-public final class LevelResource extends Record {
-    private final String id;
+public record LevelResource(String id) {
     public static final LevelResource PLAYER_ADVANCEMENTS_DIR = new LevelResource("players/advancements");
     public static final LevelResource PLAYER_STATS_DIR = new LevelResource("players/stats");
     public static final LevelResource PLAYER_DATA_DIR = new LevelResource("players/data");
@@ -108,10 +107,6 @@ public final class LevelResource extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelResource.equals(java.lang.Object):boolean");
-    }
-
-    public LevelResource(String id) {
-        this.id = id;
     }
 
     public String id() {

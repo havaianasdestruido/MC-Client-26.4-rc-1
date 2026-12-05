@@ -38,13 +38,7 @@ public interface Aquifer {
     boolean shouldScheduleFluidUpdate();
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/Aquifer$Config.class */
-    public static final class Config extends Record {
-        private final DensityFunction barrierNoise;
-        private final DensityFunction fluidLevelFloodednessNoise;
-        private final DensityFunction fluidLevelSpreadNoise;
-        private final DensityFunction lavaNoise;
-        private final DensityFunction exclusion;
-        private final DensityFunction surfaceLevel;
+    public record Config(DensityFunction barrierNoise, DensityFunction fluidLevelFloodednessNoise, DensityFunction fluidLevelSpreadNoise, DensityFunction lavaNoise, DensityFunction exclusion, DensityFunction surfaceLevel) {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(DensityFunction.CODEC.fieldOf("barrier").forGetter((v0) -> {
                 return v0.barrierNoise();
@@ -198,15 +192,6 @@ public interface Aquifer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.Aquifer.Config.equals(java.lang.Object):boolean");
-        }
-
-        public Config(DensityFunction barrierNoise, DensityFunction fluidLevelFloodednessNoise, DensityFunction fluidLevelSpreadNoise, DensityFunction lavaNoise, DensityFunction exclusion, DensityFunction surfaceLevel) {
-            this.barrierNoise = barrierNoise;
-            this.fluidLevelFloodednessNoise = fluidLevelFloodednessNoise;
-            this.fluidLevelSpreadNoise = fluidLevelSpreadNoise;
-            this.lavaNoise = lavaNoise;
-            this.exclusion = exclusion;
-            this.surfaceLevel = surfaceLevel;
         }
 
         public DensityFunction barrierNoise() {
@@ -691,10 +676,7 @@ public interface Aquifer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/Aquifer$FluidStatus.class */
-    public static final class FluidStatus extends Record {
-        private final int fluidLevel;
-        private final BlockState fluidType;
-
+    public record FluidStatus(int fluidLevel, BlockState fluidType) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -832,11 +814,6 @@ public interface Aquifer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.Aquifer.FluidStatus.equals(java.lang.Object):boolean");
-        }
-
-        public FluidStatus(int fluidLevel, BlockState fluidType) {
-            this.fluidLevel = fluidLevel;
-            this.fluidType = fluidType;
         }
 
         public int fluidLevel() {

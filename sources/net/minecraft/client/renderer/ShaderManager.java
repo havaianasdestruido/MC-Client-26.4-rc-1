@@ -262,10 +262,7 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/ShaderManager$Configs.class */
-    public static final class Configs extends Record implements ShaderSource {
-        private final Map<ShaderSourceKey, String> shaderSources;
-        private final Map<Identifier, ShaderSource.CachedIncludeSource> includeSources;
-        private final Map<Identifier, PostChainConfig> postChains;
+    public record Configs(Map<ShaderSourceKey, String> shaderSources, Map<Identifier, ShaderSource.CachedIncludeSource> includeSources, Map<Identifier, PostChainConfig> postChains) implements ShaderSource {
         public static final Configs EMPTY = new Configs(Map.of(), Map.of(), Map.of());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -407,12 +404,6 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.ShaderManager.Configs.equals(java.lang.Object):boolean");
         }
 
-        public Configs(Map<ShaderSourceKey, String> shaderSources, Map<Identifier, ShaderSource.CachedIncludeSource> includeSources, Map<Identifier, PostChainConfig> postChains) {
-            this.shaderSources = shaderSources;
-            this.includeSources = includeSources;
-            this.postChains = postChains;
-        }
-
         public Map<ShaderSourceKey, String> shaderSources() {
             return this.shaderSources;
         }
@@ -445,7 +436,7 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/ShaderManager$PendingResults.class */
-    public static final class PendingResults extends Record {
+    public static final class PendingResults {
         private final Configs configs;
         private final List<PipelineCache.Key> requiredPipelines;
         private final List<CompiledRenderPipeline> compiledRequiredPipelines;
@@ -662,7 +653,7 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/ShaderManager$ShaderSourceKey.class */
-    public static final class ShaderSourceKey extends Record {
+    public static final class ShaderSourceKey {
         private final Identifier id;
         private final ShaderType type;
 
@@ -785,10 +776,7 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/ShaderManager$PipelineCompilationContext.class */
-    public static final class PipelineCompilationContext extends Record {
-        private final OptionsRenderState options;
-        private final boolean multidraw;
-
+    public record PipelineCompilationContext(OptionsRenderState options, boolean multidraw) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -926,11 +914,6 @@ public class ShaderManager implements PreparableReloadListener, AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.ShaderManager.PipelineCompilationContext.equals(java.lang.Object):boolean");
-        }
-
-        public PipelineCompilationContext(OptionsRenderState options, boolean multidraw) {
-            this.options = options;
-            this.multidraw = multidraw;
         }
 
         public OptionsRenderState options() {

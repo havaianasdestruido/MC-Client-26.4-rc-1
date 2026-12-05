@@ -7,11 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.class */
-public final class ClientboundLevelChunkWithLightPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int x;
-    private final int z;
-    private final ClientboundLevelChunkPacketData chunkData;
-    private final ClientboundLightUpdatePacketData lightData;
+public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLevelChunkPacketData chunkData, ClientboundLightUpdatePacketData lightData) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundLevelChunkWithLightPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.INT, (v0) -> {
         return v0.x();
     }, ByteBufCodecs.INT, (v0) -> {
@@ -158,13 +154,6 @@ public final class ClientboundLevelChunkWithLightPacket extends Record implement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLevelChunkPacketData chunkData, ClientboundLightUpdatePacketData lightData) {
-        this.x = x;
-        this.z = z;
-        this.chunkData = chunkData;
-        this.lightData = lightData;
     }
 
     public int x() {

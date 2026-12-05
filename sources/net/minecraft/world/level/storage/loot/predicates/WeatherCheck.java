@@ -10,9 +10,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/WeatherCheck.class */
-public final class WeatherCheck extends Record implements LootItemCondition {
-    private final Optional<Boolean> isRaining;
-    private final Optional<Boolean> isThundering;
+public record WeatherCheck(Optional<Boolean> isRaining, Optional<Boolean> isThundering) implements LootItemCondition {
     public static final MapCodec<WeatherCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("raining").forGetter((v0) -> {
             return v0.isRaining();
@@ -155,11 +153,6 @@ public final class WeatherCheck extends Record implements LootItemCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.WeatherCheck.equals(java.lang.Object):boolean");
-    }
-
-    public WeatherCheck(Optional<Boolean> isRaining, Optional<Boolean> isThundering) {
-        this.isRaining = isRaining;
-        this.isThundering = isThundering;
     }
 
     public Optional<Boolean> isRaining() {

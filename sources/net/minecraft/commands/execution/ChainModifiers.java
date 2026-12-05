@@ -1,8 +1,7 @@
 package net.minecraft.commands.execution;
 
 /* loaded from: client (1).jar:net/minecraft/commands/execution/ChainModifiers.class */
-public final class ChainModifiers extends Record {
-    private final byte flags;
+public record ChainModifiers(byte flags) {
     public static final ChainModifiers DEFAULT = new ChainModifiers((byte) 0);
     private static final byte FLAG_FORKED = 1;
     private static final byte FLAG_IS_RETURN = 2;
@@ -141,10 +140,6 @@ public final class ChainModifiers extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.execution.ChainModifiers.equals(java.lang.Object):boolean");
-    }
-
-    public ChainModifiers(byte flags) {
-        this.flags = flags;
     }
 
     public byte flags() {

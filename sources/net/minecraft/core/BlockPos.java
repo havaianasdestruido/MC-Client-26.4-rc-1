@@ -737,10 +737,7 @@ public class BlockPos extends Vec3i {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.core.BlockPos$1Node  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/core/BlockPos$1Node.class */
-    public static final class C1Node extends Record {
-        private final BlockPos pos;
-        private final int depth;
-
+    public record C1Node(BlockPos pos, int depth) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -878,11 +875,6 @@ public class BlockPos extends Vec3i {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.BlockPos.C1Node.equals(java.lang.Object):boolean");
-        }
-
-        C1Node(BlockPos pos, int depth) {
-            this.pos = pos;
-            this.depth = depth;
         }
 
         public BlockPos pos() {

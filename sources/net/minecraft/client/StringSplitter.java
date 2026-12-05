@@ -318,7 +318,7 @@ public class StringSplitter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/StringSplitter$LineComponent.class */
-    public static final class LineComponent extends Record implements FormattedText {
+    public static final class LineComponent implements FormattedText {
         private final String contents;
         private final Style style;
 

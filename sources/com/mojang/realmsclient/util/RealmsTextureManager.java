@@ -30,10 +30,7 @@ public class RealmsTextureManager {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/util/RealmsTextureManager$RealmsTexture.class */
-    public static final class RealmsTexture extends Record {
-        private final String image;
-        private final Identifier textureId;
-
+    public record RealmsTexture(String image, Identifier textureId) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -171,11 +168,6 @@ public class RealmsTextureManager {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.util.RealmsTextureManager.RealmsTexture.equals(java.lang.Object):boolean");
-        }
-
-        public RealmsTexture(String image, Identifier textureId) {
-            this.image = image;
-            this.textureId = textureId;
         }
 
         public String image() {

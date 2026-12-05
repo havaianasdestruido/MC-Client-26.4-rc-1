@@ -6,8 +6,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/rule/BlockRule.class */
-public final class BlockRule extends Record implements MaterialRule, RuleEvaluator {
-    private final BlockState resultState;
+public record BlockRule(BlockState resultState) implements MaterialRule, RuleEvaluator {
     public static final MapCodec<BlockRule> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf("result_state").forGetter((v0) -> {
             return v0.resultState();
@@ -148,10 +147,6 @@ public final class BlockRule extends Record implements MaterialRule, RuleEvaluat
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.rule.BlockRule.equals(java.lang.Object):boolean");
-    }
-
-    public BlockRule(BlockState resultState) {
-        this.resultState = resultState;
     }
 
     public BlockState resultState() {

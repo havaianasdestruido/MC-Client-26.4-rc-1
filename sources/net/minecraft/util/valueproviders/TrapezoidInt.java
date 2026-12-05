@@ -8,10 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/TrapezoidInt.class */
-public final class TrapezoidInt extends Record implements IntProvider {
-    private final int minInclusive;
-    private final int maxInclusive;
-    private final int plateau;
+public record TrapezoidInt(int minInclusive, int maxInclusive, int plateau) implements IntProvider {
     public static final MapCodec<TrapezoidInt> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("min").forGetter((v0) -> {
             return v0.minInclusive();
@@ -125,12 +122,6 @@ public final class TrapezoidInt extends Record implements IntProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.TrapezoidInt.equals(java.lang.Object):boolean");
-    }
-
-    public TrapezoidInt(int minInclusive, int maxInclusive, int plateau) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
-        this.plateau = plateau;
     }
 
     @Override // net.minecraft.util.valueproviders.IntProvider

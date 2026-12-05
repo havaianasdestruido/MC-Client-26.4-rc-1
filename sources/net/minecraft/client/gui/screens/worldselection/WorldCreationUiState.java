@@ -294,8 +294,7 @@ public class WorldCreationUiState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/WorldCreationUiState$WorldTypeEntry.class */
-    public static final class WorldTypeEntry extends Record {
-        private final Holder<WorldPreset> preset;
+    public record WorldTypeEntry(Holder<WorldPreset> preset) {
         private static final Component CUSTOM_WORLD_DESCRIPTION = Component.translatable("generator.custom");
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -435,10 +434,6 @@ public class WorldCreationUiState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.WorldTypeEntry.equals(java.lang.Object):boolean");
-        }
-
-        public WorldTypeEntry(Holder<WorldPreset> preset) {
-            this.preset = preset;
         }
 
         public Holder<WorldPreset> preset() {

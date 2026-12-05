@@ -491,8 +491,7 @@ public class Brain<E extends LivingEntity> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/Brain$Packed.class */
-    public static final class Packed extends Record {
-        private final MemoryMap memories;
+    public record Packed(MemoryMap memories) {
         public static final Packed EMPTY = new Packed(MemoryMap.EMPTY);
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(MemoryMap.CODEC.fieldOf("memories").forGetter((v0) -> {
@@ -637,10 +636,6 @@ public class Brain<E extends LivingEntity> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.Brain.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(MemoryMap memories) {
-            this.memories = memories;
         }
 
         public MemoryMap memories() {

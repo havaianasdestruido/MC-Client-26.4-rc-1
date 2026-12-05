@@ -57,7 +57,7 @@ public class SpawnPlacements {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/SpawnPlacements$Data.class */
-    public static final class Data extends Record {
+    public static final class Data {
         private final Heightmap.Types heightMap;
         private final SpawnPlacementType placement;
         private final SpawnPredicate<?> predicate;

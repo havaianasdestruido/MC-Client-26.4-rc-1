@@ -7,11 +7,7 @@ import java.util.Optional;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/MultiActionDialog.class */
-public final class MultiActionDialog extends Record implements ButtonListDialog {
-    private final CommonDialogData common;
-    private final List<ActionButton> actions;
-    private final Optional<ActionButton> exitAction;
-    private final int columns;
+public record MultiActionDialog(CommonDialogData common, List<ActionButton> actions, Optional<ActionButton> exitAction, int columns) implements ButtonListDialog {
     public static final MapCodec<MultiActionDialog> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(CommonDialogData.MAP_CODEC.forGetter((v0) -> {
             return v0.common();
@@ -160,13 +156,6 @@ public final class MultiActionDialog extends Record implements ButtonListDialog 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.MultiActionDialog.equals(java.lang.Object):boolean");
-    }
-
-    public MultiActionDialog(CommonDialogData common, List<ActionButton> actions, Optional<ActionButton> exitAction, int columns) {
-        this.common = common;
-        this.actions = actions;
-        this.exitAction = exitAction;
-        this.columns = columns;
     }
 
     @Override // net.minecraft.server.dialog.Dialog

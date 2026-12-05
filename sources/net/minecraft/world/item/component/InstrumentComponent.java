@@ -15,8 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/InstrumentComponent.class */
-public final class InstrumentComponent extends Record implements TooltipProvider {
-    private final Holder<Instrument> instrument;
+public record InstrumentComponent(Holder<Instrument> instrument) implements TooltipProvider {
     public static final Codec<InstrumentComponent> CODEC = Instrument.CODEC.xmap(InstrumentComponent::new, (v0) -> {
         return v0.instrument();
     });
@@ -158,10 +157,6 @@ public final class InstrumentComponent extends Record implements TooltipProvider
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.InstrumentComponent.equals(java.lang.Object):boolean");
-    }
-
-    public InstrumentComponent(Holder<Instrument> instrument) {
-        this.instrument = instrument;
     }
 
     public Holder<Instrument> instrument() {

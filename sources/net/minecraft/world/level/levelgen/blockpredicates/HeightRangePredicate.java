@@ -7,9 +7,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blockpredicates/HeightRangePredicate.class */
-public final class HeightRangePredicate extends Record implements BlockPredicate {
-    private final VerticalAnchor minInclusive;
-    private final VerticalAnchor maxInclusive;
+public record HeightRangePredicate(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) implements BlockPredicate {
     public static final MapCodec<HeightRangePredicate> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(VerticalAnchor.CODEC.fieldOf("min_inclusive").forGetter((v0) -> {
             return v0.minInclusive();
@@ -152,11 +150,6 @@ public final class HeightRangePredicate extends Record implements BlockPredicate
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blockpredicates.HeightRangePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public HeightRangePredicate(VerticalAnchor minInclusive, VerticalAnchor maxInclusive) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     public VerticalAnchor minInclusive() {

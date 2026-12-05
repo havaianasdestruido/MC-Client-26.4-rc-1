@@ -60,13 +60,7 @@ public class RuinedPortalPiece extends TemplateStructurePiece {
     private final Properties properties;
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/RuinedPortalPiece$Properties.class */
-    public static final class Properties extends Record {
-        private final boolean cold;
-        private final float mossiness;
-        private final boolean airPocket;
-        private final boolean overgrown;
-        private final boolean vines;
-        private final boolean replaceWithBlackstone;
+    public record Properties(boolean cold, float mossiness, boolean airPocket, boolean overgrown, boolean vines, boolean replaceWithBlackstone) {
         public static final Codec<Properties> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.BOOL.fieldOf("cold").forGetter((v0) -> {
                 return v0.cold();
@@ -222,15 +216,6 @@ public class RuinedPortalPiece extends TemplateStructurePiece {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalPiece.Properties.equals(java.lang.Object):boolean");
-        }
-
-        public Properties(boolean cold, float mossiness, boolean airPocket, boolean overgrown, boolean vines, boolean replaceWithBlackstone) {
-            this.cold = cold;
-            this.mossiness = mossiness;
-            this.airPocket = airPocket;
-            this.overgrown = overgrown;
-            this.vines = vines;
-            this.replaceWithBlackstone = replaceWithBlackstone;
         }
 
         public boolean cold() {

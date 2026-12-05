@@ -49,9 +49,7 @@ public class DebugSubscription<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/debug/DebugSubscription$Update.class */
-    public static final class Update<T> extends Record {
-        private final DebugSubscription<T> subscription;
-        private final Optional<T> value;
+    public record Update<T>(DebugSubscription<T> subscription, Optional<T> value) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Update<?>> STREAM_CODEC = ByteBufCodecs.registry(Registries.DEBUG_SUBSCRIPTION).dispatch((v0) -> {
             return v0.subscription();
         }, Update::streamCodec);
@@ -195,11 +193,6 @@ public class DebugSubscription<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugSubscription.Update.equals(java.lang.Object):boolean");
         }
 
-        public Update(DebugSubscription<T> subscription, Optional<T> value) {
-            this.subscription = subscription;
-            this.value = value;
-        }
-
         public DebugSubscription<T> subscription() {
             return this.subscription;
         }
@@ -218,9 +211,7 @@ public class DebugSubscription<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/debug/DebugSubscription$Event.class */
-    public static final class Event<T> extends Record {
-        private final DebugSubscription<T> subscription;
-        private final T value;
+    public record Event<T>(DebugSubscription<T> subscription, T value) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Event<?>> STREAM_CODEC = ByteBufCodecs.registry(Registries.DEBUG_SUBSCRIPTION).dispatch((v0) -> {
             return v0.subscription();
         }, Event::streamCodec);
@@ -362,11 +353,6 @@ public class DebugSubscription<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugSubscription.Event.equals(java.lang.Object):boolean");
-        }
-
-        public Event(DebugSubscription<T> subscription, T value) {
-            this.subscription = subscription;
-            this.value = value;
         }
 
         public DebugSubscription<T> subscription() {

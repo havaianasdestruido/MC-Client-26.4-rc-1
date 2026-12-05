@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ClientboundSetupCompressionPacket.class */
-public final class ClientboundSetupCompressionPacket extends Record implements Packet<ClientLoginPacketListener> {
-    private final int compressionThreshold;
+public record ClientboundSetupCompressionPacket(int compressionThreshold) implements Packet<ClientLoginPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundSetupCompressionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.compressionThreshold();
     }, (v1) -> {
@@ -149,10 +148,6 @@ public final class ClientboundSetupCompressionPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ClientboundSetupCompressionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetupCompressionPacket(int compressionThreshold) {
-        this.compressionThreshold = compressionThreshold;
     }
 
     public int compressionThreshold() {

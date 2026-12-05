@@ -11,9 +11,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTestInstanceBlockStatus.class */
-public final class ClientboundTestInstanceBlockStatus extends Record implements Packet<ClientGamePacketListener> {
-    private final Component status;
-    private final Optional<Vec3i> size;
+public record ClientboundTestInstanceBlockStatus(Component status, Optional<Vec3i> size) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundTestInstanceBlockStatus> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.STREAM_CODEC, (v0) -> {
         return v0.status();
     }, ByteBufCodecs.optional(Vec3i.STREAM_CODEC), (v0) -> {
@@ -154,11 +152,6 @@ public final class ClientboundTestInstanceBlockStatus extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTestInstanceBlockStatus(Component status, Optional<Vec3i> size) {
-        this.status = status;
-        this.size = size;
     }
 
     public Component status() {

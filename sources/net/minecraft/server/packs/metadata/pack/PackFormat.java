@@ -18,9 +18,7 @@ import net.minecraft.util.InclusiveRange;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/metadata/pack/PackFormat.class */
-public final class PackFormat extends Record implements Comparable<PackFormat> {
-    private final int major;
-    private final int minor;
+public record PackFormat(int major, int minor) implements Comparable<PackFormat> {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<PackFormat> BOTTOM_CODEC = fullCodec(0);
     public static final Codec<PackFormat> TOP_CODEC = fullCodec(Integer.MAX_VALUE);
@@ -121,11 +119,6 @@ public final class PackFormat extends Record implements Comparable<PackFormat> {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.metadata.pack.PackFormat.equals(java.lang.Object):boolean");
     }
 
-    public PackFormat(int major, int minor) {
-        this.major = major;
-        this.minor = minor;
-    }
-
     public int major() {
         return this.major;
     }
@@ -143,11 +136,7 @@ public final class PackFormat extends Record implements Comparable<PackFormat> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/metadata/pack/PackFormat$IntermediaryFormat.class */
-    public static final class IntermediaryFormat extends Record {
-        private final Optional<PackFormat> min;
-        private final Optional<PackFormat> max;
-        private final Optional<Integer> format;
-        private final Optional<InclusiveRange<Integer>> supported;
+    public record IntermediaryFormat(Optional<PackFormat> min, Optional<PackFormat> max, Optional<Integer> format, Optional<InclusiveRange<Integer>> supported) {
         private static final MapCodec<IntermediaryFormat> PACK_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PackFormat.BOTTOM_CODEC.optionalFieldOf("min_format").forGetter((v0) -> {
                 return v0.min();
@@ -310,13 +299,6 @@ public final class PackFormat extends Record implements Comparable<PackFormat> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.metadata.pack.PackFormat.IntermediaryFormat.equals(java.lang.Object):boolean");
-        }
-
-        public IntermediaryFormat(Optional<PackFormat> min, Optional<PackFormat> max, Optional<Integer> format, Optional<InclusiveRange<Integer>> supported) {
-            this.min = min;
-            this.max = max;
-            this.format = format;
-            this.supported = supported;
         }
 
         public Optional<PackFormat> min() {

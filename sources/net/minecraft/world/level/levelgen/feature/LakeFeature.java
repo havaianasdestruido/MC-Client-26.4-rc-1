@@ -16,12 +16,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 @Deprecated
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/LakeFeature.class */
-public final class LakeFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> fluid;
-    private final Holder<BlockStateProvider> barrier;
-    private final BlockPredicate canPlaceFeature;
-    private final BlockPredicate canReplaceWithAirOrFluid;
-    private final BlockPredicate canReplaceWithBarrier;
+public record LakeFeature(Holder<BlockStateProvider> fluid, Holder<BlockStateProvider> barrier, BlockPredicate canPlaceFeature, BlockPredicate canReplaceWithAirOrFluid, BlockPredicate canReplaceWithBarrier) implements Feature {
     public static final MapCodec<LakeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("fluid").forGetter((v0) -> {
             return v0.fluid();
@@ -191,14 +186,6 @@ public final class LakeFeature extends Record implements Feature {
 
     public BlockPredicate canReplaceWithBarrier() {
         return this.canReplaceWithBarrier;
-    }
-
-    public LakeFeature(Holder<BlockStateProvider> fluid, Holder<BlockStateProvider> barrier, BlockPredicate canPlaceFeature, BlockPredicate canReplaceWithAirOrFluid, BlockPredicate canReplaceWithBarrier) {
-        this.fluid = fluid;
-        this.barrier = barrier;
-        this.canPlaceFeature = canPlaceFeature;
-        this.canReplaceWithAirOrFluid = canReplaceWithAirOrFluid;
-        this.canReplaceWithBarrier = canReplaceWithBarrier;
     }
 
     @Override // net.minecraft.world.level.levelgen.feature.Feature

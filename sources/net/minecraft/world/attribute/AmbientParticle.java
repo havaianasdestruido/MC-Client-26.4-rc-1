@@ -9,9 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/AmbientParticle.class */
-public final class AmbientParticle extends Record {
-    private final ParticleOptions particle;
-    private final float probability;
+public record AmbientParticle(ParticleOptions particle, float probability) {
     public static final Codec<AmbientParticle> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ParticleTypes.CODEC.fieldOf(UnbakedModel.PARTICLE_TEXTURE_REFERENCE).forGetter(s -> {
             return s.particle;
@@ -156,11 +154,6 @@ public final class AmbientParticle extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.AmbientParticle.equals(java.lang.Object):boolean");
-    }
-
-    public AmbientParticle(ParticleOptions particle, float probability) {
-        this.particle = particle;
-        this.probability = probability;
     }
 
     public ParticleOptions particle() {

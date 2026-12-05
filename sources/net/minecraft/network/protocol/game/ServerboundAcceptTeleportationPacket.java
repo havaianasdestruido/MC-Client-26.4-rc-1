@@ -7,13 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundAcceptTeleportationPacket.class */
-public final class ServerboundAcceptTeleportationPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int id;
-    private final double x;
-    private final double y;
-    private final double z;
-    private final float yRot;
-    private final float xRot;
+public record ServerboundAcceptTeleportationPacket(int id, double x, double y, double z, float yRot, float xRot) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundAcceptTeleportationPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, ByteBufCodecs.DOUBLE, (v0) -> {
@@ -164,15 +158,6 @@ public final class ServerboundAcceptTeleportationPacket extends Record implement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundAcceptTeleportationPacket(int id, double x, double y, double z, float yRot, float xRot) {
-        this.id = id;
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.yRot = yRot;
-        this.xRot = xRot;
     }
 
     public int id() {

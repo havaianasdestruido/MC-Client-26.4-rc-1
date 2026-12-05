@@ -10,8 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/DebugStickState.class */
-public final class DebugStickState extends Record {
-    private final Map<Holder<Block>, Property<?>> properties;
+public record DebugStickState(Map<Holder<Block>, Property<?>> properties) {
     public static final DebugStickState EMPTY = new DebugStickState(Map.of());
     public static final Codec<DebugStickState> CODEC = Codec.dispatchedMap(BuiltInRegistries.BLOCK.holderByNameCodec(), block -> {
         return Codec.STRING.comapFlatMap(name -> {
@@ -160,10 +159,6 @@ public final class DebugStickState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.DebugStickState.equals(java.lang.Object):boolean");
-    }
-
-    public DebugStickState(Map<Holder<Block>, Property<?>> properties) {
-        this.properties = properties;
     }
 
     public Map<Holder<Block>, Property<?>> properties() {

@@ -15,16 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.PalettedContainer;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/PalettedContainerFactory.class */
-public final class PalettedContainerFactory extends Record {
-    private final Strategy<BlockState> blockStatesStrategy;
-    private final BlockState defaultBlockState;
-    private final Codec<PalettedContainer<BlockState>> blockStatesContainerCodec;
-    private final Holder<Biome> defaultBiome;
-    private final Strategy<Holder<Biome>> noiseBiomeStrategy;
-    private final Codec<PalettedContainerRO<Holder<Biome>>> noiseBiomeContainerCodec;
-    private final Strategy<Holder<Biome>> biomeStrategy;
-    private final Codec<PalettedContainerRO<Holder<Biome>>> biomeContainerCodec;
-
+public record PalettedContainerFactory(Strategy<BlockState> blockStatesStrategy, BlockState defaultBlockState, Codec<PalettedContainer<BlockState>> blockStatesContainerCodec, Holder<Biome> defaultBiome, Strategy<Holder<Biome>> noiseBiomeStrategy, Codec<PalettedContainerRO<Holder<Biome>>> noiseBiomeContainerCodec, Strategy<Holder<Biome>> biomeStrategy, Codec<PalettedContainerRO<Holder<Biome>>> biomeContainerCodec) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -159,17 +150,6 @@ public final class PalettedContainerFactory extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.PalettedContainerFactory.equals(java.lang.Object):boolean");
-    }
-
-    public PalettedContainerFactory(Strategy<BlockState> blockStatesStrategy, BlockState defaultBlockState, Codec<PalettedContainer<BlockState>> blockStatesContainerCodec, Holder<Biome> defaultBiome, Strategy<Holder<Biome>> noiseBiomeStrategy, Codec<PalettedContainerRO<Holder<Biome>>> noiseBiomeContainerCodec, Strategy<Holder<Biome>> biomeStrategy, Codec<PalettedContainerRO<Holder<Biome>>> biomeContainerCodec) {
-        this.blockStatesStrategy = blockStatesStrategy;
-        this.defaultBlockState = defaultBlockState;
-        this.blockStatesContainerCodec = blockStatesContainerCodec;
-        this.defaultBiome = defaultBiome;
-        this.noiseBiomeStrategy = noiseBiomeStrategy;
-        this.noiseBiomeContainerCodec = noiseBiomeContainerCodec;
-        this.biomeStrategy = biomeStrategy;
-        this.biomeContainerCodec = biomeContainerCodec;
     }
 
     public Strategy<BlockState> blockStatesStrategy() {

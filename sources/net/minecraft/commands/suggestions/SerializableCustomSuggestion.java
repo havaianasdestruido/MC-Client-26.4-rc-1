@@ -14,10 +14,7 @@ public interface SerializableCustomSuggestion extends CustomSuggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/suggestions/SerializableCustomSuggestion$Type.class */
-    public static final class Type<A extends SerializableCustomSuggestion> extends Record {
-        private final MapCodec<A> codec;
-        private final StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec;
-
+    public record Type<A extends SerializableCustomSuggestion>(MapCodec<A> codec, StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,11 +152,6 @@ public interface SerializableCustomSuggestion extends CustomSuggestion {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.suggestions.SerializableCustomSuggestion.Type.equals(java.lang.Object):boolean");
-        }
-
-        public Type(MapCodec<A> codec, StreamCodec<? super RegistryFriendlyByteBuf, A> streamCodec) {
-            this.codec = codec;
-            this.streamCodec = streamCodec;
         }
 
         public MapCodec<A> codec() {

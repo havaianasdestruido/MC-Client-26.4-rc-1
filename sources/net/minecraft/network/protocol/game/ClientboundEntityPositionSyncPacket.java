@@ -8,13 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PositionPath;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket.class */
-public final class ClientboundEntityPositionSyncPacket extends Record implements MovementPacket<ClientGamePacketListener> {
-    private final int id;
-    private final PositionPath position;
-    private final float yRot;
-    private final float xRot;
-    private final float yHeadRot;
-    private final boolean onGround;
+public record ClientboundEntityPositionSyncPacket(int id, PositionPath position, float yRot, float xRot, float yHeadRot, boolean onGround) implements MovementPacket<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundEntityPositionSyncPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, PositionPath.STREAM_CODEC, (v0) -> {
@@ -165,15 +159,6 @@ public final class ClientboundEntityPositionSyncPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundEntityPositionSyncPacket(int id, PositionPath position, float yRot, float xRot, float yHeadRot, boolean onGround) {
-        this.id = id;
-        this.position = position;
-        this.yRot = yRot;
-        this.xRot = xRot;
-        this.yHeadRot = yHeadRot;
-        this.onGround = onGround;
     }
 
     public int id() {

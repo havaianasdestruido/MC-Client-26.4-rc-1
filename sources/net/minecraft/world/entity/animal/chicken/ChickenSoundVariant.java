@@ -13,9 +13,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.animal.AgeableSoundVariant;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/chicken/ChickenSoundVariant.class */
-public final class ChickenSoundVariant extends Record implements AgeableSoundVariant<ChickenSoundSet> {
-    private final ChickenSoundSet adultSounds;
-    private final ChickenSoundSet babySounds;
+public record ChickenSoundVariant(ChickenSoundSet adultSounds, ChickenSoundSet babySounds) implements AgeableSoundVariant<ChickenSoundSet> {
     public static final Codec<ChickenSoundVariant> DIRECT_CODEC = AgeableSoundVariant.codec(ChickenSoundSet.CODEC, ChickenSoundVariant::new);
     public static final Codec<Holder<ChickenSoundVariant>> CODEC = RegistryCodecs.holder(Registries.CHICKEN_SOUND_VARIANT);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<ChickenSoundVariant>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.CHICKEN_SOUND_VARIANT);
@@ -156,11 +154,6 @@ public final class ChickenSoundVariant extends Record implements AgeableSoundVar
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.chicken.ChickenSoundVariant.equals(java.lang.Object):boolean");
     }
 
-    public ChickenSoundVariant(ChickenSoundSet adultSounds, ChickenSoundSet babySounds) {
-        this.adultSounds = adultSounds;
-        this.babySounds = babySounds;
-    }
-
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // net.minecraft.world.entity.animal.AgeableSoundVariant
     public ChickenSoundSet adultSounds() {
@@ -174,11 +167,7 @@ public final class ChickenSoundVariant extends Record implements AgeableSoundVar
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/chicken/ChickenSoundVariant$ChickenSoundSet.class */
-    public static final class ChickenSoundSet extends Record {
-        private final Optional<Holder<SoundEvent>> ambientSound;
-        private final Optional<Holder<SoundEvent>> hurtSound;
-        private final Optional<Holder<SoundEvent>> deathSound;
-        private final Optional<Holder<SoundEvent>> stepSound;
+    public record ChickenSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound) {
         private static final Codec<ChickenSoundSet> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("ambient_sound").forGetter((v0) -> {
                 return v0.ambientSound();
@@ -328,13 +317,6 @@ public final class ChickenSoundVariant extends Record implements AgeableSoundVar
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.chicken.ChickenSoundVariant.ChickenSoundSet.equals(java.lang.Object):boolean");
-        }
-
-        public ChickenSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound) {
-            this.ambientSound = ambientSound;
-            this.hurtSound = hurtSound;
-            this.deathSound = deathSound;
-            this.stepSound = stepSound;
         }
 
         public Optional<Holder<SoundEvent>> ambientSound() {

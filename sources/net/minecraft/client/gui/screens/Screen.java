@@ -876,11 +876,7 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/Screen$NarratableSearchResult.class */
-    public static final class NarratableSearchResult extends Record {
-        private final NarratableEntry entry;
-        private final int index;
-        private final NarratableEntry.NarrationPriority priority;
-
+    public record NarratableSearchResult(NarratableEntry entry, int index, NarratableEntry.NarrationPriority priority) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1018,12 +1014,6 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.Screen.NarratableSearchResult.equals(java.lang.Object):boolean");
-        }
-
-        public NarratableSearchResult(NarratableEntry entry, int index, NarratableEntry.NarrationPriority priority) {
-            this.entry = entry;
-            this.index = index;
-            this.priority = priority;
         }
 
         public NarratableEntry entry() {

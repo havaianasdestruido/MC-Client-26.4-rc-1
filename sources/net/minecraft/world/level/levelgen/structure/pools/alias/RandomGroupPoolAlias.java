@@ -12,8 +12,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pools/alias/RandomGroupPoolAlias.class */
-public final class RandomGroupPoolAlias extends Record implements PoolAliasBinding {
-    private final WeightedList<List<PoolAliasBinding>> groups;
+public record RandomGroupPoolAlias(WeightedList<List<PoolAliasBinding>> groups) implements PoolAliasBinding {
     public static final MapCodec<RandomGroupPoolAlias> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WeightedList.nonEmptyCodec(Codec.list(PoolAliasBinding.CODEC)).fieldOf("groups").forGetter((v0) -> {
             return v0.groups();
@@ -154,10 +153,6 @@ public final class RandomGroupPoolAlias extends Record implements PoolAliasBindi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.pools.alias.RandomGroupPoolAlias.equals(java.lang.Object):boolean");
-    }
-
-    public RandomGroupPoolAlias(WeightedList<List<PoolAliasBinding>> groups) {
-        this.groups = groups;
     }
 
     public WeightedList<List<PoolAliasBinding>> groups() {

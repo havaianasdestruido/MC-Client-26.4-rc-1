@@ -3,9 +3,7 @@ package net.minecraft.client.input;
 import net.minecraft.util.StringUtil;
 
 /* loaded from: client (1).jar:net/minecraft/client/input/CharacterEvent.class */
-public final class CharacterEvent extends Record {
-    private final int codepoint;
-
+public record CharacterEvent(int codepoint) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -140,10 +138,6 @@ public final class CharacterEvent extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.input.CharacterEvent.equals(java.lang.Object):boolean");
-    }
-
-    public CharacterEvent(int codepoint) {
-        this.codepoint = codepoint;
     }
 
     public int codepoint() {

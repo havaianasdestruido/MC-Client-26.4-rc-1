@@ -35,11 +35,7 @@ public interface PositionAndRotation {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/PositionAndRotation$Immutable.class */
-    public static final class Immutable extends Record implements PositionAndRotation {
-        private final Vec3 position;
-        private final float yRot;
-        private final float xRot;
-
+    public record Immutable(Vec3 position, float yRot, float xRot) implements PositionAndRotation {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -177,12 +173,6 @@ public interface PositionAndRotation {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.PositionAndRotation.Immutable.equals(java.lang.Object):boolean");
-        }
-
-        public Immutable(Vec3 position, float yRot, float xRot) {
-            this.position = position;
-            this.yRot = yRot;
-            this.xRot = xRot;
         }
 
         @Override // net.minecraft.core.PositionAndRotation

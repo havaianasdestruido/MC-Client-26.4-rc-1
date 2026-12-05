@@ -9,8 +9,7 @@ import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/SheepPredicate.class */
-public final class SheepPredicate extends Record implements EntitySubPredicate {
-    private final Optional<Boolean> sheared;
+public record SheepPredicate(Optional<Boolean> sheared) implements EntitySubPredicate {
     public static final Codec<SheepPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("sheared").forGetter((v0) -> {
             return v0.sheared();
@@ -151,10 +150,6 @@ public final class SheepPredicate extends Record implements EntitySubPredicate {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.SheepPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public SheepPredicate(Optional<Boolean> sheared) {
-        this.sheared = sheared;
     }
 
     public Optional<Boolean> sheared() {

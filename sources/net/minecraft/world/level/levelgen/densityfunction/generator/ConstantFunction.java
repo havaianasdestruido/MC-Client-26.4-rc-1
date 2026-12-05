@@ -12,8 +12,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/ConstantFunction.class */
-public final class ConstantFunction extends Record implements DensityFunction {
-    private final float value;
+public record ConstantFunction(float value) implements DensityFunction {
     public static final MapCodec<ConstantFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunctions.NOISE_VALUE_CODEC.fieldOf("value").forGetter((v0) -> {
             return v0.value();
@@ -158,10 +157,6 @@ public final class ConstantFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction.equals(java.lang.Object):boolean");
     }
 
-    public ConstantFunction(float value) {
-        this.value = value;
-    }
-
     public float value() {
         return this.value;
     }
@@ -192,9 +187,7 @@ public final class ConstantFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/ConstantFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final float value;
-
+    public record Sampler(float value) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -332,10 +325,6 @@ public final class ConstantFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction.Sampler.equals(java.lang.Object):boolean");
-        }
-
-        public Sampler(float value) {
-            this.value = value;
         }
 
         public float value() {

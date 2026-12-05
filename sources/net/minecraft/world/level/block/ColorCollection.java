@@ -13,23 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.apache.commons.lang3.function.TriFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/ColorCollection.class */
-public final class ColorCollection<T> extends Record implements Group<T> {
-    private final T white;
-    private final T orange;
-    private final T magenta;
-    private final T lightBlue;
-    private final T yellow;
-    private final T lime;
-    private final T pink;
-    private final T gray;
-    private final T lightGray;
-    private final T cyan;
-    private final T purple;
-    private final T blue;
-    private final T brown;
-    private final T green;
-    private final T red;
-    private final T black;
+public record ColorCollection<T>(T white, T orange, T magenta, T lightBlue, T yellow, T lime, T pink, T gray, T lightGray, T cyan, T purple, T blue, T brown, T green, T red, T black) implements Group<T> {
     public static final ColorCollection<DyeColor> VALUES = new ColorCollection<>(DyeColor.WHITE, DyeColor.ORANGE, DyeColor.MAGENTA, DyeColor.LIGHT_BLUE, DyeColor.YELLOW, DyeColor.LIME, DyeColor.PINK, DyeColor.GRAY, DyeColor.LIGHT_GRAY, DyeColor.CYAN, DyeColor.PURPLE, DyeColor.BLUE, DyeColor.BROWN, DyeColor.GREEN, DyeColor.RED, DyeColor.BLACK);
     public static final ColorCollection<String> NAMES = VALUES.map((v0) -> {
         return v0.getName();
@@ -169,25 +153,6 @@ public final class ColorCollection<T> extends Record implements Group<T> {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.ColorCollection.equals(java.lang.Object):boolean");
-    }
-
-    public ColorCollection(T white, T orange, T magenta, T lightBlue, T yellow, T lime, T pink, T gray, T lightGray, T cyan, T purple, T blue, T brown, T green, T red, T black) {
-        this.white = white;
-        this.orange = orange;
-        this.magenta = magenta;
-        this.lightBlue = lightBlue;
-        this.yellow = yellow;
-        this.lime = lime;
-        this.pink = pink;
-        this.gray = gray;
-        this.lightGray = lightGray;
-        this.cyan = cyan;
-        this.purple = purple;
-        this.blue = blue;
-        this.brown = brown;
-        this.green = green;
-        this.red = red;
-        this.black = black;
     }
 
     public T white() {

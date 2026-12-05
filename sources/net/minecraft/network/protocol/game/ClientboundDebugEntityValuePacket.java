@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.util.debug.DebugSubscription;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDebugEntityValuePacket.class */
-public final class ClientboundDebugEntityValuePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int entityId;
-    private final DebugSubscription.Update<?> update;
+public record ClientboundDebugEntityValuePacket(int entityId, DebugSubscription.Update<?> update) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundDebugEntityValuePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, DebugSubscription.Update.STREAM_CODEC, (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundDebugEntityValuePacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDebugEntityValuePacket(int entityId, DebugSubscription.Update<?> update) {
-        this.entityId = entityId;
-        this.update = update;
     }
 
     public int entityId() {

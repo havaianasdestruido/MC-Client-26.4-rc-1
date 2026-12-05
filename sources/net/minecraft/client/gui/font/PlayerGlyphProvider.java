@@ -61,7 +61,7 @@ public class PlayerGlyphProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/PlayerGlyphProvider$Instance.class */
-    private static final class Instance extends Record implements PlainTextRenderable {
+    private static final class Instance implements PlainTextRenderable {
         private final Supplier<PlayerSkinRenderCache.RenderInfo> skin;
         private final boolean hat;
         private final float x;

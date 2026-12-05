@@ -7,11 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
 /* loaded from: client (1).jar:net/minecraft/gametest/framework/GeneratedTest.class */
-public final class GeneratedTest extends Record {
-    private final Map<Identifier, TestData<ResourceKey<TestEnvironmentDefinition<?>>>> tests;
-    private final ResourceKey<Consumer<GameTestHelper>> functionKey;
-    private final Consumer<GameTestHelper> function;
-
+public record GeneratedTest(Map<Identifier, TestData<ResourceKey<TestEnvironmentDefinition<?>>>> tests, ResourceKey<Consumer<GameTestHelper>> functionKey, Consumer<GameTestHelper> function) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,12 +142,6 @@ public final class GeneratedTest extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.GeneratedTest.equals(java.lang.Object):boolean");
-    }
-
-    public GeneratedTest(Map<Identifier, TestData<ResourceKey<TestEnvironmentDefinition<?>>>> tests, ResourceKey<Consumer<GameTestHelper>> functionKey, Consumer<GameTestHelper> function) {
-        this.tests = tests;
-        this.functionKey = functionKey;
-        this.function = function;
     }
 
     public Map<Identifier, TestData<ResourceKey<TestEnvironmentDefinition<?>>>> tests() {

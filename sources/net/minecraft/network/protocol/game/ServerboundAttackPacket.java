@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundAttackPacket.class */
-public final class ServerboundAttackPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int entityId;
+public record ServerboundAttackPacket(int entityId) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundAttackPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, (v1) -> {
@@ -149,10 +148,6 @@ public final class ServerboundAttackPacket extends Record implements Packet<Serv
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundAttackPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundAttackPacket(int entityId) {
-        this.entityId = entityId;
     }
 
     public int entityId() {

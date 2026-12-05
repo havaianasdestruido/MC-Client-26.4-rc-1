@@ -7,19 +7,7 @@ import net.minecraft.client.gui.render.TextureSetup;
 import org.joml.Matrix3x2fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/ColoredRectangleRenderState.class */
-public final class ColoredRectangleRenderState extends Record implements GuiElementRenderState {
-    private final GuiPipeline pipeline;
-    private final TextureSetup textureSetup;
-    private final Matrix3x2fc pose;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final int col1;
-    private final int col2;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record ColoredRectangleRenderState(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2fc pose, int x0, int y0, int x1, int y1, int col1, int col2, ScreenRectangle scissorArea, ScreenRectangle bounds) implements GuiElementRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -154,20 +142,6 @@ public final class ColoredRectangleRenderState extends Record implements GuiElem
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public ColoredRectangleRenderState(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2fc pose, int x0, int y0, int x1, int y1, int col1, int col2, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.pipeline = pipeline;
-        this.textureSetup = textureSetup;
-        this.pose = pose;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.col1 = col1;
-        this.col2 = col2;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     @Override // net.minecraft.client.renderer.state.gui.GuiElementRenderState

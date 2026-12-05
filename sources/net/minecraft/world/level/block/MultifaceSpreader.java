@@ -132,10 +132,7 @@ public class MultifaceSpreader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/MultifaceSpreader$SpreadPos.class */
-    public static final class SpreadPos extends Record {
-        private final BlockPos pos;
-        private final Direction face;
-
+    public record SpreadPos(BlockPos pos, Direction face) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -273,11 +270,6 @@ public class MultifaceSpreader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.MultifaceSpreader.SpreadPos.equals(java.lang.Object):boolean");
-        }
-
-        public SpreadPos(BlockPos pos, Direction face) {
-            this.pos = pos;
-            this.face = face;
         }
 
         public BlockPos pos() {

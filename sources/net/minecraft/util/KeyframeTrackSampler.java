@@ -77,7 +77,7 @@ public class KeyframeTrackSampler<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/KeyframeTrackSampler$Segment.class */
-    public static final class Segment<T> extends Record {
+    public static final class Segment<T> {
         private final EasingType easing;
         private final T fromValue;
         private final int fromTicks;

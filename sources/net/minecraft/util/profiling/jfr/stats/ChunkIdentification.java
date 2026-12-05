@@ -4,12 +4,7 @@ import jdk.jfr.consumer.RecordedEvent;
 import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/ChunkIdentification.class */
-public final class ChunkIdentification extends Record {
-    private final String level;
-    private final String dimension;
-    private final int x;
-    private final int z;
-
+public record ChunkIdentification(String level, String dimension, int x, int z) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,13 +139,6 @@ public final class ChunkIdentification extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.ChunkIdentification.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkIdentification(String level, String dimension, int x, int z) {
-        this.level = level;
-        this.dimension = dimension;
-        this.x = x;
-        this.z = z;
     }
 
     public String level() {

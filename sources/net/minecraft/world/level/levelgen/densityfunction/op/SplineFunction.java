@@ -20,8 +20,7 @@ import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.commons.lang3.mutable.MutableInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SplineFunction.class */
-public final class SplineFunction extends Record implements DensityFunction {
-    private final CubicSpline<Coordinate> spline;
+public record SplineFunction(CubicSpline<Coordinate> spline) implements DensityFunction {
     private static final Codec<CubicSpline<Coordinate>> SPLINE_CODEC = CubicSpline.codec(Coordinate.CODEC);
     public static final MapCodec<SplineFunction> CODEC = SPLINE_CODEC.fieldOf("spline").xmap(SplineFunction::new, (v0) -> {
         return v0.spline();
@@ -207,10 +206,6 @@ public final class SplineFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SplineFunction.equals(java.lang.Object):boolean");
     }
 
-    public SplineFunction(CubicSpline<Coordinate> spline) {
-        this.spline = spline;
-    }
-
     public CubicSpline<Coordinate> spline() {
         return this.spline;
     }
@@ -257,8 +252,7 @@ public final class SplineFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SplineFunction$Coordinate.class */
-    public static final class Coordinate extends Record implements BoundedFloatFunction<Unit> {
-        private final DensityFunction function;
+    public record Coordinate(DensityFunction function) implements BoundedFloatFunction<Unit> {
         public static final Codec<Coordinate> CODEC = DensityFunction.CODEC.xmap(Coordinate::new, (v0) -> {
             return v0.function();
         });
@@ -402,10 +396,6 @@ public final class SplineFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SplineFunction.Coordinate.equals(java.lang.Object):boolean");
         }
 
-        public Coordinate(DensityFunction function) {
-            this.function = function;
-        }
-
         public DensityFunction function() {
             return this.function;
         }
@@ -465,7 +455,7 @@ public final class SplineFunction extends Record implements DensityFunction {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SplineFunction$SamplerCoordinate.class */
-    public static final class SamplerCoordinate extends Record implements BoundedFloatFunction<SplineInput> {
+    public static final class SamplerCoordinate implements BoundedFloatFunction<SplineInput> {
         private final DensitySampler sampler;
         private final int index;
         private final Interval range;

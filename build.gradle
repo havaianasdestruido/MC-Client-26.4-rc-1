@@ -192,11 +192,16 @@ tasks.withType(Test).configureEach {
 // ---------------------------------------------------------------------------
 
 /** JADX artifacts that make a decompiled class uncompilable. */
-List<String> decompiledMarkers() {
+// Each marker is [label, regex]; the regex is matched per line.
+List<List<String>> decompiledMarkers() {
     return [
-            'Method not decompiled',  // JADX emitted a throwing stub instead of a body
-            'JADX ERROR',             // call-site decoding failed, class is half-translated
-            'extends Record',         // records are emitted as `extends Record`, which javac rejects
+            // JADX emitted a throwing stub instead of a body
+            ['Method not decompiled', 'Method not decompiled'],
+            // call-site decoding failed, class is half-translated
+            ['JADX ERROR', 'JADX ERROR'],
+            // records are emitted as `extends Record`, which javac rejects.
+            // Anchored on the supertype so `extends RecordBuilder.Foo` is not a hit.
+            ['extends Record', '\\bextends\\s+Record\\s*(?:\\{|implements\\b|$)'],
     ]
 }
 
@@ -210,9 +215,9 @@ Map scanDecompiledSources() {
         List<String> lines = f.readLines('UTF-8')
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i)
-            for (String marker : markers) {
-                if (line.contains(marker)) {
-                    issues.add([file: relative, marker: marker, line: i + 1])
+            for (List<String> marker : markers) {
+                if (line =~ marker[1]) {
+                    issues.add([file: relative, marker: marker[0], line: i + 1])
                 }
             }
         }

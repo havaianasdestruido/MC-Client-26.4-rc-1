@@ -19,9 +19,7 @@ public class PlayerService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/PlayerService$KickDto.class */
-    public static final class KickDto extends Record {
-        private final PlayerDto player;
-        private final Optional<Message> message;
+    public record KickDto(PlayerDto player, Optional<Message> message) {
         public static final MapCodec<KickDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PlayerDto.CODEC.codec().fieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -167,11 +165,6 @@ public class PlayerService {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.PlayerService.KickDto.equals(java.lang.Object):boolean");
-        }
-
-        public KickDto(PlayerDto player, Optional<Message> message) {
-            this.player = player;
-            this.message = message;
         }
 
         public PlayerDto player() {

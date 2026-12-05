@@ -9,14 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/MovementPredicate.class */
-public final class MovementPredicate extends Record implements EntitySubPredicate {
-    private final MinMaxBounds.Doubles x;
-    private final MinMaxBounds.Doubles y;
-    private final MinMaxBounds.Doubles z;
-    private final MinMaxBounds.Doubles speed;
-    private final MinMaxBounds.Doubles horizontalSpeed;
-    private final MinMaxBounds.Doubles verticalSpeed;
-    private final MinMaxBounds.Doubles fallDistance;
+public record MovementPredicate(MinMaxBounds.Doubles x, MinMaxBounds.Doubles y, MinMaxBounds.Doubles z, MinMaxBounds.Doubles speed, MinMaxBounds.Doubles horizontalSpeed, MinMaxBounds.Doubles verticalSpeed, MinMaxBounds.Doubles fallDistance) implements EntitySubPredicate {
     public static final Codec<MovementPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Doubles.CODEC.optionalFieldOf("x", MinMaxBounds.Doubles.ANY).forGetter((v0) -> {
             return v0.x();
@@ -169,16 +162,6 @@ public final class MovementPredicate extends Record implements EntitySubPredicat
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.MovementPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public MovementPredicate(MinMaxBounds.Doubles x, MinMaxBounds.Doubles y, MinMaxBounds.Doubles z, MinMaxBounds.Doubles speed, MinMaxBounds.Doubles horizontalSpeed, MinMaxBounds.Doubles verticalSpeed, MinMaxBounds.Doubles fallDistance) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.speed = speed;
-        this.horizontalSpeed = horizontalSpeed;
-        this.verticalSpeed = verticalSpeed;
-        this.fallDistance = fallDistance;
     }
 
     public MinMaxBounds.Doubles x() {

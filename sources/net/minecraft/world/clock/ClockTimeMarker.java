@@ -6,11 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 
 /* loaded from: client (1).jar:net/minecraft/world/clock/ClockTimeMarker.class */
-public final class ClockTimeMarker extends Record {
-    private final Holder<WorldClock> clock;
-    private final int ticks;
-    private final Optional<Integer> periodTicks;
-    private final boolean showInCommands;
+public record ClockTimeMarker(Holder<WorldClock> clock, int ticks, Optional<Integer> periodTicks, boolean showInCommands) {
     public static final Codec<ResourceKey<ClockTimeMarker>> KEY_CODEC = ResourceKey.codec(ClockTimeMarkers.ROOT_ID);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,13 +143,6 @@ public final class ClockTimeMarker extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.clock.ClockTimeMarker.equals(java.lang.Object):boolean");
-    }
-
-    public ClockTimeMarker(Holder<WorldClock> clock, int ticks, Optional<Integer> periodTicks, boolean showInCommands) {
-        this.clock = clock;
-        this.ticks = ticks;
-        this.periodTicks = periodTicks;
-        this.showInCommands = showInCommands;
     }
 
     public Holder<WorldClock> clock() {

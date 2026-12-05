@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/ContextDimension.class */
-public final class ContextDimension extends Record implements SelectItemModelProperty<ResourceKey<Level>> {
+public final class ContextDimension implements SelectItemModelProperty<ResourceKey<Level>> {
     public static final Codec<ResourceKey<Level>> VALUE_CODEC = ResourceKey.codec(Registries.DIMENSION);
     public static final SelectItemModelProperty.Type<ContextDimension, ResourceKey<Level>> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new ContextDimension()), VALUE_CODEC);
 

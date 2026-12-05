@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundResourcePackPopPacket.class */
-public final class ClientboundResourcePackPopPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Optional<UUID> id;
+public record ClientboundResourcePackPopPacket(Optional<UUID> id) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundResourcePackPopPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundResourcePackPopPacket::new);
@@ -149,10 +148,6 @@ public final class ClientboundResourcePackPopPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundResourcePackPopPacket(Optional<UUID> id) {
-        this.id = id;
     }
 
     public Optional<UUID> id() {

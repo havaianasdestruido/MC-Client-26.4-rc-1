@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/Cooldown.class */
-public final class Cooldown extends Record implements RangeSelectItemModelProperty {
+public final class Cooldown implements RangeSelectItemModelProperty {
     public static final MapCodec<Cooldown> MAP_CODEC = MapCodec.unit(new Cooldown());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

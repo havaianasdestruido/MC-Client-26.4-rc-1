@@ -10,9 +10,7 @@ import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/dimension/LevelStem.class */
-public final class LevelStem extends Record {
-    private final Holder<DimensionType> type;
-    private final ChunkGenerator generator;
+public record LevelStem(Holder<DimensionType> type, ChunkGenerator generator) {
     public static final Codec<LevelStem> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(DimensionType.CODEC.fieldOf(ChunkRegionIoEvent.Fields.TYPE).forGetter((v0) -> {
             return v0.type();
@@ -158,11 +156,6 @@ public final class LevelStem extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.dimension.LevelStem.equals(java.lang.Object):boolean");
-    }
-
-    public LevelStem(Holder<DimensionType> type, ChunkGenerator generator) {
-        this.type = type;
-        this.generator = generator;
     }
 
     public Holder<DimensionType> type() {

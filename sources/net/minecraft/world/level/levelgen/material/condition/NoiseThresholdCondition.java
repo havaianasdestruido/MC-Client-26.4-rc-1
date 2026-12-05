@@ -10,11 +10,7 @@ import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/NoiseThresholdCondition.class */
-public final class NoiseThresholdCondition extends Record implements MaterialCondition {
-    private final ResourceKey<NormalNoise> noise;
-    private final double minThreshold;
-    private final double maxThreshold;
-    private final boolean is3d;
+public record NoiseThresholdCondition(ResourceKey<NormalNoise> noise, double minThreshold, double maxThreshold, boolean is3d) implements MaterialCondition {
     public static final MapCodec<NoiseThresholdCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ResourceKey.codec(Registries.NOISE).fieldOf("noise").forGetter((v0) -> {
             return v0.noise();
@@ -163,13 +159,6 @@ public final class NoiseThresholdCondition extends Record implements MaterialCon
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.NoiseThresholdCondition.equals(java.lang.Object):boolean");
-    }
-
-    public NoiseThresholdCondition(ResourceKey<NormalNoise> noise, double minThreshold, double maxThreshold, boolean is3d) {
-        this.noise = noise;
-        this.minThreshold = minThreshold;
-        this.maxThreshold = maxThreshold;
-        this.is3d = is3d;
     }
 
     public ResourceKey<NormalNoise> noise() {

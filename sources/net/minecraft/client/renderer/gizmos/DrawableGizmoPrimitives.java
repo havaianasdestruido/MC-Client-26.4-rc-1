@@ -65,12 +65,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.class */
-    public static final class Line extends Record {
-        private final Vec3 start;
-        private final Vec3 end;
-        private final int color;
-        private final float width;
-
+    public record Line(Vec3 start, Vec3 end, int color, float width) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -210,13 +205,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Line.equals(java.lang.Object):boolean");
         }
 
-        public Line(Vec3 start, Vec3 end, int color, float width) {
-            this.start = start;
-            this.end = end;
-            this.color = color;
-            this.width = width;
-        }
-
         public Vec3 start() {
             return this.start;
         }
@@ -235,10 +223,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$TriangleFan.class */
-    public static final class TriangleFan extends Record {
-        private final Vec3[] points;
-        private final int color;
-
+    public record TriangleFan(Vec3[] points, int color) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -378,11 +363,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.TriangleFan.equals(java.lang.Object):boolean");
         }
 
-        public TriangleFan(Vec3[] points, int color) {
-            this.points = points;
-            this.color = color;
-        }
-
         public Vec3[] points() {
             return this.points;
         }
@@ -393,13 +373,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.class */
-    public static final class Quad extends Record {
-        private final Vec3 a;
-        private final Vec3 b;
-        private final Vec3 c;
-        private final Vec3 d;
-        private final int color;
-
+    public record Quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int color) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -539,14 +513,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Quad.equals(java.lang.Object):boolean");
         }
 
-        public Quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int color) {
-            this.a = a;
-            this.b = b;
-            this.c = c;
-            this.d = d;
-            this.color = color;
-        }
-
         public Vec3 a() {
             return this.a;
         }
@@ -569,11 +535,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.class */
-    public static final class Text extends Record {
-        private final Vec3 pos;
-        private final String text;
-        private final TextGizmo.Style style;
-
+    public record Text(Vec3 pos, String text, TextGizmo.Style style) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -713,12 +675,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Text.equals(java.lang.Object):boolean");
         }
 
-        public Text(Vec3 pos, String text, TextGizmo.Style style) {
-            this.pos = pos;
-            this.text = text;
-            this.style = style;
-        }
-
         public Vec3 pos() {
             return this.pos;
         }
@@ -733,11 +689,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Point.class */
-    public static final class Point extends Record {
-        private final Vec3 pos;
-        private final int color;
-        private final float size;
-
+    public record Point(Vec3 pos, int color, float size) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -877,12 +829,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Point.equals(java.lang.Object):boolean");
         }
 
-        public Point(Vec3 pos, int color, float size) {
-            this.pos = pos;
-            this.color = color;
-            this.size = size;
-        }
-
         public Vec3 pos() {
             return this.pos;
         }
@@ -897,14 +843,7 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.class */
-    public static final class Group extends Record {
-        private final boolean opaque;
-        private final List<Line> lines;
-        private final List<Quad> quads;
-        private final List<TriangleFan> triangleFans;
-        private final List<Text> texts;
-        private final List<Point> points;
-
+    public record Group(boolean opaque, List<Line> lines, List<Quad> quads, List<TriangleFan> triangleFans, List<Text> texts, List<Point> points) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1042,15 +981,6 @@ public class DrawableGizmoPrimitives implements GizmoPrimitives {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Group.equals(java.lang.Object):boolean");
-        }
-
-        public Group(boolean opaque, List<Line> lines, List<Quad> quads, List<TriangleFan> triangleFans, List<Text> texts, List<Point> points) {
-            this.opaque = opaque;
-            this.lines = lines;
-            this.quads = quads;
-            this.triangleFans = triangleFans;
-            this.texts = texts;
-            this.points = points;
         }
 
         public boolean opaque() {

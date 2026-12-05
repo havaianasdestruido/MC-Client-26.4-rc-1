@@ -14,12 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction.class */
-public final class RangeChoiceFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
-    private final float minInclusive;
-    private final float maxExclusive;
-    private final DensityFunction whenInRange;
-    private final DensityFunction whenOutOfRange;
+public record RangeChoiceFunction(DensityFunction input, float minInclusive, float maxExclusive, DensityFunction whenInRange, DensityFunction whenOutOfRange) implements DensityFunction {
     public static final MapCodec<RangeChoiceFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -172,14 +167,6 @@ public final class RangeChoiceFunction extends Record implements DensityFunction
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.RangeChoiceFunction.equals(java.lang.Object):boolean");
     }
 
-    public RangeChoiceFunction(DensityFunction input, float minInclusive, float maxExclusive, DensityFunction whenInRange, DensityFunction whenOutOfRange) {
-        this.input = input;
-        this.minInclusive = minInclusive;
-        this.maxExclusive = maxExclusive;
-        this.whenInRange = whenInRange;
-        this.whenOutOfRange = whenOutOfRange;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -250,7 +237,7 @@ public final class RangeChoiceFunction extends Record implements DensityFunction
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler input;
         private final float minInclusive;
         private final float maxExclusive;
@@ -484,7 +471,7 @@ public final class RangeChoiceFunction extends Record implements DensityFunction
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction$ConstSampler.class */
-    private static final class ConstSampler extends Record implements DensitySampler {
+    private static final class ConstSampler implements DensitySampler {
         private final DensitySampler input;
         private final float minInclusive;
         private final float maxExclusive;

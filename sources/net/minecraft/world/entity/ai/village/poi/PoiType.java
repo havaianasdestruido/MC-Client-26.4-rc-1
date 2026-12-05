@@ -6,7 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/ai/village/poi/PoiType.class */
-public final class PoiType extends Record {
+public final class PoiType {
     private final Set<BlockState> matchingStates;
     private final int maxTickets;
     private final int validRange;

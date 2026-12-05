@@ -146,14 +146,7 @@ public abstract class AbstractScrollArea extends AbstractWidget {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.class */
-    public static final class ScrollbarSettings extends Record {
-        private final Identifier scrollerSprite;
-        private final Identifier disabledScrollerSprite;
-        private final Identifier backgroundSprite;
-        private final int scrollbarWidth;
-        private final int scrollbarMinHeight;
-        private final int scrollRate;
-        private final boolean resizingScrollbar;
+    public record ScrollbarSettings(Identifier scrollerSprite, Identifier disabledScrollerSprite, Identifier backgroundSprite, int scrollbarWidth, int scrollbarMinHeight, int scrollRate, boolean resizingScrollbar) {
         public static final ScrollbarSettings NO_SCROLL = AbstractScrollArea.defaultSettings(0);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -293,16 +286,6 @@ public abstract class AbstractScrollArea extends AbstractWidget {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.AbstractScrollArea.ScrollbarSettings.equals(java.lang.Object):boolean");
-        }
-
-        public ScrollbarSettings(Identifier scrollerSprite, Identifier disabledScrollerSprite, Identifier backgroundSprite, int scrollbarWidth, int scrollbarMinHeight, int scrollRate, boolean resizingScrollbar) {
-            this.scrollerSprite = scrollerSprite;
-            this.disabledScrollerSprite = disabledScrollerSprite;
-            this.backgroundSprite = backgroundSprite;
-            this.scrollbarWidth = scrollbarWidth;
-            this.scrollbarMinHeight = scrollbarMinHeight;
-            this.scrollRate = scrollRate;
-            this.resizingScrollbar = resizingScrollbar;
         }
 
         public Identifier scrollerSprite() {

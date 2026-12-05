@@ -10,12 +10,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/TargetedConditionalEffect.class */
-public final class TargetedConditionalEffect<T> extends Record implements Validatable {
-    private final EnchantmentTarget enchanted;
-    private final EnchantmentTarget affected;
-    private final T effect;
-    private final Optional<Holder<LootItemCondition>> requirements;
-
+public record TargetedConditionalEffect<T>(EnchantmentTarget enchanted, EnchantmentTarget affected, T effect, Optional<Holder<LootItemCondition>> requirements) implements Validatable {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,13 +145,6 @@ public final class TargetedConditionalEffect<T> extends Record implements Valida
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.TargetedConditionalEffect.equals(java.lang.Object):boolean");
-    }
-
-    public TargetedConditionalEffect(EnchantmentTarget enchanted, EnchantmentTarget affected, T effect, Optional<Holder<LootItemCondition>> requirements) {
-        this.enchanted = enchanted;
-        this.affected = affected;
-        this.effect = effect;
-        this.requirements = requirements;
     }
 
     public EnchantmentTarget enchanted() {

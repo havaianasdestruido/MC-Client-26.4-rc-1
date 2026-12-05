@@ -35,10 +35,7 @@ public interface OutgoingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/OutgoingRpcMethod$Attributes.class */
-    public static final class Attributes extends Record {
-        private final boolean discoverable;
-        private final boolean allowPreServerInit;
-
+    public record Attributes(boolean discoverable, boolean allowPreServerInit) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -178,11 +175,6 @@ public interface OutgoingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.OutgoingRpcMethod.Attributes.equals(java.lang.Object):boolean");
         }
 
-        public Attributes(boolean discoverable, boolean allowPreServerInit) {
-            this.discoverable = discoverable;
-            this.allowPreServerInit = allowPreServerInit;
-        }
-
         public boolean discoverable() {
             return this.discoverable;
         }
@@ -193,10 +185,7 @@ public interface OutgoingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/OutgoingRpcMethod$ParmeterlessNotification.class */
-    public static final class ParmeterlessNotification extends Record implements OutgoingRpcMethod<Void, Void> {
-        private final MethodInfo<Void, Void> info;
-        private final Attributes attributes;
-
+    public record ParmeterlessNotification(MethodInfo<Void, Void> info, Attributes attributes) implements OutgoingRpcMethod<Void, Void> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -336,11 +325,6 @@ public interface OutgoingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.OutgoingRpcMethod.ParmeterlessNotification.equals(java.lang.Object):boolean");
         }
 
-        public ParmeterlessNotification(MethodInfo<Void, Void> info, Attributes attributes) {
-            this.info = info;
-            this.attributes = attributes;
-        }
-
         @Override // net.minecraft.server.jsonrpc.OutgoingRpcMethod
         public MethodInfo<Void, Void> info() {
             return this.info;
@@ -353,10 +337,7 @@ public interface OutgoingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/OutgoingRpcMethod$Notification.class */
-    public static final class Notification<Params> extends Record implements OutgoingRpcMethod<Params, Void> {
-        private final MethodInfo<Params, Void> info;
-        private final Attributes attributes;
-
+    public record Notification<Params>(MethodInfo<Params, Void> info, Attributes attributes) implements OutgoingRpcMethod<Params, Void> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -496,11 +477,6 @@ public interface OutgoingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.OutgoingRpcMethod.Notification.equals(java.lang.Object):boolean");
         }
 
-        public Notification(MethodInfo<Params, Void> info, Attributes attributes) {
-            this.info = info;
-            this.attributes = attributes;
-        }
-
         @Override // net.minecraft.server.jsonrpc.OutgoingRpcMethod
         public MethodInfo<Params, Void> info() {
             return this.info;
@@ -521,10 +497,7 @@ public interface OutgoingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/OutgoingRpcMethod$ParameterlessMethod.class */
-    public static final class ParameterlessMethod<Result> extends Record implements OutgoingRpcMethod<Void, Result> {
-        private final MethodInfo<Void, Result> info;
-        private final Attributes attributes;
-
+    public record ParameterlessMethod<Result>(MethodInfo<Void, Result> info, Attributes attributes) implements OutgoingRpcMethod<Void, Result> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -664,11 +637,6 @@ public interface OutgoingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.OutgoingRpcMethod.ParameterlessMethod.equals(java.lang.Object):boolean");
         }
 
-        public ParameterlessMethod(MethodInfo<Void, Result> info, Attributes attributes) {
-            this.info = info;
-            this.attributes = attributes;
-        }
-
         @Override // net.minecraft.server.jsonrpc.OutgoingRpcMethod
         public MethodInfo<Void, Result> info() {
             return this.info;
@@ -689,10 +657,7 @@ public interface OutgoingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/OutgoingRpcMethod$Method.class */
-    public static final class Method<Params, Result> extends Record implements OutgoingRpcMethod<Params, Result> {
-        private final MethodInfo<Params, Result> info;
-        private final Attributes attributes;
-
+    public record Method<Params, Result>(MethodInfo<Params, Result> info, Attributes attributes) implements OutgoingRpcMethod<Params, Result> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -830,11 +795,6 @@ public interface OutgoingRpcMethod<Params, Result> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.OutgoingRpcMethod.Method.equals(java.lang.Object):boolean");
-        }
-
-        public Method(MethodInfo<Params, Result> info, Attributes attributes) {
-            this.info = info;
-            this.attributes = attributes;
         }
 
         @Override // net.minecraft.server.jsonrpc.OutgoingRpcMethod

@@ -38,7 +38,7 @@ public class Interaction extends Entity implements Attackable, Targeting {
     private PlayerAction interaction;
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/Interaction$PlayerAction.class */
-    private static final class PlayerAction extends Record {
+    private static final class PlayerAction {
         private final UUID player;
         private final long timestamp;
         public static final Codec<PlayerAction> CODEC = RecordCodecBuilder.create(i -> {

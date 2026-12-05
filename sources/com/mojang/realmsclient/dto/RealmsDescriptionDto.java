@@ -4,12 +4,9 @@ import com.google.gson.annotations.SerializedName;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsDescriptionDto.class */
-public final class RealmsDescriptionDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName(JigsawBlockEntity.NAME)
-    private final String name;
-    @SerializedName("description")
-    private final String description;
-
+public record RealmsDescriptionDto(@SerializedName(JigsawBlockEntity.NAME)
+    private final String name, @SerializedName(             )
+    private final String description) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class RealmsDescriptionDto extends Record implements ReflectionBase
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsDescriptionDto.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsDescriptionDto(String name, String description) {
-        this.name = name;
-        this.description = description;
     }
 
     @SerializedName(JigsawBlockEntity.NAME)

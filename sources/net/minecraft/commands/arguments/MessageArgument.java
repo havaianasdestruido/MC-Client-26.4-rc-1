@@ -99,10 +99,7 @@ public class MessageArgument implements SignedArgument<Message> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/MessageArgument$Message.class */
-    public static final class Message extends Record {
-        private final String text;
-        private final Part[] parts;
-
+    public record Message(String text, Part[] parts) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -242,11 +239,6 @@ public class MessageArgument implements SignedArgument<Message> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.MessageArgument.Message.equals(java.lang.Object):boolean");
         }
 
-        public Message(String text, Part[] parts) {
-            this.text = text;
-            this.parts = parts;
-        }
-
         public String text() {
             return this.text;
         }
@@ -314,11 +306,7 @@ public class MessageArgument implements SignedArgument<Message> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/MessageArgument$Part.class */
-    public static final class Part extends Record {
-        private final int start;
-        private final int end;
-        private final EntitySelector selector;
-
+    public record Part(int start, int end, EntitySelector selector) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -456,12 +444,6 @@ public class MessageArgument implements SignedArgument<Message> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.MessageArgument.Part.equals(java.lang.Object):boolean");
-        }
-
-        public Part(int start, int end, EntitySelector selector) {
-            this.start = start;
-            this.end = end;
-            this.selector = selector;
         }
 
         public int start() {

@@ -29,12 +29,7 @@ public class TimerQueue<T> extends SavedData {
     private final Table<String, Long, Event<T>> events;
 
     /* loaded from: client (1).jar:net/minecraft/world/level/timers/TimerQueue$Event.class */
-    public static final class Event<T> extends Record {
-        private final long triggerTime;
-        private final UnsignedLong sequentialId;
-        private final String id;
-        private final TimerCallback<T> callback;
-
+    public record Event<T>(long triggerTime, UnsignedLong sequentialId, String id, TimerCallback<T> callback) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -174,13 +169,6 @@ public class TimerQueue<T> extends SavedData {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.timers.TimerQueue.Event.equals(java.lang.Object):boolean");
         }
 
-        public Event(long triggerTime, UnsignedLong sequentialId, String id, TimerCallback<T> callback) {
-            this.triggerTime = triggerTime;
-            this.sequentialId = sequentialId;
-            this.id = id;
-            this.callback = callback;
-        }
-
         public long triggerTime() {
             return this.triggerTime;
         }
@@ -198,11 +186,7 @@ public class TimerQueue<T> extends SavedData {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/level/timers/TimerQueue$Event$Packed.class */
-        public static final class Packed<T> extends Record {
-            private final long triggerTime;
-            private final String id;
-            private final TimerCallback<T> callback;
-
+        public record Packed<T>(long triggerTime, String id, TimerCallback<T> callback) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -330,12 +314,6 @@ public class TimerQueue<T> extends SavedData {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.timers.TimerQueue.Event.Packed.equals(java.lang.Object):boolean");
             }
 
-            public Packed(long triggerTime, String id, TimerCallback<T> callback) {
-                this.triggerTime = triggerTime;
-                this.id = id;
-                this.callback = callback;
-            }
-
             public long triggerTime() {
                 return this.triggerTime;
             }
@@ -365,9 +343,7 @@ public class TimerQueue<T> extends SavedData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/timers/TimerQueue$Packed.class */
-    public static final class Packed<T> extends Record {
-        private final List<Event.Packed<T>> events;
-
+    public record Packed<T>(List<Event.Packed<T>> events) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -505,10 +481,6 @@ public class TimerQueue<T> extends SavedData {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.timers.TimerQueue.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(List<Event.Packed<T>> events) {
-            this.events = events;
         }
 
         public List<Event.Packed<T>> events() {

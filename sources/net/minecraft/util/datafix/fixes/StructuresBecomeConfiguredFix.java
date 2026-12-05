@@ -32,7 +32,7 @@ public class StructuresBecomeConfiguredFix extends DataFix {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/StructuresBecomeConfiguredFix$Conversion.class */
-    public static final class Conversion extends Record {
+    public static final class Conversion {
         private final Map<String, String> biomeMapping;
         private final String fallback;
 

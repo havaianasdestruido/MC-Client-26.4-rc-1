@@ -10,12 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/damagesource/DamageType.class */
-public final class DamageType extends Record {
-    private final String msgId;
-    private final DamageScaling scaling;
-    private final float exhaustion;
-    private final DamageEffects effects;
-    private final DeathMessageType deathMessageType;
+public record DamageType(String msgId, DamageScaling scaling, float exhaustion, DamageEffects effects, DeathMessageType deathMessageType) {
     public static final Codec<DamageType> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.STRING.fieldOf("message_id").forGetter((v0) -> {
             return v0.msgId();
@@ -168,14 +163,6 @@ public final class DamageType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.damagesource.DamageType.equals(java.lang.Object):boolean");
-    }
-
-    public DamageType(String msgId, DamageScaling scaling, float exhaustion, DamageEffects effects, DeathMessageType deathMessageType) {
-        this.msgId = msgId;
-        this.scaling = scaling;
-        this.exhaustion = exhaustion;
-        this.effects = effects;
-        this.deathMessageType = deathMessageType;
     }
 
     public String msgId() {

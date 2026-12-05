@@ -195,10 +195,7 @@ public class AttributeInstance {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/attributes/AttributeInstance$Packed.class */
-    public static final class Packed extends Record {
-        private final Holder<Attribute> attribute;
-        private final double baseValue;
-        private final List<AttributeModifier> modifiers;
+    public record Packed(Holder<Attribute> attribute, double baseValue, List<AttributeModifier> modifiers) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BuiltInRegistries.ATTRIBUTE.holderByNameCodec().fieldOf("id").forGetter((v0) -> {
                 return v0.attribute();
@@ -349,12 +346,6 @@ public class AttributeInstance {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.attributes.AttributeInstance.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(Holder<Attribute> attribute, double baseValue, List<AttributeModifier> modifiers) {
-            this.attribute = attribute;
-            this.baseValue = baseValue;
-            this.modifiers = modifiers;
         }
 
         public Holder<Attribute> attribute() {

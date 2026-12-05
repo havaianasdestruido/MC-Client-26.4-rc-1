@@ -8,9 +8,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.item.Item;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/flat/FlatLevelGeneratorPreset.class */
-public final class FlatLevelGeneratorPreset extends Record {
-    private final Holder<Item> displayItem;
-    private final FlatLevelGeneratorSettings settings;
+public record FlatLevelGeneratorPreset(Holder<Item> displayItem, FlatLevelGeneratorSettings settings) {
     public static final Codec<FlatLevelGeneratorPreset> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Item.CODEC.fieldOf("display").forGetter(e -> {
             return e.displayItem;
@@ -154,11 +152,6 @@ public final class FlatLevelGeneratorPreset extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorPreset.equals(java.lang.Object):boolean");
-    }
-
-    public FlatLevelGeneratorPreset(Holder<Item> displayItem, FlatLevelGeneratorSettings settings) {
-        this.displayItem = displayItem;
-        this.settings = settings;
     }
 
     public Holder<Item> displayItem() {

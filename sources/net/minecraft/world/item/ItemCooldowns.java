@@ -75,7 +75,7 @@ public class ItemCooldowns {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/item/ItemCooldowns$CooldownInstance.class */
-    public static final class CooldownInstance extends Record {
+    public static final class CooldownInstance {
         private final int startTime;
         private final int endTime;
 

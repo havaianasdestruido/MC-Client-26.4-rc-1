@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetSimulationDistancePacket.class */
-public final class ClientboundSetSimulationDistancePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int simulationDistance;
+public record ClientboundSetSimulationDistancePacket(int simulationDistance) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundSetSimulationDistancePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundSetSimulationDistancePacket::new);
@@ -146,10 +145,6 @@ public final class ClientboundSetSimulationDistancePacket extends Record impleme
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetSimulationDistancePacket(int simulationDistance) {
-        this.simulationDistance = simulationDistance;
     }
 
     public int simulationDistance() {

@@ -31,9 +31,7 @@ public interface PlainTextContents extends ComponentContents {
     String text();
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/contents/PlainTextContents$LiteralContents.class */
-    public static final class LiteralContents extends Record implements PlainTextContents {
-        private final String text;
-
+    public record LiteralContents(String text) implements PlainTextContents {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -125,10 +123,6 @@ public interface PlainTextContents extends ComponentContents {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.PlainTextContents.LiteralContents.equals(java.lang.Object):boolean");
-        }
-
-        public LiteralContents(String text) {
-            this.text = text;
         }
 
         @Override // net.minecraft.network.chat.contents.PlainTextContents

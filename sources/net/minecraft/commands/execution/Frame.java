@@ -3,11 +3,7 @@ package net.minecraft.commands.execution;
 import net.minecraft.commands.CommandResultCallback;
 
 /* loaded from: client (1).jar:net/minecraft/commands/execution/Frame.class */
-public final class Frame extends Record {
-    private final int depth;
-    private final CommandResultCallback returnValueConsumer;
-    private final FrameControl frameControl;
-
+public record Frame(int depth, CommandResultCallback returnValueConsumer, FrameControl frameControl) {
     @FunctionalInterface
     /* loaded from: client (1).jar:net/minecraft/commands/execution/Frame$FrameControl.class */
     public interface FrameControl {
@@ -148,12 +144,6 @@ public final class Frame extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.execution.Frame.equals(java.lang.Object):boolean");
-    }
-
-    public Frame(int depth, CommandResultCallback returnValueConsumer, FrameControl frameControl) {
-        this.depth = depth;
-        this.returnValueConsumer = returnValueConsumer;
-        this.frameControl = frameControl;
     }
 
     public int depth() {

@@ -36,10 +36,7 @@ public class PathAllowList implements PathMatcher {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/validation/PathAllowList$ConfigEntry.class */
-    public static final class ConfigEntry extends Record {
-        private final EntryType type;
-        private final String pattern;
-
+    public record ConfigEntry(EntryType type, String pattern) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -177,11 +174,6 @@ public class PathAllowList implements PathMatcher {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.validation.PathAllowList.ConfigEntry.equals(java.lang.Object):boolean");
-        }
-
-        public ConfigEntry(EntryType type, String pattern) {
-            this.type = type;
-            this.pattern = pattern;
         }
 
         public EntryType type() {

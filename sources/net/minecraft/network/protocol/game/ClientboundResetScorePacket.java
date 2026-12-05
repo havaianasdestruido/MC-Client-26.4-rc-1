@@ -6,9 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundResetScorePacket.class */
-public final class ClientboundResetScorePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final String owner;
-    private final String objectiveName;
+public record ClientboundResetScorePacket(String owner, String objectiveName) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundResetScorePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundResetScorePacket::new);
@@ -147,11 +145,6 @@ public final class ClientboundResetScorePacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundResetScorePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundResetScorePacket(String owner, String objectiveName) {
-        this.owner = owner;
-        this.objectiveName = objectiveName;
     }
 
     public String owner() {

@@ -317,7 +317,7 @@ public class MobEffectInstance implements Comparable<MobEffectInstance> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/effect/MobEffectInstance$Details.class */
-    public static final class Details extends Record {
+    public static final class Details {
         private final int amplifier;
         private final int duration;
         private final boolean ambient;

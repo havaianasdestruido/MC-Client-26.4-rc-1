@@ -49,9 +49,7 @@ public interface CollectionContentsPredicate<T, P extends Predicate<T>> extends 
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionContentsPredicate$Single.class */
-    public static final class Single<T, P extends Predicate<T>> extends Record implements CollectionContentsPredicate<T, P> {
-        private final P test;
-
+    public record Single<T, P extends Predicate<T>>(P test) implements CollectionContentsPredicate<T, P> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -191,10 +189,6 @@ public interface CollectionContentsPredicate<T, P extends Predicate<T>> extends 
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionContentsPredicate.Single.equals(java.lang.Object):boolean");
         }
 
-        public Single(P test) {
-            this.test = test;
-        }
-
         public P test() {
             return this.test;
         }
@@ -220,9 +214,7 @@ public interface CollectionContentsPredicate<T, P extends Predicate<T>> extends 
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionContentsPredicate$Multiple.class */
-    public static final class Multiple<T, P extends Predicate<T>> extends Record implements CollectionContentsPredicate<T, P> {
-        private final List<P> tests;
-
+    public record Multiple<T, P extends Predicate<T>>(List<P> tests) implements CollectionContentsPredicate<T, P> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -360,10 +352,6 @@ public interface CollectionContentsPredicate<T, P extends Predicate<T>> extends 
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionContentsPredicate.Multiple.equals(java.lang.Object):boolean");
-        }
-
-        public Multiple(List<P> tests) {
-            this.tests = tests;
         }
 
         public List<P> tests() {

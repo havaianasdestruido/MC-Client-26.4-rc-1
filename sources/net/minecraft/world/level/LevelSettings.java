@@ -8,13 +8,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.storage.PrimaryLevelData;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/LevelSettings.class */
-public final class LevelSettings extends Record {
-    private final String levelName;
-    private final GameType gameType;
-    private final DifficultySettings difficultySettings;
-    private final boolean allowCommands;
-    private final WorldDataConfiguration dataConfiguration;
-
+public record LevelSettings(String levelName, GameType gameType, DifficultySettings difficultySettings, boolean allowCommands, WorldDataConfiguration dataConfiguration) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,14 +145,6 @@ public final class LevelSettings extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.LevelSettings.equals(java.lang.Object):boolean");
     }
 
-    public LevelSettings(String levelName, GameType gameType, DifficultySettings difficultySettings, boolean allowCommands, WorldDataConfiguration dataConfiguration) {
-        this.levelName = levelName;
-        this.gameType = gameType;
-        this.difficultySettings = difficultySettings;
-        this.allowCommands = allowCommands;
-        this.dataConfiguration = dataConfiguration;
-    }
-
     public String levelName() {
         return this.levelName;
     }
@@ -209,10 +195,7 @@ public final class LevelSettings extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/LevelSettings$DifficultySettings.class */
-    public static final class DifficultySettings extends Record {
-        private final Difficulty difficulty;
-        private final boolean hardcore;
-        private final boolean locked;
+    public record DifficultySettings(Difficulty difficulty, boolean hardcore, boolean locked) {
         public static final DifficultySettings DEFAULT = new DifficultySettings(Difficulty.NORMAL, false, false);
         public static final Codec<DifficultySettings> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Difficulty.CODEC.fieldOf("difficulty").forGetter((v0) -> {
@@ -363,12 +346,6 @@ public final class LevelSettings extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.LevelSettings.DifficultySettings.equals(java.lang.Object):boolean");
-        }
-
-        public DifficultySettings(Difficulty difficulty, boolean hardcore, boolean locked) {
-            this.difficulty = difficulty;
-            this.hardcore = hardcore;
-            this.locked = locked;
         }
 
         public Difficulty difficulty() {

@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChatCommandPacket.class */
-public final class ServerboundChatCommandPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final String command;
+public record ServerboundChatCommandPacket(String command) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundChatCommandPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundChatCommandPacket::new);
@@ -146,10 +145,6 @@ public final class ServerboundChatCommandPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChatCommandPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChatCommandPacket(String command) {
-        this.command = command;
     }
 
     public String command() {

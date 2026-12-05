@@ -84,9 +84,7 @@ public interface ColorModifier<Subject, Argument> extends AttributeModifier<Subj
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/attribute/modifier/ColorModifier$BlendToGray.class */
-    public static final class BlendToGray extends Record {
-        private final float brightness;
-        private final float factor;
+    public record BlendToGray(float brightness, float factor) {
         public static final Codec<BlendToGray> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.floatRange(0.0f, 1.0f).fieldOf(Display.TAG_BRIGHTNESS).forGetter((v0) -> {
                 return v0.brightness();
@@ -234,11 +232,6 @@ public interface ColorModifier<Subject, Argument> extends AttributeModifier<Subj
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.modifier.ColorModifier.BlendToGray.equals(java.lang.Object):boolean");
-        }
-
-        public BlendToGray(float brightness, float factor) {
-            this.brightness = brightness;
-            this.factor = factor;
         }
 
         public float brightness() {

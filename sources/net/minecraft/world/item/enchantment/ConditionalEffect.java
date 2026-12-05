@@ -10,10 +10,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/ConditionalEffect.class */
-public final class ConditionalEffect<T> extends Record implements Validatable {
-    private final T effect;
-    private final Optional<Holder<LootItemCondition>> requirements;
-
+public record ConditionalEffect<T>(T effect, Optional<Holder<LootItemCondition>> requirements) implements Validatable {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,11 +145,6 @@ public final class ConditionalEffect<T> extends Record implements Validatable {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.ConditionalEffect.equals(java.lang.Object):boolean");
-    }
-
-    public ConditionalEffect(T effect, Optional<Holder<LootItemCondition>> requirements) {
-        this.effect = effect;
-        this.requirements = requirements;
     }
 
     public T effect() {

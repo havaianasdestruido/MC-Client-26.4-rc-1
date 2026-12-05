@@ -28,9 +28,7 @@ public class ShulkerBoxSpecialRenderer implements NoDataSpecialModelRenderer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/ShulkerBoxSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
-        private final Identifier texture;
-        private final float openness;
+    public record Unbaked(Identifier texture, float openness) implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("texture").forGetter((v0) -> {
                 return v0.texture();
@@ -178,11 +176,6 @@ public class ShulkerBoxSpecialRenderer implements NoDataSpecialModelRenderer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.ShulkerBoxSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Identifier texture, float openness) {
-            this.texture = texture;
-            this.openness = openness;
         }
 
         public Identifier texture() {

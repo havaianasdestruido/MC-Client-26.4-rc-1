@@ -57,11 +57,7 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.mutable.MutableFloat;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/Enchantment.class */
-public final class Enchantment extends Record {
-    private final Component description;
-    private final EnchantmentDefinition definition;
-    private final HolderSet<Enchantment> exclusiveSet;
-    private final DataComponentMap effects;
+public record Enchantment(Component description, EnchantmentDefinition definition, HolderSet<Enchantment> exclusiveSet, DataComponentMap effects) {
     public static final int MAX_LEVEL = 255;
     public static final Codec<Enchantment> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("description").forGetter((v0) -> {
@@ -175,13 +171,6 @@ public final class Enchantment extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.Enchantment.equals(java.lang.Object):boolean");
     }
 
-    public Enchantment(Component description, EnchantmentDefinition definition, HolderSet<Enchantment> exclusiveSet, DataComponentMap effects) {
-        this.description = description;
-        this.definition = definition;
-        this.exclusiveSet = exclusiveSet;
-        this.effects = effects;
-    }
-
     public Component description() {
         return this.description;
     }
@@ -199,9 +188,7 @@ public final class Enchantment extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/Enchantment$Cost.class */
-    public static final class Cost extends Record {
-        private final int base;
-        private final int perLevelAboveFirst;
+    public record Cost(int base, int perLevelAboveFirst) {
         public static final Codec<Cost> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.INT.fieldOf("base").forGetter((v0) -> {
                 return v0.base();
@@ -351,11 +338,6 @@ public final class Enchantment extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.Enchantment.Cost.equals(java.lang.Object):boolean");
         }
 
-        public Cost(int base, int perLevelAboveFirst) {
-            this.base = base;
-            this.perLevelAboveFirst = perLevelAboveFirst;
-        }
-
         public int base() {
             return this.base;
         }
@@ -378,15 +360,7 @@ public final class Enchantment extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/Enchantment$EnchantmentDefinition.class */
-    public static final class EnchantmentDefinition extends Record {
-        private final HolderSet<Item> supportedItems;
-        private final Optional<HolderSet<Item>> primaryItems;
-        private final int weight;
-        private final int maxLevel;
-        private final Cost minCost;
-        private final Cost maxCost;
-        private final int anvilCost;
-        private final List<EquipmentSlotGroup> slots;
+    public record EnchantmentDefinition(HolderSet<Item> supportedItems, Optional<HolderSet<Item>> primaryItems, int weight, int maxLevel, Cost minCost, Cost maxCost, int anvilCost, List<EquipmentSlotGroup> slots) {
         public static final MapCodec<EnchantmentDefinition> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(RegistryCodecs.holderSet(Registries.ITEM).fieldOf("supported_items").forGetter((v0) -> {
                 return v0.supportedItems();
@@ -546,17 +520,6 @@ public final class Enchantment extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.Enchantment.EnchantmentDefinition.equals(java.lang.Object):boolean");
-        }
-
-        public EnchantmentDefinition(HolderSet<Item> supportedItems, Optional<HolderSet<Item>> primaryItems, int weight, int maxLevel, Cost minCost, Cost maxCost, int anvilCost, List<EquipmentSlotGroup> slots) {
-            this.supportedItems = supportedItems;
-            this.primaryItems = primaryItems;
-            this.weight = weight;
-            this.maxLevel = maxLevel;
-            this.minCost = minCost;
-            this.maxCost = maxCost;
-            this.anvilCost = anvilCost;
-            this.slots = slots;
         }
 
         public HolderSet<Item> supportedItems() {

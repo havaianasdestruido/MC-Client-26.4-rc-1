@@ -10,12 +10,7 @@ import net.minecraft.util.Util;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/PendingInvite.class */
-public final class PendingInvite extends Record {
-    private final String invitationId;
-    private final String realmName;
-    private final String realmOwnerName;
-    private final UUID realmOwnerUuid;
-    private final Instant date;
+public record PendingInvite(String invitationId, String realmName, String realmOwnerName, UUID realmOwnerUuid, Instant date) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -152,14 +147,6 @@ public final class PendingInvite extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.PendingInvite.equals(java.lang.Object):boolean");
-    }
-
-    public PendingInvite(String invitationId, String realmName, String realmOwnerName, UUID realmOwnerUuid, Instant date) {
-        this.invitationId = invitationId;
-        this.realmName = realmName;
-        this.realmOwnerName = realmOwnerName;
-        this.realmOwnerUuid = realmOwnerUuid;
-        this.date = date;
     }
 
     public String invitationId() {

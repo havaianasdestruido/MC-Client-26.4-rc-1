@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.AggregateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Sum.class */
-public final class Sum extends Record implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
-    private final HolderSet<ContextFloatProvider> inputs;
+public record Sum(HolderSet<ContextFloatProvider> inputs) implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
     public static final MapCodec<Sum> MAP_CODEC = AggregateProvider.mapCodec(ContextFloatProviders.LIST_CODEC, Sum::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class Sum extends Record implements ContextFloatProvider, Aggregate
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Sum.equals(java.lang.Object):boolean");
-    }
-
-    public Sum(HolderSet<ContextFloatProvider> inputs) {
-        this.inputs = inputs;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.AggregateProvider

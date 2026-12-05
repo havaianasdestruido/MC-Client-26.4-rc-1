@@ -9,8 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/TagMatchTest.class */
-public final class TagMatchTest extends Record implements RuleTest {
-    private final TagKey<Block> tag;
+public record TagMatchTest(TagKey<Block> tag) implements RuleTest {
     public static final MapCodec<TagMatchTest> CODEC = TagKey.codec(Registries.BLOCK).fieldOf("tag").xmap(TagMatchTest::new, t -> {
         return t.tag;
     });
@@ -149,10 +148,6 @@ public final class TagMatchTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest.equals(java.lang.Object):boolean");
-    }
-
-    public TagMatchTest(TagKey<Block> tag) {
-        this.tag = tag;
     }
 
     public TagKey<Block> tag() {

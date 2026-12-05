@@ -4,11 +4,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/LineGizmo.class */
-public final class LineGizmo extends Record implements Gizmo {
-    private final Vec3 start;
-    private final Vec3 end;
-    private final int color;
-    private final float width;
+public record LineGizmo(Vec3 start, Vec3 end, int color, float width) implements Gizmo {
     public static final float DEFAULT_WIDTH = 3.0f;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,13 +141,6 @@ public final class LineGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.LineGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public LineGizmo(Vec3 start, Vec3 end, int color, float width) {
-        this.start = start;
-        this.end = end;
-        this.color = color;
-        this.width = width;
     }
 
     public Vec3 start() {

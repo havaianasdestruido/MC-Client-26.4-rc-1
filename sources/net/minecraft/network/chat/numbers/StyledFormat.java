@@ -9,8 +9,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/numbers/StyledFormat.class */
-public final class StyledFormat extends Record implements NumberFormat {
-    private final Style style;
+public record StyledFormat(Style style) implements NumberFormat {
     public static final NumberFormatType<StyledFormat> TYPE = new NumberFormatType<StyledFormat>() { // from class: net.minecraft.network.chat.numbers.StyledFormat.1
         private static final MapCodec<StyledFormat> CODEC = Style.Serializer.MAP_CODEC.xmap(StyledFormat::new, (v0) -> {
             return v0.style();
@@ -167,10 +166,6 @@ public final class StyledFormat extends Record implements NumberFormat {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.numbers.StyledFormat.equals(java.lang.Object):boolean");
-    }
-
-    public StyledFormat(Style style) {
-        this.style = style;
     }
 
     public Style style() {

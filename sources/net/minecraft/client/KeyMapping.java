@@ -28,8 +28,7 @@ public class KeyMapping implements Comparable<KeyMapping> {
     private final int order;
 
     /* loaded from: client (1).jar:net/minecraft/client/KeyMapping$Category.class */
-    public static final class Category extends Record {
-        private final Identifier id;
+    public record Category(Identifier id) {
         private static final List<Category> SORT_ORDER = new ArrayList();
         public static final Category MOVEMENT = register("movement");
         public static final Category MISC = register("misc");
@@ -177,10 +176,6 @@ public class KeyMapping implements Comparable<KeyMapping> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.KeyMapping.Category.equals(java.lang.Object):boolean");
-        }
-
-        public Category(Identifier id) {
-            this.id = id;
         }
 
         public Identifier id() {

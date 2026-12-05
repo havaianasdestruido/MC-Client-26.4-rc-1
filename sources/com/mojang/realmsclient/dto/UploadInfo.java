@@ -12,10 +12,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/UploadInfo.class */
-public final class UploadInfo extends Record {
-    private final boolean worldClosed;
-    private final String token;
-    private final URI uploadEndpoint;
+public record UploadInfo(boolean worldClosed, String token, URI uploadEndpoint) {
     private static final String DEFAULT_SCHEMA = "http://";
     private static final int DEFAULT_PORT = 8080;
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -155,12 +152,6 @@ public final class UploadInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.UploadInfo.equals(java.lang.Object):boolean");
-    }
-
-    public UploadInfo(boolean worldClosed, String token, URI uploadEndpoint) {
-        this.worldClosed = worldClosed;
-        this.token = token;
-        this.uploadEndpoint = uploadEndpoint;
     }
 
     public boolean worldClosed() {

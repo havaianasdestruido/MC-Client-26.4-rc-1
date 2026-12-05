@@ -130,7 +130,7 @@ public class ChaseClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/chase/ChaseClient$TeleportTarget.class */
-    public static final class TeleportTarget extends Record {
+    public static final class TeleportTarget {
         private final ResourceKey<Level> level;
         private final Vec3 pos;
         private final Vec2 rot;

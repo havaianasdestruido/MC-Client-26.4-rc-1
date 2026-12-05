@@ -4,12 +4,7 @@ import net.minecraft.client.animation.AnimationChannel;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/animation/Keyframe.class */
-public final class Keyframe extends Record {
-    private final float timestamp;
-    private final Vector3fc preTarget;
-    private final Vector3fc postTarget;
-    private final AnimationChannel.Interpolation interpolation;
-
+public record Keyframe(float timestamp, Vector3fc preTarget, Vector3fc postTarget, AnimationChannel.Interpolation interpolation) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,13 +139,6 @@ public final class Keyframe extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.animation.Keyframe.equals(java.lang.Object):boolean");
-    }
-
-    public Keyframe(float timestamp, Vector3fc preTarget, Vector3fc postTarget, AnimationChannel.Interpolation interpolation) {
-        this.timestamp = timestamp;
-        this.preTarget = preTarget;
-        this.postTarget = postTarget;
-        this.interpolation = interpolation;
     }
 
     public float timestamp() {

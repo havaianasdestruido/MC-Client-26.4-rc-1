@@ -14,11 +14,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/carver/CanyonWorldCarver.class */
-public final class CanyonWorldCarver extends Record implements WorldCarver {
-    private final float probability;
-    private final HeightProvider y;
-    private final FloatProvider verticalRotation;
-    private final Shape shape;
+public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvider verticalRotation, Shape shape) implements WorldCarver {
     public static final MapCodec<CanyonWorldCarver> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.floatRange(0.0f, 1.0f).fieldOf("probability").forGetter(c -> {
             return Float.valueOf(c.probability);
@@ -169,13 +165,6 @@ public final class CanyonWorldCarver extends Record implements WorldCarver {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.carver.CanyonWorldCarver.equals(java.lang.Object):boolean");
     }
 
-    public CanyonWorldCarver(float probability, HeightProvider y, FloatProvider verticalRotation, Shape shape) {
-        this.probability = probability;
-        this.y = y;
-        this.verticalRotation = verticalRotation;
-        this.shape = shape;
-    }
-
     public float probability() {
         return this.probability;
     }
@@ -272,14 +261,7 @@ public final class CanyonWorldCarver extends Record implements WorldCarver {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/carver/CanyonWorldCarver$Shape.class */
-    public static final class Shape extends Record {
-        private final FloatProvider distanceFactor;
-        private final FloatProvider thickness;
-        private final int widthSmoothness;
-        private final FloatProvider horizontalRadiusFactor;
-        private final float verticalRadiusDefaultFactor;
-        private final float verticalRadiusCenterFactor;
-        private final FloatProvider yScale;
+    public record Shape(FloatProvider distanceFactor, FloatProvider thickness, int widthSmoothness, FloatProvider horizontalRadiusFactor, float verticalRadiusDefaultFactor, float verticalRadiusCenterFactor, FloatProvider yScale) {
         public static final Codec<Shape> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(FloatProviders.CODEC.fieldOf("distance_factor").forGetter(c -> {
                 return c.distanceFactor;
@@ -437,16 +419,6 @@ public final class CanyonWorldCarver extends Record implements WorldCarver {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.carver.CanyonWorldCarver.Shape.equals(java.lang.Object):boolean");
-        }
-
-        public Shape(FloatProvider distanceFactor, FloatProvider thickness, int widthSmoothness, FloatProvider horizontalRadiusFactor, float verticalRadiusDefaultFactor, float verticalRadiusCenterFactor, FloatProvider yScale) {
-            this.distanceFactor = distanceFactor;
-            this.thickness = thickness;
-            this.widthSmoothness = widthSmoothness;
-            this.horizontalRadiusFactor = horizontalRadiusFactor;
-            this.verticalRadiusDefaultFactor = verticalRadiusDefaultFactor;
-            this.verticalRadiusCenterFactor = verticalRadiusCenterFactor;
-            this.yScale = yScale;
         }
 
         public FloatProvider distanceFactor() {

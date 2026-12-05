@@ -1,14 +1,7 @@
 package com.mojang.renderpearl.api.device;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/device/GpuDebugOptions.class */
-public final class GpuDebugOptions extends Record {
-    private final int logLevel;
-    private final boolean synchronousLogs;
-    private final boolean useLabels;
-    private final boolean useValidationLayers;
-    private final boolean shaderDebug;
-    private final boolean strictValidation;
-
+public record GpuDebugOptions(int logLevel, boolean synchronousLogs, boolean useLabels, boolean useValidationLayers, boolean shaderDebug, boolean strictValidation) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,15 +136,6 @@ public final class GpuDebugOptions extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.device.GpuDebugOptions.equals(java.lang.Object):boolean");
-    }
-
-    public GpuDebugOptions(int logLevel, boolean synchronousLogs, boolean useLabels, boolean useValidationLayers, boolean shaderDebug, boolean strictValidation) {
-        this.logLevel = logLevel;
-        this.synchronousLogs = synchronousLogs;
-        this.useLabels = useLabels;
-        this.useValidationLayers = useValidationLayers;
-        this.shaderDebug = shaderDebug;
-        this.strictValidation = strictValidation;
     }
 
     public int logLevel() {

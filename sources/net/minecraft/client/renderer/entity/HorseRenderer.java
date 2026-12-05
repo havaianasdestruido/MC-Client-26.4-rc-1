@@ -51,7 +51,7 @@ public final class HorseRenderer extends AbstractHorseRenderer<Horse, HorseRende
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures.class */
-    public static final class HorseTextures extends Record {
+    public static final class HorseTextures {
         private final Identifier adult;
         private final Identifier baby;
 

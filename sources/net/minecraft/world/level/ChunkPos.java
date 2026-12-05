@@ -16,9 +16,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.level.chunk.status.ChunkPyramid;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/ChunkPos.class */
-public final class ChunkPos extends Record {
-    private final int x;
-    private final int z;
+public record ChunkPos(int x, int z) {
     private static final int SAFETY_MARGIN = 1056;
     private static final long COORD_BITS = 32;
     private static final long COORD_MASK = 4294967295L;
@@ -94,11 +92,6 @@ public final class ChunkPos extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.ChunkPos.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkPos(int x, int z) {
-        this.x = x;
-        this.z = z;
     }
 
     public int x() {

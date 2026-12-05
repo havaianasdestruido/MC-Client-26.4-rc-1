@@ -4,10 +4,7 @@ import com.mojang.realmsclient.client.RealmsClient;
 import net.minecraft.client.main.GameConfig;
 
 /* loaded from: client (1).jar:net/minecraft/client/GameLoadCookie.class */
-public final class GameLoadCookie extends Record {
-    private final RealmsClient realmsClient;
-    private final GameConfig.QuickPlayData quickPlayData;
-
+public record GameLoadCookie(RealmsClient realmsClient, GameConfig.QuickPlayData quickPlayData) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class GameLoadCookie extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.GameLoadCookie.equals(java.lang.Object):boolean");
-    }
-
-    public GameLoadCookie(RealmsClient realmsClient, GameConfig.QuickPlayData quickPlayData) {
-        this.realmsClient = realmsClient;
-        this.quickPlayData = quickPlayData;
     }
 
     public RealmsClient realmsClient() {

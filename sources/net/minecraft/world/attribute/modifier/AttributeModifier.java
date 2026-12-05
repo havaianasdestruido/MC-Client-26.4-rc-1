@@ -34,7 +34,7 @@ public interface AttributeModifier<Subject, Argument> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/attribute/modifier/AttributeModifier$OverrideModifier.class */
-    public static final class OverrideModifier<Value> extends Record implements AttributeModifier<Value, Value> {
+    public static final class OverrideModifier<Value> implements AttributeModifier<Value, Value> {
         private static final OverrideModifier<?> INSTANCE = new OverrideModifier<>();
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

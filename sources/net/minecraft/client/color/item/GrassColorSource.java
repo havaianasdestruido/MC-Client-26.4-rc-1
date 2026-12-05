@@ -9,9 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GrassColor;
 
 /* loaded from: client (1).jar:net/minecraft/client/color/item/GrassColorSource.class */
-public final class GrassColorSource extends Record implements ItemTintSource {
-    private final float temperature;
-    private final float downfall;
+public record GrassColorSource(float temperature, float downfall) implements ItemTintSource {
     public static final MapCodec<GrassColorSource> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.floatRange(0.0f, 1.0f).fieldOf("temperature").forGetter((v0) -> {
             return v0.temperature();
@@ -156,11 +154,6 @@ public final class GrassColorSource extends Record implements ItemTintSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.color.item.GrassColorSource.equals(java.lang.Object):boolean");
-    }
-
-    public GrassColorSource(float temperature, float downfall) {
-        this.temperature = temperature;
-        this.downfall = downfall;
     }
 
     public float temperature() {

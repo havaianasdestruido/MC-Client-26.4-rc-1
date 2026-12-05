@@ -25,10 +25,7 @@ public class ChangeDimensionTrigger extends SimpleCriterionTrigger<TriggerInstan
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/ChangeDimensionTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<ResourceKey<Level>> from;
-        private final Optional<ResourceKey<Level>> to;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ResourceKey<Level>> from, Optional<ResourceKey<Level>> to) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -176,12 +173,6 @@ public class ChangeDimensionTrigger extends SimpleCriterionTrigger<TriggerInstan
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.ChangeDimensionTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ResourceKey<Level>> from, Optional<ResourceKey<Level>> to) {
-            this.player = player;
-            this.from = from;
-            this.to = to;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

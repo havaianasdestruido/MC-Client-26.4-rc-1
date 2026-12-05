@@ -9,11 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 
 /* loaded from: client (1).jar:net/minecraft/world/ticks/SavedTick.class */
-public final class SavedTick<T> extends Record {
-    private final T type;
-    private final BlockPos pos;
-    private final int delay;
-    private final TickPriority priority;
+public record SavedTick<T>(T type, BlockPos pos, int delay, TickPriority priority) {
     public static final Hash.Strategy<SavedTick<?>> UNIQUE_TICK_HASH = new Hash.Strategy<SavedTick<?>>() { // from class: net.minecraft.world.ticks.SavedTick.1
         public int hashCode(final SavedTick<?> o) {
             return (31 * o.pos().hashCode()) + o.type().hashCode();
@@ -161,13 +157,6 @@ public final class SavedTick<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.ticks.SavedTick.equals(java.lang.Object):boolean");
-    }
-
-    public SavedTick(T type, BlockPos pos, int delay, TickPriority priority) {
-        this.type = type;
-        this.pos = pos;
-        this.delay = delay;
-        this.priority = priority;
     }
 
     public T type() {

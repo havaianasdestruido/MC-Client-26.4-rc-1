@@ -27,10 +27,7 @@ public interface DensitySampler {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/DensitySampler$Bound.class */
-    public static final class Bound extends Record {
-        private final DensitySampler sampler;
-        private final SamplerContext context;
-
+    public record Bound(DensitySampler sampler, SamplerContext context) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -168,11 +165,6 @@ public interface DensitySampler {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.DensitySampler.Bound.equals(java.lang.Object):boolean");
-        }
-
-        public Bound(DensitySampler sampler, SamplerContext context) {
-            this.sampler = sampler;
-            this.context = context;
         }
 
         public DensitySampler sampler() {

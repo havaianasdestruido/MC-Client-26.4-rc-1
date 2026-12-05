@@ -33,10 +33,7 @@ public interface RecipeDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/RecipeDisplay$Type.class */
-    public static final class Type<T extends RecipeDisplay> extends Record {
-        private final MapCodec<T> codec;
-        private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
-
+    public record Type<T extends RecipeDisplay>(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -174,11 +171,6 @@ public interface RecipeDisplay {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.RecipeDisplay.Type.equals(java.lang.Object):boolean");
-        }
-
-        public Type(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
-            this.codec = codec;
-            this.streamCodec = streamCodec;
         }
 
         public MapCodec<T> codec() {

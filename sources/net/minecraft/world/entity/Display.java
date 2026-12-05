@@ -432,14 +432,7 @@ public abstract class Display extends Entity {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/Display$RenderState.class */
-    public static final class RenderState extends Record {
-        private final GenericInterpolator<Transformation> transformation;
-        private final BillboardConstraints billboardConstraints;
-        private final int brightnessOverride;
-        private final FloatInterpolator shadowRadius;
-        private final FloatInterpolator shadowStrength;
-        private final int glowColorOverride;
-
+    public record RenderState(GenericInterpolator<Transformation> transformation, BillboardConstraints billboardConstraints, int brightnessOverride, FloatInterpolator shadowRadius, FloatInterpolator shadowStrength, int glowColorOverride) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -579,15 +572,6 @@ public abstract class Display extends Entity {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.RenderState.equals(java.lang.Object):boolean");
         }
 
-        public RenderState(GenericInterpolator<Transformation> transformation, BillboardConstraints billboardConstraints, int brightnessOverride, FloatInterpolator shadowRadius, FloatInterpolator shadowStrength, int glowColorOverride) {
-            this.transformation = transformation;
-            this.billboardConstraints = billboardConstraints;
-            this.brightnessOverride = brightnessOverride;
-            this.shadowRadius = shadowRadius;
-            this.shadowStrength = shadowStrength;
-            this.glowColorOverride = glowColorOverride;
-        }
-
         public GenericInterpolator<Transformation> transformation() {
             return this.transformation;
         }
@@ -693,10 +677,7 @@ public abstract class Display extends Entity {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/entity/Display$ItemDisplay$ItemRenderState.class */
-        public static final class ItemRenderState extends Record {
-            private final ItemStack itemStack;
-            private final ItemDisplayContext itemTransform;
-
+        public record ItemRenderState(ItemStack itemStack, ItemDisplayContext itemTransform) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -824,11 +805,6 @@ public abstract class Display extends Entity {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.ItemDisplay.ItemRenderState.equals(java.lang.Object):boolean");
             }
 
-            public ItemRenderState(ItemStack itemStack, ItemDisplayContext itemTransform) {
-                this.itemStack = itemStack;
-                this.itemTransform = itemTransform;
-            }
-
             public ItemStack itemStack() {
                 return this.itemStack;
             }
@@ -893,9 +869,7 @@ public abstract class Display extends Entity {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/entity/Display$BlockDisplay$BlockRenderState.class */
-        public static final class BlockRenderState extends Record {
-            private final BlockState blockState;
-
+        public record BlockRenderState(BlockState blockState) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1021,10 +995,6 @@ public abstract class Display extends Entity {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.BlockDisplay.BlockRenderState.equals(java.lang.Object):boolean");
-            }
-
-            public BlockRenderState(BlockState blockState) {
-                this.blockState = blockState;
             }
 
             public BlockState blockState() {
@@ -1241,10 +1211,7 @@ public abstract class Display extends Entity {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/entity/Display$TextDisplay$CachedLine.class */
-        public static final class CachedLine extends Record {
-            private final FormattedCharSequence contents;
-            private final int width;
-
+        public record CachedLine(FormattedCharSequence contents, int width) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1372,11 +1339,6 @@ public abstract class Display extends Entity {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.TextDisplay.CachedLine.equals(java.lang.Object):boolean");
             }
 
-            public CachedLine(FormattedCharSequence contents, int width) {
-                this.contents = contents;
-                this.width = width;
-            }
-
             public FormattedCharSequence contents() {
                 return this.contents;
             }
@@ -1387,10 +1349,7 @@ public abstract class Display extends Entity {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/entity/Display$TextDisplay$CachedInfo.class */
-        public static final class CachedInfo extends Record {
-            private final List<CachedLine> lines;
-            private final int width;
-
+        public record CachedInfo(List<CachedLine> lines, int width) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1518,11 +1477,6 @@ public abstract class Display extends Entity {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.TextDisplay.CachedInfo.equals(java.lang.Object):boolean");
             }
 
-            public CachedInfo(List<CachedLine> lines, int width) {
-                this.lines = lines;
-                this.width = width;
-            }
-
             public List<CachedLine> lines() {
                 return this.lines;
             }
@@ -1554,13 +1508,7 @@ public abstract class Display extends Entity {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/entity/Display$TextDisplay$TextRenderState.class */
-        public static final class TextRenderState extends Record {
-            private final Component text;
-            private final int lineWidth;
-            private final IntInterpolator textOpacity;
-            private final IntInterpolator backgroundColor;
-            private final byte flags;
-
+        public record TextRenderState(Component text, int lineWidth, IntInterpolator textOpacity, IntInterpolator backgroundColor, byte flags) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1688,14 +1636,6 @@ public abstract class Display extends Entity {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Display.TextDisplay.TextRenderState.equals(java.lang.Object):boolean");
             }
 
-            public TextRenderState(Component text, int lineWidth, IntInterpolator textOpacity, IntInterpolator backgroundColor, byte flags) {
-                this.text = text;
-                this.lineWidth = lineWidth;
-                this.textOpacity = textOpacity;
-                this.backgroundColor = backgroundColor;
-                this.flags = flags;
-            }
-
             public Component text() {
                 return this.text;
             }
@@ -1732,7 +1672,7 @@ public abstract class Display extends Entity {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Display$TransformationInterpolator.class */
-    public static final class TransformationInterpolator extends Record implements GenericInterpolator<Transformation> {
+    public static final class TransformationInterpolator implements GenericInterpolator<Transformation> {
         private final Transformation previous;
         private final Transformation current;
 
@@ -1912,7 +1852,7 @@ public abstract class Display extends Entity {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Display$LinearIntInterpolator.class */
-    public static final class LinearIntInterpolator extends Record implements IntInterpolator {
+    public static final class LinearIntInterpolator implements IntInterpolator {
         private final int previous;
         private final int current;
 
@@ -2076,7 +2016,7 @@ public abstract class Display extends Entity {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Display$ColorInterpolator.class */
-    public static final class ColorInterpolator extends Record implements IntInterpolator {
+    public static final class ColorInterpolator implements IntInterpolator {
         private final int previous;
         private final int current;
 
@@ -2252,7 +2192,7 @@ public abstract class Display extends Entity {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Display$LinearFloatInterpolator.class */
-    public static final class LinearFloatInterpolator extends Record implements FloatInterpolator {
+    public static final class LinearFloatInterpolator implements FloatInterpolator {
         private final float previous;
         private final float current;
 

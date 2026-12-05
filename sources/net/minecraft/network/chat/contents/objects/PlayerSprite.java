@@ -8,9 +8,7 @@ import net.minecraft.network.chat.FontDescription;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/objects/PlayerSprite.class */
-public final class PlayerSprite extends Record implements ObjectInfo {
-    private final ResolvableProfile player;
-    private final boolean hat;
+public record PlayerSprite(ResolvableProfile player, boolean hat) implements ObjectInfo {
     public static final MapCodec<PlayerSprite> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ResolvableProfile.CODEC.fieldOf("player").forGetter((v0) -> {
             return v0.player();
@@ -155,11 +153,6 @@ public final class PlayerSprite extends Record implements ObjectInfo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.objects.PlayerSprite.equals(java.lang.Object):boolean");
-    }
-
-    public PlayerSprite(ResolvableProfile player, boolean hat) {
-        this.player = player;
-        this.hat = hat;
     }
 
     public ResolvableProfile player() {

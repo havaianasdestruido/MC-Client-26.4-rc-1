@@ -7,8 +7,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blockpredicates/BelowHeightmapPredicate.class */
-public final class BelowHeightmapPredicate extends Record implements BlockPredicate {
-    private final Heightmap.Types heightmap;
+public record BelowHeightmapPredicate(Heightmap.Types heightmap) implements BlockPredicate {
     public static final MapCodec<BelowHeightmapPredicate> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Heightmap.Types.CODEC.fieldOf("heightmap").forGetter((v0) -> {
             return v0.heightmap();
@@ -149,10 +148,6 @@ public final class BelowHeightmapPredicate extends Record implements BlockPredic
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blockpredicates.BelowHeightmapPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public BelowHeightmapPredicate(Heightmap.Types heightmap) {
-        this.heightmap = heightmap;
     }
 
     public Heightmap.Types heightmap() {

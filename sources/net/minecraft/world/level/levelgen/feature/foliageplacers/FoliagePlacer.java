@@ -148,13 +148,7 @@ public abstract class FoliagePlacer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacer$FoliageAttachment.class */
-    public static final class FoliageAttachment extends Record {
-        private final BlockPos pos;
-        private final int radiusOffsetXZ;
-        private final int foliageHeightOffset;
-        private final int sizeX;
-        private final int sizeZ;
-
+    public record FoliageAttachment(BlockPos pos, int radiusOffsetXZ, int foliageHeightOffset, int sizeX, int sizeZ) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -292,14 +286,6 @@ public abstract class FoliagePlacer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment.equals(java.lang.Object):boolean");
-        }
-
-        public FoliageAttachment(BlockPos pos, int radiusOffsetXZ, int foliageHeightOffset, int sizeX, int sizeZ) {
-            this.pos = pos;
-            this.radiusOffsetXZ = radiusOffsetXZ;
-            this.foliageHeightOffset = foliageHeightOffset;
-            this.sizeX = sizeX;
-            this.sizeZ = sizeZ;
         }
 
         public BlockPos pos() {

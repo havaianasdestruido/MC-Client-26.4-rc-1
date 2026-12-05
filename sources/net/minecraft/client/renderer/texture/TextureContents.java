@@ -10,10 +10,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceProvider;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/TextureContents.class */
-public final class TextureContents extends Record implements TextureProvider.IntermediaryResources {
-    private final NativeImage image;
-    private final TextureMetadataSection metadata;
-
+public record TextureContents(NativeImage image, TextureMetadataSection metadata) implements TextureProvider.IntermediaryResources {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,11 +145,6 @@ public final class TextureContents extends Record implements TextureProvider.Int
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.TextureContents.equals(java.lang.Object):boolean");
-    }
-
-    public TextureContents(NativeImage image, TextureMetadataSection metadata) {
-        this.image = image;
-        this.metadata = metadata;
     }
 
     public NativeImage image() {

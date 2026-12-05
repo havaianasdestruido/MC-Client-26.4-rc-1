@@ -327,10 +327,7 @@ public class BeehiveBlockEntity extends BlockEntity {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BeehiveBlockEntity$Occupant.class */
-    public static final class Occupant extends Record {
-        private final TypedEntityData<EntityType<?>> entityData;
-        private final int ticksInHive;
-        private final int minTicksInHive;
+    public record Occupant(TypedEntityData<EntityType<?>> entityData, int ticksInHive, int minTicksInHive) {
         public static final Codec<Occupant> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(TypedEntityData.codec(EntityType.CODEC).fieldOf("entity_data").forGetter((v0) -> {
                 return v0.entityData();
@@ -490,12 +487,6 @@ public class BeehiveBlockEntity extends BlockEntity {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.BeehiveBlockEntity.Occupant.equals(java.lang.Object):boolean");
-        }
-
-        public Occupant(TypedEntityData<EntityType<?>> entityData, int ticksInHive, int minTicksInHive) {
-            this.entityData = entityData;
-            this.ticksInHive = ticksInHive;
-            this.minTicksInHive = minTicksInHive;
         }
 
         public TypedEntityData<EntityType<?>> entityData() {

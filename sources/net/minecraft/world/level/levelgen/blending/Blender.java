@@ -149,10 +149,7 @@ public class Blender {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blending/Blender$BlendingOutput.class */
-    public static final class BlendingOutput extends Record {
-        private final float alpha;
-        private final float blendingOffset;
-
+    public record BlendingOutput(float alpha, float blendingOffset) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -290,11 +287,6 @@ public class Blender {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blending.Blender.BlendingOutput.equals(java.lang.Object):boolean");
-        }
-
-        protected BlendingOutput(float alpha, float blendingOffset) {
-            this.alpha = alpha;
-            this.blendingOffset = blendingOffset;
         }
 
         public float alpha() {
@@ -578,14 +570,7 @@ public class Blender {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blending/Blender$OutputBuffer.class */
-    public static final class OutputBuffer extends Record {
-        private final Blender blender;
-        private final int minCellX;
-        private final int minCellZ;
-        private final int cellCountX;
-        private final int cellCountZ;
-        private final float[] alphas;
-        private final float[] offsets;
+    public record OutputBuffer(Blender blender, int minCellX, int minCellZ, int cellCountX, int cellCountZ, float[] alphas, float[] offsets) {
         private static final int NO_VALUE = -1;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -725,16 +710,6 @@ public class Blender {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blending.Blender.OutputBuffer.equals(java.lang.Object):boolean");
-        }
-
-        public OutputBuffer(Blender blender, int minCellX, int minCellZ, int cellCountX, int cellCountZ, float[] alphas, float[] offsets) {
-            this.blender = blender;
-            this.minCellX = minCellX;
-            this.minCellZ = minCellZ;
-            this.cellCountX = cellCountX;
-            this.cellCountZ = cellCountZ;
-            this.alphas = alphas;
-            this.offsets = offsets;
         }
 
         public Blender blender() {

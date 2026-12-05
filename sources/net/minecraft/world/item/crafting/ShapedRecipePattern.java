@@ -191,9 +191,7 @@ public final class ShapedRecipePattern {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/ShapedRecipePattern$Data.class */
-    public static final class Data extends Record {
-        private final Map<Character, Ingredient> key;
-        private final List<String> pattern;
+    public record Data(Map<Character, Ingredient> key, List<String> pattern) {
         private static final Codec<List<String>> PATTERN_CODEC = Codec.STRING.listOf().comapFlatMap(strings -> {
             if (strings.size() > 3) {
                 return DataResult.error(() -> {
@@ -382,11 +380,6 @@ public final class ShapedRecipePattern {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.ShapedRecipePattern.Data.equals(java.lang.Object):boolean");
-        }
-
-        public Data(Map<Character, Ingredient> key, List<String> pattern) {
-            this.key = key;
-            this.pattern = pattern;
         }
 
         public Map<Character, Ingredient> key() {

@@ -12,7 +12,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/ShapedCraftingRecipeDisplay.class */
-public final class ShapedCraftingRecipeDisplay extends Record implements RecipeDisplay {
+public final class ShapedCraftingRecipeDisplay implements RecipeDisplay {
     private final int width;
     private final int height;
     private final List<SlotDisplay> ingredients;

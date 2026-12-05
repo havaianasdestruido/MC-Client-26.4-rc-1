@@ -22,8 +22,7 @@ import net.minecraft.world.item.slot.SlotSource;
 import net.minecraft.world.level.SpawnData;
 
 /* loaded from: client (1).jar:net/minecraft/server/commands/item/EntityItemAccessor.class */
-public final class EntityItemAccessor extends Record implements ItemAccessor<Entity> {
-    private final Collection<? extends Entity> entities;
+public record EntityItemAccessor(Collection<? extends Entity> entities) implements ItemAccessor<Entity> {
     public static final ArgProvider.Factory<ItemAccessor<?>> PROVIDER = arg -> {
         return ArgProvider.create(SpawnData.ENTITY_TAG, () -> {
             return Commands.argument(arg, EntityArgument.entities());
@@ -173,10 +172,6 @@ public final class EntityItemAccessor extends Record implements ItemAccessor<Ent
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.item.EntityItemAccessor.equals(java.lang.Object):boolean");
-    }
-
-    public EntityItemAccessor(Collection<? extends Entity> entities) {
-        this.entities = entities;
     }
 
     public Collection<? extends Entity> entities() {

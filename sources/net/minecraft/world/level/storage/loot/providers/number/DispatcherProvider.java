@@ -53,10 +53,7 @@ public interface DispatcherProvider<Value extends Validatable> extends Validatab
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/DispatcherProvider$Case.class */
-    public static final class Case<Value extends Validatable> extends Record implements Validatable {
-        private final Holder<LootItemCondition> condition;
-        private final Holder<Value> value;
-
+    public record Case<Value extends Validatable>(Holder<LootItemCondition> condition, Holder<Value> value) implements Validatable {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -194,11 +191,6 @@ public interface DispatcherProvider<Value extends Validatable> extends Validatab
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.DispatcherProvider.Case.equals(java.lang.Object):boolean");
-        }
-
-        public Case(Holder<LootItemCondition> condition, Holder<Value> value) {
-            this.condition = condition;
-            this.value = value;
         }
 
         public Holder<LootItemCondition> condition() {

@@ -25,12 +25,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.ColorCollection;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/FireworkExplosion.class */
-public final class FireworkExplosion extends Record implements TooltipProvider {
-    private final Shape shape;
-    private final IntList colors;
-    private final IntList fadeColors;
-    private final boolean hasTrail;
-    private final boolean hasTwinkle;
+public record FireworkExplosion(Shape shape, IntList colors, IntList fadeColors, boolean hasTrail, boolean hasTwinkle) implements TooltipProvider {
     public static final FireworkExplosion DEFAULT = new FireworkExplosion(Shape.SMALL_BALL, IntList.of(), IntList.of(), false, false);
     public static final Codec<IntList> COLOR_LIST_CODEC = Codec.INT.listOf().xmap((v1) -> {
         return new IntArrayList(v1);
@@ -218,14 +213,6 @@ public final class FireworkExplosion extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.FireworkExplosion.equals(java.lang.Object):boolean");
-    }
-
-    public FireworkExplosion(Shape shape, IntList colors, IntList fadeColors, boolean hasTrail, boolean hasTwinkle) {
-        this.shape = shape;
-        this.colors = colors;
-        this.fadeColors = fadeColors;
-        this.hasTrail = hasTrail;
-        this.hasTwinkle = hasTwinkle;
     }
 
     public Shape shape() {

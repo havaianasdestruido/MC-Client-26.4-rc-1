@@ -17,16 +17,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/trialspawner/TrialSpawnerConfig.class */
-public final class TrialSpawnerConfig extends Record {
-    private final int spawnRange;
-    private final float totalMobs;
-    private final float simultaneousMobs;
-    private final float totalMobsAddedPerPlayer;
-    private final float simultaneousMobsAddedPerPlayer;
-    private final int ticksBetweenSpawn;
-    private final WeightedList<SpawnData> spawnPotentialsDefinition;
-    private final WeightedList<ResourceKey<LootTable>> lootTablesToEject;
-    private final ResourceKey<LootTable> itemsToDropWhenOminous;
+public record TrialSpawnerConfig(int spawnRange, float totalMobs, float simultaneousMobs, float totalMobsAddedPerPlayer, float simultaneousMobsAddedPerPlayer, int ticksBetweenSpawn, WeightedList<SpawnData> spawnPotentialsDefinition, WeightedList<ResourceKey<LootTable>> lootTablesToEject, ResourceKey<LootTable> itemsToDropWhenOminous) {
     public static final TrialSpawnerConfig DEFAULT = builder().build();
     public static final Codec<TrialSpawnerConfig> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.intRange(1, 128).optionalFieldOf("spawn_range", Integer.valueOf(DEFAULT.spawnRange)).forGetter((v0) -> {
@@ -187,18 +178,6 @@ public final class TrialSpawnerConfig extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig.equals(java.lang.Object):boolean");
-    }
-
-    public TrialSpawnerConfig(int spawnRange, float totalMobs, float simultaneousMobs, float totalMobsAddedPerPlayer, float simultaneousMobsAddedPerPlayer, int ticksBetweenSpawn, WeightedList<SpawnData> spawnPotentialsDefinition, WeightedList<ResourceKey<LootTable>> lootTablesToEject, ResourceKey<LootTable> itemsToDropWhenOminous) {
-        this.spawnRange = spawnRange;
-        this.totalMobs = totalMobs;
-        this.simultaneousMobs = simultaneousMobs;
-        this.totalMobsAddedPerPlayer = totalMobsAddedPerPlayer;
-        this.simultaneousMobsAddedPerPlayer = simultaneousMobsAddedPerPlayer;
-        this.ticksBetweenSpawn = ticksBetweenSpawn;
-        this.spawnPotentialsDefinition = spawnPotentialsDefinition;
-        this.lootTablesToEject = lootTablesToEject;
-        this.itemsToDropWhenOminous = itemsToDropWhenOminous;
     }
 
     public int spawnRange() {

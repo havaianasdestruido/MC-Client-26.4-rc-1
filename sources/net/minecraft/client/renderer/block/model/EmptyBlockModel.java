@@ -14,7 +14,7 @@ public class EmptyBlockModel implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/model/EmptyBlockModel$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockModel.Unbaked {
+    public static final class Unbaked implements BlockModel.Unbaked {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)

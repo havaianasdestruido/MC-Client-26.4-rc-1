@@ -11,7 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/WaypointStyle.class */
-public final class WaypointStyle extends Record {
+public final class WaypointStyle {
     private final int nearDistance;
     private final int farDistance;
     private final List<Identifier> sprites;

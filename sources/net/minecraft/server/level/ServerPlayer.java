@@ -1111,7 +1111,7 @@ public class ServerPlayer extends Player {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/level/ServerPlayer$RespawnPosAngle.class */
-    public static final class RespawnPosAngle extends Record {
+    public static final class RespawnPosAngle {
         private final Vec3 position;
         private final float yaw;
         private final float pitch;
@@ -2488,9 +2488,7 @@ public class ServerPlayer extends Player {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ServerPlayer$RespawnConfig.class */
-    public static final class RespawnConfig extends Record {
-        private final LevelData.RespawnData respawnData;
-        private final boolean forced;
+    public record RespawnConfig(LevelData.RespawnData respawnData, boolean forced) {
         public static final Codec<RespawnConfig> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LevelData.RespawnData.MAP_CODEC.forGetter((v0) -> {
                 return v0.respawnData();
@@ -2640,11 +2638,6 @@ public class ServerPlayer extends Player {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ServerPlayer.RespawnConfig.equals(java.lang.Object):boolean");
         }
 
-        public RespawnConfig(LevelData.RespawnData respawnData, boolean forced) {
-            this.respawnData = respawnData;
-            this.forced = forced;
-        }
-
         public LevelData.RespawnData respawnData() {
             return this.respawnData;
         }
@@ -2663,10 +2656,7 @@ public class ServerPlayer extends Player {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ServerPlayer$SavedPosition.class */
-    public static final class SavedPosition extends Record {
-        private final Optional<ResourceKey<Level>> dimension;
-        private final Optional<Vec3> position;
-        private final Optional<Vec2> rotation;
+    public record SavedPosition(Optional<ResourceKey<Level>> dimension, Optional<Vec3> position, Optional<Vec2> rotation) {
         public static final MapCodec<SavedPosition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Level.RESOURCE_KEY_CODEC.optionalFieldOf(ServerPlayer.TAG_DIMENSION).forGetter((v0) -> {
                 return v0.dimension();
@@ -2815,12 +2805,6 @@ public class ServerPlayer extends Player {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ServerPlayer.SavedPosition.equals(java.lang.Object):boolean");
-        }
-
-        public SavedPosition(Optional<ResourceKey<Level>> dimension, Optional<Vec3> position, Optional<Vec2> rotation) {
-            this.dimension = dimension;
-            this.position = position;
-            this.rotation = rotation;
         }
 
         public Optional<ResourceKey<Level>> dimension() {

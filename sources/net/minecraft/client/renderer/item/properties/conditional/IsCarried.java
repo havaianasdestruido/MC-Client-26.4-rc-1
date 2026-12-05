@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/IsCarried.class */
-public final class IsCarried extends Record implements ConditionalItemModelProperty {
+public final class IsCarried implements ConditionalItemModelProperty {
     public static final MapCodec<IsCarried> MAP_CODEC = MapCodec.unit(new IsCarried());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/color/item/Constant.class */
-public final class Constant extends Record implements ItemTintSource {
+public final class Constant implements ItemTintSource {
     private final int value;
     public static final MapCodec<Constant> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.RGB_COLOR_CODEC.fieldOf("value").forGetter((v0) -> {

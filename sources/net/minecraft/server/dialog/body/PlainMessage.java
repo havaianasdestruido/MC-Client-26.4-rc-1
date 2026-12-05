@@ -9,9 +9,7 @@ import net.minecraft.server.dialog.Dialog;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/body/PlainMessage.class */
-public final class PlainMessage extends Record implements DialogBody {
-    private final Component contents;
-    private final int width;
+public record PlainMessage(Component contents, int width) implements DialogBody {
     public static final int DEFAULT_WIDTH = 200;
     public static final MapCodec<PlainMessage> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("contents").forGetter((v0) -> {
@@ -160,11 +158,6 @@ public final class PlainMessage extends Record implements DialogBody {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.body.PlainMessage.equals(java.lang.Object):boolean");
-    }
-
-    public PlainMessage(Component contents, int width) {
-        this.contents = contents;
-        this.width = width;
     }
 
     public Component contents() {

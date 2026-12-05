@@ -6,13 +6,7 @@ import net.minecraft.util.profiling.jfr.event.StructureGenerationEvent;
 import net.minecraft.world.level.ChunkPos;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/StructureGenStat.class */
-public final class StructureGenStat extends Record implements TimedStat {
-    private final Duration duration;
-    private final ChunkPos chunkPos;
-    private final String structureName;
-    private final String level;
-    private final boolean success;
-
+public record StructureGenStat(Duration duration, ChunkPos chunkPos, String structureName, String level, boolean success) implements TimedStat {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,14 +141,6 @@ public final class StructureGenStat extends Record implements TimedStat {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.StructureGenStat.equals(java.lang.Object):boolean");
-    }
-
-    public StructureGenStat(Duration duration, ChunkPos chunkPos, String structureName, String level, boolean success) {
-        this.duration = duration;
-        this.chunkPos = chunkPos;
-        this.structureName = structureName;
-        this.level = level;
-        this.success = success;
     }
 
     @Override // net.minecraft.util.profiling.jfr.stats.TimedStat

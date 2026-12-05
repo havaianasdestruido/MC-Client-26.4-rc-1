@@ -6,8 +6,7 @@ import java.util.List;
 import net.minecraft.world.level.GameType;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/GameTypePredicate.class */
-public final class GameTypePredicate extends Record {
-    private final List<GameType> types;
+public record GameTypePredicate(List<GameType> types) {
     public static final GameTypePredicate ANY = of(GameType.values());
     public static final GameTypePredicate SURVIVAL_LIKE = of(GameType.SURVIVAL, GameType.ADVENTURE);
     public static final Codec<GameTypePredicate> CODEC = GameType.CODEC.listOf().xmap(GameTypePredicate::new, (v0) -> {
@@ -148,10 +147,6 @@ public final class GameTypePredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.GameTypePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public GameTypePredicate(List<GameType> types) {
-        this.types = types;
     }
 
     public List<GameType> types() {

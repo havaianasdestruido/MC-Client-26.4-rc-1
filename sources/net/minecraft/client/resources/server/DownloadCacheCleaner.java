@@ -26,7 +26,7 @@ public class DownloadCacheCleaner {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadCacheCleaner$PathAndTime.class */
-    public static final class PathAndTime extends Record {
+    public static final class PathAndTime {
         private final Path path;
         private final FileTime modifiedTime;
         public static final Comparator<PathAndTime> NEWEST_FIRST = Comparator.comparing((v0) -> {
@@ -188,7 +188,7 @@ public class DownloadCacheCleaner {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadCacheCleaner$PathAndPriority.class */
-    public static final class PathAndPriority extends Record {
+    public static final class PathAndPriority {
         private final Path path;
         private final int removalPriority;
         public static final Comparator<PathAndPriority> HIGHEST_PRIORITY_FIRST = Comparator.comparing((v0) -> {

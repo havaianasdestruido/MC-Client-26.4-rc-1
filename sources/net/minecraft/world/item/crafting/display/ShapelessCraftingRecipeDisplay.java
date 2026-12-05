@@ -10,10 +10,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/ShapelessCraftingRecipeDisplay.class */
-public final class ShapelessCraftingRecipeDisplay extends Record implements RecipeDisplay {
-    private final List<SlotDisplay> ingredients;
-    private final SlotDisplay result;
-    private final SlotDisplay craftingStation;
+public record ShapelessCraftingRecipeDisplay(List<SlotDisplay> ingredients, SlotDisplay result, SlotDisplay craftingStation) implements RecipeDisplay {
     public static final MapCodec<ShapelessCraftingRecipeDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(SlotDisplay.CODEC.listOf().fieldOf("ingredients").forGetter((v0) -> {
             return v0.ingredients();
@@ -166,12 +163,6 @@ public final class ShapelessCraftingRecipeDisplay extends Record implements Reci
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay.equals(java.lang.Object):boolean");
-    }
-
-    public ShapelessCraftingRecipeDisplay(List<SlotDisplay> ingredients, SlotDisplay result, SlotDisplay craftingStation) {
-        this.ingredients = ingredients;
-        this.result = result;
-        this.craftingStation = craftingStation;
     }
 
     public List<SlotDisplay> ingredients() {

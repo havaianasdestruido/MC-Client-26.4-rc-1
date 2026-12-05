@@ -17,11 +17,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/DeltaFeature.class */
-public final class DeltaFeature extends Record implements Feature {
-    private final BlockState contents;
-    private final BlockState rim;
-    private final IntProvider size;
-    private final IntProvider rimSize;
+public record DeltaFeature(BlockState contents, BlockState rim, IntProvider size, IntProvider rimSize) implements Feature {
     public static final MapCodec<DeltaFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf("contents").forGetter((v0) -> {
             return v0.contents();
@@ -171,13 +167,6 @@ public final class DeltaFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.DeltaFeature.equals(java.lang.Object):boolean");
-    }
-
-    public DeltaFeature(BlockState contents, BlockState rim, IntProvider size, IntProvider rimSize) {
-        this.contents = contents;
-        this.rim = rim;
-        this.size = size;
-        this.rimSize = rimSize;
     }
 
     public BlockState contents() {

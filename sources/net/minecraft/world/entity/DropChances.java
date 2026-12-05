@@ -7,8 +7,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/DropChances.class */
-public final class DropChances extends Record {
-    private final Map<EquipmentSlot, Float> byEquipment;
+public record DropChances(Map<EquipmentSlot, Float> byEquipment) {
     public static final float DEFAULT_EQUIPMENT_DROP_CHANCE = 0.085f;
     public static final float PRESERVE_ITEM_DROP_CHANCE_THRESHOLD = 1.0f;
     public static final int PRESERVE_ITEM_DROP_CHANCE = 2;
@@ -153,10 +152,6 @@ public final class DropChances extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.DropChances.equals(java.lang.Object):boolean");
-    }
-
-    public DropChances(Map<EquipmentSlot, Float> byEquipment) {
-        this.byEquipment = byEquipment;
     }
 
     public Map<EquipmentSlot, Float> byEquipment() {

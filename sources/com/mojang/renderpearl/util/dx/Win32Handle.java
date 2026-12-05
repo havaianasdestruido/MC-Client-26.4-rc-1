@@ -10,8 +10,7 @@ import java.lang.invoke.MethodHandle;
 import org.lwjgl.system.windows.Kernel32;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/util/dx/Win32Handle.class */
-public final class Win32Handle extends Record implements UncheckedAutoCloseable {
-    private final long handle;
+public record Win32Handle(long handle) implements UncheckedAutoCloseable {
     private static final MethodHandle CloseHandle = loadKernelFunc("CloseHandle", FunctionDescriptor.of(COMUnknown.Types.C_BOOL, new MemoryLayout[]{COMUnknown.Types.HANDLE.withName("handle")}));
     private static final MethodHandle WaitForSingleObjectEx = loadKernelFunc("WaitForSingleObjectEx", FunctionDescriptor.of(COMUnknown.Types.UINT32, new MemoryLayout[]{COMUnknown.Types.HANDLE.withName("handle"), COMUnknown.Types.UINT32.withName("ms"), COMUnknown.Types.C_BOOL.withName("alertable")}));
 
@@ -149,10 +148,6 @@ public final class Win32Handle extends Record implements UncheckedAutoCloseable 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.util.dx.Win32Handle.equals(java.lang.Object):boolean");
-    }
-
-    public Win32Handle(long handle) {
-        this.handle = handle;
     }
 
     public long handle() {

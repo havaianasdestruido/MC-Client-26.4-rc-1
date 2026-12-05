@@ -6,10 +6,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /* loaded from: client (1).jar:net/minecraft/client/input/MouseButtonInfo.class */
-public final class MouseButtonInfo extends Record implements InputWithModifiers {
-    private final int button;
-    private final int modifiers;
-
+public record MouseButtonInfo(int button, int modifiers) implements InputWithModifiers {
     @Target({ElementType.TYPE_USE})
     @Retention(RetentionPolicy.CLASS)
     /* loaded from: client (1).jar:net/minecraft/client/input/MouseButtonInfo$Action.class */
@@ -156,11 +153,6 @@ public final class MouseButtonInfo extends Record implements InputWithModifiers 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.input.MouseButtonInfo.equals(java.lang.Object):boolean");
-    }
-
-    public MouseButtonInfo(int button, int modifiers) {
-        this.button = button;
-        this.modifiers = modifiers;
     }
 
     public int button() {

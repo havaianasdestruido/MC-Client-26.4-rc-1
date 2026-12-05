@@ -70,7 +70,7 @@ public abstract class GlTransientMemory implements TransientMemory, UncheckedAut
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/GlTransientMemory$Fallback$GlAllocation.class */
-        public static final class GlAllocation extends Record implements TransientBlockAllocator.Allocator.Block {
+        public static final class GlAllocation implements TransientBlockAllocator.Allocator.Block {
             private final GlBuffer glBuffer;
             private final long hostBuffer;
 
@@ -370,7 +370,7 @@ public abstract class GlTransientMemory implements TransientMemory, UncheckedAut
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/GlTransientMemory$PersistentMapping$GlAllocation.class */
-        public static final class GlAllocation extends Record implements TransientBlockAllocator.Allocator.Block {
+        public static final class GlAllocation implements TransientBlockAllocator.Allocator.Block {
             private final int glBuffer;
             private final long hostPtr;
             private final long size;
@@ -527,7 +527,7 @@ public abstract class GlTransientMemory implements TransientMemory, UncheckedAut
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/GlTransientMemory$PersistentMapping$Rotation.class */
-        private static final class Rotation extends Record implements Runnable {
+        private static final class Rotation implements Runnable {
             private final Runnable staging;
             private final Runnable gpu;
             private final Runnable gpuMapped;

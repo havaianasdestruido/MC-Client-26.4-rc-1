@@ -5,10 +5,7 @@ import java.security.PublicKey;
 import javax.crypto.Mac;
 
 /* loaded from: client (1).jar:net/minecraft/util/crypto/PublicPeerInfo.class */
-public final class PublicPeerInfo extends Record {
-    private final PublicKey publicKey;
-    private final String name;
-
+public record PublicPeerInfo(PublicKey publicKey, String name) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,11 +140,6 @@ public final class PublicPeerInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.crypto.PublicPeerInfo.equals(java.lang.Object):boolean");
-    }
-
-    public PublicPeerInfo(PublicKey publicKey, String name) {
-        this.publicKey = publicKey;
-        this.name = name;
     }
 
     public PublicKey publicKey() {

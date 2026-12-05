@@ -5,11 +5,7 @@ import java.util.UUID;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/multiplayer/TransferState.class */
-public final class TransferState extends Record {
-    private final Map<Identifier, byte[]> cookies;
-    private final Map<UUID, PlayerInfo> seenPlayers;
-    private final boolean seenInsecureChatWarning;
-
+public record TransferState(Map<Identifier, byte[]> cookies, Map<UUID, PlayerInfo> seenPlayers, boolean seenInsecureChatWarning) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,12 +140,6 @@ public final class TransferState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.TransferState.equals(java.lang.Object):boolean");
-    }
-
-    public TransferState(Map<Identifier, byte[]> cookies, Map<UUID, PlayerInfo> seenPlayers, boolean seenInsecureChatWarning) {
-        this.cookies = cookies;
-        this.seenPlayers = seenPlayers;
-        this.seenInsecureChatWarning = seenInsecureChatWarning;
     }
 
     public Map<Identifier, byte[]> cookies() {

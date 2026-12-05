@@ -149,7 +149,7 @@ public abstract class CachedParseState<S> implements ParseState<S> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/CachedParseState$CacheEntry.class */
-    public static final class CacheEntry<T> extends Record {
+    public static final class CacheEntry<T> {
         private final T value;
         private final int markAfterParse;
         public static final CacheEntry<?> NEGATIVE = new CacheEntry<>(null, -1);

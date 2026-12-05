@@ -9,14 +9,7 @@ import net.minecraft.util.profiling.jfr.Percentiles;
 import net.minecraft.util.profiling.jfr.stats.TimedStat;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/TimedStatSummary.class */
-public final class TimedStatSummary<T extends TimedStat> extends Record {
-    private final T fastest;
-    private final T slowest;
-    private final T secondSlowest;
-    private final int count;
-    private final Map<Integer, Double> percentilesNanos;
-    private final Duration totalDuration;
-
+public record TimedStatSummary<T extends TimedStat>(T fastest, T slowest, T secondSlowest, int count, Map<Integer, Double> percentilesNanos, Duration totalDuration) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,15 +144,6 @@ public final class TimedStatSummary<T extends TimedStat> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.TimedStatSummary.equals(java.lang.Object):boolean");
-    }
-
-    public TimedStatSummary(T fastest, T slowest, T secondSlowest, int count, Map<Integer, Double> percentilesNanos, Duration totalDuration) {
-        this.fastest = fastest;
-        this.slowest = slowest;
-        this.secondSlowest = secondSlowest;
-        this.count = count;
-        this.percentilesNanos = percentilesNanos;
-        this.totalDuration = totalDuration;
     }
 
     public T fastest() {

@@ -55,7 +55,7 @@ public class MultiPartGenerator implements BlockModelDefinitionGenerator {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/data/models/blockstates/MultiPartGenerator$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final Optional<Condition> condition;
         private final MultiVariant variants;
 

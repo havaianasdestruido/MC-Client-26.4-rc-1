@@ -6,7 +6,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /* loaded from: client (1).jar:net/minecraft/core/CompositeDirection.class */
-public final class CompositeDirection extends Record implements Directional {
+public final class CompositeDirection implements Directional {
     private final Set<Direction> directions;
     private final Vec3i step;
     public static final CompositeDirection NORTH = new CompositeDirection(Direction.NORTH);

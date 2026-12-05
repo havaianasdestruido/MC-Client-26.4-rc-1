@@ -36,22 +36,7 @@ import net.minecraft.world.level.levelgen.Column;
 import net.minecraft.world.level.levelgen.feature.SpeleothemUtils;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SpeleothemClusterFeature.class */
-public final class SpeleothemClusterFeature extends Record implements Feature {
-    private final BlockState baseBlock;
-    private final BlockState pointedBlock;
-    private final HolderSet<Block> replaceableBlocks;
-    private final int floorToCeilingSearchRange;
-    private final IntProvider height;
-    private final IntProvider radius;
-    private final int maxStalagmiteStalactiteHeightDiff;
-    private final int heightDeviation;
-    private final IntProvider speleothemBlockLayerThickness;
-    private final FloatProvider density;
-    private final FloatProvider wetness;
-    private final float chanceOfSpeleothemAtMaxDistanceFromCenter;
-    private final int maxDistanceFromEdgeAffectingChanceOfSpeleothem;
-    private final int maxDistanceFromCenterAffectingHeightBias;
-    private final PlacementOptions placementOptions;
+public record SpeleothemClusterFeature(BlockState baseBlock, BlockState pointedBlock, HolderSet<Block> replaceableBlocks, int floorToCeilingSearchRange, IntProvider height, IntProvider radius, int maxStalagmiteStalactiteHeightDiff, int heightDeviation, IntProvider speleothemBlockLayerThickness, FloatProvider density, FloatProvider wetness, float chanceOfSpeleothemAtMaxDistanceFromCenter, int maxDistanceFromEdgeAffectingChanceOfSpeleothem, int maxDistanceFromCenterAffectingHeightBias, PlacementOptions placementOptions) implements Feature {
     public static final MapCodec<SpeleothemClusterFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf("base_block").forGetter((v0) -> {
             return v0.baseBlock();
@@ -222,24 +207,6 @@ public final class SpeleothemClusterFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SpeleothemClusterFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SpeleothemClusterFeature(BlockState baseBlock, BlockState pointedBlock, HolderSet<Block> replaceableBlocks, int floorToCeilingSearchRange, IntProvider height, IntProvider radius, int maxStalagmiteStalactiteHeightDiff, int heightDeviation, IntProvider speleothemBlockLayerThickness, FloatProvider density, FloatProvider wetness, float chanceOfSpeleothemAtMaxDistanceFromCenter, int maxDistanceFromEdgeAffectingChanceOfSpeleothem, int maxDistanceFromCenterAffectingHeightBias, PlacementOptions placementOptions) {
-        this.baseBlock = baseBlock;
-        this.pointedBlock = pointedBlock;
-        this.replaceableBlocks = replaceableBlocks;
-        this.floorToCeilingSearchRange = floorToCeilingSearchRange;
-        this.height = height;
-        this.radius = radius;
-        this.maxStalagmiteStalactiteHeightDiff = maxStalagmiteStalactiteHeightDiff;
-        this.heightDeviation = heightDeviation;
-        this.speleothemBlockLayerThickness = speleothemBlockLayerThickness;
-        this.density = density;
-        this.wetness = wetness;
-        this.chanceOfSpeleothemAtMaxDistanceFromCenter = chanceOfSpeleothemAtMaxDistanceFromCenter;
-        this.maxDistanceFromEdgeAffectingChanceOfSpeleothem = maxDistanceFromEdgeAffectingChanceOfSpeleothem;
-        this.maxDistanceFromCenterAffectingHeightBias = maxDistanceFromCenterAffectingHeightBias;
-        this.placementOptions = placementOptions;
     }
 
     public BlockState baseBlock() {
@@ -510,10 +477,7 @@ public final class SpeleothemClusterFeature extends Record implements Feature {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SpeleothemClusterFeature$PlacementOptions.class */
-    public static final class PlacementOptions extends Record {
-        private final PlacementMode placementMode;
-        private final SpeleothemUtils.BaseBlockTransformer baseBlockTransformer;
-        private final boolean allowWaterPlacement;
+    public record PlacementOptions(PlacementMode placementMode, SpeleothemUtils.BaseBlockTransformer baseBlockTransformer, boolean allowWaterPlacement) {
         public static final PlacementOptions DEFAULT = new PlacementOptions(PlacementMode.FLOOR_AND_CEILING, SpeleothemUtils.BaseBlockTransformer.NONE, true);
         public static final Codec<PlacementOptions> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(PlacementMode.CODEC.fieldOf("placement_mode").forGetter((v0) -> {
@@ -664,12 +628,6 @@ public final class SpeleothemClusterFeature extends Record implements Feature {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SpeleothemClusterFeature.PlacementOptions.equals(java.lang.Object):boolean");
-        }
-
-        public PlacementOptions(PlacementMode placementMode, SpeleothemUtils.BaseBlockTransformer baseBlockTransformer, boolean allowWaterPlacement) {
-            this.placementMode = placementMode;
-            this.baseBlockTransformer = baseBlockTransformer;
-            this.allowWaterPlacement = allowWaterPlacement;
         }
 
         public PlacementMode placementMode() {

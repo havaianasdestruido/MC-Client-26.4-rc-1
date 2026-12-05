@@ -38,11 +38,7 @@ public class FishingRodHookedTrigger extends SimpleCriterionTrigger<TriggerInsta
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/FishingRodHookedTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<ItemPredicate> rod;
-        private final Optional<Holder<LootItemCondition>> entity;
-        private final Optional<ItemPredicate> item;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> rod, Optional<Holder<LootItemCondition>> entity, Optional<ItemPredicate> item) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -192,13 +188,6 @@ public class FishingRodHookedTrigger extends SimpleCriterionTrigger<TriggerInsta
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.FishingRodHookedTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> rod, Optional<Holder<LootItemCondition>> entity, Optional<ItemPredicate> item) {
-            this.player = player;
-            this.rod = rod;
-            this.entity = entity;
-            this.item = item;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

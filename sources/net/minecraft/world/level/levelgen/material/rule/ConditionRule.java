@@ -7,9 +7,7 @@ import net.minecraft.world.level.levelgen.material.condition.ConditionEvaluator;
 import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/rule/ConditionRule.class */
-public final class ConditionRule extends Record implements MaterialRule {
-    private final MaterialCondition ifTrue;
-    private final MaterialRule thenRun;
+public record ConditionRule(MaterialCondition ifTrue, MaterialRule thenRun) implements MaterialRule {
     public static final MapCodec<ConditionRule> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(MaterialCondition.CODEC.fieldOf("if_true").forGetter((v0) -> {
             return v0.ifTrue();
@@ -152,11 +150,6 @@ public final class ConditionRule extends Record implements MaterialRule {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.rule.ConditionRule.equals(java.lang.Object):boolean");
-    }
-
-    public ConditionRule(MaterialCondition ifTrue, MaterialRule thenRun) {
-        this.ifTrue = ifTrue;
-        this.thenRun = thenRun;
     }
 
     public MaterialCondition ifTrue() {

@@ -20,8 +20,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/multipart/KeyValueCondition.class */
-public final class KeyValueCondition extends Record implements Condition {
-    private final Map<String, Terms> tests;
+public record KeyValueCondition(Map<String, Terms> tests) implements Condition {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<KeyValueCondition> CODEC = ExtraCodecs.nonEmptyMap(Codec.unboundedMap(Codec.STRING, Terms.CODEC)).xmap(KeyValueCondition::new, (v0) -> {
         return v0.tests();
@@ -163,10 +162,6 @@ public final class KeyValueCondition extends Record implements Condition {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.multipart.KeyValueCondition.equals(java.lang.Object):boolean");
     }
 
-    public KeyValueCondition(Map<String, Terms> tests) {
-        this.tests = tests;
-    }
-
     public Map<String, Terms> tests() {
         return this.tests;
     }
@@ -189,7 +184,7 @@ public final class KeyValueCondition extends Record implements Condition {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/multipart/KeyValueCondition$Terms.class */
-    public static final class Terms extends Record {
+    public static final class Terms {
         private final List<Term> entries;
         private static final char SEPARATOR = '|';
         private static final Joiner JOINER = Joiner.on('|');
@@ -403,7 +398,7 @@ public final class KeyValueCondition extends Record implements Condition {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/multipart/KeyValueCondition$Term.class */
-    public static final class Term extends Record {
+    public static final class Term {
         private final String value;
         private final boolean negated;
         private static final String NEGATE = "!";

@@ -40,7 +40,7 @@ public class ThrownPotionSplitFix extends EntityRenameFix {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/ThrownPotionSplitFix$ItemIdFinder.class */
-    private static final class ItemIdFinder extends Record {
+    private static final class ItemIdFinder {
         private final OpticFinder<?> itemFinder;
         private final OpticFinder<Pair<String, String>> itemIdFinder;
 

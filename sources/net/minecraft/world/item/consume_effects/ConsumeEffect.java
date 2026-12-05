@@ -30,9 +30,7 @@ public interface ConsumeEffect {
     boolean apply(final Level level, final ItemStack stack, final LivingEntity user);
 
     /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/ConsumeEffect$Type.class */
-    public static final class Type<T extends ConsumeEffect> extends Record {
-        private final MapCodec<T> codec;
-        private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
+    public record Type<T extends ConsumeEffect>(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
         public static final Type<ApplyStatusEffectsConsumeEffect> APPLY_EFFECTS = register("apply_effects", ApplyStatusEffectsConsumeEffect.CODEC, ApplyStatusEffectsConsumeEffect.STREAM_CODEC);
         public static final Type<RemoveStatusEffectsConsumeEffect> REMOVE_EFFECTS = register("remove_effects", RemoveStatusEffectsConsumeEffect.CODEC, RemoveStatusEffectsConsumeEffect.STREAM_CODEC);
         public static final Type<ClearAllStatusEffectsConsumeEffect> CLEAR_ALL_EFFECTS = register("clear_all_effects", ClearAllStatusEffectsConsumeEffect.CODEC, ClearAllStatusEffectsConsumeEffect.STREAM_CODEC);
@@ -176,11 +174,6 @@ public interface ConsumeEffect {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.consume_effects.ConsumeEffect.Type.equals(java.lang.Object):boolean");
-        }
-
-        public Type(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
-            this.codec = codec;
-            this.streamCodec = streamCodec;
         }
 
         public MapCodec<T> codec() {

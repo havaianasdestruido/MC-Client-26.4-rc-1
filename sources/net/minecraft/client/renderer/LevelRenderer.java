@@ -866,7 +866,7 @@ public class LevelRenderer implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/LevelRenderer$ChunkDrawGroup.class */
-    public static final class ChunkDrawGroup extends Record {
+    public static final class ChunkDrawGroup {
         private final GpuBufferSlice vertexBuffer;
         private final GpuBufferSlice indexBuffer;
         private final IndexType indexType;
@@ -1430,7 +1430,7 @@ public class LevelRenderer implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/LevelRenderer$FinalizedGizmos.class */
-    public static final class FinalizedGizmos extends Record {
+    public static final class FinalizedGizmos {
         private final DrawableGizmoPrimitives standardPrimitives;
         private final DrawableGizmoPrimitives alwaysOnTopPrimitives;
 

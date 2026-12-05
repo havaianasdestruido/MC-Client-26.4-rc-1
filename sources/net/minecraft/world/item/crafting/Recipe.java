@@ -61,8 +61,7 @@ public interface Recipe<T extends RecipeInput> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/Recipe$CommonInfo.class */
-    public static final class CommonInfo extends Record {
-        private final boolean showNotification;
+    public record CommonInfo(boolean showNotification) {
         public static final MapCodec<CommonInfo> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.BOOL.optionalFieldOf("show_notification", true).forGetter((v0) -> {
                 return v0.showNotification();
@@ -213,10 +212,6 @@ public interface Recipe<T extends RecipeInput> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.Recipe.CommonInfo.equals(java.lang.Object):boolean");
-        }
-
-        public CommonInfo(boolean showNotification) {
-            this.showNotification = showNotification;
         }
 
         public boolean showNotification() {

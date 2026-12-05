@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/VoidStartPlatformFeature.class */
-public final class VoidStartPlatformFeature extends Record implements Feature {
+public final class VoidStartPlatformFeature implements Feature {
     private static final int PLATFORM_RADIUS = 16;
     private static final int PLATFORM_RADIUS_CHUNKS = 1;
     private static final BlockPos PLATFORM_OFFSET = new BlockPos(8, 3, 8);

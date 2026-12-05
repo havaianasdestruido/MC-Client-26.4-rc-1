@@ -10,8 +10,7 @@ import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/EnchantmentLevelProvider.class */
-public final class EnchantmentLevelProvider extends Record implements ContextFloatProvider, LootContextUser {
-    private final LevelBasedValue amount;
+public record EnchantmentLevelProvider(LevelBasedValue amount) implements ContextFloatProvider, LootContextUser {
     public static final MapCodec<EnchantmentLevelProvider> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("amount").forGetter((v0) -> {
             return v0.amount();
@@ -152,10 +151,6 @@ public final class EnchantmentLevelProvider extends Record implements ContextFlo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.EnchantmentLevelProvider.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentLevelProvider(LevelBasedValue amount) {
-        this.amount = amount;
     }
 
     public LevelBasedValue amount() {

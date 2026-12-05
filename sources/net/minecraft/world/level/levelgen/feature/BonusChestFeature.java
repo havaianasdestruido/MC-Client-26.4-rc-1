@@ -3,7 +3,7 @@ package net.minecraft.world.level.levelgen.feature;
 import com.mojang.serialization.MapCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BonusChestFeature.class */
-public final class BonusChestFeature extends Record implements Feature {
+public final class BonusChestFeature implements Feature {
     public static final MapCodec<BonusChestFeature> CODEC = MapCodec.unit(BonusChestFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

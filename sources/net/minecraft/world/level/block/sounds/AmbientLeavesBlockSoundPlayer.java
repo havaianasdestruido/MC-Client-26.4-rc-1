@@ -19,12 +19,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/sounds/AmbientLeavesBlockSoundPlayer.class */
-public final class AmbientLeavesBlockSoundPlayer extends Record {
-    private final Holder<SoundEvent> ambientSound;
-    private final int chance;
-    private final Optional<TagKey<Block>> satisfyingBlocks;
-    private final int nearbySatisfyingBlocksRequired;
-    private final int nearbySameLeavesRequired;
+public record AmbientLeavesBlockSoundPlayer(Holder<SoundEvent> ambientSound, int chance, Optional<TagKey<Block>> satisfyingBlocks, int nearbySatisfyingBlocksRequired, int nearbySameLeavesRequired) {
     private static final int AMBIENT_SOUND_CHANCE = 300;
     private static final int NEARBY_SATISFYING_BLOCKS_REQUIRED = 1;
     private static final int NEARBY_SAME_LEAVES_REQUIRED = 3;
@@ -178,14 +173,6 @@ public final class AmbientLeavesBlockSoundPlayer extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer.equals(java.lang.Object):boolean");
-    }
-
-    public AmbientLeavesBlockSoundPlayer(Holder<SoundEvent> ambientSound, int chance, Optional<TagKey<Block>> satisfyingBlocks, int nearbySatisfyingBlocksRequired, int nearbySameLeavesRequired) {
-        this.ambientSound = ambientSound;
-        this.chance = chance;
-        this.satisfyingBlocks = satisfyingBlocks;
-        this.nearbySatisfyingBlocksRequired = nearbySatisfyingBlocksRequired;
-        this.nearbySameLeavesRequired = nearbySameLeavesRequired;
     }
 
     public Holder<SoundEvent> ambientSound() {

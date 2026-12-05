@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRecipeBookRemovePacket.class */
-public final class ClientboundRecipeBookRemovePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final List<RecipeDisplayId> recipes;
+public record ClientboundRecipeBookRemovePacket(List<RecipeDisplayId> recipes) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundRecipeBookRemovePacket> STREAM_CODEC = StreamCodec.composite(RecipeDisplayId.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.recipes();
     }, ClientboundRecipeBookRemovePacket::new);
@@ -149,10 +148,6 @@ public final class ClientboundRecipeBookRemovePacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRecipeBookRemovePacket(List<RecipeDisplayId> recipes) {
-        this.recipes = recipes;
     }
 
     public List<RecipeDisplayId> recipes() {

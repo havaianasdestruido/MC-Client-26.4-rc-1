@@ -75,10 +75,7 @@ public final class Window implements AutoCloseable {
     private CursorType currentCursor = CursorType.DEFAULT;
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/platform/Window$FramebufferSize.class */
-    public static final class FramebufferSize extends Record {
-        private final int width;
-        private final int height;
-
+    public record FramebufferSize(int width, int height) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -216,11 +213,6 @@ public final class Window implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.platform.Window.FramebufferSize.equals(java.lang.Object):boolean");
-        }
-
-        public FramebufferSize(int width, int height) {
-            this.width = width;
-            this.height = height;
         }
 
         public int width() {

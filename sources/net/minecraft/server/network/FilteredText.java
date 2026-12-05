@@ -5,9 +5,7 @@ import net.minecraft.client.renderer.item.properties.select.LocalTime;
 import net.minecraft.network.chat.FilterMask;
 
 /* loaded from: client (1).jar:net/minecraft/server/network/FilteredText.class */
-public final class FilteredText extends Record {
-    private final String raw;
-    private final FilterMask mask;
+public record FilteredText(String raw, FilterMask mask) {
     public static final FilteredText EMPTY = passThrough(LocalTime.ROOT_LOCALE);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,11 +142,6 @@ public final class FilteredText extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.network.FilteredText.equals(java.lang.Object):boolean");
-    }
-
-    public FilteredText(String raw, FilterMask mask) {
-        this.raw = raw;
-        this.mask = mask;
     }
 
     public String raw() {

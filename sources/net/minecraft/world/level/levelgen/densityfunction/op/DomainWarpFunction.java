@@ -15,11 +15,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/DomainWarpFunction.class */
-public final class DomainWarpFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
-    private final DensityFunction offsetX;
-    private final DensityFunction offsetY;
-    private final DensityFunction offsetZ;
+public record DomainWarpFunction(DensityFunction input, DensityFunction offsetX, DensityFunction offsetY, DensityFunction offsetZ) implements DensityFunction {
     public static final MapCodec<DomainWarpFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -169,13 +165,6 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction.equals(java.lang.Object):boolean");
     }
 
-    public DomainWarpFunction(DensityFunction input, DensityFunction offsetX, DensityFunction offsetY, DensityFunction offsetZ) {
-        this.input = input;
-        this.offsetX = offsetX;
-        this.offsetY = offsetY;
-        this.offsetZ = offsetZ;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -281,12 +270,7 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/DomainWarpFunction$ConstOffsetSampler.class */
-    public static final class ConstOffsetSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int offsetX;
-        private final int offsetY;
-        private final int offsetZ;
-
+    public record ConstOffsetSampler(DensitySampler input, int offsetX, int offsetY, int offsetZ) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -426,13 +410,6 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction.ConstOffsetSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstOffsetSampler(DensitySampler input, int offsetX, int offsetY, int offsetZ) {
-            this.input = input;
-            this.offsetX = offsetX;
-            this.offsetY = offsetY;
-            this.offsetZ = offsetZ;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -461,11 +438,7 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/DomainWarpFunction$FlatXzSampler.class */
-    public static final class FlatXzSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final DensitySampler offsetX;
-        private final DensitySampler offsetZ;
-
+    public record FlatXzSampler(DensitySampler input, DensitySampler offsetX, DensitySampler offsetZ) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -605,12 +578,6 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction.FlatXzSampler.equals(java.lang.Object):boolean");
         }
 
-        public FlatXzSampler(DensitySampler input, DensitySampler offsetX, DensitySampler offsetZ) {
-            this.input = input;
-            this.offsetX = offsetX;
-            this.offsetZ = offsetZ;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -699,12 +666,7 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/DomainWarpFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final DensitySampler offsetX;
-        private final DensitySampler offsetY;
-        private final DensitySampler offsetZ;
-
+    public record Sampler(DensitySampler input, DensitySampler offsetX, DensitySampler offsetY, DensitySampler offsetZ) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -842,13 +804,6 @@ public final class DomainWarpFunction extends Record implements DensityFunction 
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction.Sampler.equals(java.lang.Object):boolean");
-        }
-
-        public Sampler(DensitySampler input, DensitySampler offsetX, DensitySampler offsetY, DensitySampler offsetZ) {
-            this.input = input;
-            this.offsetX = offsetX;
-            this.offsetY = offsetY;
-            this.offsetZ = offsetZ;
         }
 
         public DensitySampler input() {

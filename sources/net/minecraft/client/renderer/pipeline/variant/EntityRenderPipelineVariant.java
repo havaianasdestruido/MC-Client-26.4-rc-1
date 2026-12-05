@@ -8,20 +8,7 @@ import java.util.List;
 import net.minecraft.client.model.geom.PartNames;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant.class */
-public final class EntityRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final DepthStencilState nonOitDepthStencilState;
-    private final Lighting lighting;
-    private final boolean supportsOit;
-    private final boolean hasOverlay;
-    private final boolean hasAlphaCutout;
-    private final boolean hasBackFaceCulling;
-    private final boolean hasGlint;
-    private final boolean isEmissive;
-    private final boolean applyTextureMatrix;
-    private final boolean dissolve;
-    private final boolean additive;
+public record EntityRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, Lighting lighting, boolean supportsOit, boolean hasOverlay, boolean hasAlphaCutout, boolean hasBackFaceCulling, boolean hasGlint, boolean isEmissive, boolean applyTextureMatrix, boolean dissolve, boolean additive) implements RenderPipelineVariant {
     private static final VariantValuesList<EntityRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final EntityRenderPipelineVariant SOLID = VALUES.add(new EntityRenderPipelineVariant("solid", ColorTargetState.DEFAULT, DepthStencilState.DEFAULT, Lighting.DEFAULT, false, true, false, true, false, false, false, false, false));
     public static final EntityRenderPipelineVariant SOLID_GLINT = VALUES.add(new EntityRenderPipelineVariant("solid_glint", ColorTargetState.DEFAULT, DepthStencilState.DEFAULT, Lighting.DEFAULT, false, true, false, true, true, false, false, false, false));
@@ -182,22 +169,6 @@ public final class EntityRenderPipelineVariant extends Record implements RenderP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public EntityRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, Lighting lighting, boolean supportsOit, boolean hasOverlay, boolean hasAlphaCutout, boolean hasBackFaceCulling, boolean hasGlint, boolean isEmissive, boolean applyTextureMatrix, boolean dissolve, boolean additive) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.nonOitDepthStencilState = nonOitDepthStencilState;
-        this.lighting = lighting;
-        this.supportsOit = supportsOit;
-        this.hasOverlay = hasOverlay;
-        this.hasAlphaCutout = hasAlphaCutout;
-        this.hasBackFaceCulling = hasBackFaceCulling;
-        this.hasGlint = hasGlint;
-        this.isEmissive = isEmissive;
-        this.applyTextureMatrix = applyTextureMatrix;
-        this.dissolve = dissolve;
-        this.additive = additive;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

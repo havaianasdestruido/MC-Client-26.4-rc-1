@@ -174,13 +174,7 @@ public class PostPass implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostPass$TextureInput.class */
-    public static final class TextureInput extends Record implements Input {
-        private final String samplerName;
-        private final TextureHandle texture;
-        private final int width;
-        private final int height;
-        private final boolean bilinear;
-
+    public record TextureInput(String samplerName, TextureHandle texture, int width, int height, boolean bilinear) implements Input {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -320,14 +314,6 @@ public class PostPass implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostPass.TextureInput.equals(java.lang.Object):boolean");
         }
 
-        public TextureInput(String samplerName, TextureHandle texture, int width, int height, boolean bilinear) {
-            this.samplerName = samplerName;
-            this.texture = texture;
-            this.width = width;
-            this.height = height;
-            this.bilinear = bilinear;
-        }
-
         @Override // net.minecraft.client.renderer.PostPass.Input
         public String samplerName() {
             return this.samplerName;
@@ -361,12 +347,7 @@ public class PostPass implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostPass$TargetInput.class */
-    public static final class TargetInput extends Record implements Input {
-        private final String samplerName;
-        private final Identifier targetId;
-        private final boolean depthBuffer;
-        private final boolean bilinear;
-
+    public record TargetInput(String samplerName, Identifier targetId, boolean depthBuffer, boolean bilinear) implements Input {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -506,13 +487,6 @@ public class PostPass implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.PostPass.TargetInput.equals(java.lang.Object):boolean");
         }
 
-        public TargetInput(String samplerName, Identifier targetId, boolean depthBuffer, boolean bilinear) {
-            this.samplerName = samplerName;
-            this.targetId = targetId;
-            this.depthBuffer = depthBuffer;
-            this.bilinear = bilinear;
-        }
-
         @Override // net.minecraft.client.renderer.PostPass.Input
         public String samplerName() {
             return this.samplerName;
@@ -558,7 +532,7 @@ public class PostPass implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/PostPass$InputTexture.class */
-    public static final class InputTexture extends Record {
+    public static final class InputTexture {
         private final String samplerName;
         private final GpuTextureView view;
         private final GpuSampler sampler;

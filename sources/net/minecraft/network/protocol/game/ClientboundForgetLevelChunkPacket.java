@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.ChunkPos;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundForgetLevelChunkPacket.class */
-public final class ClientboundForgetLevelChunkPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final ChunkPos pos;
+public record ClientboundForgetLevelChunkPacket(ChunkPos pos) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundForgetLevelChunkPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundForgetLevelChunkPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundForgetLevelChunkPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundForgetLevelChunkPacket(ChunkPos pos) {
-        this.pos = pos;
     }
 
     public ChunkPos pos() {

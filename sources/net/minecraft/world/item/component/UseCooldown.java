@@ -13,9 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/UseCooldown.class */
-public final class UseCooldown extends Record {
-    private final float seconds;
-    private final Optional<Identifier> cooldownGroup;
+public record UseCooldown(float seconds, Optional<Identifier> cooldownGroup) {
     public static final Codec<UseCooldown> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.POSITIVE_FLOAT.fieldOf("seconds").forGetter((v0) -> {
             return v0.seconds();
@@ -167,11 +165,6 @@ public final class UseCooldown extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.UseCooldown.equals(java.lang.Object):boolean");
-    }
-
-    public UseCooldown(float seconds, Optional<Identifier> cooldownGroup) {
-        this.seconds = seconds;
-        this.cooldownGroup = cooldownGroup;
     }
 
     public float seconds() {

@@ -17,11 +17,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/EnchantmentAttributeEffect.class */
-public final class EnchantmentAttributeEffect extends Record implements EnchantmentLocationBasedEffect {
-    private final Identifier id;
-    private final Holder<Attribute> attribute;
-    private final LevelBasedValue amount;
-    private final AttributeModifier.Operation operation;
+public record EnchantmentAttributeEffect(Identifier id, Holder<Attribute> attribute, LevelBasedValue amount, AttributeModifier.Operation operation) implements EnchantmentLocationBasedEffect {
     public static final MapCodec<EnchantmentAttributeEffect> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -168,13 +164,6 @@ public final class EnchantmentAttributeEffect extends Record implements Enchantm
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentAttributeEffect(Identifier id, Holder<Attribute> attribute, LevelBasedValue amount, AttributeModifier.Operation operation) {
-        this.id = id;
-        this.attribute = attribute;
-        this.amount = amount;
-        this.operation = operation;
     }
 
     public Identifier id() {

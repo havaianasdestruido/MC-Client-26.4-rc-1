@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.stats.RecipeBookSettings;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRecipeBookSettingsPacket.class */
-public final class ClientboundRecipeBookSettingsPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final RecipeBookSettings bookSettings;
+public record ClientboundRecipeBookSettingsPacket(RecipeBookSettings bookSettings) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundRecipeBookSettingsPacket> STREAM_CODEC = StreamCodec.composite(RecipeBookSettings.STREAM_CODEC, (v0) -> {
         return v0.bookSettings();
     }, ClientboundRecipeBookSettingsPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundRecipeBookSettingsPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRecipeBookSettingsPacket(RecipeBookSettings bookSettings) {
-        this.bookSettings = bookSettings;
     }
 
     public RecipeBookSettings bookSettings() {

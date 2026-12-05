@@ -184,7 +184,7 @@ public class DebugScreenEntryList {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/debug/DebugScreenEntryList$SerializedOptions.class */
-    public static final class SerializedOptions extends Record {
+    public static final class SerializedOptions {
         private final Optional<DebugScreenProfile> profile;
         private final Optional<Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>> custom;
         private static final Codec<Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>> CUSTOM_ENTRIES_CODEC = Codec.unboundedMap(ResourceKey.codec(ClientRegistries.DEBUG_SCREEN_ENTRY), DebugScreenEntryStatus.CODEC);

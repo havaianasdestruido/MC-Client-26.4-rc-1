@@ -21,12 +21,7 @@ import net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction;
 import net.minecraft.world.level.levelgen.synth.NoiseStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/BlendedNoise.class */
-public final class BlendedNoise extends Record implements DensityFunction {
-    private final double xzScale;
-    private final double yScale;
-    private final double xzFactor;
-    private final double yFactor;
-    private final double smearScaleMultiplier;
+public record BlendedNoise(double xzScale, double yScale, double xzFactor, double yFactor, double smearScaleMultiplier) implements DensityFunction {
     private static final double BASE_SCALE = 684.412d;
     private static final double LIMIT_FACTOR = 0.9999847412109375d;
     private static final double MAIN_FACTOR = 12.75d;
@@ -186,14 +181,6 @@ public final class BlendedNoise extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.synth.BlendedNoise.equals(java.lang.Object):boolean");
     }
 
-    public BlendedNoise(double xzScale, double yScale, double xzFactor, double yFactor, double smearScaleMultiplier) {
-        this.xzScale = xzScale;
-        this.yScale = yScale;
-        this.xzFactor = xzFactor;
-        this.yFactor = yFactor;
-        this.smearScaleMultiplier = smearScaleMultiplier;
-    }
-
     public double xzScale() {
         return this.xzScale;
     }
@@ -297,11 +284,7 @@ public final class BlendedNoise extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/BlendedNoise$FbmSet.class */
-    public static final class FbmSet extends Record {
-        private final NoiseStack minLimitNoise;
-        private final NoiseStack maxLimitNoise;
-        private final NoiseStack mainNoise;
-
+    public record FbmSet(NoiseStack minLimitNoise, NoiseStack maxLimitNoise, NoiseStack mainNoise) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -439,12 +422,6 @@ public final class BlendedNoise extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.synth.BlendedNoise.FbmSet.equals(java.lang.Object):boolean");
-        }
-
-        public FbmSet(NoiseStack minLimitNoise, NoiseStack maxLimitNoise, NoiseStack mainNoise) {
-            this.minLimitNoise = minLimitNoise;
-            this.maxLimitNoise = maxLimitNoise;
-            this.mainNoise = mainNoise;
         }
 
         public NoiseStack minLimitNoise() {

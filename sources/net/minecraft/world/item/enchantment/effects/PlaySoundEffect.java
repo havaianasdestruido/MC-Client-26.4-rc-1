@@ -15,10 +15,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/PlaySoundEffect.class */
-public final class PlaySoundEffect extends Record implements EnchantmentEntityEffect {
-    private final List<Holder<SoundEvent>> soundEvents;
-    private final FloatProvider volume;
-    private final FloatProvider pitch;
+public record PlaySoundEffect(List<Holder<SoundEvent>> soundEvents, FloatProvider volume, FloatProvider pitch) implements EnchantmentEntityEffect {
     public static final MapCodec<PlaySoundEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.compactListCodec(SoundEvent.CODEC, SoundEvent.CODEC.sizeLimitedListOf(255)).fieldOf("sound").forGetter((v0) -> {
             return v0.soundEvents();
@@ -163,12 +160,6 @@ public final class PlaySoundEffect extends Record implements EnchantmentEntityEf
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.PlaySoundEffect.equals(java.lang.Object):boolean");
-    }
-
-    public PlaySoundEffect(List<Holder<SoundEvent>> soundEvents, FloatProvider volume, FloatProvider pitch) {
-        this.soundEvents = soundEvents;
-        this.volume = volume;
-        this.pitch = pitch;
     }
 
     public List<Holder<SoundEvent>> soundEvents() {

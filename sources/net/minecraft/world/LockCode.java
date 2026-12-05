@@ -9,8 +9,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /* loaded from: client (1).jar:net/minecraft/world/LockCode.class */
-public final class LockCode extends Record {
-    private final ItemPredicate predicate;
+public record LockCode(ItemPredicate predicate) {
     public static final LockCode NO_LOCK = new LockCode(ItemPredicate.Builder.item().build());
     public static final Codec<LockCode> CODEC = ItemPredicate.CODEC.xmap(LockCode::new, (v0) -> {
         return v0.predicate();
@@ -151,10 +150,6 @@ public final class LockCode extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.LockCode.equals(java.lang.Object):boolean");
-    }
-
-    public LockCode(ItemPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public ItemPredicate predicate() {

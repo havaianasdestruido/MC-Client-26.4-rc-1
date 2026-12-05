@@ -300,11 +300,7 @@ public class VulkanUtils {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanUtils$DeviceUUID.class */
-    public static final class DeviceUUID extends Record {
-        private final int driverID;
-        private final int vendorID;
-        private final int deviceID;
-
+    public record DeviceUUID(int driverID, int vendorID, int deviceID) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -442,12 +438,6 @@ public class VulkanUtils {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.VulkanUtils.DeviceUUID.equals(java.lang.Object):boolean");
-        }
-
-        public DeviceUUID(int driverID, int vendorID, int deviceID) {
-            this.driverID = driverID;
-            this.vendorID = vendorID;
-            this.deviceID = deviceID;
         }
 
         public int driverID() {

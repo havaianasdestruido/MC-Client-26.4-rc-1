@@ -9,10 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.block.state.properties.TestBlockMode;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSetTestBlockPacket.class */
-public final class ServerboundSetTestBlockPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final BlockPos position;
-    private final TestBlockMode mode;
-    private final String message;
+public record ServerboundSetTestBlockPacket(BlockPos position, TestBlockMode mode, String message) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundSetTestBlockPacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.position();
     }, TestBlockMode.STREAM_CODEC, (v0) -> {
@@ -155,12 +152,6 @@ public final class ServerboundSetTestBlockPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSetTestBlockPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSetTestBlockPacket(BlockPos position, TestBlockMode mode, String message) {
-        this.position = position;
-        this.mode = mode;
-        this.message = message;
     }
 
     public BlockPos position() {

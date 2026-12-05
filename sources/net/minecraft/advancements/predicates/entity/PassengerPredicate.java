@@ -6,8 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PassengerPredicate.class */
-public final class PassengerPredicate extends Record implements EntitySubPredicate {
-    private final EntityPredicate passenger;
+public record PassengerPredicate(EntityPredicate passenger) implements EntitySubPredicate {
     public static final Codec<PassengerPredicate> CODEC = EntityPredicate.CODEC.xmap(PassengerPredicate::new, (v0) -> {
         return v0.passenger();
     });
@@ -146,10 +145,6 @@ public final class PassengerPredicate extends Record implements EntitySubPredica
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.PassengerPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public PassengerPredicate(EntityPredicate passenger) {
-        this.passenger = passenger;
     }
 
     public EntityPredicate passenger() {

@@ -12,8 +12,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.component.BundleContents;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/BundlePredicate.class */
-public final class BundlePredicate extends Record implements SingleComponentItemPredicate<BundleContents> {
-    private final Optional<CollectionPredicate<ItemInstance, ItemPredicate>> items;
+public record BundlePredicate(Optional<CollectionPredicate<ItemInstance, ItemPredicate>> items) implements SingleComponentItemPredicate<BundleContents> {
     public static final Codec<BundlePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CollectionPredicate.codec(ItemPredicate.CODEC).optionalFieldOf("items").forGetter((v0) -> {
             return v0.items();
@@ -154,10 +153,6 @@ public final class BundlePredicate extends Record implements SingleComponentItem
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.BundlePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public BundlePredicate(Optional<CollectionPredicate<ItemInstance, ItemPredicate>> items) {
-        this.items = items;
     }
 
     public Optional<CollectionPredicate<ItemInstance, ItemPredicate>> items() {

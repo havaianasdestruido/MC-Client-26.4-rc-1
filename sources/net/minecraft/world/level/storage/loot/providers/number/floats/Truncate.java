@@ -6,8 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Truncate.class */
-public final class Truncate extends Record implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> input;
+public record Truncate(Holder<ContextFloatProvider> input) implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
     public static final MapCodec<Truncate> MAP_CODEC = UnaryProvider.codec(ContextFloatProviders.CODEC, Truncate::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,10 +143,6 @@ public final class Truncate extends Record implements ContextFloatProvider, Unar
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Truncate.equals(java.lang.Object):boolean");
-    }
-
-    public Truncate(Holder<ContextFloatProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

@@ -8,10 +8,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/YCondition.class */
-public final class YCondition extends Record implements MaterialCondition {
-    private final VerticalAnchor anchor;
-    private final int surfaceDepthMultiplier;
-    private final boolean addStoneDepth;
+public record YCondition(VerticalAnchor anchor, int surfaceDepthMultiplier, boolean addStoneDepth) implements MaterialCondition {
     public static final MapCodec<YCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(VerticalAnchor.CODEC.fieldOf("anchor").forGetter((v0) -> {
             return v0.anchor();
@@ -158,12 +155,6 @@ public final class YCondition extends Record implements MaterialCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.YCondition.equals(java.lang.Object):boolean");
-    }
-
-    public YCondition(VerticalAnchor anchor, int surfaceDepthMultiplier, boolean addStoneDepth) {
-        this.anchor = anchor;
-        this.surfaceDepthMultiplier = surfaceDepthMultiplier;
-        this.addStoneDepth = addStoneDepth;
     }
 
     public VerticalAnchor anchor() {

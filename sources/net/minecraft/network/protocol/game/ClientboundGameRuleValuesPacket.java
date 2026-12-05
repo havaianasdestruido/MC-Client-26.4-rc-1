@@ -12,8 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.gamerules.GameRule;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundGameRuleValuesPacket.class */
-public final class ClientboundGameRuleValuesPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Map<ResourceKey<GameRule<?>>, String> values;
+public record ClientboundGameRuleValuesPacket(Map<ResourceKey<GameRule<?>>, String> values) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundGameRuleValuesPacket> STREAM_CODEC = ByteBufCodecs.map(HashMap::new, ResourceKey.streamCodec(Registries.GAME_RULE), ByteBufCodecs.STRING_UTF8).map(ClientboundGameRuleValuesPacket::new, (v0) -> {
         return v0.values();
     });
@@ -152,10 +151,6 @@ public final class ClientboundGameRuleValuesPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundGameRuleValuesPacket(Map<ResourceKey<GameRule<?>>, String> values) {
-        this.values = values;
     }
 
     public Map<ResourceKey<GameRule<?>>, String> values() {

@@ -3,20 +3,7 @@ package net.minecraft.world.level.levelgen;
 import java.util.function.Function;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/OverworldFunctionSet.class */
-public final class OverworldFunctionSet<T> extends Record {
-    private final T temperature;
-    private final T vegetation;
-    private final T continents;
-    private final T erosion;
-    private final T offset;
-    private final T factor;
-    private final T jaggedness;
-    private final T depth;
-    private final T slopedCheese;
-    private final T preliminarySurfaceLevel;
-    private final T chunkSurfaceLevel;
-    private final T finalDensity;
-
+public record OverworldFunctionSet<T>(T temperature, T vegetation, T continents, T erosion, T offset, T factor, T jaggedness, T depth, T slopedCheese, T preliminarySurfaceLevel, T chunkSurfaceLevel, T finalDensity) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,21 +138,6 @@ public final class OverworldFunctionSet<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.OverworldFunctionSet.equals(java.lang.Object):boolean");
-    }
-
-    public OverworldFunctionSet(T temperature, T vegetation, T continents, T erosion, T offset, T factor, T jaggedness, T depth, T slopedCheese, T preliminarySurfaceLevel, T chunkSurfaceLevel, T finalDensity) {
-        this.temperature = temperature;
-        this.vegetation = vegetation;
-        this.continents = continents;
-        this.erosion = erosion;
-        this.offset = offset;
-        this.factor = factor;
-        this.jaggedness = jaggedness;
-        this.depth = depth;
-        this.slopedCheese = slopedCheese;
-        this.preliminarySurfaceLevel = preliminarySurfaceLevel;
-        this.chunkSurfaceLevel = chunkSurfaceLevel;
-        this.finalDensity = finalDensity;
     }
 
     public T temperature() {

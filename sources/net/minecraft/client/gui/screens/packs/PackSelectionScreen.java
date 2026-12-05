@@ -393,7 +393,7 @@ public class PackSelectionScreen extends Screen {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/packs/PackSelectionScreen$PackIcon.class */
-    public static final class PackIcon extends Record {
+    public static final class PackIcon {
         private final TextureResources texture;
         private final Identifier location;
 

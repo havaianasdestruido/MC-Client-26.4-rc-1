@@ -8,11 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.InteractionHand;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundUseItemPacket.class */
-public final class ServerboundUseItemPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final InteractionHand hand;
-    private final int sequence;
-    private final float yRot;
-    private final float xRot;
+public record ServerboundUseItemPacket(InteractionHand hand, int sequence, float yRot, float xRot) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundUseItemPacket> STREAM_CODEC = StreamCodec.composite(InteractionHand.STREAM_CODEC, (v0) -> {
         return v0.hand();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -159,13 +155,6 @@ public final class ServerboundUseItemPacket extends Record implements Packet<Ser
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundUseItemPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundUseItemPacket(InteractionHand hand, int sequence, float yRot, float xRot) {
-        this.hand = hand;
-        this.sequence = sequence;
-        this.yRot = yRot;
-        this.xRot = xRot;
     }
 
     public InteractionHand hand() {

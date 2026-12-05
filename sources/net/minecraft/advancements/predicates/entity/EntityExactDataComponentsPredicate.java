@@ -8,8 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityExactDataComponentsPredicate.class */
-public final class EntityExactDataComponentsPredicate extends Record implements EntitySubPredicate {
-    private final DataComponentExactPredicate predicate;
+public record EntityExactDataComponentsPredicate(DataComponentExactPredicate predicate) implements EntitySubPredicate {
     public static final Codec<EntityExactDataComponentsPredicate> CODEC = DataComponentExactPredicate.CODEC.xmap(EntityExactDataComponentsPredicate::new, (v0) -> {
         return v0.predicate();
     });
@@ -148,10 +147,6 @@ public final class EntityExactDataComponentsPredicate extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityExactDataComponentsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityExactDataComponentsPredicate(DataComponentExactPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public DataComponentExactPredicate predicate() {

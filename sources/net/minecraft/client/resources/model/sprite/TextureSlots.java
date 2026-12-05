@@ -58,7 +58,7 @@ public class TextureSlots {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/TextureSlots$Value.class */
-    public static final class Value extends Record implements SlotContents {
+    public static final class Value implements SlotContents {
         private final Material material;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -211,7 +211,7 @@ public class TextureSlots {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/TextureSlots$Reference.class */
-    public static final class Reference extends Record implements SlotContents {
+    public static final class Reference implements SlotContents {
         private final String target;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -363,8 +363,7 @@ public class TextureSlots {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/TextureSlots$Data.class */
-    public static final class Data extends Record {
-        private final Map<String, SlotContents> values;
+    public record Data(Map<String, SlotContents> values) {
         public static final Data EMPTY = new Data(Map.of());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -504,10 +503,6 @@ public class TextureSlots {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.sprite.TextureSlots.Data.equals(java.lang.Object):boolean");
-        }
-
-        public Data(Map<String, SlotContents> values) {
-            this.values = values;
         }
 
         public Map<String, SlotContents> values() {

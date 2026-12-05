@@ -12,8 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/gameevent/GameEvent.class */
-public final class GameEvent extends Record {
-    private final int notificationRadius;
+public record GameEvent(int notificationRadius) {
     public static final int DEFAULT_NOTIFICATION_RADIUS = 16;
     public static final Holder.Reference<GameEvent> BLOCK_ACTIVATE = register("block_activate");
     public static final Holder.Reference<GameEvent> BLOCK_ATTACH = register("block_attach");
@@ -214,10 +213,6 @@ public final class GameEvent extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.gameevent.GameEvent.equals(java.lang.Object):boolean");
     }
 
-    public GameEvent(int notificationRadius) {
-        this.notificationRadius = notificationRadius;
-    }
-
     public int notificationRadius() {
         return this.notificationRadius;
     }
@@ -231,10 +226,7 @@ public final class GameEvent extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/gameevent/GameEvent$Context.class */
-    public static final class Context extends Record {
-        private final Entity sourceEntity;
-        private final BlockState affectedState;
-
+    public record Context(Entity sourceEntity, BlockState affectedState) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -372,11 +364,6 @@ public final class GameEvent extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.gameevent.GameEvent.Context.equals(java.lang.Object):boolean");
-        }
-
-        public Context(Entity sourceEntity, BlockState affectedState) {
-            this.sourceEntity = sourceEntity;
-            this.affectedState = affectedState;
         }
 
         public Entity sourceEntity() {

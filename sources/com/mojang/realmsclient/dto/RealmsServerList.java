@@ -6,9 +6,8 @@ import java.util.List;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsServerList.class */
-public final class RealmsServerList extends Record implements ReflectionBasedSerialization {
-    @SerializedName("servers")
-    private final List<RealmsServer> servers;
+public record RealmsServerList(@SerializedName(         )
+    private final List<RealmsServer> servers) implements ReflectionBasedSerialization {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,10 +144,6 @@ public final class RealmsServerList extends Record implements ReflectionBasedSer
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsServerList.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsServerList(List<RealmsServer> servers) {
-        this.servers = servers;
     }
 
     @SerializedName("servers")

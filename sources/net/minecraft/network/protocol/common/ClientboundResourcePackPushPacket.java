@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundResourcePackPushPacket.class */
-public final class ClientboundResourcePackPushPacket extends Record implements Packet<ClientCommonPacketListener> {
+public final class ClientboundResourcePackPushPacket implements Packet<ClientCommonPacketListener> {
     private final UUID id;
     private final String url;
     private final String hash;

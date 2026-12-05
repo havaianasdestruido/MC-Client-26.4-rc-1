@@ -109,7 +109,7 @@ public class PlayerTabOverlay implements Renderable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/PlayerTabOverlay$ScoreDisplayEntry.class */
-    public static final class ScoreDisplayEntry extends Record {
+    public static final class ScoreDisplayEntry {
         private final Component name;
         private final int score;
         private final Component formattedScore;

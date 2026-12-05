@@ -145,6 +145,7 @@ import net.minecraft.world.waypoints.Waypoint;
 import net.minecraft.world.waypoints.WaypointTransmitter;
 import org.jetbrains.annotations.Contract;
 import org.slf4j.Logger;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/LivingEntity.class */
 public abstract class LivingEntity extends Entity implements Attackable, WaypointTransmitter {
@@ -1713,10 +1714,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/LivingEntity$Fallsounds.class */
-    public static final class Fallsounds extends Record {
-        private final SoundEvent small;
-        private final SoundEvent big;
-
+    public record Fallsounds(SoundEvent small, SoundEvent big) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1854,11 +1852,6 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.LivingEntity.Fallsounds.equals(java.lang.Object):boolean");
-        }
-
-        public Fallsounds(SoundEvent small, SoundEvent big) {
-            this.small = small;
-            this.big = big;
         }
 
         public SoundEvent small() {
@@ -4171,11 +4164,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/LivingEntity$SwingDescription.class */
-    public static final class SwingDescription extends Record {
-        private final InteractionHand hand;
-        private final SwingAnimation animation;
-        private final int durationTicks;
-
+    public record SwingDescription(InteractionHand hand, SwingAnimation animation, int durationTicks) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -4313,12 +4302,6 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.LivingEntity.SwingDescription.equals(java.lang.Object):boolean");
-        }
-
-        public SwingDescription(InteractionHand hand, SwingAnimation animation, int durationTicks) {
-            this.hand = hand;
-            this.animation = animation;
-            this.durationTicks = durationTicks;
         }
 
         public InteractionHand hand() {

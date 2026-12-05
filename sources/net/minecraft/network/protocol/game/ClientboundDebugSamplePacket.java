@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.util.debugchart.RemoteDebugSampleType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDebugSamplePacket.class */
-public final class ClientboundDebugSamplePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final long[] sample;
-    private final RemoteDebugSampleType debugSampleType;
+public record ClientboundDebugSamplePacket(long[] sample, RemoteDebugSampleType debugSampleType) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundDebugSamplePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundDebugSamplePacket::new);
@@ -148,11 +146,6 @@ public final class ClientboundDebugSamplePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDebugSamplePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDebugSamplePacket(long[] sample, RemoteDebugSampleType debugSampleType) {
-        this.sample = sample;
-        this.debugSampleType = debugSampleType;
     }
 
     public long[] sample() {

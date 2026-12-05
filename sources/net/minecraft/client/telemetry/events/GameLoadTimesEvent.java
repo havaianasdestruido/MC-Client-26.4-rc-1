@@ -75,8 +75,7 @@ public class GameLoadTimesEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/telemetry/events/GameLoadTimesEvent$Measurement.class */
-    public static final class Measurement extends Record {
-        private final int millis;
+    public record Measurement(int millis) {
         public static final Codec<Measurement> CODEC = Codec.INT.xmap((v1) -> {
             return new Measurement(v1);
         }, o -> {
@@ -220,10 +219,6 @@ public class GameLoadTimesEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.telemetry.events.GameLoadTimesEvent.Measurement.equals(java.lang.Object):boolean");
-        }
-
-        public Measurement(int millis) {
-            this.millis = millis;
         }
 
         public int millis() {

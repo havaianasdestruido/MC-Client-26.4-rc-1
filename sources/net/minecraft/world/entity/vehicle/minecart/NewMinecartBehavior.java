@@ -42,12 +42,7 @@ public class NewMinecartBehavior extends MinecartBehavior {
     public MinecartStep oldLerp;
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior$MinecartStep.class */
-    public static final class MinecartStep extends Record {
-        private final Vec3 position;
-        private final Vec3 movement;
-        private final float yRot;
-        private final float xRot;
-        private final float weight;
+    public record MinecartStep(Vec3 position, Vec3 movement, float yRot, float xRot, float weight) {
         public static final StreamCodec<ByteBuf, MinecartStep> STREAM_CODEC = StreamCodec.composite(Vec3.STREAM_CODEC, (v0) -> {
             return v0.position();
         }, Vec3.STREAM_CODEC, (v0) -> {
@@ -202,14 +197,6 @@ public class NewMinecartBehavior extends MinecartBehavior {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior.MinecartStep.equals(java.lang.Object):boolean");
         }
 
-        public MinecartStep(Vec3 position, Vec3 movement, float yRot, float xRot, float weight) {
-            this.position = position;
-            this.movement = movement;
-            this.yRot = yRot;
-            this.xRot = xRot;
-            this.weight = weight;
-        }
-
         public Vec3 position() {
             return this.position;
         }
@@ -331,7 +318,7 @@ public class NewMinecartBehavior extends MinecartBehavior {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior$StepPartialTicks.class */
-    public static final class StepPartialTicks extends Record {
+    public static final class StepPartialTicks {
         private final float partialTicksInStep;
         private final MinecartStep currentStep;
         private final MinecartStep previousStep;

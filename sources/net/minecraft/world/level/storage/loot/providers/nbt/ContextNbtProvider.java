@@ -54,7 +54,7 @@ public class ContextNbtProvider implements NbtProvider, LootContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/nbt/ContextNbtProvider$BlockEntitySource.class */
-    public static final class BlockEntitySource extends Record implements LootContextArg.Getter<BlockEntity, Tag> {
+    public static final class BlockEntitySource implements LootContextArg.Getter<BlockEntity, Tag> {
         private final ContextKey<? extends BlockEntity> contextParam;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -213,7 +213,7 @@ public class ContextNbtProvider implements NbtProvider, LootContextUser {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/nbt/ContextNbtProvider$EntitySource.class */
-    public static final class EntitySource extends Record implements LootContextArg.Getter<Entity, Tag> {
+    public static final class EntitySource implements LootContextArg.Getter<Entity, Tag> {
         private final ContextKey<? extends Entity> contextParam;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

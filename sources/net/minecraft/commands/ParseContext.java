@@ -35,12 +35,7 @@ public interface ParseContext extends PermissionSetSupplier {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/ParseContext$Simple.class */
-    public static final class Simple extends Record implements ParseContext {
-        private final PermissionSet permissions;
-        private final HolderGetter.Provider holderGetters;
-        private final FeatureFlagSet enabledFeatures;
-        private final ValidationWrapper.Provider validationWrapperProvider;
-
+    public record Simple(PermissionSet permissions, HolderGetter.Provider holderGetters, FeatureFlagSet enabledFeatures, ValidationWrapper.Provider validationWrapperProvider) implements ParseContext {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -178,13 +173,6 @@ public interface ParseContext extends PermissionSetSupplier {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.ParseContext.Simple.equals(java.lang.Object):boolean");
-        }
-
-        public Simple(PermissionSet permissions, HolderGetter.Provider holderGetters, FeatureFlagSet enabledFeatures, ValidationWrapper.Provider validationWrapperProvider) {
-            this.permissions = permissions;
-            this.holderGetters = holderGetters;
-            this.enabledFeatures = enabledFeatures;
-            this.validationWrapperProvider = validationWrapperProvider;
         }
 
         @Override // net.minecraft.server.permissions.PermissionSetSupplier

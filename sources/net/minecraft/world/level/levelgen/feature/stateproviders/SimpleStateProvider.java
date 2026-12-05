@@ -8,8 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/SimpleStateProvider.class */
-public final class SimpleStateProvider extends Record implements BlockStateProvider {
-    private final BlockState state;
+public record SimpleStateProvider(BlockState state) implements BlockStateProvider {
     public static final MapCodec<SimpleStateProvider> CODEC = BlockState.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).xmap(SimpleStateProvider::new, p -> {
         return p.state;
     });
@@ -148,10 +147,6 @@ public final class SimpleStateProvider extends Record implements BlockStateProvi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider.equals(java.lang.Object):boolean");
-    }
-
-    public SimpleStateProvider(BlockState state) {
-        this.state = state;
     }
 
     public BlockState state() {

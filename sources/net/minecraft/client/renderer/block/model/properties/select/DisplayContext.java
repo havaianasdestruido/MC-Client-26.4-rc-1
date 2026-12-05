@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/model/properties/select/DisplayContext.class */
-public final class DisplayContext extends Record implements SelectBlockModelProperty<BlockDisplayContext> {
+public final class DisplayContext implements SelectBlockModelProperty<BlockDisplayContext> {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)

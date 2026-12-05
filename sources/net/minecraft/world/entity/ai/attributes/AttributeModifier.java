@@ -10,10 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/ai/attributes/AttributeModifier.class */
-public final class AttributeModifier extends Record {
-    private final Identifier id;
-    private final double amount;
-    private final Operation operation;
+public record AttributeModifier(Identifier id, double amount, Operation operation) {
     public static final MapCodec<AttributeModifier> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -170,12 +167,6 @@ public final class AttributeModifier extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.attributes.AttributeModifier.equals(java.lang.Object):boolean");
-    }
-
-    public AttributeModifier(Identifier id, double amount, Operation operation) {
-        this.id = id;
-        this.amount = amount;
-        this.operation = operation;
     }
 
     public Identifier id() {

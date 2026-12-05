@@ -10,8 +10,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/DoubleTag.class */
-public final class DoubleTag extends Record implements NumericTag {
-    private final double value;
+public record DoubleTag(double value) implements NumericTag {
     private static final int SELF_SIZE_IN_BYTES = 16;
     public static final DoubleTag ZERO = new DoubleTag(RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
     public static final TagType<DoubleTag> TYPE = new TagType.StaticSize<DoubleTag>() { // from class: net.minecraft.nbt.DoubleTag.1
@@ -142,9 +141,6 @@ public final class DoubleTag extends Record implements NumericTag {
     }
 
     @Deprecated(forRemoval = true)
-    public DoubleTag(double value) {
-        this.value = value;
-    }
 
     public static DoubleTag valueOf(final double data) {
         if (data == RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE) {

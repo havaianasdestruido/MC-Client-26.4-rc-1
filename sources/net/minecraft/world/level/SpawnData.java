@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EquipmentTable;
 import net.minecraft.world.entity.LivingEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/SpawnData.class */
-public final class SpawnData extends Record {
+public final class SpawnData {
     private final CompoundTag entityToSpawn;
     private final Optional<CustomSpawnRules> customSpawnRules;
     private final Optional<EquipmentTable> equipment;
@@ -208,9 +208,7 @@ public final class SpawnData extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/SpawnData$CustomSpawnRules.class */
-    public static final class CustomSpawnRules extends Record {
-        private final InclusiveRange<Integer> blockLightLimit;
-        private final InclusiveRange<Integer> skyLightLimit;
+    public record CustomSpawnRules(InclusiveRange<Integer> blockLightLimit, InclusiveRange<Integer> skyLightLimit) {
         private static final InclusiveRange<Integer> LIGHT_RANGE = new InclusiveRange<>(0, 15);
         public static final Codec<CustomSpawnRules> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(lightLimit("block_light_limit").forGetter(o -> {
@@ -357,11 +355,6 @@ public final class SpawnData extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.SpawnData.CustomSpawnRules.equals(java.lang.Object):boolean");
-        }
-
-        public CustomSpawnRules(InclusiveRange<Integer> blockLightLimit, InclusiveRange<Integer> skyLightLimit) {
-            this.blockLightLimit = blockLightLimit;
-            this.skyLightLimit = skyLightLimit;
         }
 
         public InclusiveRange<Integer> blockLightLimit() {

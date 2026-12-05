@@ -337,7 +337,7 @@ public class ClientDebugSubscriber {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/ClientDebugSubscriber$ValueWrapper.class */
-    public static final class ValueWrapper<T> extends Record {
+    public static final class ValueWrapper<T> {
         private final T value;
         private final long expiresAfterTime;
         private static final long NO_EXPIRY = -1;

@@ -90,9 +90,7 @@ public class GameConfig {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/main/GameConfig$QuickPlaySinglePlayerData.class */
-    public static final class QuickPlaySinglePlayerData extends Record implements QuickPlayVariant {
-        private final String worldId;
-
+    public record QuickPlaySinglePlayerData(String worldId) implements QuickPlayVariant {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -232,10 +230,6 @@ public class GameConfig {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.main.GameConfig.QuickPlaySinglePlayerData.equals(java.lang.Object):boolean");
         }
 
-        public QuickPlaySinglePlayerData(String worldId) {
-            this.worldId = worldId;
-        }
-
         public String worldId() {
             return this.worldId;
         }
@@ -247,9 +241,7 @@ public class GameConfig {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/main/GameConfig$QuickPlayMultiplayerData.class */
-    public static final class QuickPlayMultiplayerData extends Record implements QuickPlayVariant {
-        private final String serverAddress;
-
+    public record QuickPlayMultiplayerData(String serverAddress) implements QuickPlayVariant {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -389,10 +381,6 @@ public class GameConfig {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.main.GameConfig.QuickPlayMultiplayerData.equals(java.lang.Object):boolean");
         }
 
-        public QuickPlayMultiplayerData(String serverAddress) {
-            this.serverAddress = serverAddress;
-        }
-
         public String serverAddress() {
             return this.serverAddress;
         }
@@ -404,9 +392,7 @@ public class GameConfig {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/main/GameConfig$QuickPlayRealmsData.class */
-    public static final class QuickPlayRealmsData extends Record implements QuickPlayVariant {
-        private final String realmId;
-
+    public record QuickPlayRealmsData(String realmId) implements QuickPlayVariant {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -546,10 +532,6 @@ public class GameConfig {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.main.GameConfig.QuickPlayRealmsData.equals(java.lang.Object):boolean");
         }
 
-        public QuickPlayRealmsData(String realmId) {
-            this.realmId = realmId;
-        }
-
         public String realmId() {
             return this.realmId;
         }
@@ -561,7 +543,7 @@ public class GameConfig {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/main/GameConfig$QuickPlayDisabled.class */
-    public static final class QuickPlayDisabled extends Record implements QuickPlayVariant {
+    public static final class QuickPlayDisabled implements QuickPlayVariant {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -708,10 +690,7 @@ public class GameConfig {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/main/GameConfig$QuickPlayData.class */
-    public static final class QuickPlayData extends Record {
-        private final String logPath;
-        private final QuickPlayVariant variant;
-
+    public record QuickPlayData(String logPath, QuickPlayVariant variant) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -849,11 +828,6 @@ public class GameConfig {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.main.GameConfig.QuickPlayData.equals(java.lang.Object):boolean");
-        }
-
-        public QuickPlayData(String logPath, QuickPlayVariant variant) {
-            this.logPath = logPath;
-            this.variant = variant;
         }
 
         public String logPath() {

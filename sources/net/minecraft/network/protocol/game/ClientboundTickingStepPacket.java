@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.TickRateManager;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTickingStepPacket.class */
-public final class ClientboundTickingStepPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int tickSteps;
+public record ClientboundTickingStepPacket(int tickSteps) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundTickingStepPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundTickingStepPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundTickingStepPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTickingStepPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTickingStepPacket(int tickSteps) {
-        this.tickSteps = tickSteps;
     }
 
     public int tickSteps() {

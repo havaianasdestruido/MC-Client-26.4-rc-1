@@ -6,9 +6,7 @@ import net.minecraft.server.dialog.action.ParsedTemplate;
 import net.minecraft.server.dialog.input.InputControl;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/Input.class */
-public final class Input extends Record {
-    private final String key;
-    private final InputControl control;
+public record Input(String key, InputControl control) {
     public static final Codec<Input> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ParsedTemplate.VARIABLE_CODEC.fieldOf("key").forGetter((v0) -> {
             return v0.key();
@@ -151,11 +149,6 @@ public final class Input extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.Input.equals(java.lang.Object):boolean");
-    }
-
-    public Input(String key, InputControl control) {
-        this.key = key;
-        this.control = control;
     }
 
     public String key() {

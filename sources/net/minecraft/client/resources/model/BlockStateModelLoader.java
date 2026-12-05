@@ -94,7 +94,7 @@ public class BlockStateModelLoader {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/BlockStateModelLoader$LoadedBlockStateModelDispatcher.class */
-    public static final class LoadedBlockStateModelDispatcher extends Record {
+    public static final class LoadedBlockStateModelDispatcher {
         private final String source;
         private final BlockStateModelDispatcher contents;
 
@@ -252,9 +252,7 @@ public class BlockStateModelLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels.class */
-    public static final class LoadedModels extends Record {
-        private final Map<BlockState, BlockStateModel.UnbakedRoot> models;
-
+    public record LoadedModels(Map<BlockState, BlockStateModel.UnbakedRoot> models) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -392,10 +390,6 @@ public class BlockStateModelLoader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.BlockStateModelLoader.LoadedModels.equals(java.lang.Object):boolean");
-        }
-
-        public LoadedModels(Map<BlockState, BlockStateModel.UnbakedRoot> models) {
-            this.models = models;
         }
 
         public Map<BlockState, BlockStateModel.UnbakedRoot> models() {

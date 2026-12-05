@@ -13,12 +13,7 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.schedule.Activity;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/ai/ActivityData.class */
-public final class ActivityData<E extends LivingEntity> extends Record {
-    private final Activity activityType;
-    private final ImmutableList<? extends Pair<Integer, ? extends BehaviorControl<? super E>>> behaviorPriorityPairs;
-    private final Set<Pair<MemoryModuleType<?>, MemoryStatus>> conditions;
-    private final Set<MemoryModuleType<?>> memoriesToEraseWhenStopped;
-
+public record ActivityData<E extends LivingEntity>(Activity activityType, ImmutableList<? extends Pair<Integer, ? extends BehaviorControl<? super E>>> behaviorPriorityPairs, Set<Pair<MemoryModuleType<?>, MemoryStatus>> conditions, Set<MemoryModuleType<?>> memoriesToEraseWhenStopped) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,13 +148,6 @@ public final class ActivityData<E extends LivingEntity> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.ActivityData.equals(java.lang.Object):boolean");
-    }
-
-    public ActivityData(Activity activityType, ImmutableList<? extends Pair<Integer, ? extends BehaviorControl<? super E>>> behaviorPriorityPairs, Set<Pair<MemoryModuleType<?>, MemoryStatus>> conditions, Set<MemoryModuleType<?>> memoriesToEraseWhenStopped) {
-        this.activityType = activityType;
-        this.behaviorPriorityPairs = behaviorPriorityPairs;
-        this.conditions = conditions;
-        this.memoriesToEraseWhenStopped = memoriesToEraseWhenStopped;
     }
 
     public Activity activityType() {

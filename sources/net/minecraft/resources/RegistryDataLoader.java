@@ -115,11 +115,7 @@ public class RegistryDataLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/resources/RegistryDataLoader$RegistryData.class */
-    public static final class RegistryData<T> extends Record {
-        private final ResourceKey<? extends Registry<T>> key;
-        private final Codec<T> elementCodec;
-        private final RegistryValidator<T> validator;
-
+    public record RegistryData<T>(ResourceKey<? extends Registry<T>> key, Codec<T> elementCodec, RegistryValidator<T> validator) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -259,12 +255,6 @@ public class RegistryDataLoader {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.resources.RegistryDataLoader.RegistryData.equals(java.lang.Object):boolean");
         }
 
-        public RegistryData(ResourceKey<? extends Registry<T>> key, Codec<T> elementCodec, RegistryValidator<T> validator) {
-            this.key = key;
-            this.elementCodec = elementCodec;
-            this.validator = validator;
-        }
-
         public ResourceKey<? extends Registry<T>> key() {
             return this.key;
         }
@@ -309,10 +299,7 @@ public class RegistryDataLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/resources/RegistryDataLoader$NetworkedRegistryData.class */
-    public static final class NetworkedRegistryData extends Record {
-        private final List<RegistrySynchronization.PackedRegistryEntry> elements;
-        private final TagNetworkSerialization.NetworkPayload tags;
-
+    public record NetworkedRegistryData(List<RegistrySynchronization.PackedRegistryEntry> elements, TagNetworkSerialization.NetworkPayload tags) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -450,11 +437,6 @@ public class RegistryDataLoader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.resources.RegistryDataLoader.NetworkedRegistryData.equals(java.lang.Object):boolean");
-        }
-
-        public NetworkedRegistryData(List<RegistrySynchronization.PackedRegistryEntry> elements, TagNetworkSerialization.NetworkPayload tags) {
-            this.elements = elements;
-            this.tags = tags;
         }
 
         public List<RegistrySynchronization.PackedRegistryEntry> elements() {

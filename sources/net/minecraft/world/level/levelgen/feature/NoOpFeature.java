@@ -7,7 +7,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/NoOpFeature.class */
-public final class NoOpFeature extends Record implements Feature {
+public final class NoOpFeature implements Feature {
     public static final MapCodec<NoOpFeature> CODEC = MapCodec.unit(NoOpFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

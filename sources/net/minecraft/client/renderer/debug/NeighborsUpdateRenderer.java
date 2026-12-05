@@ -40,7 +40,7 @@ public class NeighborsUpdateRenderer implements DebugRenderer.SimpleDebugRendere
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/debug/NeighborsUpdateRenderer$LastUpdate.class */
-    public static final class LastUpdate extends Record {
+    public static final class LastUpdate {
         private final int count;
         private final int age;
         private static final LastUpdate NONE = new LastUpdate(0, Integer.MAX_VALUE);

@@ -6,8 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/VehiclePredicate.class */
-public final class VehiclePredicate extends Record implements EntitySubPredicate {
-    private final EntityPredicate vehicle;
+public record VehiclePredicate(EntityPredicate vehicle) implements EntitySubPredicate {
     public static final Codec<VehiclePredicate> CODEC = EntityPredicate.CODEC.xmap(VehiclePredicate::new, (v0) -> {
         return v0.vehicle();
     });
@@ -146,10 +145,6 @@ public final class VehiclePredicate extends Record implements EntitySubPredicate
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.VehiclePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public VehiclePredicate(EntityPredicate vehicle) {
-        this.vehicle = vehicle;
     }
 
     public EntityPredicate vehicle() {

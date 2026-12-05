@@ -23,7 +23,7 @@ public interface ListModifier<Element> extends AttributeModifier<List<Element>, 
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/attribute/modifier/ListModifier$Append.class */
-    public static final class Append<Element> extends Record implements ListModifier<Element> {
+    public static final class Append<Element> implements ListModifier<Element> {
         private static final Append<?> INSTANCE = new Append<>();
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

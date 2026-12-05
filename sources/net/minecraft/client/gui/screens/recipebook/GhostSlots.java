@@ -74,7 +74,7 @@ public class GhostSlots {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/recipebook/GhostSlots$GhostSlot.class */
-    public static final class GhostSlot extends Record {
+    public static final class GhostSlot {
         private final List<ItemStack> items;
         private final boolean isResultSlot;
 

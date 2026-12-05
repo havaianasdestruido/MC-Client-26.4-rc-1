@@ -11,8 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/RandomlySelectedPlacement.class */
-public final class RandomlySelectedPlacement extends Record implements PlacementModifier {
-    private final List<PlacementModifier> placements;
+public record RandomlySelectedPlacement(List<PlacementModifier> placements) implements PlacementModifier {
     public static final MapCodec<RandomlySelectedPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.nonEmptyList(PlacementModifier.CODEC.listOf()).fieldOf("placements").forGetter((v0) -> {
             return v0.placements();
@@ -153,10 +152,6 @@ public final class RandomlySelectedPlacement extends Record implements Placement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.RandomlySelectedPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public RandomlySelectedPlacement(List<PlacementModifier> placements) {
-        this.placements = placements;
     }
 
     public List<PlacementModifier> placements() {

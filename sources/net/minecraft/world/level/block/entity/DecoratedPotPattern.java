@@ -5,8 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/DecoratedPotPattern.class */
-public final class DecoratedPotPattern extends Record {
-    private final Identifier assetId;
+public record DecoratedPotPattern(Identifier assetId) {
     public static final Codec<DecoratedPotPattern> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("asset_id").forGetter((v0) -> {
             return v0.assetId();
@@ -147,10 +146,6 @@ public final class DecoratedPotPattern extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.DecoratedPotPattern.equals(java.lang.Object):boolean");
-    }
-
-    public DecoratedPotPattern(Identifier assetId) {
-        this.assetId = assetId;
     }
 
     public Identifier assetId() {

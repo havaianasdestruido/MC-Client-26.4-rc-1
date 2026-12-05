@@ -12,10 +12,7 @@ import net.minecraft.world.item.slot.SlotCollection;
 import net.minecraft.world.item.slot.SlotSelector;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ContainerComponentManipulator.class */
-public final class ContainerComponentManipulator<T extends ContainerComponent<T>> extends Record {
-    private final DataComponentType<T> type;
-    private final T empty;
-
+public record ContainerComponentManipulator<T extends ContainerComponent<T>>(DataComponentType<T> type, T empty) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -152,11 +149,6 @@ public final class ContainerComponentManipulator<T extends ContainerComponent<T>
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.ContainerComponentManipulator.equals(java.lang.Object):boolean");
     }
 
-    public ContainerComponentManipulator(DataComponentType<T> type, T empty) {
-        this.type = type;
-        this.empty = empty;
-    }
-
     public DataComponentType<T> type() {
         return this.type;
     }
@@ -193,7 +185,7 @@ public final class ContainerComponentManipulator<T extends ContainerComponent<T>
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ContainerComponentManipulator$ComponentSlotCollection.class */
-    private static final class ComponentSlotCollection<T extends ContainerComponent<T>> extends Record implements SlotCollection {
+    private static final class ComponentSlotCollection<T extends ContainerComponent<T>> implements SlotCollection {
         private final ItemStack itemStack;
         private final ContainerComponentManipulator<T> component;
 

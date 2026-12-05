@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.server.level.ClientInformation;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ServerboundClientInformationPacket.class */
-public final class ServerboundClientInformationPacket extends Record implements Packet<ServerCommonPacketListener> {
-    private final ClientInformation information;
+public record ServerboundClientInformationPacket(ClientInformation information) implements Packet<ServerCommonPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundClientInformationPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundClientInformationPacket::new);
@@ -147,10 +146,6 @@ public final class ServerboundClientInformationPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ServerboundClientInformationPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundClientInformationPacket(ClientInformation information) {
-        this.information = information;
     }
 
     public ClientInformation information() {

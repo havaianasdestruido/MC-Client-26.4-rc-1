@@ -42,11 +42,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/alchemy/PotionContents.class */
-public final class PotionContents extends Record implements ConsumableListener, TooltipProvider {
-    private final Optional<Holder<Potion>> potion;
-    private final Optional<Integer> customColor;
-    private final List<MobEffectInstance> customEffects;
-    private final Optional<String> customName;
+public record PotionContents(Optional<Holder<Potion>> potion, Optional<Integer> customColor, List<MobEffectInstance> customEffects, Optional<String> customName) implements ConsumableListener, TooltipProvider {
     public static final int BASE_POTION_COLOR = -13083194;
     public static final PotionContents EMPTY = new PotionContents(Optional.empty(), Optional.empty(), List.of(), Optional.empty());
     private static final Component NO_EFFECT = Component.translatable("effect.none").withStyle(ChatFormatting.GRAY);
@@ -206,13 +202,6 @@ public final class PotionContents extends Record implements ConsumableListener, 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.alchemy.PotionContents.equals(java.lang.Object):boolean");
-    }
-
-    public PotionContents(Optional<Holder<Potion>> potion, Optional<Integer> customColor, List<MobEffectInstance> customEffects, Optional<String> customName) {
-        this.potion = potion;
-        this.customColor = customColor;
-        this.customEffects = customEffects;
-        this.customName = customName;
     }
 
     public Optional<Holder<Potion>> potion() {

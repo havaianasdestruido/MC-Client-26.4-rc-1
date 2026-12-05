@@ -7,9 +7,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/WorldDataConfiguration.class */
-public final class WorldDataConfiguration extends Record {
-    private final DataPackConfig dataPacks;
-    private final FeatureFlagSet enabledFeatures;
+public record WorldDataConfiguration(DataPackConfig dataPacks, FeatureFlagSet enabledFeatures) {
     public static final String ENABLED_FEATURES_ID = "enabled_features";
     public static final MapCodec<WorldDataConfiguration> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DataPackConfig.CODEC.lenientOptionalFieldOf("DataPacks", DataPackConfig.DEFAULT).forGetter((v0) -> {
@@ -155,11 +153,6 @@ public final class WorldDataConfiguration extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.WorldDataConfiguration.equals(java.lang.Object):boolean");
-    }
-
-    public WorldDataConfiguration(DataPackConfig dataPacks, FeatureFlagSet enabledFeatures) {
-        this.dataPacks = dataPacks;
-        this.enabledFeatures = enabledFeatures;
     }
 
     public DataPackConfig dataPacks() {

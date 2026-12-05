@@ -15,17 +15,7 @@ import net.minecraft.core.Direction;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/geometry/BakedQuad.class */
-public final class BakedQuad extends Record {
-    private final Vector3fc position0;
-    private final Vector3fc position1;
-    private final Vector3fc position2;
-    private final Vector3fc position3;
-    private final long packedUV0;
-    private final long packedUV1;
-    private final long packedUV2;
-    private final long packedUV3;
-    private final Direction direction;
-    private final MaterialInfo materialInfo;
+public record BakedQuad(Vector3fc position0, Vector3fc position1, Vector3fc position2, Vector3fc position3, long packedUV0, long packedUV1, long packedUV2, long packedUV3, Direction direction, MaterialInfo materialInfo) {
     public static final int VERTEX_COUNT = 4;
     public static final int FLAG_TRANSLUCENT = 1;
     public static final int FLAG_ANIMATED = 2;
@@ -172,19 +162,6 @@ public final class BakedQuad extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.geometry.BakedQuad.equals(java.lang.Object):boolean");
     }
 
-    public BakedQuad(Vector3fc position0, Vector3fc position1, Vector3fc position2, Vector3fc position3, long packedUV0, long packedUV1, long packedUV2, long packedUV3, Direction direction, MaterialInfo materialInfo) {
-        this.position0 = position0;
-        this.position1 = position1;
-        this.position2 = position2;
-        this.position3 = position3;
-        this.packedUV0 = packedUV0;
-        this.packedUV1 = packedUV1;
-        this.packedUV2 = packedUV2;
-        this.packedUV3 = packedUV3;
-        this.direction = direction;
-        this.materialInfo = materialInfo;
-    }
-
     public Vector3fc position0() {
         return this.position0;
     }
@@ -256,16 +233,7 @@ public final class BakedQuad extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.class */
-    public static final class MaterialInfo extends Record {
-        private final TextureAtlasSprite sprite;
-        private final ChunkSectionLayer layer;
-        private final RenderType itemRenderType;
-        private final RenderType itemGlintRenderType;
-        private final RenderType itemGlintSpecialRenderType;
-        private final int tintIndex;
-        private final Direction shadeDirectionOverride;
-        private final int lightEmission;
-
+    public record MaterialInfo(TextureAtlasSprite sprite, ChunkSectionLayer layer, RenderType itemRenderType, RenderType itemGlintRenderType, RenderType itemGlintSpecialRenderType, int tintIndex, Direction shadeDirectionOverride, int lightEmission) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -403,17 +371,6 @@ public final class BakedQuad extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo.equals(java.lang.Object):boolean");
-        }
-
-        public MaterialInfo(TextureAtlasSprite sprite, ChunkSectionLayer layer, RenderType itemRenderType, RenderType itemGlintRenderType, RenderType itemGlintSpecialRenderType, int tintIndex, Direction shadeDirectionOverride, int lightEmission) {
-            this.sprite = sprite;
-            this.layer = layer;
-            this.itemRenderType = itemRenderType;
-            this.itemGlintRenderType = itemGlintRenderType;
-            this.itemGlintSpecialRenderType = itemGlintSpecialRenderType;
-            this.tintIndex = tintIndex;
-            this.shadeDirectionOverride = shadeDirectionOverride;
-            this.lightEmission = lightEmission;
         }
 
         public TextureAtlasSprite sprite() {

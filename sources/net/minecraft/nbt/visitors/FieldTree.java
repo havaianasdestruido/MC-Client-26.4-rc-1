@@ -5,11 +5,7 @@ import java.util.Map;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/visitors/FieldTree.class */
-public final class FieldTree extends Record {
-    private final int depth;
-    private final Map<String, TagType<?>> selectedFields;
-    private final Map<String, FieldTree> fieldsToRecurse;
-
+public record FieldTree(int depth, Map<String, TagType<?>> selectedFields, Map<String, FieldTree> fieldsToRecurse) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,12 +140,6 @@ public final class FieldTree extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.nbt.visitors.FieldTree.equals(java.lang.Object):boolean");
-    }
-
-    public FieldTree(int depth, Map<String, TagType<?>> selectedFields, Map<String, FieldTree> fieldsToRecurse) {
-        this.depth = depth;
-        this.selectedFields = selectedFields;
-        this.fieldsToRecurse = fieldsToRecurse;
     }
 
     public int depth() {

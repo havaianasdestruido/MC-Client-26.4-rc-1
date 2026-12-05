@@ -27,10 +27,7 @@ public class WorldBorderRenderState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/WorldBorderRenderState$DistancePerDirection.class */
-    public static final class DistancePerDirection extends Record {
-        private final Direction direction;
-        private final double distance;
-
+    public record DistancePerDirection(Direction direction, double distance) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -168,11 +165,6 @@ public class WorldBorderRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.WorldBorderRenderState.DistancePerDirection.equals(java.lang.Object):boolean");
-        }
-
-        public DistancePerDirection(Direction direction, double distance) {
-            this.direction = direction;
-            this.distance = distance;
         }
 
         public Direction direction() {

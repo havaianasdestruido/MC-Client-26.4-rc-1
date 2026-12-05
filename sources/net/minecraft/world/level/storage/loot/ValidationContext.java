@@ -7,6 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.util.context.ContextKeySet;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ValidationContext.class */
 public class ValidationContext {
@@ -73,9 +74,7 @@ public class ValidationContext {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ValidationContext$ParametersNotProvidedProblem.class */
-    public static final class ParametersNotProvidedProblem extends Record implements ProblemReporter.Error {
-        private final Set<ContextKey<?>> notProvided;
-
+    public record ParametersNotProvidedProblem(Set<ContextKey<?>> notProvided) implements ProblemReporter.Error {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -215,10 +214,6 @@ public class ValidationContext {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.ValidationContext.ParametersNotProvidedProblem.equals(java.lang.Object):boolean");
         }
 
-        public ParametersNotProvidedProblem(Set<ContextKey<?>> notProvided) {
-            this.notProvided = notProvided;
-        }
-
         public Set<ContextKey<?>> notProvided() {
             return this.notProvided;
         }
@@ -230,9 +225,7 @@ public class ValidationContext {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ValidationContext$RecursiveElementReferenceProblem.class */
-    public static final class RecursiveElementReferenceProblem extends Record implements ProblemReporter.Error {
-        private final ResourceKey<?> referenced;
-
+    public record RecursiveElementReferenceProblem(ResourceKey<?> referenced) implements ProblemReporter.Error {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -372,10 +365,6 @@ public class ValidationContext {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.ValidationContext.RecursiveElementReferenceProblem.equals(java.lang.Object):boolean");
         }
 
-        public RecursiveElementReferenceProblem(ResourceKey<?> referenced) {
-            this.referenced = referenced;
-        }
-
         public ResourceKey<?> referenced() {
             return this.referenced;
         }
@@ -387,9 +376,7 @@ public class ValidationContext {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ValidationContext$RecursiveTagReferenceProblem.class */
-    public static final class RecursiveTagReferenceProblem extends Record implements ProblemReporter.Error {
-        private final TagKey<?> referenced;
-
+    public record RecursiveTagReferenceProblem(TagKey<?> referenced) implements ProblemReporter.Error {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -529,10 +516,6 @@ public class ValidationContext {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.ValidationContext.RecursiveTagReferenceProblem.equals(java.lang.Object):boolean");
         }
 
-        public RecursiveTagReferenceProblem(TagKey<?> referenced) {
-            this.referenced = referenced;
-        }
-
         public TagKey<?> referenced() {
             return this.referenced;
         }
@@ -544,9 +527,7 @@ public class ValidationContext {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/ValidationContext$MinBoundsProblem.class */
-    public static final class MinBoundsProblem extends Record implements ProblemReporter.Warning {
-        private final int minBounds;
-
+    public record MinBoundsProblem(int minBounds) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -684,10 +665,6 @@ public class ValidationContext {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.ValidationContext.MinBoundsProblem.equals(java.lang.Object):boolean");
-        }
-
-        public MinBoundsProblem(int minBounds) {
-            this.minBounds = minBounds;
         }
 
         public int minBounds() {

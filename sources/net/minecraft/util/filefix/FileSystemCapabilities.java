@@ -5,10 +5,7 @@ import java.nio.file.LinkOption;
 import java.nio.file.StandardCopyOption;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/FileSystemCapabilities.class */
-public final class FileSystemCapabilities extends Record {
-    private final boolean atomicMove;
-    private final boolean hardLinks;
-
+public record FileSystemCapabilities(boolean atomicMove, boolean hardLinks) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,11 +140,6 @@ public final class FileSystemCapabilities extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.FileSystemCapabilities.equals(java.lang.Object):boolean");
-    }
-
-    public FileSystemCapabilities(boolean atomicMove, boolean hardLinks) {
-        this.atomicMove = atomicMove;
-        this.hardLinks = hardLinks;
     }
 
     public boolean atomicMove() {

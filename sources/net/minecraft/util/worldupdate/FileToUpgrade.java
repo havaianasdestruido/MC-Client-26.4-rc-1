@@ -5,10 +5,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.storage.RegionFile;
 
 /* loaded from: client (1).jar:net/minecraft/util/worldupdate/FileToUpgrade.class */
-public final class FileToUpgrade extends Record {
-    private final RegionFile file;
-    private final List<ChunkPos> chunksToUpgrade;
-
+public record FileToUpgrade(RegionFile file, List<ChunkPos> chunksToUpgrade) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,11 +140,6 @@ public final class FileToUpgrade extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.worldupdate.FileToUpgrade.equals(java.lang.Object):boolean");
-    }
-
-    public FileToUpgrade(RegionFile file, List<ChunkPos> chunksToUpgrade) {
-        this.file = file;
-        this.chunksToUpgrade = chunksToUpgrade;
     }
 
     public RegionFile file() {

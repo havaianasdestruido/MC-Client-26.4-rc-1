@@ -12,8 +12,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/DamageResistant.class */
-public final class DamageResistant extends Record {
-    private final HolderSet<DamageType> types;
+public record DamageResistant(HolderSet<DamageType> types) {
     public static final Codec<DamageResistant> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.DAMAGE_TYPE).fieldOf("types").forGetter((v0) -> {
             return v0.types();
@@ -157,10 +156,6 @@ public final class DamageResistant extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.DamageResistant.equals(java.lang.Object):boolean");
-    }
-
-    public DamageResistant(HolderSet<DamageType> types) {
-        this.types = types;
     }
 
     public HolderSet<DamageType> types() {

@@ -15,8 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/IcebergFeature.class */
-public final class IcebergFeature extends Record implements Feature {
-    private final BlockState state;
+public record IcebergFeature(BlockState state) implements Feature {
     public static final MapCodec<IcebergFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).forGetter((v0) -> {
             return v0.state();
@@ -157,10 +156,6 @@ public final class IcebergFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.IcebergFeature.equals(java.lang.Object):boolean");
-    }
-
-    public IcebergFeature(BlockState state) {
-        this.state = state;
     }
 
     public BlockState state() {

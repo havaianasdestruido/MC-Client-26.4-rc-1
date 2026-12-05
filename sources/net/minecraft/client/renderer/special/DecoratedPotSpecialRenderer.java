@@ -21,7 +21,7 @@ public class DecoratedPotSpecialRenderer implements SpecialModelRenderer<PotDeco
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/DecoratedPotSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements SpecialModelRenderer.Unbaked<PotDecorations> {
+    public static final class Unbaked implements SpecialModelRenderer.Unbaked<PotDecorations> {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

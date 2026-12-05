@@ -286,7 +286,7 @@ public class Block extends BlockBehaviour implements ItemLike {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/Block$ShapePairKey.class */
-    private static final class ShapePairKey extends Record {
+    private static final class ShapePairKey {
         private final VoxelShape first;
         private final VoxelShape second;
 

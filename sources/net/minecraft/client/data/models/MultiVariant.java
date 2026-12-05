@@ -10,7 +10,7 @@ import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 
 /* loaded from: client (1).jar:net/minecraft/client/data/models/MultiVariant.class */
-public final class MultiVariant extends Record {
+public final class MultiVariant {
     private final WeightedList<Variant> variants;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

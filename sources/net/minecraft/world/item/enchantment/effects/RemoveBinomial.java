@@ -6,8 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/RemoveBinomial.class */
-public final class RemoveBinomial extends Record implements EnchantmentValueEffect {
-    private final LevelBasedValue chance;
+public record RemoveBinomial(LevelBasedValue chance) implements EnchantmentValueEffect {
     public static final MapCodec<RemoveBinomial> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("chance").forGetter((v0) -> {
             return v0.chance();
@@ -148,10 +147,6 @@ public final class RemoveBinomial extends Record implements EnchantmentValueEffe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.RemoveBinomial.equals(java.lang.Object):boolean");
-    }
-
-    public RemoveBinomial(LevelBasedValue chance) {
-        this.chance = chance;
     }
 
     public LevelBasedValue chance() {

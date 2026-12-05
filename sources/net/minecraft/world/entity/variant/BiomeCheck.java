@@ -8,8 +8,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.level.biome.Biome;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/BiomeCheck.class */
-public final class BiomeCheck extends Record implements SpawnCondition {
-    private final HolderSet<Biome> requiredBiomes;
+public record BiomeCheck(HolderSet<Biome> requiredBiomes) implements SpawnCondition {
     public static final MapCodec<BiomeCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BIOME).fieldOf("biomes").forGetter((v0) -> {
             return v0.requiredBiomes();
@@ -150,10 +149,6 @@ public final class BiomeCheck extends Record implements SpawnCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.BiomeCheck.equals(java.lang.Object):boolean");
-    }
-
-    public BiomeCheck(HolderSet<Biome> requiredBiomes) {
-        this.requiredBiomes = requiredBiomes;
     }
 
     public HolderSet<Biome> requiredBiomes() {

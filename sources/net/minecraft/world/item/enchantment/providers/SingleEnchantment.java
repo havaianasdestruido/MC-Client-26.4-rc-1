@@ -12,9 +12,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/providers/SingleEnchantment.class */
-public final class SingleEnchantment extends Record implements EnchantmentProvider {
-    private final Holder<Enchantment> enchantment;
-    private final IntProvider level;
+public record SingleEnchantment(Holder<Enchantment> enchantment, IntProvider level) implements EnchantmentProvider {
     public static final MapCodec<SingleEnchantment> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Enchantment.CODEC.fieldOf("enchantment").forGetter((v0) -> {
             return v0.enchantment();
@@ -157,11 +155,6 @@ public final class SingleEnchantment extends Record implements EnchantmentProvid
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.providers.SingleEnchantment.equals(java.lang.Object):boolean");
-    }
-
-    public SingleEnchantment(Holder<Enchantment> enchantment, IntProvider level) {
-        this.enchantment = enchantment;
-        this.level = level;
     }
 
     public Holder<Enchantment> enchantment() {

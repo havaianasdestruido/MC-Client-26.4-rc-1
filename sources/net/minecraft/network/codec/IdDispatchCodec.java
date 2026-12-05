@@ -107,7 +107,7 @@ public class IdDispatchCodec<B extends ByteBuf, V, T> implements StreamCodec<B, 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/codec/IdDispatchCodec$Entry.class */
-    public static final class Entry<B, V, T> extends Record {
+    public static final class Entry<B, V, T> {
         private final StreamCodec<? super B, ? extends V> serializer;
         private final T type;
 

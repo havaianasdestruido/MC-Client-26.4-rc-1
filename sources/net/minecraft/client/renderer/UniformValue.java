@@ -52,8 +52,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$IntUniform.class */
-    public static final class IntUniform extends Record implements UniformValue {
-        private final int value;
+    public record IntUniform(int value) implements UniformValue {
         public static final Codec<IntUniform> CODEC = Codec.INT.xmap((v1) -> {
             return new IntUniform(v1);
         }, (v0) -> {
@@ -199,10 +198,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.IntUniform.equals(java.lang.Object):boolean");
         }
 
-        public IntUniform(int value) {
-            this.value = value;
-        }
-
         public int value() {
             return this.value;
         }
@@ -224,8 +219,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$IVec3Uniform.class */
-    public static final class IVec3Uniform extends Record implements UniformValue {
-        private final Vector3ic value;
+    public record IVec3Uniform(Vector3ic value) implements UniformValue {
         public static final Codec<IVec3Uniform> CODEC = ExtraCodecs.VECTOR3I.xmap(IVec3Uniform::new, (v0) -> {
             return v0.value();
         });
@@ -369,10 +363,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.IVec3Uniform.equals(java.lang.Object):boolean");
         }
 
-        public IVec3Uniform(Vector3ic value) {
-            this.value = value;
-        }
-
         public Vector3ic value() {
             return this.value;
         }
@@ -394,8 +384,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$FloatUniform.class */
-    public static final class FloatUniform extends Record implements UniformValue {
-        private final float value;
+    public record FloatUniform(float value) implements UniformValue {
         public static final Codec<FloatUniform> CODEC = Codec.FLOAT.xmap((v1) -> {
             return new FloatUniform(v1);
         }, (v0) -> {
@@ -541,10 +530,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.FloatUniform.equals(java.lang.Object):boolean");
         }
 
-        public FloatUniform(float value) {
-            this.value = value;
-        }
-
         public float value() {
             return this.value;
         }
@@ -566,8 +551,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$Vec2Uniform.class */
-    public static final class Vec2Uniform extends Record implements UniformValue {
-        private final Vector2fc value;
+    public record Vec2Uniform(Vector2fc value) implements UniformValue {
         public static final Codec<Vec2Uniform> CODEC = ExtraCodecs.VECTOR2F.xmap(Vec2Uniform::new, (v0) -> {
             return v0.value();
         });
@@ -711,10 +695,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.Vec2Uniform.equals(java.lang.Object):boolean");
         }
 
-        public Vec2Uniform(Vector2fc value) {
-            this.value = value;
-        }
-
         public Vector2fc value() {
             return this.value;
         }
@@ -736,8 +716,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$Vec3Uniform.class */
-    public static final class Vec3Uniform extends Record implements UniformValue {
-        private final Vector3fc value;
+    public record Vec3Uniform(Vector3fc value) implements UniformValue {
         public static final Codec<Vec3Uniform> CODEC = ExtraCodecs.VECTOR3F.xmap(Vec3Uniform::new, (v0) -> {
             return v0.value();
         });
@@ -881,10 +860,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.Vec3Uniform.equals(java.lang.Object):boolean");
         }
 
-        public Vec3Uniform(Vector3fc value) {
-            this.value = value;
-        }
-
         public Vector3fc value() {
             return this.value;
         }
@@ -906,8 +881,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$Vec4Uniform.class */
-    public static final class Vec4Uniform extends Record implements UniformValue {
-        private final Vector4fc value;
+    public record Vec4Uniform(Vector4fc value) implements UniformValue {
         public static final Codec<Vec4Uniform> CODEC = ExtraCodecs.VECTOR4F.xmap(Vec4Uniform::new, (v0) -> {
             return v0.value();
         });
@@ -1051,10 +1025,6 @@ public interface UniformValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.Vec4Uniform.equals(java.lang.Object):boolean");
         }
 
-        public Vec4Uniform(Vector4fc value) {
-            this.value = value;
-        }
-
         public Vector4fc value() {
             return this.value;
         }
@@ -1076,8 +1046,7 @@ public interface UniformValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/UniformValue$Matrix4x4Uniform.class */
-    public static final class Matrix4x4Uniform extends Record implements UniformValue {
-        private final Matrix4fc value;
+    public record Matrix4x4Uniform(Matrix4fc value) implements UniformValue {
         public static final Codec<Matrix4x4Uniform> CODEC = ExtraCodecs.MATRIX4F.xmap(Matrix4x4Uniform::new, (v0) -> {
             return v0.value();
         });
@@ -1219,10 +1188,6 @@ public interface UniformValue {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.UniformValue.Matrix4x4Uniform.equals(java.lang.Object):boolean");
-        }
-
-        public Matrix4x4Uniform(Matrix4fc value) {
-            this.value = value;
         }
 
         public Matrix4fc value() {

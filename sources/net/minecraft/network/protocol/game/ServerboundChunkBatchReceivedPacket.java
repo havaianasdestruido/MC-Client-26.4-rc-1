@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChunkBatchReceivedPacket.class */
-public final class ServerboundChunkBatchReceivedPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final float desiredChunksPerTick;
+public record ServerboundChunkBatchReceivedPacket(float desiredChunksPerTick) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundChunkBatchReceivedPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundChunkBatchReceivedPacket::new);
@@ -146,10 +145,6 @@ public final class ServerboundChunkBatchReceivedPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChunkBatchReceivedPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChunkBatchReceivedPacket(float desiredChunksPerTick) {
-        this.desiredChunksPerTick = desiredChunksPerTick;
     }
 
     public float desiredChunksPerTick() {

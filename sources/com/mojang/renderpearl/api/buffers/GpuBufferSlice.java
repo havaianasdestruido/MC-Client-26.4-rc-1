@@ -4,11 +4,7 @@ import com.mojang.renderpearl.util.UncheckedAutoCloseable;
 import java.nio.ByteBuffer;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/buffers/GpuBufferSlice.class */
-public final class GpuBufferSlice extends Record {
-    private final GpuBuffer buffer;
-    private final long offset;
-    private final long length;
-
+public record GpuBufferSlice(GpuBuffer buffer, long offset, long length) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,12 +141,6 @@ public final class GpuBufferSlice extends Record {
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.buffers.GpuBufferSlice.equals(java.lang.Object):boolean");
     }
 
-    public GpuBufferSlice(GpuBuffer buffer, long offset, long length) {
-        this.buffer = buffer;
-        this.offset = offset;
-        this.length = length;
-    }
-
     public GpuBuffer buffer() {
         return this.buffer;
     }
@@ -178,11 +168,7 @@ public final class GpuBufferSlice extends Record {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/buffers/GpuBufferSlice$MappedView.class */
-    public static final class MappedView extends Record implements UncheckedAutoCloseable {
-        private final GpuBufferSlice slice;
-        private final ByteBuffer data;
-        private final Runnable onClose;
-
+    public record MappedView(GpuBufferSlice slice, ByteBuffer data, Runnable onClose) implements UncheckedAutoCloseable {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -320,12 +306,6 @@ public final class GpuBufferSlice extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView.equals(java.lang.Object):boolean");
-        }
-
-        public MappedView(GpuBufferSlice slice, ByteBuffer data, Runnable onClose) {
-            this.slice = slice;
-            this.data = data;
-            this.onClose = onClose;
         }
 
         public GpuBufferSlice slice() {

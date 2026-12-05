@@ -18,9 +18,7 @@ import net.minecraft.world.scores.ReadOnlyScoreInfo;
 import net.minecraft.world.scores.Scoreboard;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/EntityHasScoreCondition.class */
-public final class EntityHasScoreCondition extends Record implements LootItemCondition.ContextUser {
-    private final Map<String, IntRangePredicate> scores;
-    private final LootContext.EntityTarget entityTarget;
+public record EntityHasScoreCondition(Map<String, IntRangePredicate> scores, LootContext.EntityTarget entityTarget) implements LootItemCondition.ContextUser {
     public static final MapCodec<EntityHasScoreCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.unboundedMap(Codec.STRING, IntRangePredicate.CODEC).fieldOf("scores").forGetter((v0) -> {
             return v0.scores();
@@ -163,11 +161,6 @@ public final class EntityHasScoreCondition extends Record implements LootItemCon
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.EntityHasScoreCondition.equals(java.lang.Object):boolean");
-    }
-
-    public EntityHasScoreCondition(Map<String, IntRangePredicate> scores, LootContext.EntityTarget entityTarget) {
-        this.scores = scores;
-        this.entityTarget = entityTarget;
     }
 
     public Map<String, IntRangePredicate> scores() {

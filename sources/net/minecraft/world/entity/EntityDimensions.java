@@ -5,13 +5,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/EntityDimensions.class */
-public final class EntityDimensions extends Record {
-    private final float width;
-    private final float height;
-    private final float eyeHeight;
-    private final EntityAttachments attachments;
-    private final boolean fixed;
-
+public record EntityDimensions(float width, float height, float eyeHeight, EntityAttachments attachments, boolean fixed) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,14 +140,6 @@ public final class EntityDimensions extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.EntityDimensions.equals(java.lang.Object):boolean");
-    }
-
-    public EntityDimensions(float width, float height, float eyeHeight, EntityAttachments attachments, boolean fixed) {
-        this.width = width;
-        this.height = height;
-        this.eyeHeight = eyeHeight;
-        this.attachments = attachments;
-        this.fixed = fixed;
     }
 
     public float width() {

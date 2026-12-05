@@ -17,8 +17,7 @@ import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/RemoveStatusEffectsConsumeEffect.class */
-public final class RemoveStatusEffectsConsumeEffect extends Record implements ConsumeEffect {
-    private final HolderSet<MobEffect> effects;
+public record RemoveStatusEffectsConsumeEffect(HolderSet<MobEffect> effects) implements ConsumeEffect {
     public static final MapCodec<RemoveStatusEffectsConsumeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.MOB_EFFECT).fieldOf("effects").forGetter((v0) -> {
             return v0.effects();
@@ -162,10 +161,6 @@ public final class RemoveStatusEffectsConsumeEffect extends Record implements Co
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public RemoveStatusEffectsConsumeEffect(HolderSet<MobEffect> effects) {
-        this.effects = effects;
     }
 
     public HolderSet<MobEffect> effects() {

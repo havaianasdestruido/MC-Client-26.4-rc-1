@@ -16,9 +16,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/ChatType.class */
-public final class ChatType extends Record {
-    private final ChatTypeDecoration chat;
-    private final ChatTypeDecoration narration;
+public record ChatType(ChatTypeDecoration chat, ChatTypeDecoration narration) {
     public static final Codec<ChatType> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ChatTypeDecoration.CODEC.fieldOf("chat").forGetter((v0) -> {
             return v0.chat();
@@ -177,11 +175,6 @@ public final class ChatType extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ChatType.equals(java.lang.Object):boolean");
     }
 
-    public ChatType(ChatTypeDecoration chat, ChatTypeDecoration narration) {
-        this.chat = chat;
-        this.narration = narration;
-    }
-
     public ChatTypeDecoration chat() {
         return this.chat;
     }
@@ -218,10 +211,7 @@ public final class ChatType extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ChatType$Bound.class */
-    public static final class Bound extends Record {
-        private final Holder<ChatType> chatType;
-        private final Component name;
-        private final Optional<Component> targetName;
+    public record Bound(Holder<ChatType> chatType, Component name, Optional<Component> targetName) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Bound> STREAM_CODEC = StreamCodec.composite(ChatType.STREAM_CODEC, (v0) -> {
             return v0.chatType();
         }, ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
@@ -367,12 +357,6 @@ public final class ChatType extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ChatType.Bound.equals(java.lang.Object):boolean");
-        }
-
-        public Bound(Holder<ChatType> chatType, Component name, Optional<Component> targetName) {
-            this.chatType = chatType;
-            this.name = name;
-            this.targetName = targetName;
         }
 
         public Holder<ChatType> chatType() {

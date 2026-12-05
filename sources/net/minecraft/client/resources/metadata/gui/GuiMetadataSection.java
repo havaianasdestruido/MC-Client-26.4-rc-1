@@ -5,8 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/gui/GuiMetadataSection.class */
-public final class GuiMetadataSection extends Record {
-    private final GuiSpriteScaling scaling;
+public record GuiMetadataSection(GuiSpriteScaling scaling) {
     public static final GuiMetadataSection DEFAULT = new GuiMetadataSection(GuiSpriteScaling.DEFAULT);
     public static final Codec<GuiMetadataSection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(GuiSpriteScaling.CODEC.optionalFieldOf("scaling", GuiSpriteScaling.DEFAULT).forGetter((v0) -> {
@@ -149,10 +148,6 @@ public final class GuiMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.gui.GuiMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public GuiMetadataSection(GuiSpriteScaling scaling) {
-        this.scaling = scaling;
     }
 
     public GuiSpriteScaling scaling() {

@@ -37,11 +37,7 @@ public class SelectBlockModel<T> implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/SelectBlockModel$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockModel.Unbaked {
-        private final Optional<Transformation> transformation;
-        private final UnbakedSwitch<?, ?> unbakedSwitch;
-        private final Optional<BlockModel.Unbaked> fallback;
-
+    public record Unbaked(Optional<Transformation> transformation, UnbakedSwitch<?, ?> unbakedSwitch, Optional<BlockModel.Unbaked> fallback) implements BlockModel.Unbaked {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -181,12 +177,6 @@ public class SelectBlockModel<T> implements BlockModel {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.SelectBlockModel.Unbaked.equals(java.lang.Object):boolean");
         }
 
-        public Unbaked(Optional<Transformation> transformation, UnbakedSwitch<?, ?> unbakedSwitch, Optional<BlockModel.Unbaked> fallback) {
-            this.transformation = transformation;
-            this.unbakedSwitch = unbakedSwitch;
-            this.fallback = fallback;
-        }
-
         public Optional<Transformation> transformation() {
             return this.transformation;
         }
@@ -210,10 +200,7 @@ public class SelectBlockModel<T> implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/SelectBlockModel$UnbakedSwitch.class */
-    public static final class UnbakedSwitch<P extends SelectBlockModelProperty<T>, T> extends Record {
-        private final P property;
-        private final List<SwitchCase<T>> cases;
-
+    public record UnbakedSwitch<P extends SelectBlockModelProperty<T>, T>(P property, List<SwitchCase<T>> cases) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -353,11 +340,6 @@ public class SelectBlockModel<T> implements BlockModel {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.SelectBlockModel.UnbakedSwitch.equals(java.lang.Object):boolean");
         }
 
-        public UnbakedSwitch(P property, List<SwitchCase<T>> cases) {
-            this.property = property;
-            this.cases = cases;
-        }
-
         public P property() {
             return this.property;
         }
@@ -383,10 +365,7 @@ public class SelectBlockModel<T> implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/SelectBlockModel$SwitchCase.class */
-    public static final class SwitchCase<T> extends Record {
-        private final List<T> values;
-        private final BlockModel.Unbaked model;
-
+    public record SwitchCase<T>(List<T> values, BlockModel.Unbaked model) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -524,11 +503,6 @@ public class SelectBlockModel<T> implements BlockModel {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.SelectBlockModel.SwitchCase.equals(java.lang.Object):boolean");
-        }
-
-        public SwitchCase(List<T> values, BlockModel.Unbaked model) {
-            this.values = values;
-            this.model = model;
         }
 
         public List<T> values() {

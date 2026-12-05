@@ -14,10 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction.class */
-public final class LerpFunction extends Record implements DensityFunction {
-    private final DensityFunction alpha;
-    private final DensityFunction first;
-    private final DensityFunction second;
+public record LerpFunction(DensityFunction alpha, DensityFunction first, DensityFunction second) implements DensityFunction {
     public static final MapCodec<LerpFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("alpha").forGetter((v0) -> {
             return v0.alpha();
@@ -164,12 +161,6 @@ public final class LerpFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction.equals(java.lang.Object):boolean");
     }
 
-    public LerpFunction(DensityFunction alpha, DensityFunction first, DensityFunction second) {
-        this.alpha = alpha;
-        this.first = first;
-        this.second = second;
-    }
-
     public DensityFunction alpha() {
         return this.alpha;
     }
@@ -235,11 +226,7 @@ public final class LerpFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final DensitySampler alpha;
-        private final DensitySampler first;
-        private final DensitySampler second;
-
+    public record Sampler(DensitySampler alpha, DensitySampler first, DensitySampler second) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -379,12 +366,6 @@ public final class LerpFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction.Sampler.equals(java.lang.Object):boolean");
         }
 
-        public Sampler(DensitySampler alpha, DensitySampler first, DensitySampler second) {
-            this.alpha = alpha;
-            this.first = first;
-            this.second = second;
-        }
-
         public DensitySampler alpha() {
             return this.alpha;
         }
@@ -449,11 +430,7 @@ public final class LerpFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction$ConstFirstSampler.class */
-    public static final class ConstFirstSampler extends Record implements DensitySampler {
-        private final DensitySampler alpha;
-        private final float first;
-        private final DensitySampler second;
-
+    public record ConstFirstSampler(DensitySampler alpha, float first, DensitySampler second) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -593,12 +570,6 @@ public final class LerpFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction.ConstFirstSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstFirstSampler(DensitySampler alpha, float first, DensitySampler second) {
-            this.alpha = alpha;
-            this.first = first;
-            this.second = second;
-        }
-
         public DensitySampler alpha() {
             return this.alpha;
         }
@@ -657,11 +628,7 @@ public final class LerpFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction$ConstSecondSampler.class */
-    public static final class ConstSecondSampler extends Record implements DensitySampler {
-        private final DensitySampler alpha;
-        private final DensitySampler first;
-        private final float second;
-
+    public record ConstSecondSampler(DensitySampler alpha, DensitySampler first, float second) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -799,12 +766,6 @@ public final class LerpFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction.ConstSecondSampler.equals(java.lang.Object):boolean");
-        }
-
-        public ConstSecondSampler(DensitySampler alpha, DensitySampler first, float second) {
-            this.alpha = alpha;
-            this.first = first;
-            this.second = second;
         }
 
         public DensitySampler alpha() {

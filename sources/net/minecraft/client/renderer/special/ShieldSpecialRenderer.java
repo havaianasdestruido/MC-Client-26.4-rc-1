@@ -37,7 +37,7 @@ public class ShieldSpecialRenderer implements SpecialModelRenderer<DataComponent
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/ShieldSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements SpecialModelRenderer.Unbaked<DataComponentMap> {
+    public static final class Unbaked implements SpecialModelRenderer.Unbaked<DataComponentMap> {
         public static final Unbaked INSTANCE = new Unbaked();
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(INSTANCE);
 

@@ -27,7 +27,7 @@ public class PlayerHeadSpecialRenderer implements SpecialModelRenderer<PlayerSki
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/PlayerHeadSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements SpecialModelRenderer.Unbaked<PlayerSkinRenderCache.RenderInfo> {
+    public static final class Unbaked implements SpecialModelRenderer.Unbaked<PlayerSkinRenderCache.RenderInfo> {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

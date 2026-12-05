@@ -10,9 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundServerDataPacket.class */
-public final class ClientboundServerDataPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component motd;
-    private final Optional<byte[]> iconBytes;
+public record ClientboundServerDataPacket(Component motd, Optional<byte[]> iconBytes) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundServerDataPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC, (v0) -> {
         return v0.motd();
     }, ByteBufCodecs.BYTE_ARRAY.apply(ByteBufCodecs::optional), (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundServerDataPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundServerDataPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundServerDataPacket(Component motd, Optional<byte[]> iconBytes) {
-        this.motd = motd;
-        this.iconBytes = iconBytes;
     }
 
     public Component motd() {

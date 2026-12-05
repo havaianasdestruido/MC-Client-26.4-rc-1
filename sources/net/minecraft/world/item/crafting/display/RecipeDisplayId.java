@@ -5,8 +5,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/RecipeDisplayId.class */
-public final class RecipeDisplayId extends Record {
-    private final int index;
+public record RecipeDisplayId(int index) {
     public static final StreamCodec<ByteBuf, RecipeDisplayId> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.index();
     }, (v1) -> {
@@ -147,10 +146,6 @@ public final class RecipeDisplayId extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.RecipeDisplayId.equals(java.lang.Object):boolean");
-    }
-
-    public RecipeDisplayId(int index) {
-        this.index = index;
     }
 
     public int index() {

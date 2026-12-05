@@ -30,13 +30,7 @@ public class PlayerRenderState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/PlayerRenderState$BlockOverlay.class */
-    public static final class BlockOverlay extends Record {
-        private final Identifier atlasLocation;
-        private final float u0;
-        private final float v0;
-        private final float u1;
-        private final float v1;
-
+    public record BlockOverlay(Identifier atlasLocation, float u0, float v0, float u1, float v1) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -176,14 +170,6 @@ public class PlayerRenderState {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.PlayerRenderState.BlockOverlay.equals(java.lang.Object):boolean");
         }
 
-        public BlockOverlay(Identifier atlasLocation, float u0, float v0, float u1, float v1) {
-            this.atlasLocation = atlasLocation;
-            this.u0 = u0;
-            this.v0 = v0;
-            this.u1 = u1;
-            this.v1 = v1;
-        }
-
         public Identifier atlasLocation() {
             return this.atlasLocation;
         }
@@ -206,11 +192,7 @@ public class PlayerRenderState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/PlayerRenderState$WaterOverlay.class */
-    public static final class WaterOverlay extends Record {
-        private final int color;
-        private final float uOffset;
-        private final float vOffset;
-
+    public record WaterOverlay(int color, float uOffset, float vOffset) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -348,12 +330,6 @@ public class PlayerRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.PlayerRenderState.WaterOverlay.equals(java.lang.Object):boolean");
-        }
-
-        public WaterOverlay(int color, float uOffset, float vOffset) {
-            this.color = color;
-            this.uOffset = uOffset;
-            this.vOffset = vOffset;
         }
 
         public int color() {

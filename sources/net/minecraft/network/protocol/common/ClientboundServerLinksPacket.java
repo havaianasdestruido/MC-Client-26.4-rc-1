@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.server.ServerLinks;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundServerLinksPacket.class */
-public final class ClientboundServerLinksPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final List<ServerLinks.UntrustedEntry> links;
+public record ClientboundServerLinksPacket(List<ServerLinks.UntrustedEntry> links) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundServerLinksPacket> STREAM_CODEC = StreamCodec.composite(ServerLinks.UNTRUSTED_LINKS_STREAM_CODEC, (v0) -> {
         return v0.links();
     }, ClientboundServerLinksPacket::new);
@@ -148,10 +147,6 @@ public final class ClientboundServerLinksPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundServerLinksPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundServerLinksPacket(List<ServerLinks.UntrustedEntry> links) {
-        this.links = links;
     }
 
     public List<ServerLinks.UntrustedEntry> links() {

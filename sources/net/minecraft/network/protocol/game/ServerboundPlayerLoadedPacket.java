@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPlayerLoadedPacket.class */
-public final class ServerboundPlayerLoadedPacket extends Record implements Packet<ServerGamePacketListener> {
+public final class ServerboundPlayerLoadedPacket implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundPlayerLoadedPacket> STREAM_CODEC = StreamCodec.unit(new ServerboundPlayerLoadedPacket());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

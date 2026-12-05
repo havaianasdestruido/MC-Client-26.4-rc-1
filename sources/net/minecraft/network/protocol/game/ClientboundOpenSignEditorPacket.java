@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.block.entity.SignTextSlot;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundOpenSignEditorPacket.class */
-public final class ClientboundOpenSignEditorPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final BlockPos pos;
-    private final SignTextSlot slot;
+public record ClientboundOpenSignEditorPacket(BlockPos pos, SignTextSlot slot) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundOpenSignEditorPacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.pos();
     }, SignTextSlot.STREAM_CODEC, (v0) -> {
@@ -151,11 +149,6 @@ public final class ClientboundOpenSignEditorPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundOpenSignEditorPacket(BlockPos pos, SignTextSlot slot) {
-        this.pos = pos;
-        this.slot = slot;
     }
 
     public BlockPos pos() {

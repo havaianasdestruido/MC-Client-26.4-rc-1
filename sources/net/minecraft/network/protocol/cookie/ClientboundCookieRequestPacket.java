@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/cookie/ClientboundCookieRequestPacket.class */
-public final class ClientboundCookieRequestPacket extends Record implements Packet<ClientCookiePacketListener> {
-    private final Identifier key;
+public record ClientboundCookieRequestPacket(Identifier key) implements Packet<ClientCookiePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundCookieRequestPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundCookieRequestPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundCookieRequestPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCookieRequestPacket(Identifier key) {
-        this.key = key;
     }
 
     public Identifier key() {

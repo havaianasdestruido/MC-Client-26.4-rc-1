@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundCustomReportDetailsPacket.class */
-public final class ClientboundCustomReportDetailsPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Map<String, String> details;
+public record ClientboundCustomReportDetailsPacket(Map<String, String> details) implements Packet<ClientCommonPacketListener> {
     private static final int MAX_DETAIL_KEY_LENGTH = 128;
     private static final int MAX_DETAIL_VALUE_LENGTH = 4096;
     private static final int MAX_DETAIL_COUNT = 32;
@@ -153,10 +152,6 @@ public final class ClientboundCustomReportDetailsPacket extends Record implement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCustomReportDetailsPacket(Map<String, String> details) {
-        this.details = details;
     }
 
     public Map<String, String> details() {

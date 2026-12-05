@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/DisplayContext.class */
-public final class DisplayContext extends Record implements SelectItemModelProperty<ItemDisplayContext> {
+public final class DisplayContext implements SelectItemModelProperty<ItemDisplayContext> {
     public static final Codec<ItemDisplayContext> VALUE_CODEC = ItemDisplayContext.CODEC;
     public static final SelectItemModelProperty.Type<DisplayContext, ItemDisplayContext> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new DisplayContext()), VALUE_CODEC);
 

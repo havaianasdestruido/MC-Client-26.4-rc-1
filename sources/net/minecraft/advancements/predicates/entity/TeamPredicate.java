@@ -7,8 +7,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Team;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/TeamPredicate.class */
-public final class TeamPredicate extends Record implements EntitySubPredicate {
-    private final String team;
+public record TeamPredicate(String team) implements EntitySubPredicate {
     public static final Codec<TeamPredicate> CODEC = Codec.STRING.xmap(TeamPredicate::new, (v0) -> {
         return v0.team();
     });
@@ -147,10 +146,6 @@ public final class TeamPredicate extends Record implements EntitySubPredicate {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.TeamPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public TeamPredicate(String team) {
-        this.team = team;
     }
 
     public String team() {

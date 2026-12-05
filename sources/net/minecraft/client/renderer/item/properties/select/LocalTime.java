@@ -54,7 +54,7 @@ public class LocalTime implements SelectItemModelProperty<String> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/LocalTime$Data.class */
-    public static final class Data extends Record {
+    public static final class Data {
         private final String format;
         private final String localeId;
         private final Optional<TimeZone> timeZone;

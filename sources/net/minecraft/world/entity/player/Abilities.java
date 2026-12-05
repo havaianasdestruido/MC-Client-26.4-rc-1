@@ -52,14 +52,7 @@ public class Abilities {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/player/Abilities$Packed.class */
-    public static final class Packed extends Record {
-        private final boolean invulnerable;
-        private final boolean flying;
-        private final boolean mayFly;
-        private final boolean instabuild;
-        private final boolean mayBuild;
-        private final float flyingSpeed;
-        private final float walkingSpeed;
+    public record Packed(boolean invulnerable, boolean flying, boolean mayFly, boolean instabuild, boolean mayBuild, float flyingSpeed, float walkingSpeed) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.optionalAlwaysPresentFieldOf(Codec.BOOL, "invulnerable", false).forGetter((v0) -> {
                 return v0.invulnerable();
@@ -217,16 +210,6 @@ public class Abilities {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.Abilities.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(boolean invulnerable, boolean flying, boolean mayFly, boolean instabuild, boolean mayBuild, float flyingSpeed, float walkingSpeed) {
-            this.invulnerable = invulnerable;
-            this.flying = flying;
-            this.mayFly = mayFly;
-            this.instabuild = instabuild;
-            this.mayBuild = mayBuild;
-            this.flyingSpeed = flyingSpeed;
-            this.walkingSpeed = walkingSpeed;
         }
 
         public boolean invulnerable() {

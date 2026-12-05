@@ -326,11 +326,7 @@ public class CopyOnWriteFileSystem extends FileSystem {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/filefix/virtualfilesystem/CopyOnWriteFileSystem$Moves.class */
-    public static final class Moves extends Record {
-        private final List<Path> directories;
-        private final List<FileMove> copiedFiles;
-        private final List<FileMove> preexistingFiles;
-
+    public record Moves(List<Path> directories, List<FileMove> copiedFiles, List<FileMove> preexistingFiles) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -468,12 +464,6 @@ public class CopyOnWriteFileSystem extends FileSystem {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.virtualfilesystem.CopyOnWriteFileSystem.Moves.equals(java.lang.Object):boolean");
-        }
-
-        public Moves(List<Path> directories, List<FileMove> copiedFiles, List<FileMove> preexistingFiles) {
-            this.directories = directories;
-            this.copiedFiles = copiedFiles;
-            this.preexistingFiles = preexistingFiles;
         }
 
         public List<Path> directories() {

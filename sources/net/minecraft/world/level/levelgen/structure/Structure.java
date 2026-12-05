@@ -59,11 +59,7 @@ public abstract class Structure {
     public abstract StructureType<?> type();
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/Structure$StructureSettings.class */
-    public static final class StructureSettings extends Record {
-        private final HolderSet<Biome> biomes;
-        private final Map<MobCategory, StructureSpawnOverride> spawnOverrides;
-        private final GenerationStep.Decoration step;
-        private final TerrainAdjustment terrainAdaptation;
+    public record StructureSettings(HolderSet<Biome> biomes, Map<MobCategory, StructureSpawnOverride> spawnOverrides, GenerationStep.Decoration step, TerrainAdjustment terrainAdaptation) {
         private static final StructureSettings DEFAULT = new StructureSettings(HolderSet.empty(), Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE);
         public static final MapCodec<StructureSettings> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(RegistryCodecs.holderSet(Registries.BIOME).fieldOf("biomes").forGetter((v0) -> {
@@ -216,13 +212,6 @@ public abstract class Structure {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.Structure.StructureSettings.equals(java.lang.Object):boolean");
         }
 
-        public StructureSettings(HolderSet<Biome> biomes, Map<MobCategory, StructureSpawnOverride> spawnOverrides, GenerationStep.Decoration step, TerrainAdjustment terrainAdaptation) {
-            this.biomes = biomes;
-            this.spawnOverrides = spawnOverrides;
-            this.step = step;
-            this.terrainAdaptation = terrainAdaptation;
-        }
-
         public HolderSet<Biome> biomes() {
             return this.biomes;
         }
@@ -316,20 +305,7 @@ public abstract class Structure {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.class */
-    public static final class GenerationContext extends Record {
-        private final HolderGetter.Provider registryAccess;
-        private final ChunkGenerator chunkGenerator;
-        private final BiomeSource biomeSource;
-        private final Climate.Sampler climateSampler;
-        private final NoiseBiomeResolver noiseBiomeResolver;
-        private final RandomState randomState;
-        private final StructureTemplateManager structureTemplateManager;
-        private final WorldgenRandom random;
-        private final long seed;
-        private final ChunkPos chunkPos;
-        private final LevelHeightAccessor heightAccessor;
-        private final Predicate<Holder<Biome>> validBiome;
-
+    public record GenerationContext(HolderGetter.Provider registryAccess, ChunkGenerator chunkGenerator, BiomeSource biomeSource, Climate.Sampler climateSampler, NoiseBiomeResolver noiseBiomeResolver, RandomState randomState, StructureTemplateManager structureTemplateManager, WorldgenRandom random, long seed, ChunkPos chunkPos, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> validBiome) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -469,21 +445,6 @@ public abstract class Structure {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.Structure.GenerationContext.equals(java.lang.Object):boolean");
         }
 
-        public GenerationContext(HolderGetter.Provider registryAccess, ChunkGenerator chunkGenerator, BiomeSource biomeSource, Climate.Sampler climateSampler, NoiseBiomeResolver noiseBiomeResolver, RandomState randomState, StructureTemplateManager structureTemplateManager, WorldgenRandom random, long seed, ChunkPos chunkPos, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> validBiome) {
-            this.registryAccess = registryAccess;
-            this.chunkGenerator = chunkGenerator;
-            this.biomeSource = biomeSource;
-            this.climateSampler = climateSampler;
-            this.noiseBiomeResolver = noiseBiomeResolver;
-            this.randomState = randomState;
-            this.structureTemplateManager = structureTemplateManager;
-            this.random = random;
-            this.seed = seed;
-            this.chunkPos = chunkPos;
-            this.heightAccessor = heightAccessor;
-            this.validBiome = validBiome;
-        }
-
         public HolderGetter.Provider registryAccess() {
             return this.registryAccess;
         }
@@ -571,10 +532,7 @@ public abstract class Structure {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/Structure$GenerationStub.class */
-    public static final class GenerationStub extends Record {
-        private final BlockPos position;
-        private final Either<Consumer<StructurePiecesBuilder>, StructurePiecesBuilder> generator;
-
+    public record GenerationStub(BlockPos position, Either<Consumer<StructurePiecesBuilder>, StructurePiecesBuilder> generator) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -712,11 +670,6 @@ public abstract class Structure {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.Structure.GenerationStub.equals(java.lang.Object):boolean");
-        }
-
-        public GenerationStub(BlockPos position, Either<Consumer<StructurePiecesBuilder>, StructurePiecesBuilder> generator) {
-            this.position = position;
-            this.generator = generator;
         }
 
         public BlockPos position() {

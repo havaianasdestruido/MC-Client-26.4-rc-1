@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/geometry/ItemQuads.class */
-public final class ItemQuads extends Record {
-    private final List<BakedQuad> all;
-    private final List<BakedQuad> solid;
-    private final List<BakedQuad> translucent;
+public record ItemQuads(List<BakedQuad> all, List<BakedQuad> solid, List<BakedQuad> translucent) {
     public static final ItemQuads EMPTY = new ItemQuads(List.of(), List.of(), List.of());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,12 +141,6 @@ public final class ItemQuads extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.geometry.ItemQuads.equals(java.lang.Object):boolean");
-    }
-
-    public ItemQuads(List<BakedQuad> all, List<BakedQuad> solid, List<BakedQuad> translucent) {
-        this.all = all;
-        this.solid = solid;
-        this.translucent = translucent;
     }
 
     public List<BakedQuad> all() {

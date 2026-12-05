@@ -5,10 +5,7 @@ import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 
 /* loaded from: client (1).jar:com/mojang/math/GivensParameters.class */
-public final class GivensParameters extends Record {
-    private final float sinHalf;
-    private final float cosHalf;
-
+public record GivensParameters(float sinHalf, float cosHalf) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,11 +140,6 @@ public final class GivensParameters extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.math.GivensParameters.equals(java.lang.Object):boolean");
-    }
-
-    public GivensParameters(float sinHalf, float cosHalf) {
-        this.sinHalf = sinHalf;
-        this.cosHalf = cosHalf;
     }
 
     public float sinHalf() {

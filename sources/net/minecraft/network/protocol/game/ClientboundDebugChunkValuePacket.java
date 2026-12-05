@@ -8,9 +8,7 @@ import net.minecraft.util.debug.DebugSubscription;
 import net.minecraft.world.level.ChunkPos;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDebugChunkValuePacket.class */
-public final class ClientboundDebugChunkValuePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final ChunkPos chunkPos;
-    private final DebugSubscription.Update<?> update;
+public record ClientboundDebugChunkValuePacket(ChunkPos chunkPos, DebugSubscription.Update<?> update) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundDebugChunkValuePacket> STREAM_CODEC = StreamCodec.composite(ChunkPos.STREAM_CODEC, (v0) -> {
         return v0.chunkPos();
     }, DebugSubscription.Update.STREAM_CODEC, (v0) -> {
@@ -151,11 +149,6 @@ public final class ClientboundDebugChunkValuePacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDebugChunkValuePacket(ChunkPos chunkPos, DebugSubscription.Update<?> update) {
-        this.chunkPos = chunkPos;
-        this.update = update;
     }
 
     public ChunkPos chunkPos() {

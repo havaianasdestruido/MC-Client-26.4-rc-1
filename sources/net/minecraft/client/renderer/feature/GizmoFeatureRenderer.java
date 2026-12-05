@@ -169,10 +169,7 @@ public class GizmoFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final DrawableGizmoPrimitives.Group group;
-        private final CameraRenderState camera;
-
+    public record Submit(DrawableGizmoPrimitives.Group group, CameraRenderState camera) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -310,11 +307,6 @@ public class GizmoFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.GizmoFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(DrawableGizmoPrimitives.Group group, CameraRenderState camera) {
-            this.group = group;
-            this.camera = camera;
         }
 
         public DrawableGizmoPrimitives.Group group() {

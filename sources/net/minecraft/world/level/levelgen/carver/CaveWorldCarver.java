@@ -19,17 +19,7 @@ import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/carver/CaveWorldCarver.class */
-public final class CaveWorldCarver extends Record implements WorldCarver {
-    private final float probability;
-    private final HeightProvider y;
-    private final IntProvider count;
-    private final FloatProvider thickness;
-    private final boolean weirdThicknessBias;
-    private final FloatProvider roomVerticalRadiusMultiplier;
-    private final FloatProvider horizontalRadiusMultiplier;
-    private final FloatProvider verticalRadiusMultiplier;
-    private final FloatProvider startVerticalRadiusMultiplier;
-    private final FloatProvider floorLevel;
+public record CaveWorldCarver(float probability, HeightProvider y, IntProvider count, FloatProvider thickness, boolean weirdThicknessBias, FloatProvider roomVerticalRadiusMultiplier, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider startVerticalRadiusMultiplier, FloatProvider floorLevel) implements WorldCarver {
     public static final MapCodec<CaveWorldCarver> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.floatRange(0.0f, 1.0f).fieldOf("probability").forGetter(c -> {
             return Float.valueOf(c.probability);
@@ -190,19 +180,6 @@ public final class CaveWorldCarver extends Record implements WorldCarver {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.carver.CaveWorldCarver.equals(java.lang.Object):boolean");
-    }
-
-    public CaveWorldCarver(float probability, HeightProvider y, IntProvider count, FloatProvider thickness, boolean weirdThicknessBias, FloatProvider roomVerticalRadiusMultiplier, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider startVerticalRadiusMultiplier, FloatProvider floorLevel) {
-        this.probability = probability;
-        this.y = y;
-        this.count = count;
-        this.thickness = thickness;
-        this.weirdThicknessBias = weirdThicknessBias;
-        this.roomVerticalRadiusMultiplier = roomVerticalRadiusMultiplier;
-        this.horizontalRadiusMultiplier = horizontalRadiusMultiplier;
-        this.verticalRadiusMultiplier = verticalRadiusMultiplier;
-        this.startVerticalRadiusMultiplier = startVerticalRadiusMultiplier;
-        this.floorLevel = floorLevel;
     }
 
     public float probability() {

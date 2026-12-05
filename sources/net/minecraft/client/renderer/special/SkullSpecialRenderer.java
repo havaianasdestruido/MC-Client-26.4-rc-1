@@ -29,10 +29,7 @@ public class SkullSpecialRenderer implements NoDataSpecialModelRenderer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/SkullSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
-        private final SkullBlock.Type kind;
-        private final Optional<Identifier> textureOverride;
-        private final float animation;
+    public record Unbaked(SkullBlock.Type kind, Optional<Identifier> textureOverride, float animation) implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SkullBlock.Type.CODEC.fieldOf("kind").forGetter((v0) -> {
                 return v0.kind();
@@ -182,12 +179,6 @@ public class SkullSpecialRenderer implements NoDataSpecialModelRenderer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.SkullSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(SkullBlock.Type kind, Optional<Identifier> textureOverride, float animation) {
-            this.kind = kind;
-            this.textureOverride = textureOverride;
-            this.animation = animation;
         }
 
         public SkullBlock.Type kind() {

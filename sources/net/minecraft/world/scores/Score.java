@@ -68,11 +68,7 @@ public class Score implements ReadOnlyScoreInfo {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/scores/Score$Packed.class */
-    public static final class Packed extends Record {
-        private final int value;
-        private final boolean locked;
-        private final Optional<Component> display;
-        private final Optional<NumberFormat> numberFormat;
+    public record Packed(int value, boolean locked, Optional<Component> display, Optional<NumberFormat> numberFormat) {
         public static final MapCodec<Packed> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.INT.optionalFieldOf("Score", 0).forGetter((v0) -> {
                 return v0.value();
@@ -224,13 +220,6 @@ public class Score implements ReadOnlyScoreInfo {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.Score.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(int value, boolean locked, Optional<Component> display, Optional<NumberFormat> numberFormat) {
-            this.value = value;
-            this.locked = locked;
-            this.display = display;
-            this.numberFormat = numberFormat;
         }
 
         public int value() {

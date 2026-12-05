@@ -8,9 +8,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.server.dialog.action.Action;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/NoticeDialog.class */
-public final class NoticeDialog extends Record implements SimpleDialog {
-    private final CommonDialogData common;
-    private final ActionButton action;
+public record NoticeDialog(CommonDialogData common, ActionButton action) implements SimpleDialog {
     public static final ActionButton DEFAULT_ACTION = new ActionButton(new CommonButtonData(CommonComponents.GUI_OK, 150), Optional.empty());
     public static final MapCodec<NoticeDialog> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(CommonDialogData.MAP_CODEC.forGetter((v0) -> {
@@ -154,11 +152,6 @@ public final class NoticeDialog extends Record implements SimpleDialog {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.NoticeDialog.equals(java.lang.Object):boolean");
-    }
-
-    public NoticeDialog(CommonDialogData common, ActionButton action) {
-        this.common = common;
-        this.action = action;
     }
 
     @Override // net.minecraft.server.dialog.Dialog

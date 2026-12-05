@@ -19,9 +19,7 @@ public interface FontDescription {
     public static final Resource DEFAULT = new Resource(Identifier.withDefaultNamespace("default"));
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/FontDescription$Resource.class */
-    public static final class Resource extends Record implements FontDescription {
-        private final Identifier id;
-
+    public record Resource(Identifier id) implements FontDescription {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -161,20 +159,13 @@ public interface FontDescription {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.FontDescription.Resource.equals(java.lang.Object):boolean");
         }
 
-        public Resource(Identifier id) {
-            this.id = id;
-        }
-
         public Identifier id() {
             return this.id;
         }
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/FontDescription$AtlasSprite.class */
-    public static final class AtlasSprite extends Record implements FontDescription {
-        private final Identifier atlasId;
-        private final Identifier spriteId;
-
+    public record AtlasSprite(Identifier atlasId, Identifier spriteId) implements FontDescription {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -314,11 +305,6 @@ public interface FontDescription {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.FontDescription.AtlasSprite.equals(java.lang.Object):boolean");
         }
 
-        public AtlasSprite(Identifier atlasId, Identifier spriteId) {
-            this.atlasId = atlasId;
-            this.spriteId = spriteId;
-        }
-
         public Identifier atlasId() {
             return this.atlasId;
         }
@@ -329,10 +315,7 @@ public interface FontDescription {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/FontDescription$PlayerSprite.class */
-    public static final class PlayerSprite extends Record implements FontDescription {
-        private final ResolvableProfile profile;
-        private final boolean hat;
-
+    public record PlayerSprite(ResolvableProfile profile, boolean hat) implements FontDescription {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -470,11 +453,6 @@ public interface FontDescription {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.FontDescription.PlayerSprite.equals(java.lang.Object):boolean");
-        }
-
-        public PlayerSprite(ResolvableProfile profile, boolean hat) {
-            this.profile = profile;
-            this.hat = hat;
         }
 
         public ResolvableProfile profile() {

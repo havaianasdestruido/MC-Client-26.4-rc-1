@@ -7,7 +7,7 @@ import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/BundleFullness.class */
-public final class BundleFullness extends Record implements RangeSelectItemModelProperty {
+public final class BundleFullness implements RangeSelectItemModelProperty {
     public static final MapCodec<BundleFullness> MAP_CODEC = MapCodec.unit(new BundleFullness());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

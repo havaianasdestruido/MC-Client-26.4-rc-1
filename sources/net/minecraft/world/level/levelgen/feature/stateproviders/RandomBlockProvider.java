@@ -14,8 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/RandomBlockProvider.class */
-public final class RandomBlockProvider extends Record implements BlockStateProvider {
-    private final HolderSet<Block> blocks;
+public record RandomBlockProvider(HolderSet<Block> blocks) implements BlockStateProvider {
     public static final MapCodec<RandomBlockProvider> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BLOCK).fieldOf(StructureTemplate.BLOCKS_TAG).forGetter((v0) -> {
             return v0.blocks();
@@ -156,10 +155,6 @@ public final class RandomBlockProvider extends Record implements BlockStateProvi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.RandomBlockProvider.equals(java.lang.Object):boolean");
-    }
-
-    public RandomBlockProvider(HolderSet<Block> blocks) {
-        this.blocks = blocks;
     }
 
     public HolderSet<Block> blocks() {

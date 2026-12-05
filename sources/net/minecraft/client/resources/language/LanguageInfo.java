@@ -7,10 +7,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/language/LanguageInfo.class */
-public final class LanguageInfo extends Record {
-    private final String region;
-    private final String name;
-    private final boolean bidirectional;
+public record LanguageInfo(String region, String name, boolean bidirectional) {
     public static final Codec<LanguageInfo> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_EMPTY_STRING.fieldOf("region").forGetter((v0) -> {
             return v0.region();
@@ -157,12 +154,6 @@ public final class LanguageInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.language.LanguageInfo.equals(java.lang.Object):boolean");
-    }
-
-    public LanguageInfo(String region, String name, boolean bidirectional) {
-        this.region = region;
-        this.name = name;
-        this.bidirectional = bidirectional;
     }
 
     public String region() {

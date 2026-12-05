@@ -6,10 +6,7 @@ import java.nio.file.Path;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/virtualfilesystem/FileMove.class */
-public final class FileMove extends Record {
-    private final Path from;
-    private final Path to;
-
+public record FileMove(Path from, Path to) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class FileMove extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.virtualfilesystem.FileMove.equals(java.lang.Object):boolean");
-    }
-
-    public FileMove(Path from, Path to) {
-        this.from = from;
-        this.to = to;
     }
 
     public Path from() {

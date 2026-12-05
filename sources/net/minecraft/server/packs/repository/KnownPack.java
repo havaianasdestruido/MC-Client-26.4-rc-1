@@ -6,10 +6,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/repository/KnownPack.class */
-public final class KnownPack extends Record {
-    private final String namespace;
-    private final String id;
-    private final String version;
+public record KnownPack(String namespace, String id, String version) {
     public static final StreamCodec<ByteBuf, KnownPack> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.namespace();
     }, ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -108,12 +105,6 @@ public final class KnownPack extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.repository.KnownPack.equals(java.lang.Object):boolean");
-    }
-
-    public KnownPack(String namespace, String id, String version) {
-        this.namespace = namespace;
-        this.id = id;
-        this.version = version;
     }
 
     public String namespace() {

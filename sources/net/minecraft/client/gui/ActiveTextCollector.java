@@ -78,11 +78,7 @@ public interface ActiveTextCollector {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/ActiveTextCollector$Parameters.class */
-    public static final class Parameters extends Record {
-        private final Matrix3x2fc pose;
-        private final float opacity;
-        private final ScreenRectangle scissor;
-
+    public record Parameters(Matrix3x2fc pose, float opacity, ScreenRectangle scissor) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -220,12 +216,6 @@ public interface ActiveTextCollector {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.ActiveTextCollector.Parameters.equals(java.lang.Object):boolean");
-        }
-
-        public Parameters(Matrix3x2fc pose, float opacity, ScreenRectangle scissor) {
-            this.pose = pose;
-            this.opacity = opacity;
-            this.scissor = scissor;
         }
 
         public Matrix3x2fc pose() {

@@ -11,9 +11,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 @Deprecated
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/WeightedPlacedFeature.class */
-public final class WeightedPlacedFeature extends Record {
-    private final Holder<PlacedFeature> feature;
-    private final float chance;
+public record WeightedPlacedFeature(Holder<PlacedFeature> feature, float chance) {
     public static final Codec<WeightedPlacedFeature> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(PlacedFeature.CODEC.fieldOf("feature").forGetter(f -> {
             return f.feature;
@@ -166,11 +164,6 @@ public final class WeightedPlacedFeature extends Record {
 
     public float chance() {
         return this.chance;
-    }
-
-    public WeightedPlacedFeature(Holder<PlacedFeature> feature, float chance) {
-        this.feature = feature;
-        this.chance = chance;
     }
 
     public boolean place(final WorldGenLevel level, final ChunkGenerator chunkGenerator, final RandomSource random, final BlockPos origin) {

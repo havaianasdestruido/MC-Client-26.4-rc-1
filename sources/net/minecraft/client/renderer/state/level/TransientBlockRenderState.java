@@ -9,10 +9,7 @@ public class TransientBlockRenderState {
     public long liveUntilMs;
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/TransientBlockRenderState$Removal.class */
-    public static final class Removal extends Record {
-        private final long sectionNode;
-        private final long compileTaskStartTimeNs;
-
+    public record Removal(long sectionNode, long compileTaskStartTimeNs) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,11 +147,6 @@ public class TransientBlockRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.TransientBlockRenderState.Removal.equals(java.lang.Object):boolean");
-        }
-
-        public Removal(long sectionNode, long compileTaskStartTimeNs) {
-            this.sectionNode = sectionNode;
-            this.compileTaskStartTimeNs = compileTaskStartTimeNs;
         }
 
         public long sectionNode() {

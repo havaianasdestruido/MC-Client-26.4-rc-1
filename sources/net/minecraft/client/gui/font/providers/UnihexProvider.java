@@ -67,7 +67,7 @@ public class UnihexProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$OverrideRange.class */
-    public static final class OverrideRange extends Record {
+    public static final class OverrideRange {
         private final int from;
         private final int to;
         private final Dimensions dimensions;
@@ -250,9 +250,7 @@ public class UnihexProvider implements GlyphProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$Dimensions.class */
-    public static final class Dimensions extends Record {
-        private final int left;
-        private final int right;
+    public record Dimensions(int left, int right) {
         public static final MapCodec<Dimensions> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.INT.fieldOf("left").forGetter((v0) -> {
                 return v0.left();
@@ -401,11 +399,6 @@ public class UnihexProvider implements GlyphProvider {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.UnihexProvider.Dimensions.equals(java.lang.Object):boolean");
-        }
-
-        public Dimensions(int left, int right) {
-            this.left = left;
-            this.right = right;
         }
 
         public int left() {
@@ -592,7 +585,7 @@ public class UnihexProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$ByteContents.class */
-    public static final class ByteContents extends Record implements LineData {
+    public static final class ByteContents implements LineData {
         private final byte[] contents;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -770,7 +763,7 @@ public class UnihexProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$ShortContents.class */
-    public static final class ShortContents extends Record implements LineData {
+    public static final class ShortContents implements LineData {
         private final short[] contents;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -952,7 +945,7 @@ public class UnihexProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$IntContents.class */
-    public static final class IntContents extends Record implements LineData {
+    public static final class IntContents implements LineData {
         private final int[] contents;
         private final int bitWidth;
         private static final int SIZE_24 = 24;
@@ -1172,7 +1165,7 @@ public class UnihexProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/UnihexProvider$Glyph.class */
-    public static final class Glyph extends Record implements UnbakedGlyph {
+    public static final class Glyph implements UnbakedGlyph {
         private final LineData contents;
         private final int left;
         private final int right;

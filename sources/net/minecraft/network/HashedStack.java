@@ -35,10 +35,7 @@ public interface HashedStack {
     boolean matches(ItemStack stack, HashedPatchMap.HashGenerator hasher);
 
     /* loaded from: client (1).jar:net/minecraft/network/HashedStack$ActualItem.class */
-    public static final class ActualItem extends Record implements HashedStack {
-        private final Holder<Item> item;
-        private final int count;
-        private final HashedPatchMap components;
+    public record ActualItem(Holder<Item> item, int count, HashedPatchMap components) implements HashedStack {
         public static final StreamCodec<RegistryFriendlyByteBuf, ActualItem> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.holderRegistry(Registries.ITEM), (v0) -> {
             return v0.item();
         }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -186,12 +183,6 @@ public interface HashedStack {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.HashedStack.ActualItem.equals(java.lang.Object):boolean");
-        }
-
-        public ActualItem(Holder<Item> item, int count, HashedPatchMap components) {
-            this.item = item;
-            this.count = count;
-            this.components = components;
         }
 
         public Holder<Item> item() {

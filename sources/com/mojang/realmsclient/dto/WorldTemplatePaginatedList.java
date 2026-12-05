@@ -12,11 +12,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/WorldTemplatePaginatedList.class */
-public final class WorldTemplatePaginatedList extends Record {
-    private final List<WorldTemplate> templates;
-    private final int page;
-    private final int size;
-    private final int total;
+public record WorldTemplatePaginatedList(List<WorldTemplate> templates, int page, int size, int total) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -153,13 +149,6 @@ public final class WorldTemplatePaginatedList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.WorldTemplatePaginatedList.equals(java.lang.Object):boolean");
-    }
-
-    public WorldTemplatePaginatedList(List<WorldTemplate> templates, int page, int size, int total) {
-        this.templates = templates;
-        this.page = page;
-        this.size = size;
-        this.total = total;
     }
 
     public List<WorldTemplate> templates() {

@@ -8,10 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/GeyserParticleOptions.class */
-public final class GeyserParticleOptions extends Record implements ParticleOptions {
-    private final ParticleType<GeyserParticleOptions> type;
-    private final int waterBlocks;
-
+public record GeyserParticleOptions(ParticleType<GeyserParticleOptions> type, int waterBlocks) implements ParticleOptions {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,11 +143,6 @@ public final class GeyserParticleOptions extends Record implements ParticleOptio
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.GeyserParticleOptions.equals(java.lang.Object):boolean");
-    }
-
-    public GeyserParticleOptions(ParticleType<GeyserParticleOptions> type, int waterBlocks) {
-        this.type = type;
-        this.waterBlocks = waterBlocks;
     }
 
     public ParticleType<GeyserParticleOptions> type() {

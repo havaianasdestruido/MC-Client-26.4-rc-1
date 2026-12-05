@@ -66,10 +66,7 @@ public interface SuggestionContext extends ParseContext {
     <E> CompletableFuture<Suggestions> suggestRegistryElements(CommandContext<?> context, ResourceKey<? extends Registry<? extends E>> key, ElementSuggestionType elements, SuggestionsBuilder builder, Predicate<E> filter);
 
     /* loaded from: client (1).jar:net/minecraft/commands/suggestions/SuggestionContext$TextCoordinates.class */
-    public static final class TextCoordinates extends Record {
-        private final String x;
-        private final String y;
-        private final String z;
+    public record TextCoordinates(String x, String y, String z) {
         public static final TextCoordinates DEFAULT_LOCAL = new TextCoordinates("^", "^", "^");
         public static final TextCoordinates DEFAULT_GLOBAL = new TextCoordinates("~", "~", "~");
 
@@ -210,12 +207,6 @@ public interface SuggestionContext extends ParseContext {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.suggestions.SuggestionContext.TextCoordinates.equals(java.lang.Object):boolean");
-        }
-
-        public TextCoordinates(String x, String y, String z) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
         }
 
         public String x() {

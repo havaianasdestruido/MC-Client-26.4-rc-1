@@ -14,10 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/equipment/trim/TrimPattern.class */
-public final class TrimPattern extends Record {
-    private final Identifier assetId;
-    private final Component description;
-    private final boolean decal;
+public record TrimPattern(Identifier assetId, Component description, boolean decal) {
     public static final Codec<TrimPattern> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("asset_id").forGetter((v0) -> {
             return v0.assetId();
@@ -175,12 +172,6 @@ public final class TrimPattern extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.equipment.trim.TrimPattern.equals(java.lang.Object):boolean");
-    }
-
-    public TrimPattern(Identifier assetId, Component description, boolean decal) {
-        this.assetId = assetId;
-        this.description = description;
-        this.decal = decal;
     }
 
     public Identifier assetId() {

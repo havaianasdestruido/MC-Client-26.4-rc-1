@@ -89,10 +89,7 @@ public class PoiRecord {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/village/poi/PoiRecord$Packed.class */
-    public static final class Packed extends Record {
-        private final BlockPos pos;
-        private final Holder<PoiType> poiType;
-        private final int freeTickets;
+    public record Packed(BlockPos pos, Holder<PoiType> poiType, int freeTickets) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BlockPos.CODEC.fieldOf("pos").forGetter((v0) -> {
                 return v0.pos();
@@ -242,12 +239,6 @@ public class PoiRecord {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.village.poi.PoiRecord.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(BlockPos pos, Holder<PoiType> poiType, int freeTickets) {
-            this.pos = pos;
-            this.poiType = poiType;
-            this.freeTickets = freeTickets;
         }
 
         public BlockPos pos() {

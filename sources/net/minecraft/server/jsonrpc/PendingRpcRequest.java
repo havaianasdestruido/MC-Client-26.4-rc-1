@@ -6,11 +6,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Holder;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/PendingRpcRequest.class */
-public final class PendingRpcRequest<Result> extends Record {
-    private final Holder.Reference<? extends OutgoingRpcMethod<?, ? extends Result>> method;
-    private final CompletableFuture<Result> resultFuture;
-    private final long timeoutTime;
-
+public record PendingRpcRequest<Result>(Holder.Reference<? extends OutgoingRpcMethod<?, ? extends Result>> method, CompletableFuture<Result> resultFuture, long timeoutTime) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,12 +141,6 @@ public final class PendingRpcRequest<Result> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.PendingRpcRequest.equals(java.lang.Object):boolean");
-    }
-
-    public PendingRpcRequest(Holder.Reference<? extends OutgoingRpcMethod<?, ? extends Result>> method, CompletableFuture<Result> resultFuture, long timeoutTime) {
-        this.method = method;
-        this.resultFuture = resultFuture;
-        this.timeoutTime = timeoutTime;
     }
 
     public Holder.Reference<? extends OutgoingRpcMethod<?, ? extends Result>> method() {

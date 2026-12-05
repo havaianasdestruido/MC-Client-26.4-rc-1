@@ -74,10 +74,7 @@ public class SnbtOperations {
     }
 
     /* loaded from: client (1).jar:net/minecraft/nbt/SnbtOperations$BuiltinKey.class */
-    public static final class BuiltinKey extends Record {
-        private final String id;
-        private final int argCount;
-
+    public record BuiltinKey(String id, int argCount) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -169,11 +166,6 @@ public class SnbtOperations {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.nbt.SnbtOperations.BuiltinKey.equals(java.lang.Object):boolean");
-        }
-
-        public BuiltinKey(String id, int argCount) {
-            this.id = id;
-            this.argCount = argCount;
         }
 
         public String id() {

@@ -8,7 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/Enchantable.class */
-public final class Enchantable extends Record {
+public final class Enchantable {
     private final int value;
     public static final Codec<Enchantable> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.POSITIVE_INT.fieldOf("value").forGetter((v0) -> {

@@ -16,10 +16,7 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/feline/CatVariant.class */
-public final class CatVariant extends Record implements PriorityProvider<SpawnContext, SpawnCondition> {
-    private final ClientAsset.ResourceTexture adultAssetInfo;
-    private final ClientAsset.ResourceTexture babyAssetInfo;
-    private final SpawnPrioritySelectors spawnConditions;
+public record CatVariant(ClientAsset.ResourceTexture adultAssetInfo, ClientAsset.ResourceTexture babyAssetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<CatVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ClientAsset.ResourceTexture.DEFAULT_FIELD_CODEC.forGetter((v0) -> {
             return v0.adultAssetInfo();
@@ -173,12 +170,6 @@ public final class CatVariant extends Record implements PriorityProvider<SpawnCo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.feline.CatVariant.equals(java.lang.Object):boolean");
-    }
-
-    public CatVariant(ClientAsset.ResourceTexture adultAssetInfo, ClientAsset.ResourceTexture babyAssetInfo, SpawnPrioritySelectors spawnConditions) {
-        this.adultAssetInfo = adultAssetInfo;
-        this.babyAssetInfo = babyAssetInfo;
-        this.spawnConditions = spawnConditions;
     }
 
     public ClientAsset.ResourceTexture adultAssetInfo() {

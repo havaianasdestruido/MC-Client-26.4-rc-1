@@ -57,7 +57,7 @@ public class AxolotlRenderer extends AgeableMobRenderer<Axolotl, AxolotlRenderSt
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/AxolotlRenderer$AxolotlTextures.class */
-    public static final class AxolotlTextures extends Record {
+    public static final class AxolotlTextures {
         private final Identifier adult;
         private final Identifier baby;
 

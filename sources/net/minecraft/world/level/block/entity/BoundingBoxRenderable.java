@@ -18,10 +18,7 @@ public interface BoundingBoxRenderable {
     RenderableBox getRenderableBox();
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BoundingBoxRenderable$RenderableBox.class */
-    public static final class RenderableBox extends Record {
-        private final BlockPos localPos;
-        private final Vec3i size;
-
+    public record RenderableBox(BlockPos localPos, Vec3i size) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -159,11 +156,6 @@ public interface BoundingBoxRenderable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.BoundingBoxRenderable.RenderableBox.equals(java.lang.Object):boolean");
-        }
-
-        public RenderableBox(BlockPos localPos, Vec3i size) {
-            this.localPos = localPos;
-            this.size = size;
         }
 
         public BlockPos localPos() {

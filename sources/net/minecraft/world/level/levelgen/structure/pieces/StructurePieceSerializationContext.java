@@ -6,10 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext.class */
-public final class StructurePieceSerializationContext extends Record {
-    private final RegistryAccess registryAccess;
-    private final StructureTemplateManager structureTemplateManager;
-
+public record StructurePieceSerializationContext(RegistryAccess registryAccess, StructureTemplateManager structureTemplateManager) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class StructurePieceSerializationContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.equals(java.lang.Object):boolean");
-    }
-
-    public StructurePieceSerializationContext(RegistryAccess registryAccess, StructureTemplateManager structureTemplateManager) {
-        this.registryAccess = registryAccess;
-        this.structureTemplateManager = structureTemplateManager;
     }
 
     public RegistryAccess registryAccess() {

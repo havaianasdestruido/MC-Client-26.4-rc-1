@@ -6,13 +6,7 @@ import net.minecraft.gametest.framework.GameTestDimensions;
 import net.minecraft.util.StringRepresentable;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/CardinalLighting.class */
-public final class CardinalLighting extends Record {
-    private final float down;
-    private final float up;
-    private final float north;
-    private final float south;
-    private final float west;
-    private final float east;
+public record CardinalLighting(float down, float up, float north, float south, float west, float east) {
     public static final CardinalLighting DEFAULT = new CardinalLighting(0.5f, 1.0f, 0.8f, 0.8f, 0.6f, 0.6f);
     public static final CardinalLighting NETHER = new CardinalLighting(0.9f, 0.9f, 0.8f, 0.8f, 0.6f, 0.6f);
 
@@ -150,15 +144,6 @@ public final class CardinalLighting extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.CardinalLighting.equals(java.lang.Object):boolean");
-    }
-
-    public CardinalLighting(float down, float up, float north, float south, float west, float east) {
-        this.down = down;
-        this.up = up;
-        this.north = north;
-        this.south = south;
-        this.west = west;
-        this.east = east;
     }
 
     public float down() {

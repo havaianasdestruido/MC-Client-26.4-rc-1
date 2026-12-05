@@ -11,9 +11,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/SingleFile.class */
-public final class SingleFile extends Record implements SpriteSource {
-    private final Identifier resourceId;
-    private final Optional<Identifier> spriteId;
+public record SingleFile(Identifier resourceId, Optional<Identifier> spriteId) implements SpriteSource {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final MapCodec<SingleFile> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("resource").forGetter((v0) -> {
@@ -157,11 +155,6 @@ public final class SingleFile extends Record implements SpriteSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.atlas.sources.SingleFile.equals(java.lang.Object):boolean");
-    }
-
-    public SingleFile(Identifier resourceId, Optional<Identifier> spriteId) {
-        this.resourceId = resourceId;
-        this.spriteId = spriteId;
     }
 
     public Identifier resourceId() {

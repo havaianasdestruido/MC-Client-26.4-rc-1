@@ -15,8 +15,7 @@ import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SequenceFeature.class */
-public final class SequenceFeature extends Record implements Feature {
-    private final HolderSet<PlacedFeature> features;
+public record SequenceFeature(HolderSet<PlacedFeature> features) implements Feature {
     public static final MapCodec<SequenceFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.nonEmptyHolderSet(PlacedFeature.LIST_CODEC).fieldOf("features").forGetter((v0) -> {
             return v0.features();
@@ -157,10 +156,6 @@ public final class SequenceFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SequenceFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SequenceFeature(HolderSet<PlacedFeature> features) {
-        this.features = features;
     }
 
     public HolderSet<PlacedFeature> features() {

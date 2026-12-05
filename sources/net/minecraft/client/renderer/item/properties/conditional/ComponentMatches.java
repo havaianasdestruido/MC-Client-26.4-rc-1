@@ -9,8 +9,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/ComponentMatches.class */
-public final class ComponentMatches extends Record implements ConditionalItemModelProperty {
-    private final DataComponentPredicate.Single<?> predicate;
+public record ComponentMatches(DataComponentPredicate.Single<?> predicate) implements ConditionalItemModelProperty {
     public static final MapCodec<ComponentMatches> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DataComponentPredicate.singleCodec("predicate").forGetter((v0) -> {
             return v0.predicate();
@@ -151,10 +150,6 @@ public final class ComponentMatches extends Record implements ConditionalItemMod
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.conditional.ComponentMatches.equals(java.lang.Object):boolean");
-    }
-
-    public ComponentMatches(DataComponentPredicate.Single<?> predicate) {
-        this.predicate = predicate;
     }
 
     public DataComponentPredicate.Single<?> predicate() {

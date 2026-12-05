@@ -9,13 +9,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.MaterialBaker;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/FluidModel.class */
-public final class FluidModel extends Record {
-    private final ChunkSectionLayer layer;
-    private final Material.Baked stillMaterial;
-    private final Material.Baked flowingMaterial;
-    private final Material.Baked overlayMaterial;
-    private final BlockTintSource tintSource;
-
+public record FluidModel(ChunkSectionLayer layer, Material.Baked stillMaterial, Material.Baked flowingMaterial, Material.Baked overlayMaterial, BlockTintSource tintSource) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -152,14 +146,6 @@ public final class FluidModel extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.FluidModel.equals(java.lang.Object):boolean");
     }
 
-    public FluidModel(ChunkSectionLayer layer, Material.Baked stillMaterial, Material.Baked flowingMaterial, Material.Baked overlayMaterial, BlockTintSource tintSource) {
-        this.layer = layer;
-        this.stillMaterial = stillMaterial;
-        this.flowingMaterial = flowingMaterial;
-        this.overlayMaterial = overlayMaterial;
-        this.tintSource = tintSource;
-    }
-
     public ChunkSectionLayer layer() {
         return this.layer;
     }
@@ -181,12 +167,7 @@ public final class FluidModel extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/FluidModel$Unbaked.class */
-    public static final class Unbaked extends Record {
-        private final Material stillMaterial;
-        private final Material flowingMaterial;
-        private final Material overlayMaterial;
-        private final BlockTintSource tintSource;
-
+    public record Unbaked(Material stillMaterial, Material flowingMaterial, Material overlayMaterial, BlockTintSource tintSource) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -324,13 +305,6 @@ public final class FluidModel extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.FluidModel.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Material stillMaterial, Material flowingMaterial, Material overlayMaterial, BlockTintSource tintSource) {
-            this.stillMaterial = stillMaterial;
-            this.flowingMaterial = flowingMaterial;
-            this.overlayMaterial = overlayMaterial;
-            this.tintSource = tintSource;
         }
 
         public Material stillMaterial() {

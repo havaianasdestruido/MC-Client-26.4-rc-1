@@ -14,8 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.SpawnData;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/data/EntityDataSource.class */
-public final class EntityDataSource extends Record implements DataSource {
-    private final CompilableString<EntitySelector> selector;
+public record EntityDataSource(CompilableString<EntitySelector> selector) implements DataSource {
     public static final MapCodec<EntityDataSource> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(EntitySelector.COMPILABLE_CODEC.fieldOf(SpawnData.ENTITY_TAG).forGetter((v0) -> {
             return v0.selector();
@@ -156,10 +155,6 @@ public final class EntityDataSource extends Record implements DataSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.data.EntityDataSource.equals(java.lang.Object):boolean");
-    }
-
-    public EntityDataSource(CompilableString<EntitySelector> selector) {
-        this.selector = selector;
     }
 
     public CompilableString<EntitySelector> selector() {

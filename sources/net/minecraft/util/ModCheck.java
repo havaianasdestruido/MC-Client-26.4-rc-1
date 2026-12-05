@@ -4,10 +4,7 @@ import java.util.function.Supplier;
 import org.apache.commons.lang3.ObjectUtils;
 
 /* loaded from: client (1).jar:net/minecraft/util/ModCheck.class */
-public final class ModCheck extends Record {
-    private final Confidence confidence;
-    private final String description;
-
+public record ModCheck(Confidence confidence, String description) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class ModCheck extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ModCheck.equals(java.lang.Object):boolean");
-    }
-
-    public ModCheck(Confidence confidence, String description) {
-        this.confidence = confidence;
-        this.description = description;
     }
 
     public Confidence confidence() {

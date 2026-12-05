@@ -8,8 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/data/StorageDataSource.class */
-public final class StorageDataSource extends Record implements DataSource {
-    private final Identifier id;
+public record StorageDataSource(Identifier id) implements DataSource {
     public static final MapCodec<StorageDataSource> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("storage").forGetter((v0) -> {
             return v0.id();
@@ -105,10 +104,6 @@ public final class StorageDataSource extends Record implements DataSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.data.StorageDataSource.equals(java.lang.Object):boolean");
-    }
-
-    public StorageDataSource(Identifier id) {
-        this.id = id;
     }
 
     public Identifier id() {

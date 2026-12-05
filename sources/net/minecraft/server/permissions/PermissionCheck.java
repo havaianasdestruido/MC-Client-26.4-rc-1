@@ -37,8 +37,7 @@ public interface PermissionCheck {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/permissions/PermissionCheck$Require.class */
-    public static final class Require extends Record implements PermissionCheck {
-        private final Permission permission;
+    public record Require(Permission permission) implements PermissionCheck {
         public static final MapCodec<Require> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Permission.CODEC.fieldOf("permission").forGetter((v0) -> {
                 return v0.permission();
@@ -182,10 +181,6 @@ public interface PermissionCheck {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.permissions.PermissionCheck.Require.equals(java.lang.Object):boolean");
-        }
-
-        public Require(Permission permission) {
-            this.permission = permission;
         }
 
         public Permission permission() {

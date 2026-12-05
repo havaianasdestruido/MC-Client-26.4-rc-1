@@ -13,9 +13,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/FluidPredicate.class */
-public final class FluidPredicate extends Record {
-    private final Optional<HolderSet<Fluid>> fluids;
-    private final Optional<StatePropertiesPredicate> properties;
+public record FluidPredicate(Optional<HolderSet<Fluid>> fluids, Optional<StatePropertiesPredicate> properties) {
     public static final Codec<FluidPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.FLUID).optionalFieldOf("fluids").forGetter((v0) -> {
             return v0.fluids();
@@ -158,11 +156,6 @@ public final class FluidPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.FluidPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public FluidPredicate(Optional<HolderSet<Fluid>> fluids, Optional<StatePropertiesPredicate> properties) {
-        this.fluids = fluids;
-        this.properties = properties;
     }
 
     public Optional<HolderSet<Fluid>> fluids() {

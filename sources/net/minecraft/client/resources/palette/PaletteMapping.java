@@ -7,8 +7,7 @@ import it.unimi.dsi.fastutil.ints.IntUnaryOperator;
 import net.minecraft.util.ARGB;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/palette/PaletteMapping.class */
-public final class PaletteMapping extends Record implements IntUnaryOperator {
-    private final Int2IntMap palette;
+public record PaletteMapping(Int2IntMap palette) implements IntUnaryOperator {
     public static final PaletteMapping NONE = new PaletteMapping(Int2IntMaps.EMPTY_MAP);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,10 +144,6 @@ public final class PaletteMapping extends Record implements IntUnaryOperator {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.palette.PaletteMapping.equals(java.lang.Object):boolean");
-    }
-
-    public PaletteMapping(Int2IntMap palette) {
-        this.palette = palette;
     }
 
     public Int2IntMap palette() {

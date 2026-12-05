@@ -200,18 +200,7 @@ public class PlayerTeam extends Team {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/scores/PlayerTeam$Packed.class */
-    public static final class Packed extends Record {
-        private final String name;
-        private final Optional<Component> displayName;
-        private final Optional<TeamColor> color;
-        private final boolean allowFriendlyFire;
-        private final boolean seeFriendlyInvisibles;
-        private final Component memberNamePrefix;
-        private final Component memberNameSuffix;
-        private final Team.Visibility nameTagVisibility;
-        private final Team.Visibility deathMessageVisibility;
-        private final Team.CollisionRule collisionRule;
-        private final List<String> players;
+    public record Packed(String name, Optional<Component> displayName, Optional<TeamColor> color, boolean allowFriendlyFire, boolean seeFriendlyInvisibles, Component memberNamePrefix, Component memberNameSuffix, Team.Visibility nameTagVisibility, Team.Visibility deathMessageVisibility, Team.CollisionRule collisionRule, List<String> players) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf(NbtUtils.LEGACY_BLOCK_STATE_ID_TAG).forGetter((v0) -> {
                 return v0.name();
@@ -377,20 +366,6 @@ public class PlayerTeam extends Team {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.PlayerTeam.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(String name, Optional<Component> displayName, Optional<TeamColor> color, boolean allowFriendlyFire, boolean seeFriendlyInvisibles, Component memberNamePrefix, Component memberNameSuffix, Team.Visibility nameTagVisibility, Team.Visibility deathMessageVisibility, Team.CollisionRule collisionRule, List<String> players) {
-            this.name = name;
-            this.displayName = displayName;
-            this.color = color;
-            this.allowFriendlyFire = allowFriendlyFire;
-            this.seeFriendlyInvisibles = seeFriendlyInvisibles;
-            this.memberNamePrefix = memberNamePrefix;
-            this.memberNameSuffix = memberNameSuffix;
-            this.nameTagVisibility = nameTagVisibility;
-            this.deathMessageVisibility = deathMessageVisibility;
-            this.collisionRule = collisionRule;
-            this.players = players;
         }
 
         public String name() {

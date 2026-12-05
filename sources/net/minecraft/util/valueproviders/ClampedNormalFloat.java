@@ -8,11 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/ClampedNormalFloat.class */
-public final class ClampedNormalFloat extends Record implements FloatProvider {
-    private final float mean;
-    private final float deviation;
-    private final float min;
-    private final float max;
+public record ClampedNormalFloat(float mean, float deviation, float min, float max) implements FloatProvider {
     public static final MapCodec<ClampedNormalFloat> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("mean").forGetter((v0) -> {
             return v0.mean();
@@ -123,13 +119,6 @@ public final class ClampedNormalFloat extends Record implements FloatProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.ClampedNormalFloat.equals(java.lang.Object):boolean");
-    }
-
-    public ClampedNormalFloat(float mean, float deviation, float min, float max) {
-        this.mean = mean;
-        this.deviation = deviation;
-        this.min = min;
-        this.max = max;
     }
 
     public float mean() {

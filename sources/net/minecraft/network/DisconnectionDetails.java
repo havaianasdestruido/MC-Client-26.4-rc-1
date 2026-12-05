@@ -6,11 +6,7 @@ import java.util.Optional;
 import net.minecraft.network.chat.Component;
 
 /* loaded from: client (1).jar:net/minecraft/network/DisconnectionDetails.class */
-public final class DisconnectionDetails extends Record {
-    private final Component reason;
-    private final Optional<Path> report;
-    private final Optional<URI> bugReportLink;
-
+public record DisconnectionDetails(Component reason, Optional<Path> report, Optional<URI> bugReportLink) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,12 +141,6 @@ public final class DisconnectionDetails extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.DisconnectionDetails.equals(java.lang.Object):boolean");
-    }
-
-    public DisconnectionDetails(Component reason, Optional<Path> report, Optional<URI> bugReportLink) {
-        this.reason = reason;
-        this.report = report;
-        this.bugReportLink = bugReportLink;
     }
 
     public Component reason() {

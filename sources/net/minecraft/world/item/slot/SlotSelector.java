@@ -20,10 +20,7 @@ public interface SlotSelector {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/slot/SlotSelector$FilteringSelector.class */
-    public static final class FilteringSelector extends Record implements SlotSelector {
-        private final SlotSelector slotSelector;
-        private final Predicate<? super ItemStack> filter;
-
+    public record FilteringSelector(SlotSelector slotSelector, Predicate<? super ItemStack> filter) implements SlotSelector {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -161,11 +158,6 @@ public interface SlotSelector {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.slot.SlotSelector.FilteringSelector.equals(java.lang.Object):boolean");
-        }
-
-        public FilteringSelector(SlotSelector slotSelector, Predicate<? super ItemStack> filter) {
-            this.slotSelector = slotSelector;
-            this.filter = filter;
         }
 
         public SlotSelector slotSelector() {

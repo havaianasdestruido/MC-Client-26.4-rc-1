@@ -11,9 +11,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.DimensionType;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/VerticalAnchor.class */
-public final class VerticalAnchor extends Record {
-    private final Type type;
-    private final int offset;
+public record VerticalAnchor(Type type, int offset) {
     private static final Codec<Integer> OFFSET_CODEC = Codec.intRange(DimensionType.MIN_Y, DimensionType.MAX_Y);
     public static final Codec<VerticalAnchor> CODEC = ExtraCodecs.singleKeyDispatch(Type.CODEC, (v0) -> {
         return v0.type();
@@ -118,11 +116,6 @@ public final class VerticalAnchor extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.VerticalAnchor.equals(java.lang.Object):boolean");
     }
 
-    public VerticalAnchor(Type type, int offset) {
-        this.type = type;
-        this.offset = offset;
-    }
-
     public Type type() {
         return this.type;
     }
@@ -199,11 +192,7 @@ public final class VerticalAnchor extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/VerticalAnchor$Context.class */
-    public static final class Context extends Record {
-        private final int minY;
-        private final int height;
-        private final int seaLevel;
-
+    public record Context(int minY, int height, int seaLevel) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -341,12 +330,6 @@ public final class VerticalAnchor extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.VerticalAnchor.Context.equals(java.lang.Object):boolean");
-        }
-
-        public Context(int minY, int height, int seaLevel) {
-            this.minY = minY;
-            this.height = height;
-            this.seaLevel = seaLevel;
         }
 
         public int minY() {

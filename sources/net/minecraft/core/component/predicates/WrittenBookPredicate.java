@@ -16,12 +16,7 @@ import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/WrittenBookPredicate.class */
-public final class WrittenBookPredicate extends Record implements SingleComponentItemPredicate<WrittenBookContent> {
-    private final Optional<CollectionPredicate<Filterable<Component>, PagePredicate>> pages;
-    private final Optional<String> author;
-    private final Optional<String> title;
-    private final MinMaxBounds.Ints generation;
-    private final Optional<Boolean> resolved;
+public record WrittenBookPredicate(Optional<CollectionPredicate<Filterable<Component>, PagePredicate>> pages, Optional<String> author, Optional<String> title, MinMaxBounds.Ints generation, Optional<Boolean> resolved) implements SingleComponentItemPredicate<WrittenBookContent> {
     public static final Codec<WrittenBookPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CollectionPredicate.codec(PagePredicate.CODEC).optionalFieldOf("pages").forGetter((v0) -> {
             return v0.pages();
@@ -172,14 +167,6 @@ public final class WrittenBookPredicate extends Record implements SingleComponen
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.WrittenBookPredicate.equals(java.lang.Object):boolean");
     }
 
-    public WrittenBookPredicate(Optional<CollectionPredicate<Filterable<Component>, PagePredicate>> pages, Optional<String> author, Optional<String> title, MinMaxBounds.Ints generation, Optional<Boolean> resolved) {
-        this.pages = pages;
-        this.author = author;
-        this.title = title;
-        this.generation = generation;
-        this.resolved = resolved;
-    }
-
     public Optional<CollectionPredicate<Filterable<Component>, PagePredicate>> pages() {
         return this.pages;
     }
@@ -201,8 +188,7 @@ public final class WrittenBookPredicate extends Record implements SingleComponen
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/predicates/WrittenBookPredicate$PagePredicate.class */
-    public static final class PagePredicate extends Record implements Predicate<Filterable<Component>> {
-        private final Component contents;
+    public record PagePredicate(Component contents) implements Predicate<Filterable<Component>> {
         public static final Codec<PagePredicate> CODEC = ComponentSerialization.CODEC.xmap(PagePredicate::new, (v0) -> {
             return v0.contents();
         });
@@ -344,10 +330,6 @@ public final class WrittenBookPredicate extends Record implements SingleComponen
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.WrittenBookPredicate.PagePredicate.equals(java.lang.Object):boolean");
-        }
-
-        public PagePredicate(Component contents) {
-            this.contents = contents;
         }
 
         public Component contents() {

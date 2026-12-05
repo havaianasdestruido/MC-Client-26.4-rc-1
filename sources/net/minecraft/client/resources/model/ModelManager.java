@@ -302,7 +302,7 @@ public class ModelManager implements PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelManager$ResolvedModels.class */
-    public static final class ResolvedModels extends Record {
+    public static final class ResolvedModels {
         private final ResolvedModel missing;
         private final Map<Identifier, ResolvedModel> models;
 
@@ -461,7 +461,7 @@ public class ModelManager implements PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelManager$ReloadState.class */
-    public static final class ReloadState extends Record {
+    public static final class ReloadState {
         private final ModelBakery.BakingResult bakedModels;
         private final Object2IntMap<BlockState> modelGroups;
         private final Map<BlockState, BlockStateModel> blockStateModels;

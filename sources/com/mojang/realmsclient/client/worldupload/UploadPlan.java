@@ -8,12 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/client/worldupload/UploadPlan.class */
-public final class UploadPlan extends Record {
-    private final Path archive;
-    private final long fileSize;
-    private final long blockSize;
-    private final long maxParallelPuts;
-
+public record UploadPlan(Path archive, long fileSize, long blockSize, long maxParallelPuts) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,13 +143,6 @@ public final class UploadPlan extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.client.worldupload.UploadPlan.equals(java.lang.Object):boolean");
-    }
-
-    public UploadPlan(Path archive, long fileSize, long blockSize, long maxParallelPuts) {
-        this.archive = archive;
-        this.fileSize = fileSize;
-        this.blockSize = blockSize;
-        this.maxParallelPuts = maxParallelPuts;
     }
 
     public Path archive() {

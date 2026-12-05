@@ -6,9 +6,7 @@ import org.lwjgl.openal.ALC10;
 import org.lwjgl.openal.ALUtil;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/audio/DeviceList.class */
-public final class DeviceList extends Record {
-    private final String defaultDevice;
-    private final List<String> allDevices;
+public record DeviceList(String defaultDevice, List<String> allDevices) {
     public static final DeviceList EMPTY = new DeviceList(null, List.of());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,11 +143,6 @@ public final class DeviceList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.audio.DeviceList.equals(java.lang.Object):boolean");
-    }
-
-    public DeviceList(String defaultDevice, List<String> allDevices) {
-        this.defaultDevice = defaultDevice;
-        this.allDevices = allDevices;
     }
 
     public String defaultDevice() {

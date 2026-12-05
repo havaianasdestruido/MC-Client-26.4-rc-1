@@ -32,15 +32,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.crafting.Recipe;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PlayerPredicate.class */
-public final class PlayerPredicate extends Record implements EntitySubPredicate {
-    private final MinMaxBounds.Ints level;
-    private final FoodPredicate food;
-    private final GameTypePredicate gameType;
-    private final List<StatMatcher<?>> stats;
-    private final Object2BooleanMap<ResourceKey<Recipe<?>>> recipes;
-    private final Map<Identifier, AdvancementPredicate> advancements;
-    private final Optional<EntityPredicate> lookingAt;
-    private final Optional<InputPredicate> input;
+public record PlayerPredicate(MinMaxBounds.Ints level, FoodPredicate food, GameTypePredicate gameType, List<StatMatcher<?>> stats, Object2BooleanMap<ResourceKey<Recipe<?>>> recipes, Map<Identifier, AdvancementPredicate> advancements, Optional<EntityPredicate> lookingAt, Optional<InputPredicate> input) implements EntitySubPredicate {
     public static final int LOOKING_AT_RANGE = 100;
     public static final Codec<PlayerPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("level", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
@@ -214,17 +206,6 @@ public final class PlayerPredicate extends Record implements EntitySubPredicate 
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.PlayerPredicate.equals(java.lang.Object):boolean");
     }
 
-    public PlayerPredicate(MinMaxBounds.Ints level, FoodPredicate food, GameTypePredicate gameType, List<StatMatcher<?>> stats, Object2BooleanMap<ResourceKey<Recipe<?>>> recipes, Map<Identifier, AdvancementPredicate> advancements, Optional<EntityPredicate> lookingAt, Optional<InputPredicate> input) {
-        this.level = level;
-        this.food = food;
-        this.gameType = gameType;
-        this.stats = stats;
-        this.recipes = recipes;
-        this.advancements = advancements;
-        this.lookingAt = lookingAt;
-        this.input = input;
-    }
-
     public MinMaxBounds.Ints level() {
         return this.level;
     }
@@ -259,7 +240,7 @@ public final class PlayerPredicate extends Record implements EntitySubPredicate 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PlayerPredicate$AdvancementDonePredicate.class */
-    public static final class AdvancementDonePredicate extends Record implements AdvancementPredicate {
+    public static final class AdvancementDonePredicate implements AdvancementPredicate {
         private final boolean state;
         public static final Codec<AdvancementDonePredicate> CODEC = Codec.BOOL.xmap((v1) -> {
             return new AdvancementDonePredicate(v1);
@@ -422,7 +403,7 @@ public final class PlayerPredicate extends Record implements EntitySubPredicate 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PlayerPredicate$AdvancementCriterionsPredicate.class */
-    public static final class AdvancementCriterionsPredicate extends Record implements AdvancementPredicate {
+    public static final class AdvancementCriterionsPredicate implements AdvancementPredicate {
         private final Object2BooleanMap<String> criterions;
         public static final Codec<AdvancementCriterionsPredicate> CODEC = ExtraCodecs.object2BooleanMap(Codec.STRING).xmap(AdvancementCriterionsPredicate::new, (v0) -> {
             return v0.criterions();
@@ -639,7 +620,7 @@ public final class PlayerPredicate extends Record implements EntitySubPredicate 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PlayerPredicate$StatMatcher.class */
-    public static final class StatMatcher<T> extends Record {
+    public static final class StatMatcher<T> {
         private final StatType<T> type;
         private final Holder<T> value;
         private final MinMaxBounds.Ints range;

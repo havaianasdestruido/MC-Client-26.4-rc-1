@@ -10,8 +10,7 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LootItemRandomChanceCondition.class */
-public final class LootItemRandomChanceCondition extends Record implements LootItemCondition {
-    private final Holder<ContextFloatProvider> chance;
+public record LootItemRandomChanceCondition(Holder<ContextFloatProvider> chance) implements LootItemCondition {
     public static final MapCodec<LootItemRandomChanceCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ContextFloatProviders.CODEC.fieldOf("chance").forGetter((v0) -> {
             return v0.chance();
@@ -152,10 +151,6 @@ public final class LootItemRandomChanceCondition extends Record implements LootI
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.equals(java.lang.Object):boolean");
-    }
-
-    public LootItemRandomChanceCondition(Holder<ContextFloatProvider> chance) {
-        this.chance = chance;
     }
 
     public Holder<ContextFloatProvider> chance() {

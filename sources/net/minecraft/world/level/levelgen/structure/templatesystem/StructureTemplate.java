@@ -755,11 +755,7 @@ public class StructureTemplate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$StructureBlockInfo.class */
-    public static final class StructureBlockInfo extends Record {
-        private final BlockPos pos;
-        private final BlockState state;
-        private final CompoundTag nbt;
-
+    public record StructureBlockInfo(BlockPos pos, BlockState state, CompoundTag nbt) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -853,12 +849,6 @@ public class StructureTemplate {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo.equals(java.lang.Object):boolean");
         }
 
-        public StructureBlockInfo(BlockPos pos, BlockState state, CompoundTag nbt) {
-            this.pos = pos;
-            this.state = state;
-            this.nbt = nbt;
-        }
-
         public BlockPos pos() {
             return this.pos;
         }
@@ -887,16 +877,7 @@ public class StructureTemplate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$JigsawBlockInfo.class */
-    public static final class JigsawBlockInfo extends Record {
-        private final BlockPos pos;
-        private final BlockState state;
-        private final JigsawBlockEntity.JointType jointType;
-        private final Identifier name;
-        private final ResourceKey<StructureTemplatePool> pool;
-        private final Identifier target;
-        private final int placementPriority;
-        private final int selectionPriority;
-
+    public record JigsawBlockInfo(BlockPos pos, BlockState state, JigsawBlockEntity.JointType jointType, Identifier name, ResourceKey<StructureTemplatePool> pool, Identifier target, int placementPriority, int selectionPriority) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -988,17 +969,6 @@ public class StructureTemplate {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.JigsawBlockInfo.equals(java.lang.Object):boolean");
-        }
-
-        public JigsawBlockInfo(BlockPos pos, BlockState state, JigsawBlockEntity.JointType jointType, Identifier name, ResourceKey<StructureTemplatePool> pool, Identifier target, int placementPriority, int selectionPriority) {
-            this.pos = pos;
-            this.state = state;
-            this.jointType = jointType;
-            this.name = name;
-            this.pool = pool;
-            this.target = target;
-            this.placementPriority = placementPriority;
-            this.selectionPriority = selectionPriority;
         }
 
         public BlockPos pos() {

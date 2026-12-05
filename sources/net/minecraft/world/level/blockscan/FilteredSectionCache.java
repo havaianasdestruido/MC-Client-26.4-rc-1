@@ -17,7 +17,7 @@ public class FilteredSectionCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/blockscan/FilteredSectionCache$CacheEntry.class */
-    public static final class CacheEntry extends Record {
+    public static final class CacheEntry {
         private final LevelChunkSection chunkSection;
         private final int sectionX;
         private final int sectionY;

@@ -190,7 +190,7 @@ public interface DataComponentMap extends Iterable<TypedDataComponent<?>>, DataC
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentMap$Builder$SimpleMap.class */
-        public static final class SimpleMap extends Record implements DataComponentMap {
+        public static final class SimpleMap implements DataComponentMap {
             private final Reference2ObjectMap<DataComponentType<?>, Object> map;
 
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

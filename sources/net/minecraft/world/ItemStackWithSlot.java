@@ -6,9 +6,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/ItemStackWithSlot.class */
-public final class ItemStackWithSlot extends Record {
-    private final int slot;
-    private final ItemStack stack;
+public record ItemStackWithSlot(int slot, ItemStack stack) {
     public static final Codec<ItemStackWithSlot> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.optionalAlwaysPresentFieldOf(ExtraCodecs.UNSIGNED_BYTE, "Slot", 0).forGetter((v0) -> {
             return v0.slot();
@@ -153,11 +151,6 @@ public final class ItemStackWithSlot extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.ItemStackWithSlot.equals(java.lang.Object):boolean");
-    }
-
-    public ItemStackWithSlot(int slot, ItemStack stack) {
-        this.slot = slot;
-        this.stack = stack;
     }
 
     public int slot() {

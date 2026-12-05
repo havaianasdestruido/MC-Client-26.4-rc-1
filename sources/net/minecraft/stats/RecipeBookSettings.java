@@ -39,9 +39,7 @@ public final class RecipeBookSettings {
     private TypeSettings smoker;
 
     /* loaded from: client (1).jar:net/minecraft/stats/RecipeBookSettings$TypeSettings.class */
-    public static final class TypeSettings extends Record {
-        private final boolean open;
-        private final boolean filtering;
+    public record TypeSettings(boolean open, boolean filtering) {
         public static final TypeSettings DEFAULT = new TypeSettings(false, false);
         public static final MapCodec<TypeSettings> CRAFTING_MAP_CODEC = codec("isGuiOpen", "isFilteringCraftable");
         public static final MapCodec<TypeSettings> FURNACE_MAP_CODEC = codec("isFurnaceGuiOpen", "isFurnaceFilteringCraftable");
@@ -146,11 +144,6 @@ public final class RecipeBookSettings {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.stats.RecipeBookSettings.TypeSettings.equals(java.lang.Object):boolean");
-        }
-
-        public TypeSettings(boolean open, boolean filtering) {
-            this.open = open;
-            this.filtering = filtering;
         }
 
         public boolean open() {

@@ -59,10 +59,7 @@ public class ClientboundUpdateAttributesPacket implements Packet<ClientGamePacke
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundUpdateAttributesPacket$AttributeSnapshot.class */
-    public static final class AttributeSnapshot extends Record {
-        private final Holder<Attribute> attribute;
-        private final double base;
-        private final Collection<AttributeModifier> modifiers;
+    public record AttributeSnapshot(Holder<Attribute> attribute, double base, Collection<AttributeModifier> modifiers) {
         public static final StreamCodec<ByteBuf, AttributeModifier> MODIFIER_STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, (v0) -> {
             return v0.id();
         }, ByteBufCodecs.DOUBLE, (v0) -> {
@@ -219,12 +216,6 @@ public class ClientboundUpdateAttributesPacket implements Packet<ClientGamePacke
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket.AttributeSnapshot.equals(java.lang.Object):boolean");
-        }
-
-        public AttributeSnapshot(Holder<Attribute> attribute, double base, Collection<AttributeModifier> modifiers) {
-            this.attribute = attribute;
-            this.base = base;
-            this.modifiers = modifiers;
         }
 
         public Holder<Attribute> attribute() {

@@ -1,10 +1,7 @@
 package net.minecraft.world.level.levelgen.densityfunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/CachingDensitySampler.class */
-public final class CachingDensitySampler extends Record implements DensitySampler {
-    private final int id;
-    private final DensitySampler input;
-
+public record CachingDensitySampler(int id, DensitySampler input) implements DensitySampler {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class CachingDensitySampler extends Record implements DensitySample
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.CachingDensitySampler.equals(java.lang.Object):boolean");
-    }
-
-    public CachingDensitySampler(int id, DensitySampler input) {
-        this.id = id;
-        this.input = input;
     }
 
     public int id() {

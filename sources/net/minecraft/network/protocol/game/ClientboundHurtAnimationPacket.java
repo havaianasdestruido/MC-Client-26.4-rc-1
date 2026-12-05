@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.entity.LivingEntity;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundHurtAnimationPacket.class */
-public final class ClientboundHurtAnimationPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final float yaw;
+public record ClientboundHurtAnimationPacket(int id, float yaw) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundHurtAnimationPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundHurtAnimationPacket::new);
@@ -148,11 +146,6 @@ public final class ClientboundHurtAnimationPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundHurtAnimationPacket(int id, float yaw) {
-        this.id = id;
-        this.yaw = yaw;
     }
 
     public int id() {

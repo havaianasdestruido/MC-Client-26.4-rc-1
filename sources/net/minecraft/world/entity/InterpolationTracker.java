@@ -13,7 +13,7 @@ public interface InterpolationTracker {
     void clear();
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/InterpolationTracker$NoOpInterpolationTracker.class */
-    public static final class NoOpInterpolationTracker extends Record implements InterpolationTracker {
+    public static final class NoOpInterpolationTracker implements InterpolationTracker {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)

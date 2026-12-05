@@ -49,9 +49,7 @@ public class ClientActivePlayersTooltip implements ClientTooltipComponent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/inventory/tooltip/ClientActivePlayersTooltip$ActivePlayersTooltip.class */
-    public static final class ActivePlayersTooltip extends Record implements TooltipComponent {
-        private final List<PlayerSkinRenderCache.RenderInfo> profiles;
-
+    public record ActivePlayersTooltip(List<PlayerSkinRenderCache.RenderInfo> profiles) implements TooltipComponent {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -189,10 +187,6 @@ public class ClientActivePlayersTooltip implements ClientTooltipComponent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip.ActivePlayersTooltip.equals(java.lang.Object):boolean");
-        }
-
-        public ActivePlayersTooltip(List<PlayerSkinRenderCache.RenderInfo> profiles) {
-            this.profiles = profiles;
         }
 
         public List<PlayerSkinRenderCache.RenderInfo> profiles() {

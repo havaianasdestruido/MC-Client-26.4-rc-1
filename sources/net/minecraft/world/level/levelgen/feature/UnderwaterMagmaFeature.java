@@ -23,10 +23,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/UnderwaterMagmaFeature.class */
-public final class UnderwaterMagmaFeature extends Record implements Feature {
-    private final int floorSearchRange;
-    private final int placementRadiusAroundFloor;
-    private final float placementProbabilityPerValidPosition;
+public record UnderwaterMagmaFeature(int floorSearchRange, int placementRadiusAroundFloor, float placementProbabilityPerValidPosition) implements Feature {
     public static final MapCodec<UnderwaterMagmaFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.intRange(0, 512).fieldOf("floor_search_range").forGetter((v0) -> {
             return v0.floorSearchRange();
@@ -173,12 +170,6 @@ public final class UnderwaterMagmaFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.UnderwaterMagmaFeature.equals(java.lang.Object):boolean");
-    }
-
-    public UnderwaterMagmaFeature(int floorSearchRange, int placementRadiusAroundFloor, float placementProbabilityPerValidPosition) {
-        this.floorSearchRange = floorSearchRange;
-        this.placementRadiusAroundFloor = placementRadiusAroundFloor;
-        this.placementProbabilityPerValidPosition = placementProbabilityPerValidPosition;
     }
 
     public int floorSearchRange() {

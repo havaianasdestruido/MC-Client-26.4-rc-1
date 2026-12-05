@@ -14,9 +14,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/network/HashedPatchMap.class */
-public final class HashedPatchMap extends Record {
-    private final Map<DataComponentType<?>, Integer> addedComponents;
-    private final Set<DataComponentType<?>> removedComponents;
+public record HashedPatchMap(Map<DataComponentType<?>, Integer> addedComponents, Set<DataComponentType<?>> removedComponents) {
     public static final StreamCodec<RegistryFriendlyByteBuf, HashedPatchMap> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.registry(Registries.DATA_COMPONENT_TYPE), ByteBufCodecs.INT, 256), (v0) -> {
         return v0.addedComponents();
     }, ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.registry(Registries.DATA_COMPONENT_TYPE), 256), (v0) -> {
@@ -162,11 +160,6 @@ public final class HashedPatchMap extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.HashedPatchMap.equals(java.lang.Object):boolean");
-    }
-
-    public HashedPatchMap(Map<DataComponentType<?>, Integer> addedComponents, Set<DataComponentType<?>> removedComponents) {
-        this.addedComponents = addedComponents;
-        this.removedComponents = removedComponents;
     }
 
     public Map<DataComponentType<?>, Integer> addedComponents() {

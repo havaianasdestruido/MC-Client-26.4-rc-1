@@ -16,8 +16,7 @@ import net.minecraft.util.CompilableString;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/data/BlockDataSource.class */
-public final class BlockDataSource extends Record implements DataSource {
-    private final CompilableString<Coordinates> coordinates;
+public record BlockDataSource(CompilableString<Coordinates> coordinates) implements DataSource {
     public static final Codec<CompilableString<Coordinates>> BLOCK_POS_CODEC = CompilableString.codec(new CompilableString.CommandParserHelper<Coordinates>() { // from class: net.minecraft.network.chat.contents.data.BlockDataSource.1
         /* JADX INFO: Access modifiers changed from: protected */
         /* JADX WARN: Can't rename method to resolve collision */
@@ -171,10 +170,6 @@ public final class BlockDataSource extends Record implements DataSource {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.data.BlockDataSource.equals(java.lang.Object):boolean");
-    }
-
-    public BlockDataSource(CompilableString<Coordinates> coordinates) {
-        this.coordinates = coordinates;
     }
 
     public CompilableString<Coordinates> coordinates() {

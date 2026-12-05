@@ -15,8 +15,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/MatchBlock.class */
-public final class MatchBlock extends Record implements LootItemCondition.ContextUser {
-    private final BlockPredicate predicate;
+public record MatchBlock(BlockPredicate predicate) implements LootItemCondition.ContextUser {
     public static final MapCodec<MatchBlock> MAP_CODEC = BlockPredicate.MAP_CODEC.xmap(MatchBlock::new, (v0) -> {
         return v0.predicate();
     });
@@ -155,10 +154,6 @@ public final class MatchBlock extends Record implements LootItemCondition.Contex
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.MatchBlock.equals(java.lang.Object):boolean");
-    }
-
-    public MatchBlock(BlockPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public BlockPredicate predicate() {

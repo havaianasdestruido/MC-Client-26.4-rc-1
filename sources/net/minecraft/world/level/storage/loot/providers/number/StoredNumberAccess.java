@@ -12,9 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/StoredNumberAccess.class */
-public final class StoredNumberAccess extends Record {
-    private final Identifier storage;
-    private final NbtPathArgument.NbtPath path;
+public record StoredNumberAccess(Identifier storage, NbtPathArgument.NbtPath path) {
     public static final MapCodec<StoredNumberAccess> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("storage").forGetter((v0) -> {
             return v0.storage();
@@ -157,11 +155,6 @@ public final class StoredNumberAccess extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.StoredNumberAccess.equals(java.lang.Object):boolean");
-    }
-
-    public StoredNumberAccess(Identifier storage, NbtPathArgument.NbtPath path) {
-        this.storage = storage;
-        this.path = path;
     }
 
     public Identifier storage() {

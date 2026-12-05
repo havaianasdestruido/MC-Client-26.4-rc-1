@@ -58,7 +58,7 @@ public class ModelGroupCollector {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelGroupCollector$GroupKey.class */
-    public static final class GroupKey extends Record {
+    public static final class GroupKey {
         private final Object equalityGroup;
         private final List<Object> coloringValues;
 

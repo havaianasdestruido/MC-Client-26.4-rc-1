@@ -11,8 +11,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/EnchantmentActiveCheck.class */
-public final class EnchantmentActiveCheck extends Record implements LootItemCondition, LootItemCondition.ContextUser {
-    private final boolean active;
+public record EnchantmentActiveCheck(boolean active) implements LootItemCondition, LootItemCondition.ContextUser {
     public static final MapCodec<EnchantmentActiveCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.fieldOf("active").forGetter((v0) -> {
             return v0.active();
@@ -155,10 +154,6 @@ public final class EnchantmentActiveCheck extends Record implements LootItemCond
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.EnchantmentActiveCheck.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentActiveCheck(boolean active) {
-        this.active = active;
     }
 
     public boolean active() {

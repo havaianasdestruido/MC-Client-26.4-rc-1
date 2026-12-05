@@ -7,12 +7,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/DialogListDialog.class */
-public final class DialogListDialog extends Record implements ButtonListDialog {
-    private final CommonDialogData common;
-    private final HolderSet<Dialog> dialogs;
-    private final Optional<ActionButton> exitAction;
-    private final int columns;
-    private final int buttonWidth;
+public record DialogListDialog(CommonDialogData common, HolderSet<Dialog> dialogs, Optional<ActionButton> exitAction, int columns, int buttonWidth) implements ButtonListDialog {
     public static final MapCodec<DialogListDialog> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(CommonDialogData.MAP_CODEC.forGetter((v0) -> {
             return v0.common();
@@ -163,14 +158,6 @@ public final class DialogListDialog extends Record implements ButtonListDialog {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.DialogListDialog.equals(java.lang.Object):boolean");
-    }
-
-    public DialogListDialog(CommonDialogData common, HolderSet<Dialog> dialogs, Optional<ActionButton> exitAction, int columns, int buttonWidth) {
-        this.common = common;
-        this.dialogs = dialogs;
-        this.exitAction = exitAction;
-        this.columns = columns;
-        this.buttonWidth = buttonWidth;
     }
 
     @Override // net.minecraft.server.dialog.Dialog

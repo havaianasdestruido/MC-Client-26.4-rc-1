@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetCursorItemPacket.class */
-public final class ClientboundSetCursorItemPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final ItemStack contents;
+public record ClientboundSetCursorItemPacket(ItemStack contents) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetCursorItemPacket> STREAM_CODEC = StreamCodec.composite(ItemStack.OPTIONAL_STREAM_CODEC, (v0) -> {
         return v0.contents();
     }, ClientboundSetCursorItemPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundSetCursorItemPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetCursorItemPacket(ItemStack contents) {
-        this.contents = contents;
     }
 
     public ItemStack contents() {

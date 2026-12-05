@@ -35,12 +35,7 @@ public class Pack {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/repository/Pack$Metadata.class */
-    public static final class Metadata extends Record {
-        private final Component description;
-        private final PackCompatibility compatibility;
-        private final FeatureFlagSet requestedFeatures;
-        private final List<String> overlays;
-
+    public record Metadata(Component description, PackCompatibility compatibility, FeatureFlagSet requestedFeatures, List<String> overlays) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -178,13 +173,6 @@ public class Pack {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.repository.Pack.Metadata.equals(java.lang.Object):boolean");
-        }
-
-        public Metadata(Component description, PackCompatibility compatibility, FeatureFlagSet requestedFeatures, List<String> overlays) {
-            this.description = description;
-            this.compatibility = compatibility;
-            this.requestedFeatures = requestedFeatures;
-            this.overlays = overlays;
         }
 
         public Component description() {

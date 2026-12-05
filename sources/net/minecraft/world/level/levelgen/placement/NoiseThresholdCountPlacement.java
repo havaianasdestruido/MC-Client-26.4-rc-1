@@ -8,10 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/NoiseThresholdCountPlacement.class */
-public final class NoiseThresholdCountPlacement extends Record implements RepeatingPlacement {
-    private final double noiseLevel;
-    private final int belowNoise;
-    private final int aboveNoise;
+public record NoiseThresholdCountPlacement(double noiseLevel, int belowNoise, int aboveNoise) implements RepeatingPlacement {
     public static final MapCodec<NoiseThresholdCountPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.DOUBLE.fieldOf("noise_level").forGetter((v0) -> {
             return v0.noiseLevel();
@@ -158,12 +155,6 @@ public final class NoiseThresholdCountPlacement extends Record implements Repeat
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public NoiseThresholdCountPlacement(double noiseLevel, int belowNoise, int aboveNoise) {
-        this.noiseLevel = noiseLevel;
-        this.belowNoise = belowNoise;
-        this.aboveNoise = aboveNoise;
     }
 
     public double noiseLevel() {

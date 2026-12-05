@@ -3,11 +3,7 @@ package net.minecraft.world.level.validation;
 import java.nio.file.Path;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/validation/ForbiddenLinkInfo.class */
-public final class ForbiddenLinkInfo extends Record {
-    private final Path link;
-    private final Path target;
-    private final boolean isJuction;
-
+public record ForbiddenLinkInfo(Path link, Path target, boolean isJuction) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,12 +138,6 @@ public final class ForbiddenLinkInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.validation.ForbiddenLinkInfo.equals(java.lang.Object):boolean");
-    }
-
-    public ForbiddenLinkInfo(Path link, Path target, boolean isJuction) {
-        this.link = link;
-        this.target = target;
-        this.isJuction = isJuction;
     }
 
     public Path link() {

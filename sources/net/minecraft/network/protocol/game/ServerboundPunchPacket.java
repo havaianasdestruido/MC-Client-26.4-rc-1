@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPunchPacket.class */
-public final class ServerboundPunchPacket extends Record implements Packet<ServerGamePacketListener> {
+public final class ServerboundPunchPacket implements Packet<ServerGamePacketListener> {
     public static final ServerboundPunchPacket INSTANCE = new ServerboundPunchPacket();
     public static final StreamCodec<ByteBuf, ServerboundPunchPacket> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 

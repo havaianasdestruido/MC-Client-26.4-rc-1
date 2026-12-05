@@ -9,10 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/server/network/Filterable.class */
-public final class Filterable<T> extends Record {
-    private final T raw;
-    private final Optional<T> filtered;
-
+public record Filterable<T>(T raw, Optional<T> filtered) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,11 +144,6 @@ public final class Filterable<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.network.Filterable.equals(java.lang.Object):boolean");
-    }
-
-    public Filterable(T raw, Optional<T> filtered) {
-        this.raw = raw;
-        this.filtered = filtered;
     }
 
     public T raw() {

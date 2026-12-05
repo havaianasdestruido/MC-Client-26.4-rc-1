@@ -154,13 +154,7 @@ public class GuiItemAtlas implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/render/GuiItemAtlas$SlotView.class */
-    public static final class SlotView extends Record {
-        private final GpuTextureView textureView;
-        private final float u0;
-        private final float v0;
-        private final float u1;
-        private final float v1;
-
+    public record SlotView(GpuTextureView textureView, float u0, float v0, float u1, float v1) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -298,14 +292,6 @@ public class GuiItemAtlas implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.render.GuiItemAtlas.SlotView.equals(java.lang.Object):boolean");
-        }
-
-        public SlotView(GpuTextureView textureView, float u0, float v0, float u1, float v1) {
-            this.textureView = textureView;
-            this.u0 = u0;
-            this.v0 = v0;
-            this.u1 = u1;
-            this.v1 = v1;
         }
 
         public GpuTextureView textureView() {

@@ -3,12 +3,9 @@ package com.mojang.realmsclient.dto;
 import com.google.gson.annotations.SerializedName;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmTierConfigurationDto.class */
-public final class RealmTierConfigurationDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("renderDistance")
-    private final RealmTierRangeDto renderDistance;
-    @SerializedName("simDistance")
-    private final RealmTierRangeDto simDistance;
-
+public record RealmTierConfigurationDto(@SerializedName(                )
+    private final RealmTierRangeDto renderDistance, @SerializedName(             )
+    private final RealmTierRangeDto simDistance) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class RealmTierConfigurationDto extends Record implements Reflectio
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmTierConfigurationDto.equals(java.lang.Object):boolean");
     }
 
-    public RealmTierConfigurationDto(RealmTierRangeDto renderDistance, RealmTierRangeDto simDistance) {
-        this.renderDistance = renderDistance;
-        this.simDistance = simDistance;
-    }
-
     @SerializedName("renderDistance")
     public RealmTierRangeDto renderDistance() {
         return this.renderDistance;
@@ -161,16 +153,11 @@ public final class RealmTierConfigurationDto extends Record implements Reflectio
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmTierConfigurationDto$RealmTierRangeDto.class */
-    public static final class RealmTierRangeDto extends Record implements ReflectionBasedSerialization {
-        @SerializedName("min")
-        private final int min;
-        @SerializedName("max")
-        private final int max;
-        @SerializedName("defaultValue")
-        private final int defaultValue;
-        @SerializedName("current")
-        private final Integer current;
-
+    public record RealmTierRangeDto(@SerializedName(     )
+        private final int min, @SerializedName(     )
+        private final int max, @SerializedName(              )
+        private final int defaultValue, @SerializedName(         )
+        private final Integer current) implements ReflectionBasedSerialization {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -308,13 +295,6 @@ public final class RealmTierConfigurationDto extends Record implements Reflectio
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmTierConfigurationDto.RealmTierRangeDto.equals(java.lang.Object):boolean");
-        }
-
-        public RealmTierRangeDto(int min, int max, int defaultValue, Integer current) {
-            this.min = min;
-            this.max = max;
-            this.defaultValue = defaultValue;
-            this.current = current;
         }
 
         @SerializedName("min")

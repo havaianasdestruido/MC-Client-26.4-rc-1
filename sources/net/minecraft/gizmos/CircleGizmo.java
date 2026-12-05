@@ -4,11 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/CircleGizmo.class */
-public final class CircleGizmo extends Record implements Gizmo {
-    private final Vec3 pos;
-    private final float radius;
-    private final Plane plane;
-    private final GizmoStyle style;
+public record CircleGizmo(Vec3 pos, float radius, Plane plane, GizmoStyle style) implements Gizmo {
     private static final int CIRCLE_VERTICES = 20;
     private static final float SEGMENT_SIZE_RADIANS = 0.31415927f;
 
@@ -153,13 +149,6 @@ public final class CircleGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.CircleGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public CircleGizmo(Vec3 pos, float radius, Plane plane, GizmoStyle style) {
-        this.pos = pos;
-        this.radius = radius;
-        this.plane = plane;
-        this.style = style;
     }
 
     public Vec3 pos() {

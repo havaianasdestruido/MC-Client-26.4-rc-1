@@ -19,13 +19,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/RandomNeighborSpreadFeature.class */
-public final class RandomNeighborSpreadFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> block;
-    private final HolderSet<Block> acceptedNeighbors;
-    private final BlockPredicate canReplace;
-    private final IntProvider attempts;
-    private final IntProvider xzOffset;
-    private final IntProvider yOffset;
+public record RandomNeighborSpreadFeature(Holder<BlockStateProvider> block, HolderSet<Block> acceptedNeighbors, BlockPredicate canReplace, IntProvider attempts, IntProvider xzOffset, IntProvider yOffset) implements Feature {
     public static final MapCodec<RandomNeighborSpreadFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("block").forGetter((v0) -> {
             return v0.block();
@@ -177,15 +171,6 @@ public final class RandomNeighborSpreadFeature extends Record implements Feature
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.RandomNeighborSpreadFeature.equals(java.lang.Object):boolean");
-    }
-
-    public RandomNeighborSpreadFeature(Holder<BlockStateProvider> block, HolderSet<Block> acceptedNeighbors, BlockPredicate canReplace, IntProvider attempts, IntProvider xzOffset, IntProvider yOffset) {
-        this.block = block;
-        this.acceptedNeighbors = acceptedNeighbors;
-        this.canReplace = canReplace;
-        this.attempts = attempts;
-        this.xzOffset = xzOffset;
-        this.yOffset = yOffset;
     }
 
     public Holder<BlockStateProvider> block() {

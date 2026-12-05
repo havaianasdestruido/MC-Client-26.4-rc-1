@@ -6,11 +6,7 @@ import java.util.Optional;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/ServerLinksDialog.class */
-public final class ServerLinksDialog extends Record implements ButtonListDialog {
-    private final CommonDialogData common;
-    private final Optional<ActionButton> exitAction;
-    private final int columns;
-    private final int buttonWidth;
+public record ServerLinksDialog(CommonDialogData common, Optional<ActionButton> exitAction, int columns, int buttonWidth) implements ButtonListDialog {
     public static final MapCodec<ServerLinksDialog> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(CommonDialogData.MAP_CODEC.forGetter((v0) -> {
             return v0.common();
@@ -159,13 +155,6 @@ public final class ServerLinksDialog extends Record implements ButtonListDialog 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.ServerLinksDialog.equals(java.lang.Object):boolean");
-    }
-
-    public ServerLinksDialog(CommonDialogData common, Optional<ActionButton> exitAction, int columns, int buttonWidth) {
-        this.common = common;
-        this.exitAction = exitAction;
-        this.columns = columns;
-        this.buttonWidth = buttonWidth;
     }
 
     @Override // net.minecraft.server.dialog.Dialog

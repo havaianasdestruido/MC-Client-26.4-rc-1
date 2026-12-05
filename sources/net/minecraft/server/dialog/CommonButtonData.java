@@ -8,10 +8,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/CommonButtonData.class */
-public final class CommonButtonData extends Record {
-    private final Component label;
-    private final Optional<Component> tooltip;
-    private final int width;
+public record CommonButtonData(Component label, Optional<Component> tooltip, int width) {
     public static final int DEFAULT_WIDTH = 150;
     public static final MapCodec<CommonButtonData> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("label").forGetter((v0) -> {
@@ -159,12 +156,6 @@ public final class CommonButtonData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.CommonButtonData.equals(java.lang.Object):boolean");
-    }
-
-    public CommonButtonData(Component label, Optional<Component> tooltip, int width) {
-        this.label = label;
-        this.tooltip = tooltip;
-        this.width = width;
     }
 
     public Component label() {

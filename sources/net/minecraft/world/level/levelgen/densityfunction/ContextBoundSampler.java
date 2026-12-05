@@ -3,10 +3,7 @@ package net.minecraft.world.level.levelgen.densityfunction;
 import net.minecraft.util.context.ContextKey;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/ContextBoundSampler.class */
-public final class ContextBoundSampler extends Record implements DensitySampler {
-    private final ContextKey<? extends DensitySampler> key;
-    private final DensitySampler fallbackSampler;
-
+public record ContextBoundSampler(ContextKey<? extends DensitySampler> key, DensitySampler fallbackSampler) implements DensitySampler {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,11 +138,6 @@ public final class ContextBoundSampler extends Record implements DensitySampler 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.ContextBoundSampler.equals(java.lang.Object):boolean");
-    }
-
-    public ContextBoundSampler(ContextKey<? extends DensitySampler> key, DensitySampler fallbackSampler) {
-        this.key = key;
-        this.fallbackSampler = fallbackSampler;
     }
 
     public ContextKey<? extends DensitySampler> key() {

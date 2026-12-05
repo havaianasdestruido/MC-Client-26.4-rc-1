@@ -101,10 +101,7 @@ public abstract class ResolvableProfile implements TooltipProvider {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/world/item/component/ResolvableProfile$Partial.class */
-    public static final class Partial extends Record {
-        private final Optional<String> name;
-        private final Optional<UUID> id;
-        private final PropertyMap properties;
+    public record Partial(Optional<String> name, Optional<UUID> id, PropertyMap properties) {
         public static final Partial EMPTY = new Partial(Optional.empty(), Optional.empty(), PropertyMap.EMPTY);
         private static final MapCodec<Partial> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.PLAYER_NAME.optionalFieldOf(JigsawBlockEntity.NAME).forGetter((v0) -> {
@@ -260,12 +257,6 @@ public abstract class ResolvableProfile implements TooltipProvider {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.ResolvableProfile.Partial.equals(java.lang.Object):boolean");
-        }
-
-        protected Partial(Optional<String> name, Optional<UUID> id, PropertyMap properties) {
-            this.name = name;
-            this.id = id;
-            this.properties = properties;
         }
 
         public Optional<String> name() {

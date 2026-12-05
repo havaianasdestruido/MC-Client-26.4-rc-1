@@ -7,11 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerRotationPacket.class */
-public final class ClientboundPlayerRotationPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final float yRot;
-    private final boolean relativeY;
-    private final float xRot;
-    private final boolean relativeX;
+public record ClientboundPlayerRotationPacket(float yRot, boolean relativeY, float xRot, boolean relativeX) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundPlayerRotationPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, (v0) -> {
         return v0.yRot();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -158,13 +154,6 @@ public final class ClientboundPlayerRotationPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlayerRotationPacket(float yRot, boolean relativeY, float xRot, boolean relativeX) {
-        this.yRot = yRot;
-        this.relativeY = relativeY;
-        this.xRot = xRot;
-        this.relativeX = relativeX;
     }
 
     public float yRot() {

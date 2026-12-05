@@ -188,10 +188,7 @@ public abstract class SingleQuadParticle extends Particle {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/SingleQuadParticle$Layer.class */
-    public static final class Layer extends Record {
-        private final boolean translucent;
-        private final Identifier textureAtlasLocation;
-        private final Function<OitStage, RenderPipeline> pipelineProvider;
+    public record Layer(boolean translucent, Identifier textureAtlasLocation, Function<OitStage, RenderPipeline> pipelineProvider) {
         public static final Layer OPAQUE_TERRAIN = new Layer(false, TextureAtlas.LOCATION_BLOCKS, stage -> {
             if (stage == null) {
                 return RenderPipelines.particle(new RenderPipelines.ParticleParameters(ParticleRenderPipelineVariant.OPAQUE, stage));
@@ -357,12 +354,6 @@ public abstract class SingleQuadParticle extends Particle {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.SingleQuadParticle.Layer.equals(java.lang.Object):boolean");
-        }
-
-        public Layer(boolean translucent, Identifier textureAtlasLocation, Function<OitStage, RenderPipeline> pipelineProvider) {
-            this.translucent = translucent;
-            this.textureAtlasLocation = textureAtlasLocation;
-            this.pipelineProvider = pipelineProvider;
         }
 
         public boolean translucent() {

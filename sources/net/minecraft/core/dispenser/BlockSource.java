@@ -7,12 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/core/dispenser/BlockSource.class */
-public final class BlockSource extends Record {
-    private final ServerLevel level;
-    private final BlockPos pos;
-    private final BlockState state;
-    private final DispenserBlockEntity blockEntity;
-
+public record BlockSource(ServerLevel level, BlockPos pos, BlockState state, DispenserBlockEntity blockEntity) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,13 +142,6 @@ public final class BlockSource extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.dispenser.BlockSource.equals(java.lang.Object):boolean");
-    }
-
-    public BlockSource(ServerLevel level, BlockPos pos, BlockState state, DispenserBlockEntity blockEntity) {
-        this.level = level;
-        this.pos = pos;
-        this.state = state;
-        this.blockEntity = blockEntity;
     }
 
     public ServerLevel level() {

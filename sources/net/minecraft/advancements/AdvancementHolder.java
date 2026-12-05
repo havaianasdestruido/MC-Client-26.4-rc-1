@@ -9,19 +9,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/AdvancementHolder.class */
-public final class AdvancementHolder extends Record {
-    private final Identifier id;
-    private final Advancement value;
+public record AdvancementHolder(Identifier id, Advancement value) {
     public static final StreamCodec<RegistryFriendlyByteBuf, AdvancementHolder> STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, (v0) -> {
         return v0.id();
     }, Advancement.STREAM_CODEC, (v0) -> {
         return v0.value();
     }, AdvancementHolder::new);
-
-    public AdvancementHolder(Identifier id, Advancement value) {
-        this.id = id;
-        this.value = value;
-    }
 
     public Identifier id() {
         return this.id;

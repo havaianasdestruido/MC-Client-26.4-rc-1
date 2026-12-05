@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 import net.minecraft.world.level.block.state.StateHolder;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/state/properties/Property.class */
 public abstract class Property<T extends Comparable<T>> {
@@ -105,7 +106,7 @@ public abstract class Property<T extends Comparable<T>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/state/properties/Property$Value.class */
-    public static final class Value<T extends Comparable<T>> extends Record {
+    public static final class Value<T extends Comparable<T>> {
         private final Property<T> property;
         private final T value;
 

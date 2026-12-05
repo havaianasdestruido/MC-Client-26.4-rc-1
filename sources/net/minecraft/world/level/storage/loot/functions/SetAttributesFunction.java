@@ -145,7 +145,7 @@ public class SetAttributesFunction extends LootItemConditionalFunction {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/SetAttributesFunction$Modifier.class */
-    public static final class Modifier extends Record implements Validatable {
+    public static final class Modifier implements Validatable {
         private final Identifier id;
         private final Holder<Attribute> attribute;
         private final AttributeModifier.Operation operation;

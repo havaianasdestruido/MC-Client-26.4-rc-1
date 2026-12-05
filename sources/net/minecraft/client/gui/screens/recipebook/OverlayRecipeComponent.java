@@ -385,7 +385,7 @@ public class OverlayRecipeComponent extends AbstractContainerWidget {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/recipebook/OverlayRecipeComponent$Pos.class */
-    public static final class Pos extends Record {
+    public static final class Pos {
         private final int x;
         private final int y;
         private final List<ItemStack> ingredients;

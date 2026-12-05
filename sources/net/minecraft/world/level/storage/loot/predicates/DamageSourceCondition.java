@@ -14,8 +14,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/DamageSourceCondition.class */
-public final class DamageSourceCondition extends Record implements LootItemCondition.ContextUser {
-    private final Optional<DamageSourcePredicate> predicate;
+public record DamageSourceCondition(Optional<DamageSourcePredicate> predicate) implements LootItemCondition.ContextUser {
     public static final MapCodec<DamageSourceCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DamageSourcePredicate.CODEC.optionalFieldOf("predicate").forGetter((v0) -> {
             return v0.predicate();
@@ -156,10 +155,6 @@ public final class DamageSourceCondition extends Record implements LootItemCondi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition.equals(java.lang.Object):boolean");
-    }
-
-    public DamageSourceCondition(Optional<DamageSourcePredicate> predicate) {
-        this.predicate = predicate;
     }
 
     public Optional<DamageSourcePredicate> predicate() {

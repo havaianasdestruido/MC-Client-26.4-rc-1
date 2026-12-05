@@ -236,13 +236,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$AltEnum.class */
-    public static final class AltEnum<T> extends Record implements CycleableValueSet<T> {
-        private final List<T> values;
-        private final List<T> altValues;
-        private final BooleanSupplier altCondition;
-        private final Codec<T> codec;
-        private final Function<AltEnum<T>, ButtonFactory<T>> buttonFactoryFunction;
-
+    public record AltEnum<T>(List<T> values, List<T> altValues, BooleanSupplier altCondition, Codec<T> codec, Function<AltEnum<T>, ButtonFactory<T>> buttonFactoryFunction) implements CycleableValueSet<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -382,14 +376,6 @@ public final class OptionInstance<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.AltEnum.equals(java.lang.Object):boolean");
         }
 
-        public AltEnum(List<T> values, List<T> altValues, BooleanSupplier altCondition, Codec<T> codec, Function<AltEnum<T>, ButtonFactory<T>> buttonFactoryFunction) {
-            this.values = values;
-            this.altValues = altValues;
-            this.altCondition = altCondition;
-            this.codec = codec;
-            this.buttonFactoryFunction = buttonFactoryFunction;
-        }
-
         public List<T> values() {
             return this.values;
         }
@@ -434,11 +420,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$Enum.class */
-    public static final class Enum<T> extends Record implements CycleableValueSet<T> {
-        private final List<T> values;
-        private final Codec<T> codec;
-        private final Function<Enum<T>, ButtonFactory<T>> buttonFactoryFunction;
-
+    public record Enum<T>(List<T> values, Codec<T> codec, Function<Enum<T>, ButtonFactory<T>> buttonFactoryFunction) implements CycleableValueSet<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -578,12 +560,6 @@ public final class OptionInstance<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.Enum.equals(java.lang.Object):boolean");
         }
 
-        public Enum(List<T> values, Codec<T> codec, Function<Enum<T>, ButtonFactory<T>> buttonFactoryFunction) {
-            this.values = values;
-            this.codec = codec;
-            this.buttonFactoryFunction = buttonFactoryFunction;
-        }
-
         public List<T> values() {
             return this.values;
         }
@@ -620,12 +596,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$LazyEnum.class */
-    public static final class LazyEnum<T> extends Record implements CycleableValueSet<T> {
-        private final Supplier<List<T>> values;
-        private final Function<T, Optional<T>> validateValue;
-        private final Codec<T> codec;
-        private final Function<LazyEnum<T>, ButtonFactory<T>> buttonFactoryFunction;
-
+    public record LazyEnum<T>(Supplier<List<T>> values, Function<T, Optional<T>> validateValue, Codec<T> codec, Function<LazyEnum<T>, ButtonFactory<T>> buttonFactoryFunction) implements CycleableValueSet<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -763,13 +734,6 @@ public final class OptionInstance<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.LazyEnum.equals(java.lang.Object):boolean");
-        }
-
-        public LazyEnum(Supplier<List<T>> values, Function<T, Optional<T>> validateValue, Codec<T> codec, Function<LazyEnum<T>, ButtonFactory<T>> buttonFactoryFunction) {
-            this.values = values;
-            this.validateValue = validateValue;
-            this.codec = codec;
-            this.buttonFactoryFunction = buttonFactoryFunction;
         }
 
         public Supplier<List<T>> values() {
@@ -1014,11 +978,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$IntRange.class */
-    public static final class IntRange extends Record implements IntRangeBase {
-        private final int minInclusive;
-        private final int maxInclusive;
-        private final boolean applyValueImmediately;
-
+    public record IntRange(int minInclusive, int maxInclusive, boolean applyValueImmediately) implements IntRangeBase {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1158,12 +1118,6 @@ public final class OptionInstance<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.IntRange.equals(java.lang.Object):boolean");
         }
 
-        public IntRange(int minInclusive, int maxInclusive, boolean applyValueImmediately) {
-            this.minInclusive = minInclusive;
-            this.maxInclusive = maxInclusive;
-            this.applyValueImmediately = applyValueImmediately;
-        }
-
         @Override // net.minecraft.client.OptionInstance.IntRangeBase
         public int minInclusive() {
             return this.minInclusive;
@@ -1195,11 +1149,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$ClampingLazyMaxIntRange.class */
-    public static final class ClampingLazyMaxIntRange extends Record implements IntRangeBase, SliderableValueSet<Integer>, CycleableValueSet<Integer> {
-        private final int minInclusive;
-        private final IntSupplier maxSupplier;
-        private final int encodableMaxInclusive;
-
+    public record ClampingLazyMaxIntRange(int minInclusive, IntSupplier maxSupplier, int encodableMaxInclusive) implements IntRangeBase, SliderableValueSet<Integer>, CycleableValueSet<Integer> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1339,12 +1289,6 @@ public final class OptionInstance<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.ClampingLazyMaxIntRange.equals(java.lang.Object):boolean");
         }
 
-        public ClampingLazyMaxIntRange(int minInclusive, IntSupplier maxSupplier, int encodableMaxInclusive) {
-            this.minInclusive = minInclusive;
-            this.maxSupplier = maxSupplier;
-            this.encodableMaxInclusive = encodableMaxInclusive;
-        }
-
         @Override // net.minecraft.client.OptionInstance.IntRangeBase
         public int minInclusive() {
             return this.minInclusive;
@@ -1393,10 +1337,7 @@ public final class OptionInstance<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/OptionInstance$SliderableEnum.class */
-    public static final class SliderableEnum<T> extends Record implements SliderableValueSet<T> {
-        private final List<T> values;
-        private final Codec<T> codec;
-
+    public record SliderableEnum<T>(List<T> values, Codec<T> codec) implements SliderableValueSet<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1534,11 +1475,6 @@ public final class OptionInstance<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.OptionInstance.SliderableEnum.equals(java.lang.Object):boolean");
-        }
-
-        public SliderableEnum(List<T> values, Codec<T> codec) {
-            this.values = values;
-            this.codec = codec;
         }
 
         public List<T> values() {

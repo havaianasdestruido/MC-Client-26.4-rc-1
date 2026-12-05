@@ -5,12 +5,7 @@ import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.world.level.storage.LevelDataAndDimensions;
 
 /* loaded from: client (1).jar:net/minecraft/server/WorldStem.class */
-public final class WorldStem extends Record implements AutoCloseable {
-    private final CloseableResourceManager resourceManager;
-    private final ReloadableServerResources dataPackResources;
-    private final LayeredRegistryAccess<RegistryLayer> registries;
-    private final LevelDataAndDimensions.WorldDataAndGenSettings worldDataAndGenSettings;
-
+public record WorldStem(CloseableResourceManager resourceManager, ReloadableServerResources dataPackResources, LayeredRegistryAccess<RegistryLayer> registries, LevelDataAndDimensions.WorldDataAndGenSettings worldDataAndGenSettings) implements AutoCloseable {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,13 +140,6 @@ public final class WorldStem extends Record implements AutoCloseable {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.WorldStem.equals(java.lang.Object):boolean");
-    }
-
-    public WorldStem(CloseableResourceManager resourceManager, ReloadableServerResources dataPackResources, LayeredRegistryAccess<RegistryLayer> registries, LevelDataAndDimensions.WorldDataAndGenSettings worldDataAndGenSettings) {
-        this.resourceManager = resourceManager;
-        this.dataPackResources = dataPackResources;
-        this.registries = registries;
-        this.worldDataAndGenSettings = worldDataAndGenSettings;
     }
 
     public CloseableResourceManager resourceManager() {

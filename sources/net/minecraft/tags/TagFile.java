@@ -5,9 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/tags/TagFile.class */
-public final class TagFile extends Record {
-    private final List<TagEntry> entries;
-    private final boolean replace;
+public record TagFile(List<TagEntry> entries, boolean replace) {
     public static final Codec<TagFile> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(TagEntry.CODEC.listOf().fieldOf("values").forGetter((v0) -> {
             return v0.entries();
@@ -152,11 +150,6 @@ public final class TagFile extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.tags.TagFile.equals(java.lang.Object):boolean");
-    }
-
-    public TagFile(List<TagEntry> entries, boolean replace) {
-        this.entries = entries;
-        this.replace = replace;
     }
 
     public List<TagEntry> entries() {

@@ -31,7 +31,7 @@ public class DatapackStructureReport implements DataProvider {
     });
 
     /* loaded from: client (1).jar:net/minecraft/data/info/DatapackStructureReport$Report.class */
-    private static final class Report extends Record {
+    private static final class Report {
         private final Map<ResourceKey<? extends Registry<?>>, Entry> registries;
         private final Map<String, CustomPackEntry> others;
         public static final Codec<Report> CODEC = RecordCodecBuilder.create(i -> {
@@ -237,7 +237,7 @@ public class DatapackStructureReport implements DataProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/info/DatapackStructureReport$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final boolean elements;
         private final boolean tags;
         private final boolean stable;
@@ -433,7 +433,7 @@ public class DatapackStructureReport implements DataProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/info/DatapackStructureReport$CustomPackEntry.class */
-    public static final class CustomPackEntry extends Record {
+    public static final class CustomPackEntry {
         private final Format format;
         private final Entry entry;
         public static final Codec<CustomPackEntry> CODEC = RecordCodecBuilder.create(i -> {

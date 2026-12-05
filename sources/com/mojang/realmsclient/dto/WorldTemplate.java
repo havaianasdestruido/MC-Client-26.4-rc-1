@@ -11,16 +11,7 @@ import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/WorldTemplate.class */
-public final class WorldTemplate extends Record {
-    private final String id;
-    private final String name;
-    private final String version;
-    private final String author;
-    private final URI link;
-    private final String image;
-    private final URI trailer;
-    private final String recommendedPlayers;
-    private final WorldTemplateType type;
+public record WorldTemplate(String id, String name, String version, String author, URI link, String image, URI trailer, String recommendedPlayers, WorldTemplateType type) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/WorldTemplate$WorldTemplateType.class */
@@ -166,18 +157,6 @@ public final class WorldTemplate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.WorldTemplate.equals(java.lang.Object):boolean");
-    }
-
-    public WorldTemplate(String id, String name, String version, String author, URI link, String image, URI trailer, String recommendedPlayers, WorldTemplateType type) {
-        this.id = id;
-        this.name = name;
-        this.version = version;
-        this.author = author;
-        this.link = link;
-        this.image = image;
-        this.trailer = trailer;
-        this.recommendedPlayers = recommendedPlayers;
-        this.type = type;
     }
 
     public String id() {

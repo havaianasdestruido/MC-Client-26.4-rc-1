@@ -22,7 +22,7 @@ public class SpearAnimations {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/model/effects/SpearAnimations$UseParams.class */
-    public static final class UseParams extends Record {
+    public static final class UseParams {
         private final float raiseProgress;
         private final float raiseProgressStart;
         private final float raiseProgressMiddle;

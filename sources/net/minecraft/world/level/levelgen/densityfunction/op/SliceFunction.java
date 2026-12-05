@@ -14,10 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SliceFunction.class */
-public final class SliceFunction extends Record implements DensityFunction {
-    private final Direction.Axis axis;
-    private final int coordinate;
-    private final DensityFunction input;
+public record SliceFunction(Direction.Axis axis, int coordinate, DensityFunction input) implements DensityFunction {
     public static final MapCodec<SliceFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Direction.Axis.CODEC.fieldOf("axis").forGetter((v0) -> {
             return v0.axis();
@@ -166,12 +163,6 @@ public final class SliceFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction.equals(java.lang.Object):boolean");
     }
 
-    public SliceFunction(Direction.Axis axis, int coordinate, DensityFunction input) {
-        this.axis = axis;
-        this.coordinate = coordinate;
-        this.input = input;
-    }
-
     public Direction.Axis axis() {
         return this.axis;
     }
@@ -249,10 +240,7 @@ public final class SliceFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SliceFunction$XSampler.class */
-    public static final class XSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int x;
-
+    public record XSampler(DensitySampler input, int x) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -392,11 +380,6 @@ public final class SliceFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction.XSampler.equals(java.lang.Object):boolean");
         }
 
-        public XSampler(DensitySampler input, int x) {
-            this.input = input;
-            this.x = x;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -433,10 +416,7 @@ public final class SliceFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SliceFunction$YSampler.class */
-    public static final class YSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int y;
-
+    public record YSampler(DensitySampler input, int y) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -576,11 +556,6 @@ public final class SliceFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction.YSampler.equals(java.lang.Object):boolean");
         }
 
-        public YSampler(DensitySampler input, int y) {
-            this.input = input;
-            this.y = y;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -625,10 +600,7 @@ public final class SliceFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SliceFunction$ZSampler.class */
-    public static final class ZSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int z;
-
+    public record ZSampler(DensitySampler input, int z) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -768,11 +740,6 @@ public final class SliceFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction.ZSampler.equals(java.lang.Object):boolean");
         }
 
-        public ZSampler(DensitySampler input, int z) {
-            this.input = input;
-            this.z = z;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -821,11 +788,7 @@ public final class SliceFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/SliceFunction$XzSampler.class */
-    public static final class XzSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int x;
-        private final int z;
-
+    public record XzSampler(DensitySampler input, int x, int z) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -963,12 +926,6 @@ public final class SliceFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction.XzSampler.equals(java.lang.Object):boolean");
-        }
-
-        public XzSampler(DensitySampler input, int x, int z) {
-            this.input = input;
-            this.x = x;
-            this.z = z;
         }
 
         public DensitySampler input() {

@@ -71,11 +71,7 @@ public interface GroupNarration {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/narration/GroupNarration$AsList.class */
-    public static final class AsList extends Record implements GroupNarration {
-        private final String positionKey;
-        private final String usageKey;
-        private final ScreenAxis axis;
-
+    public record AsList(String positionKey, String usageKey, ScreenAxis axis) implements GroupNarration {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -215,12 +211,6 @@ public interface GroupNarration {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.narration.GroupNarration.AsList.equals(java.lang.Object):boolean");
         }
 
-        public AsList(String positionKey, String usageKey, ScreenAxis axis) {
-            this.positionKey = positionKey;
-            this.usageKey = usageKey;
-            this.axis = axis;
-        }
-
         public String positionKey() {
             return this.positionKey;
         }
@@ -251,10 +241,7 @@ public interface GroupNarration {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/narration/GroupNarration$AsGrid.class */
-    public static final class AsGrid extends Record implements GroupNarration {
-        private final int columns;
-        private final String usageKey;
-
+    public record AsGrid(int columns, String usageKey) implements GroupNarration {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -392,11 +379,6 @@ public interface GroupNarration {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.narration.GroupNarration.AsGrid.equals(java.lang.Object):boolean");
-        }
-
-        public AsGrid(int columns, String usageKey) {
-            this.columns = columns;
-            this.usageKey = usageKey;
         }
 
         public int columns() {

@@ -18,9 +18,7 @@ public interface CustomSuggestion {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/suggestions/CustomSuggestion$BrigadierWrapper.class */
-    public static final class BrigadierWrapper<T> extends Record implements SuggestionProvider<T> {
-        private final CustomSuggestion suggestion;
-
+    public record BrigadierWrapper<T>(CustomSuggestion suggestion) implements SuggestionProvider<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -158,10 +156,6 @@ public interface CustomSuggestion {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.suggestions.CustomSuggestion.BrigadierWrapper.equals(java.lang.Object):boolean");
-        }
-
-        public BrigadierWrapper(CustomSuggestion suggestion) {
-            this.suggestion = suggestion;
         }
 
         public CustomSuggestion suggestion() {

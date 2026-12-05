@@ -12,10 +12,7 @@ import net.minecraft.util.SignatureValidator;
 import net.minecraft.world.entity.player.ProfilePublicKey;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/RemoteChatSession.class */
-public final class RemoteChatSession extends Record {
-    private final UUID sessionId;
-    private final ProfilePublicKey profilePublicKey;
-
+public record RemoteChatSession(UUID sessionId, ProfilePublicKey profilePublicKey) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -152,11 +149,6 @@ public final class RemoteChatSession extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.RemoteChatSession.equals(java.lang.Object):boolean");
     }
 
-    public RemoteChatSession(UUID sessionId, ProfilePublicKey profilePublicKey) {
-        this.sessionId = sessionId;
-        this.profilePublicKey = profilePublicKey;
-    }
-
     public UUID sessionId() {
         return this.sessionId;
     }
@@ -184,9 +176,7 @@ public final class RemoteChatSession extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/RemoteChatSession$Data.class */
-    public static final class Data extends Record {
-        private final UUID sessionId;
-        private final ProfilePublicKey.Data profilePublicKey;
+    public record Data(UUID sessionId, ProfilePublicKey.Data profilePublicKey) {
         public static final StreamCodec<ByteBuf, Data> STREAM_CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, (v0) -> {
             return v0.sessionId();
         }, ProfilePublicKey.Data.STREAM_CODEC, (v0) -> {
@@ -330,11 +320,6 @@ public final class RemoteChatSession extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.RemoteChatSession.Data.equals(java.lang.Object):boolean");
-        }
-
-        public Data(UUID sessionId, ProfilePublicKey.Data profilePublicKey) {
-            this.sessionId = sessionId;
-            this.profilePublicKey = profilePublicKey;
         }
 
         public UUID sessionId() {

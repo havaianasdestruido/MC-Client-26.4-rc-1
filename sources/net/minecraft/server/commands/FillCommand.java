@@ -106,10 +106,7 @@ public class FillCommand {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.server.commands.FillCommand$1UpdatedPosition  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/server/commands/FillCommand$1UpdatedPosition.class */
-    public static final class C1UpdatedPosition extends Record {
-        private final BlockPos pos;
-        private final BlockState oldState;
-
+    public record C1UpdatedPosition(BlockPos pos, BlockState oldState) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -247,11 +244,6 @@ public class FillCommand {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.FillCommand.C1UpdatedPosition.equals(java.lang.Object):boolean");
-        }
-
-        C1UpdatedPosition(BlockPos pos, BlockState oldState) {
-            this.pos = pos;
-            this.oldState = oldState;
         }
 
         public BlockPos pos() {

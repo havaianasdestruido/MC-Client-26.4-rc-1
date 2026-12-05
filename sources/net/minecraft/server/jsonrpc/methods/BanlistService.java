@@ -25,11 +25,7 @@ public class BanlistService {
     private static final String BAN_SOURCE = "Management server";
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/BanlistService$UserBanDto.class */
-    public static final class UserBanDto extends Record {
-        private final PlayerDto player;
-        private final Optional<String> reason;
-        private final Optional<String> source;
-        private final Optional<Instant> expires;
+    public record UserBanDto(PlayerDto player, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
         public static final MapCodec<UserBanDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PlayerDto.CODEC.codec().fieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -181,13 +177,6 @@ public class BanlistService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.BanlistService.UserBanDto.equals(java.lang.Object):boolean");
         }
 
-        public UserBanDto(PlayerDto player, Optional<String> reason, Optional<String> source, Optional<Instant> expires) {
-            this.player = player;
-            this.reason = reason;
-            this.source = source;
-            this.expires = expires;
-        }
-
         public PlayerDto player() {
             return this.player;
         }
@@ -219,7 +208,7 @@ public class BanlistService {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/BanlistService$UserBan.class */
-    public static final class UserBan extends Record {
+    public static final class UserBan {
         private final NameAndId player;
         private final String reason;
         private final String source;

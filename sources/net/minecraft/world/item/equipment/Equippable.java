@@ -32,18 +32,7 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/equipment/Equippable.class */
-public final class Equippable extends Record {
-    private final EquipmentSlot slot;
-    private final Optional<Holder<SoundEvent>> equipSound;
-    private final Optional<ResourceKey<EquipmentAsset>> assetId;
-    private final Optional<Identifier> cameraOverlay;
-    private final Optional<HolderSet<EntityType<?>>> allowedEntities;
-    private final boolean dispensable;
-    private final boolean swappable;
-    private final boolean damageOnHurt;
-    private final boolean equipOnInteract;
-    private final boolean canBeSheared;
-    private final Optional<Holder<SoundEvent>> shearingSound;
+public record Equippable(EquipmentSlot slot, Optional<Holder<SoundEvent>> equipSound, Optional<ResourceKey<EquipmentAsset>> assetId, Optional<Identifier> cameraOverlay, Optional<HolderSet<EntityType<?>>> allowedEntities, boolean dispensable, boolean swappable, boolean damageOnHurt, boolean equipOnInteract, boolean canBeSheared, Optional<Holder<SoundEvent>> shearingSound) {
     public static final Codec<Equippable> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(EquipmentSlot.CODEC.fieldOf("slot").forGetter((v0) -> {
             return v0.slot();
@@ -231,20 +220,6 @@ public final class Equippable extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.equipment.Equippable.equals(java.lang.Object):boolean");
-    }
-
-    public Equippable(EquipmentSlot slot, Optional<Holder<SoundEvent>> equipSound, Optional<ResourceKey<EquipmentAsset>> assetId, Optional<Identifier> cameraOverlay, Optional<HolderSet<EntityType<?>>> allowedEntities, boolean dispensable, boolean swappable, boolean damageOnHurt, boolean equipOnInteract, boolean canBeSheared, Optional<Holder<SoundEvent>> shearingSound) {
-        this.slot = slot;
-        this.equipSound = equipSound;
-        this.assetId = assetId;
-        this.cameraOverlay = cameraOverlay;
-        this.allowedEntities = allowedEntities;
-        this.dispensable = dispensable;
-        this.swappable = swappable;
-        this.damageOnHurt = damageOnHurt;
-        this.equipOnInteract = equipOnInteract;
-        this.canBeSheared = canBeSheared;
-        this.shearingSound = shearingSound;
     }
 
     public EquipmentSlot slot() {

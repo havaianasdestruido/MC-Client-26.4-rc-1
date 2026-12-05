@@ -3,15 +3,7 @@ package com.mojang.renderpearl.api.device;
 import com.mojang.renderpearl.api.GpuFormat;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/device/DeviceLimits.class */
-public final class DeviceLimits extends Record {
-    private final int maxAnisotropy;
-    private final int minUniformOffsetAlignment;
-    private final int maxTextureSize;
-    private final long maxMemoryAllocationSize;
-    private final int maxMultiDrawDirectInterleavedDrawCount;
-    private final int maxDrawIndirectDrawCount;
-    private final int maxTexelBufferElements;
-
+public record DeviceLimits(int maxAnisotropy, int minUniformOffsetAlignment, int maxTextureSize, long maxMemoryAllocationSize, int maxMultiDrawDirectInterleavedDrawCount, int maxDrawIndirectDrawCount, int maxTexelBufferElements) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,16 +138,6 @@ public final class DeviceLimits extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.device.DeviceLimits.equals(java.lang.Object):boolean");
-    }
-
-    public DeviceLimits(int maxAnisotropy, int minUniformOffsetAlignment, int maxTextureSize, long maxMemoryAllocationSize, int maxMultiDrawDirectInterleavedDrawCount, int maxDrawIndirectDrawCount, int maxTexelBufferElements) {
-        this.maxAnisotropy = maxAnisotropy;
-        this.minUniformOffsetAlignment = minUniformOffsetAlignment;
-        this.maxTextureSize = maxTextureSize;
-        this.maxMemoryAllocationSize = maxMemoryAllocationSize;
-        this.maxMultiDrawDirectInterleavedDrawCount = maxMultiDrawDirectInterleavedDrawCount;
-        this.maxDrawIndirectDrawCount = maxDrawIndirectDrawCount;
-        this.maxTexelBufferElements = maxTexelBufferElements;
     }
 
     public int maxAnisotropy() {

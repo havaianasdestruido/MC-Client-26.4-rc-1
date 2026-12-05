@@ -27,8 +27,7 @@ public interface ClickEvent {
     Action action();
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$OpenUrl.class */
-    public static final class OpenUrl extends Record implements ClickEvent {
-        private final URI uri;
+    public record OpenUrl(URI uri) implements ClickEvent {
         public static final MapCodec<OpenUrl> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.UNTRUSTED_URI.fieldOf("url").forGetter((v0) -> {
                 return v0.uri();
@@ -174,10 +173,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.OpenUrl.equals(java.lang.Object):boolean");
         }
 
-        public OpenUrl(URI uri) {
-            this.uri = uri;
-        }
-
         public URI uri() {
             return this.uri;
         }
@@ -189,8 +184,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$OpenFile.class */
-    public static final class OpenFile extends Record implements ClickEvent {
-        private final String path;
+    public record OpenFile(String path) implements ClickEvent {
         public static final MapCodec<OpenFile> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.STRING.fieldOf("path").forGetter((v0) -> {
                 return v0.path();
@@ -336,10 +330,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.OpenFile.equals(java.lang.Object):boolean");
         }
 
-        public OpenFile(String path) {
-            this.path = path;
-        }
-
         public String path() {
             return this.path;
         }
@@ -363,8 +353,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$RunCommand.class */
-    public static final class RunCommand extends Record implements ClickEvent {
-        private final String command;
+    public record RunCommand(String command) implements ClickEvent {
         public static final MapCodec<RunCommand> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.CHAT_STRING.fieldOf("command").forGetter((v0) -> {
                 return v0.command();
@@ -510,10 +499,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.RunCommand.equals(java.lang.Object):boolean");
         }
 
-        public RunCommand(String command) {
-            this.command = command;
-        }
-
         public String command() {
             return this.command;
         }
@@ -525,8 +510,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$SuggestCommand.class */
-    public static final class SuggestCommand extends Record implements ClickEvent {
-        private final String command;
+    public record SuggestCommand(String command) implements ClickEvent {
         public static final MapCodec<SuggestCommand> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.CHAT_STRING.fieldOf("command").forGetter((v0) -> {
                 return v0.command();
@@ -672,10 +656,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.SuggestCommand.equals(java.lang.Object):boolean");
         }
 
-        public SuggestCommand(String command) {
-            this.command = command;
-        }
-
         public String command() {
             return this.command;
         }
@@ -687,8 +667,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$ShowDialog.class */
-    public static final class ShowDialog extends Record implements ClickEvent {
-        private final Holder<Dialog> dialog;
+    public record ShowDialog(Holder<Dialog> dialog) implements ClickEvent {
         public static final MapCodec<ShowDialog> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Dialog.CODEC.fieldOf("dialog").forGetter((v0) -> {
                 return v0.dialog();
@@ -834,10 +813,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.ShowDialog.equals(java.lang.Object):boolean");
         }
 
-        public ShowDialog(Holder<Dialog> dialog) {
-            this.dialog = dialog;
-        }
-
         public Holder<Dialog> dialog() {
             return this.dialog;
         }
@@ -849,8 +824,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$ChangePage.class */
-    public static final class ChangePage extends Record implements ClickEvent {
-        private final int page;
+    public record ChangePage(int page) implements ClickEvent {
         public static final MapCodec<ChangePage> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.POSITIVE_INT.fieldOf("page").forGetter((v0) -> {
                 return v0.page();
@@ -998,10 +972,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.ChangePage.equals(java.lang.Object):boolean");
         }
 
-        public ChangePage(int page) {
-            this.page = page;
-        }
-
         public int page() {
             return this.page;
         }
@@ -1013,8 +983,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$CopyToClipboard.class */
-    public static final class CopyToClipboard extends Record implements ClickEvent {
-        private final String value;
+    public record CopyToClipboard(String value) implements ClickEvent {
         public static final MapCodec<CopyToClipboard> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.STRING.fieldOf("value").forGetter((v0) -> {
                 return v0.value();
@@ -1160,10 +1129,6 @@ public interface ClickEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.CopyToClipboard.equals(java.lang.Object):boolean");
         }
 
-        public CopyToClipboard(String value) {
-            this.value = value;
-        }
-
         public String value() {
             return this.value;
         }
@@ -1175,9 +1140,7 @@ public interface ClickEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ClickEvent$Custom.class */
-    public static final class Custom extends Record implements ClickEvent {
-        private final Identifier id;
-        private final Optional<Tag> payload;
+    public record Custom(Identifier id, Optional<Tag> payload) implements ClickEvent {
         public static final MapCodec<Custom> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
                 return v0.id();
@@ -1323,11 +1286,6 @@ public interface ClickEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ClickEvent.Custom.equals(java.lang.Object):boolean");
-        }
-
-        public Custom(Identifier id, Optional<Tag> payload) {
-            this.id = id;
-            this.payload = payload;
         }
 
         public Identifier id() {

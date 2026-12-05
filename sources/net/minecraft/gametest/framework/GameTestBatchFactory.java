@@ -31,7 +31,7 @@ public class GameTestBatchFactory {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/GameTestBatchFactory$BatchKey.class */
-    public static final class BatchKey extends Record {
+    public static final class BatchKey {
         private final Holder<TestEnvironmentDefinition<?>> environment;
         private final ResourceKey<Level> dimension;
 

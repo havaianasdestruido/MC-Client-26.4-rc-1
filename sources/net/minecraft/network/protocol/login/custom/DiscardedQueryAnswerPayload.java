@@ -3,7 +3,7 @@ package net.minecraft.network.protocol.login.custom;
 import net.minecraft.network.FriendlyByteBuf;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/custom/DiscardedQueryAnswerPayload.class */
-public final class DiscardedQueryAnswerPayload extends Record implements CustomQueryAnswerPayload {
+public final class DiscardedQueryAnswerPayload implements CustomQueryAnswerPayload {
     public static final DiscardedQueryAnswerPayload INSTANCE = new DiscardedQueryAnswerPayload();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

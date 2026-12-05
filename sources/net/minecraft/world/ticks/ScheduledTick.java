@@ -5,7 +5,7 @@ import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 
 /* loaded from: client (1).jar:net/minecraft/world/ticks/ScheduledTick.class */
-public final class ScheduledTick<T> extends Record {
+public final class ScheduledTick<T> {
     private final T type;
     private final BlockPos pos;
     private final long triggerTick;

@@ -41,7 +41,7 @@ public class SheepColorSpawnRules {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/sheep/SheepColorSpawnRules$SheepColorSpawnConfiguration.class */
-    public static final class SheepColorSpawnConfiguration extends Record {
+    public static final class SheepColorSpawnConfiguration {
         private final SheepColorProvider colors;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

@@ -5,7 +5,7 @@ import com.mojang.authlib.minecraft.TelemetrySession;
 import com.mojang.serialization.Codec;
 
 /* loaded from: client (1).jar:net/minecraft/client/telemetry/TelemetryEventInstance.class */
-public final class TelemetryEventInstance extends Record {
+public final class TelemetryEventInstance {
     private final TelemetryEventType type;
     private final TelemetryPropertyMap properties;
     public static final Codec<TelemetryEventInstance> CODEC = TelemetryEventType.CODEC.dispatchStable((v0) -> {

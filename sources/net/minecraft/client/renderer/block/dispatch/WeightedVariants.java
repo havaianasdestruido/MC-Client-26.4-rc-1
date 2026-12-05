@@ -46,9 +46,7 @@ public class WeightedVariants implements BlockStateModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/WeightedVariants$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockStateModel.Unbaked {
-        private final WeightedList<BlockStateModel.Unbaked> entries;
-
+    public record Unbaked(WeightedList<BlockStateModel.Unbaked> entries) implements BlockStateModel.Unbaked {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -186,10 +184,6 @@ public class WeightedVariants implements BlockStateModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.WeightedVariants.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(WeightedList<BlockStateModel.Unbaked> entries) {
-            this.entries = entries;
         }
 
         public WeightedList<BlockStateModel.Unbaked> entries() {

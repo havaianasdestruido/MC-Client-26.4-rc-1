@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/Broken.class */
-public final class Broken extends Record implements ConditionalItemModelProperty {
+public final class Broken implements ConditionalItemModelProperty {
     public static final MapCodec<Broken> MAP_CODEC = MapCodec.unit(new Broken());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

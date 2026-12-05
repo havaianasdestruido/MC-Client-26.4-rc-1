@@ -7,11 +7,7 @@ import java.util.Map;
 import net.minecraft.client.model.geom.ModelPart;
 
 /* loaded from: client (1).jar:net/minecraft/client/animation/AnimationDefinition.class */
-public final class AnimationDefinition extends Record {
-    private final float lengthInSeconds;
-    private final boolean looping;
-    private final Map<String, List<AnimationChannel>> boneAnimations;
-
+public record AnimationDefinition(float lengthInSeconds, boolean looping, Map<String, List<AnimationChannel>> boneAnimations) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,12 +142,6 @@ public final class AnimationDefinition extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.animation.AnimationDefinition.equals(java.lang.Object):boolean");
-    }
-
-    public AnimationDefinition(float lengthInSeconds, boolean looping, Map<String, List<AnimationChannel>> boneAnimations) {
-        this.lengthInSeconds = lengthInSeconds;
-        this.looping = looping;
-        this.boneAnimations = boneAnimations;
     }
 
     public float lengthInSeconds() {

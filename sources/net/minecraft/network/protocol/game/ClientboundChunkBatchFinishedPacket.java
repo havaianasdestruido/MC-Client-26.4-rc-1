@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundChunkBatchFinishedPacket.class */
-public final class ClientboundChunkBatchFinishedPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int batchSize;
+public record ClientboundChunkBatchFinishedPacket(int batchSize) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundChunkBatchFinishedPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundChunkBatchFinishedPacket::new);
@@ -146,10 +145,6 @@ public final class ClientboundChunkBatchFinishedPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundChunkBatchFinishedPacket(int batchSize) {
-        this.batchSize = batchSize;
     }
 
     public int batchSize() {

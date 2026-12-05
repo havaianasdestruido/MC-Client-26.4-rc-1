@@ -11,16 +11,7 @@ import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/portal/TeleportTransition.class */
-public final class TeleportTransition extends Record {
-    private final ServerLevel newLevel;
-    private final Vec3 position;
-    private final Vec3 deltaMovement;
-    private final float yRot;
-    private final float xRot;
-    private final boolean missingRespawnBlock;
-    private final boolean asPassenger;
-    private final Set<Relative> relatives;
-    private final PostTeleportTransition postTeleportTransition;
+public record TeleportTransition(ServerLevel newLevel, Vec3 position, Vec3 deltaMovement, float yRot, float xRot, boolean missingRespawnBlock, boolean asPassenger, Set<Relative> relatives, PostTeleportTransition postTeleportTransition) {
     public static final PostTeleportTransition DO_NOTHING = entity -> {
     };
     public static final PostTeleportTransition PLAY_PORTAL_SOUND = TeleportTransition::playPortalSound;
@@ -160,18 +151,6 @@ public final class TeleportTransition extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.portal.TeleportTransition.equals(java.lang.Object):boolean");
-    }
-
-    public TeleportTransition(ServerLevel newLevel, Vec3 position, Vec3 deltaMovement, float yRot, float xRot, boolean missingRespawnBlock, boolean asPassenger, Set<Relative> relatives, PostTeleportTransition postTeleportTransition) {
-        this.newLevel = newLevel;
-        this.position = position;
-        this.deltaMovement = deltaMovement;
-        this.yRot = yRot;
-        this.xRot = xRot;
-        this.missingRespawnBlock = missingRespawnBlock;
-        this.asPassenger = asPassenger;
-        this.relatives = relatives;
-        this.postTeleportTransition = postTeleportTransition;
     }
 
     public ServerLevel newLevel() {

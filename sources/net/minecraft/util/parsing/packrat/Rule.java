@@ -38,10 +38,7 @@ public interface Rule<S, T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Rule$WrappedTerm.class */
-    public static final class WrappedTerm<S, T> extends Record implements Rule<S, T> {
-        private final RuleAction<S, T> action;
-        private final Term<S> child;
-
+    public record WrappedTerm<S, T>(RuleAction<S, T> action, Term<S> child) implements Rule<S, T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -179,11 +176,6 @@ public interface Rule<S, T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Rule.WrappedTerm.equals(java.lang.Object):boolean");
-        }
-
-        public WrappedTerm(RuleAction<S, T> action, Term<S> child) {
-            this.action = action;
-            this.child = child;
         }
 
         public RuleAction<S, T> action() {

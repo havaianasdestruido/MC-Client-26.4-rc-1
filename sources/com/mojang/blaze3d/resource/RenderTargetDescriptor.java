@@ -9,12 +9,7 @@ import org.joml.Vector4f;
 import org.joml.Vector4fc;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/resource/RenderTargetDescriptor.class */
-public final class RenderTargetDescriptor extends Record implements ResourceDescriptor<RenderTarget> {
-    private final int width;
-    private final int height;
-    private final TextureProperties color;
-    private final TextureProperties depth;
-
+public record RenderTargetDescriptor(int width, int height, TextureProperties color, TextureProperties depth) implements ResourceDescriptor<RenderTarget> {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,13 +146,6 @@ public final class RenderTargetDescriptor extends Record implements ResourceDesc
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.resource.RenderTargetDescriptor.equals(java.lang.Object):boolean");
     }
 
-    public RenderTargetDescriptor(int width, int height, TextureProperties color, TextureProperties depth) {
-        this.width = width;
-        this.height = height;
-        this.color = color;
-        this.depth = depth;
-    }
-
     public int width() {
         return this.width;
     }
@@ -206,9 +194,7 @@ public final class RenderTargetDescriptor extends Record implements ResourceDesc
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties.class */
-    public static final class TextureProperties extends Record {
-        private final Vector4fc clearColor;
-        private final GpuFormat format;
+    public record TextureProperties(Vector4fc clearColor, GpuFormat format) {
         public static final TextureProperties DEFAULT_DEPTH = new TextureProperties(new Vector4f(0.0f, 0.0f, 0.0f, 0.0f), GpuFormat.D32_FLOAT);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -348,11 +334,6 @@ public final class RenderTargetDescriptor extends Record implements ResourceDesc
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.resource.RenderTargetDescriptor.TextureProperties.equals(java.lang.Object):boolean");
-        }
-
-        public TextureProperties(Vector4fc clearColor, GpuFormat format) {
-            this.clearColor = clearColor;
-            this.format = format;
         }
 
         public Vector4fc clearColor() {

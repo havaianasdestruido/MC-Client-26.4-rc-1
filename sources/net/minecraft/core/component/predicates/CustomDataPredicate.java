@@ -5,8 +5,7 @@ import net.minecraft.advancements.predicates.NbtPredicate;
 import net.minecraft.core.component.DataComponentGetter;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/CustomDataPredicate.class */
-public final class CustomDataPredicate extends Record implements DataComponentPredicate {
-    private final NbtPredicate value;
+public record CustomDataPredicate(NbtPredicate value) implements DataComponentPredicate {
     public static final Codec<CustomDataPredicate> CODEC = NbtPredicate.CODEC.xmap(CustomDataPredicate::new, (v0) -> {
         return v0.value();
     });
@@ -145,10 +144,6 @@ public final class CustomDataPredicate extends Record implements DataComponentPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.CustomDataPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public CustomDataPredicate(NbtPredicate value) {
-        this.value = value;
     }
 
     public NbtPredicate value() {

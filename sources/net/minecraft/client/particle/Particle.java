@@ -219,11 +219,7 @@ public abstract class Particle {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/Particle$LifetimeAlpha.class */
-    public static final class LifetimeAlpha extends Record {
-        private final float startAlpha;
-        private final float endAlpha;
-        private final float startAtNormalizedAge;
-        private final float endAtNormalizedAge;
+    public record LifetimeAlpha(float startAlpha, float endAlpha, float startAtNormalizedAge, float endAtNormalizedAge) {
         public static final LifetimeAlpha ALWAYS_OPAQUE = new LifetimeAlpha(1.0f, 1.0f, 0.0f, 1.0f);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -363,13 +359,6 @@ public abstract class Particle {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.Particle.LifetimeAlpha.equals(java.lang.Object):boolean");
-        }
-
-        public LifetimeAlpha(float startAlpha, float endAlpha, float startAtNormalizedAge, float endAtNormalizedAge) {
-            this.startAlpha = startAlpha;
-            this.endAlpha = endAlpha;
-            this.startAtNormalizedAge = startAtNormalizedAge;
-            this.endAtNormalizedAge = endAtNormalizedAge;
         }
 
         public float startAlpha() {

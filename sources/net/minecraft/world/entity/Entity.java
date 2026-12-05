@@ -315,11 +315,7 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Entity$Movement.class */
-    public static final class Movement extends Record {
-        private final Vec3 from;
-        private final Vec3 to;
-        private final Optional<Vec3> axisDependentOriginalMovement;
-
+    public record Movement(Vec3 from, Vec3 to, Optional<Vec3> axisDependentOriginalMovement) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -457,12 +453,6 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Entity.Movement.equals(java.lang.Object):boolean");
-        }
-
-        protected Movement(Vec3 from, Vec3 to, Optional<Vec3> axisDependentOriginalMovement) {
-            this.from = from;
-            this.to = to;
-            this.axisDependentOriginalMovement = axisDependentOriginalMovement;
         }
 
         public Vec3 from() {
@@ -4486,7 +4476,7 @@ public abstract class Entity implements Nameable, EntityAccess, ScoreHolder, Syn
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/Entity$EntityPathElement.class */
-    public static final class EntityPathElement extends Record implements ProblemReporter.PathElement {
+    public static final class EntityPathElement implements ProblemReporter.PathElement {
         private final Entity entity;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

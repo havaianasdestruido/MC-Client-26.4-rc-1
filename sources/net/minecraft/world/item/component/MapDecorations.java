@@ -9,8 +9,7 @@ import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/MapDecorations.class */
-public final class MapDecorations extends Record {
-    private final Map<String, Entry> decorations;
+public record MapDecorations(Map<String, Entry> decorations) {
     public static final MapDecorations EMPTY = new MapDecorations(Map.of());
     public static final Codec<MapDecorations> CODEC = Codec.unboundedMap(Codec.STRING, Entry.CODEC).xmap(MapDecorations::new, (v0) -> {
         return v0.decorations();
@@ -152,10 +151,6 @@ public final class MapDecorations extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.MapDecorations.equals(java.lang.Object):boolean");
     }
 
-    public MapDecorations(Map<String, Entry> decorations) {
-        this.decorations = decorations;
-    }
-
     public Map<String, Entry> decorations() {
         return this.decorations;
     }
@@ -165,11 +160,7 @@ public final class MapDecorations extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/MapDecorations$Entry.class */
-    public static final class Entry extends Record {
-        private final Holder<MapDecorationType> type;
-        private final double x;
-        private final double z;
-        private final float rotation;
+    public record Entry(Holder<MapDecorationType> type, double x, double z, float rotation) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(MapDecorationType.CODEC.fieldOf(ChunkRegionIoEvent.Fields.TYPE).forGetter((v0) -> {
                 return v0.type();
@@ -321,13 +312,6 @@ public final class MapDecorations extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.MapDecorations.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(Holder<MapDecorationType> type, double x, double z, float rotation) {
-            this.type = type;
-            this.x = x;
-            this.z = z;
-            this.rotation = rotation;
         }
 
         public Holder<MapDecorationType> type() {

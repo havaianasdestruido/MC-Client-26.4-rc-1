@@ -13,9 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.scores.Scoreboard;
 
 /* loaded from: client (1).jar:net/minecraft/tags/TagKey.class */
-public final class TagKey<T> extends Record {
-    private final ResourceKey<? extends Registry<T>> registry;
-    private final Identifier location;
+public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier location) {
     private static final Interner<TagKey<?>> VALUES = Interners.newWeakInterner();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -118,10 +116,6 @@ public final class TagKey<T> extends Record {
     }
 
     @Deprecated
-    public TagKey(ResourceKey<? extends Registry<T>> registry, Identifier location) {
-        this.registry = registry;
-        this.location = location;
-    }
 
     public static <T> Codec<TagKey<T>> codec(final ResourceKey<? extends Registry<T>> registryName) {
         return Identifier.CODEC.xmap(name -> {

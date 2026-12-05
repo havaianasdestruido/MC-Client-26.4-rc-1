@@ -18,10 +18,7 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/pig/PigVariant.class */
-public final class PigVariant extends Record implements PriorityProvider<SpawnContext, SpawnCondition> {
-    private final ModelAndTexture<ModelType> modelAndTexture;
-    private final ClientAsset.ResourceTexture babyTexture;
-    private final SpawnPrioritySelectors spawnConditions;
+public record PigVariant(ModelAndTexture<ModelType> modelAndTexture, ClientAsset.ResourceTexture babyTexture, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<PigVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ModelAndTexture.codec(ModelType.CODEC, ModelType.NORMAL).forGetter((v0) -> {
             return v0.modelAndTexture();
@@ -175,12 +172,6 @@ public final class PigVariant extends Record implements PriorityProvider<SpawnCo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.pig.PigVariant.equals(java.lang.Object):boolean");
-    }
-
-    public PigVariant(ModelAndTexture<ModelType> modelAndTexture, ClientAsset.ResourceTexture babyTexture, SpawnPrioritySelectors spawnConditions) {
-        this.modelAndTexture = modelAndTexture;
-        this.babyTexture = babyTexture;
-        this.spawnConditions = spawnConditions;
     }
 
     public ModelAndTexture<ModelType> modelAndTexture() {

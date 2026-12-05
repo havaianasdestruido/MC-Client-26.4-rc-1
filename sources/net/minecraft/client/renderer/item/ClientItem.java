@@ -7,10 +7,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.util.RegistryContextSwapper;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/ClientItem.class */
-public final class ClientItem extends Record {
-    private final ItemModel.Unbaked model;
-    private final Properties properties;
-    private final RegistryContextSwapper registrySwapper;
+public record ClientItem(ItemModel.Unbaked model, Properties properties, RegistryContextSwapper registrySwapper) {
     public static final Codec<ClientItem> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ItemModels.CODEC.fieldOf("model").forGetter((v0) -> {
             return v0.model();
@@ -155,12 +152,6 @@ public final class ClientItem extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.ClientItem.equals(java.lang.Object):boolean");
     }
 
-    public ClientItem(ItemModel.Unbaked model, Properties properties, RegistryContextSwapper registrySwapper) {
-        this.model = model;
-        this.properties = properties;
-        this.registrySwapper = registrySwapper;
-    }
-
     public ItemModel.Unbaked model() {
         return this.model;
     }
@@ -182,10 +173,7 @@ public final class ClientItem extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/ClientItem$Properties.class */
-    public static final class Properties extends Record {
-        private final boolean handAnimationOnSwap;
-        private final boolean oversizedInGui;
-        private final float swapAnimationScale;
+    public record Properties(boolean handAnimationOnSwap, boolean oversizedInGui, float swapAnimationScale) {
         public static final Properties DEFAULT = new Properties(true, false, 1.0f);
         public static final MapCodec<Properties> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.BOOL.optionalFieldOf("hand_animation_on_swap", true).forGetter((v0) -> {
@@ -336,12 +324,6 @@ public final class ClientItem extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.ClientItem.Properties.equals(java.lang.Object):boolean");
-        }
-
-        public Properties(boolean handAnimationOnSwap, boolean oversizedInGui, float swapAnimationScale) {
-            this.handAnimationOnSwap = handAnimationOnSwap;
-            this.oversizedInGui = oversizedInGui;
-            this.swapAnimationScale = swapAnimationScale;
         }
 
         public boolean handAnimationOnSwap() {

@@ -7,19 +7,7 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/SavedDataType.class */
-public final class SavedDataType<T extends SavedData> extends Record {
-    private final Identifier id;
-    private final Supplier<T> constructor;
-    private final Codec<T> codec;
-    private final DataFixTypes dataFixType;
-
-    public SavedDataType(Identifier id, Supplier<T> constructor, Codec<T> codec, DataFixTypes dataFixType) {
-        this.id = id;
-        this.constructor = constructor;
-        this.codec = codec;
-        this.dataFixType = dataFixType;
-    }
-
+public record SavedDataType<T extends SavedData>(Identifier id, Supplier<T> constructor, Codec<T> codec, DataFixTypes dataFixType) {
     public Identifier id() {
         return this.id;
     }

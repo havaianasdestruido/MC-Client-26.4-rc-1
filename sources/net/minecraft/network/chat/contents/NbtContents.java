@@ -29,12 +29,7 @@ import net.minecraft.util.CompilableString;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/NbtContents.class */
-public final class NbtContents extends Record implements ComponentContents {
-    private final CompilableString<NbtPathArgument.NbtPath> nbtPath;
-    private final boolean interpreting;
-    private final boolean plain;
-    private final Optional<Component> separator;
-    private final DataSource dataSource;
+public record NbtContents(CompilableString<NbtPathArgument.NbtPath> nbtPath, boolean interpreting, boolean plain, Optional<Component> separator, DataSource dataSource) implements ComponentContents {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<CompilableString<NbtPathArgument.NbtPath>> NBT_PATH_CODEC = CompilableString.codec(new CompilableString.CommandParserHelper<NbtPathArgument.NbtPath>() { // from class: net.minecraft.network.chat.contents.NbtContents.1
         /* JADX INFO: Access modifiers changed from: protected */
@@ -206,14 +201,6 @@ public final class NbtContents extends Record implements ComponentContents {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.NbtContents.equals(java.lang.Object):boolean");
-    }
-
-    public NbtContents(CompilableString<NbtPathArgument.NbtPath> nbtPath, boolean interpreting, boolean plain, Optional<Component> separator, DataSource dataSource) {
-        this.nbtPath = nbtPath;
-        this.interpreting = interpreting;
-        this.plain = plain;
-        this.separator = separator;
-        this.dataSource = dataSource;
     }
 
     public CompilableString<NbtPathArgument.NbtPath> nbtPath() {

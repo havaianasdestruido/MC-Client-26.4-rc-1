@@ -9,11 +9,7 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/ModelRenderProperties.class */
-public final class ModelRenderProperties extends Record {
-    private final boolean usesBlockLight;
-    private final Material.Baked particleMaterial;
-    private final ItemTransforms transforms;
-
+public record ModelRenderProperties(boolean usesBlockLight, Material.Baked particleMaterial, ItemTransforms transforms) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,12 +144,6 @@ public final class ModelRenderProperties extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.ModelRenderProperties.equals(java.lang.Object):boolean");
-    }
-
-    public ModelRenderProperties(boolean usesBlockLight, Material.Baked particleMaterial, ItemTransforms transforms) {
-        this.usesBlockLight = usesBlockLight;
-        this.particleMaterial = particleMaterial;
-        this.transforms = transforms;
     }
 
     public boolean usesBlockLight() {

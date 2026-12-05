@@ -8,8 +8,7 @@ import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/Damage.class */
-public final class Damage extends Record implements RangeSelectItemModelProperty {
-    private final boolean normalize;
+public record Damage(boolean normalize) implements RangeSelectItemModelProperty {
     public static final MapCodec<Damage> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("normalize", true).forGetter((v0) -> {
             return v0.normalize();
@@ -152,10 +151,6 @@ public final class Damage extends Record implements RangeSelectItemModelProperty
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.numeric.Damage.equals(java.lang.Object):boolean");
-    }
-
-    public Damage(boolean normalize) {
-        this.normalize = normalize;
     }
 
     public boolean normalize() {

@@ -118,10 +118,7 @@ public class CuboidItemModelWrapper implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/CuboidItemModelWrapper$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final Identifier model;
-        private final Optional<Transformation> transformation;
-        private final List<ItemTintSource> tints;
+    public record Unbaked(Identifier model, Optional<Transformation> transformation, List<ItemTintSource> tints) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("model").forGetter((v0) -> {
                 return v0.model();
@@ -269,12 +266,6 @@ public class CuboidItemModelWrapper implements ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Identifier model, Optional<Transformation> transformation, List<ItemTintSource> tints) {
-            this.model = model;
-            this.transformation = transformation;
-            this.tints = tints;
         }
 
         public Identifier model() {

@@ -55,9 +55,7 @@ public class MultiNoiseBiomeSourceParameterList {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/MultiNoiseBiomeSourceParameterList$Preset.class */
-    public static final class Preset extends Record {
-        private final Identifier id;
-        private final SourceProvider provider;
+    public record Preset(Identifier id, SourceProvider provider) {
         public static final Preset NETHER = new Preset(Identifier.withDefaultNamespace(GameTestDimensions.NETHER), new SourceProvider() { // from class: net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.1
             @Override // net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.SourceProvider
             public <T> Climate.ParameterList<T> apply(final Function<ResourceKey<Biome>, T> lookup) {
@@ -231,11 +229,6 @@ public class MultiNoiseBiomeSourceParameterList {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.equals(java.lang.Object):boolean");
-        }
-
-        public Preset(Identifier id, SourceProvider provider) {
-            this.id = id;
-            this.provider = provider;
         }
 
         public Identifier id() {

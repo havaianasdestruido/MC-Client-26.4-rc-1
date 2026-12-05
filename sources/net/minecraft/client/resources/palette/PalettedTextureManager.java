@@ -208,7 +208,7 @@ public class PalettedTextureManager implements PreparableReloadListener, AutoClo
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/palette/PalettedTextureManager$BaseTexture.class */
-    public static final class BaseTexture extends Record implements AutoCloseable {
+    public static final class BaseTexture implements AutoCloseable {
         private final NativeImage image;
         private final PaletteMetadataSection paletteMetadata;
 
@@ -372,7 +372,7 @@ public class PalettedTextureManager implements PreparableReloadListener, AutoClo
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/palette/PalettedTextureManager$SlotKey.class */
-    public static final class SlotKey extends Record {
+    public static final class SlotKey {
         private final Identifier baseTexture;
         private final Identifier paletteId;
 
@@ -531,7 +531,7 @@ public class PalettedTextureManager implements PreparableReloadListener, AutoClo
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/palette/PalettedTextureManager$Slot.class */
-    public static final class Slot extends Record implements Handle {
+    public static final class Slot implements Handle {
         private final TextureResources texture;
         private final Identifier textureLocation;
         private final int x;

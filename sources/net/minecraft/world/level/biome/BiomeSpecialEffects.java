@@ -9,12 +9,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/biome/BiomeSpecialEffects.class */
-public final class BiomeSpecialEffects extends Record {
-    private final int waterColor;
-    private final Optional<Integer> foliageColorOverride;
-    private final Optional<Integer> dryFoliageColorOverride;
-    private final Optional<Integer> grassColorOverride;
-    private final GrassColorModifier grassColorModifier;
+public record BiomeSpecialEffects(int waterColor, Optional<Integer> foliageColorOverride, Optional<Integer> dryFoliageColorOverride, Optional<Integer> grassColorOverride, GrassColorModifier grassColorModifier) {
     public static final Codec<BiomeSpecialEffects> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.STRING_RGB_COLOR.fieldOf("water_color").forGetter((v0) -> {
             return v0.waterColor();
@@ -165,14 +160,6 @@ public final class BiomeSpecialEffects extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.BiomeSpecialEffects.equals(java.lang.Object):boolean");
-    }
-
-    public BiomeSpecialEffects(int waterColor, Optional<Integer> foliageColorOverride, Optional<Integer> dryFoliageColorOverride, Optional<Integer> grassColorOverride, GrassColorModifier grassColorModifier) {
-        this.waterColor = waterColor;
-        this.foliageColorOverride = foliageColorOverride;
-        this.dryFoliageColorOverride = dryFoliageColorOverride;
-        this.grassColorOverride = grassColorOverride;
-        this.grassColorModifier = grassColorModifier;
     }
 
     public int waterColor() {

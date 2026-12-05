@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.entity.Entity;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket.class */
-public final class ServerboundMoveVehiclePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final PositionAndRotation movingTo;
-    private final boolean onGround;
+public record ServerboundMoveVehiclePacket(PositionAndRotation movingTo, boolean onGround) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundMoveVehiclePacket> STREAM_CODEC = StreamCodec.composite(PositionAndRotation.STREAM_CODEC, (v0) -> {
         return v0.movingTo();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -154,11 +152,6 @@ public final class ServerboundMoveVehiclePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundMoveVehiclePacket(PositionAndRotation movingTo, boolean onGround) {
-        this.movingTo = movingTo;
-        this.onGround = onGround;
     }
 
     public PositionAndRotation movingTo() {

@@ -16,9 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/PotionIngredient.class */
-public final class PotionIngredient extends Record implements Predicate<ItemStack> {
-    private final Ingredient ingredient;
-    private final Optional<PotionsPredicate> potions;
+public record PotionIngredient(Ingredient ingredient, Optional<PotionsPredicate> potions) implements Predicate<ItemStack> {
     public static final MapCodec<PotionIngredient> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Ingredient.CODEC.fieldOf(DecoratedPotBlockEntity.TAG_ITEM).forGetter(o -> {
             return o.ingredient;
@@ -166,11 +164,6 @@ public final class PotionIngredient extends Record implements Predicate<ItemStac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.PotionIngredient.equals(java.lang.Object):boolean");
-    }
-
-    public PotionIngredient(Ingredient ingredient, Optional<PotionsPredicate> potions) {
-        this.ingredient = ingredient;
-        this.potions = potions;
     }
 
     public Ingredient ingredient() {

@@ -11,9 +11,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pools/alias/RandomPoolAlias.class */
-public final class RandomPoolAlias extends Record implements PoolAliasBinding {
-    private final ResourceKey<StructureTemplatePool> alias;
-    private final WeightedList<ResourceKey<StructureTemplatePool>> targets;
+public record RandomPoolAlias(ResourceKey<StructureTemplatePool> alias, WeightedList<ResourceKey<StructureTemplatePool>> targets) implements PoolAliasBinding {
     public static final MapCodec<RandomPoolAlias> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ResourceKey.codec(Registries.TEMPLATE_POOL).fieldOf("alias").forGetter((v0) -> {
             return v0.alias();
@@ -156,11 +154,6 @@ public final class RandomPoolAlias extends Record implements PoolAliasBinding {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.pools.alias.RandomPoolAlias.equals(java.lang.Object):boolean");
-    }
-
-    public RandomPoolAlias(ResourceKey<StructureTemplatePool> alias, WeightedList<ResourceKey<StructureTemplatePool>> targets) {
-        this.alias = alias;
-        this.targets = targets;
     }
 
     public ResourceKey<StructureTemplatePool> alias() {

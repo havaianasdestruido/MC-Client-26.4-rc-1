@@ -111,13 +111,7 @@ public interface SideChainPartBlock {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/SideChainPartBlock$Neighbors.class */
-    public static final class Neighbors extends Record {
-        private final SideChainPartBlock block;
-        private final LevelAccessor level;
-        private final Direction facing;
-        private final BlockPos center;
-        private final Map<BlockPos, Neighbor> cache;
-
+    public record Neighbors(SideChainPartBlock block, LevelAccessor level, Direction facing, BlockPos center, Map<BlockPos, Neighbor> cache) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -257,14 +251,6 @@ public interface SideChainPartBlock {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.SideChainPartBlock.Neighbors.equals(java.lang.Object):boolean");
         }
 
-        public Neighbors(SideChainPartBlock block, LevelAccessor level, Direction facing, BlockPos center, Map<BlockPos, Neighbor> cache) {
-            this.block = block;
-            this.level = level;
-            this.facing = facing;
-            this.center = center;
-            this.cache = cache;
-        }
-
         public SideChainPartBlock block() {
             return this.block;
         }
@@ -340,9 +326,7 @@ public interface SideChainPartBlock {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/SideChainPartBlock$EmptyNeighbor.class */
-    public static final class EmptyNeighbor extends Record implements Neighbor {
-        private final BlockPos pos;
-
+    public record EmptyNeighbor(BlockPos pos) implements Neighbor {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -482,10 +466,6 @@ public interface SideChainPartBlock {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.SideChainPartBlock.EmptyNeighbor.equals(java.lang.Object):boolean");
         }
 
-        public EmptyNeighbor(BlockPos pos) {
-            this.pos = pos;
-        }
-
         @Override // net.minecraft.world.level.block.SideChainPartBlock.Neighbor
         public BlockPos pos() {
             return this.pos;
@@ -508,12 +488,7 @@ public interface SideChainPartBlock {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/SideChainPartBlock$SideChainNeighbor.class */
-    public static final class SideChainNeighbor extends Record implements Neighbor {
-        private final LevelAccessor level;
-        private final SideChainPartBlock block;
-        private final BlockPos pos;
-        private final SideChainPart part;
-
+    public record SideChainNeighbor(LevelAccessor level, SideChainPartBlock block, BlockPos pos, SideChainPart part) implements Neighbor {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -651,13 +626,6 @@ public interface SideChainPartBlock {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.SideChainPartBlock.SideChainNeighbor.equals(java.lang.Object):boolean");
-        }
-
-        public SideChainNeighbor(LevelAccessor level, SideChainPartBlock block, BlockPos pos, SideChainPart part) {
-            this.level = level;
-            this.block = block;
-            this.pos = pos;
-            this.part = part;
         }
 
         public LevelAccessor level() {

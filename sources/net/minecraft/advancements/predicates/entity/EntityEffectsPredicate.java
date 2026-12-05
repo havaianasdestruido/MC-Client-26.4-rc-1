@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityEffectsPredicate.class */
-public final class EntityEffectsPredicate extends Record implements EntitySubPredicate {
-    private final MobEffectsPredicate effects;
+public record EntityEffectsPredicate(MobEffectsPredicate effects) implements EntitySubPredicate {
     public static final Codec<EntityEffectsPredicate> CODEC = MobEffectsPredicate.CODEC.xmap(EntityEffectsPredicate::new, (v0) -> {
         return v0.effects();
     });
@@ -147,10 +146,6 @@ public final class EntityEffectsPredicate extends Record implements EntitySubPre
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityEffectsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityEffectsPredicate(MobEffectsPredicate effects) {
-        this.effects = effects;
     }
 
     public MobEffectsPredicate effects() {

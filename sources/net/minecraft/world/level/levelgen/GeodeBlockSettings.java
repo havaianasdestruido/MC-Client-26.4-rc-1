@@ -13,15 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/GeodeBlockSettings.class */
-public final class GeodeBlockSettings extends Record {
-    private final Holder<BlockStateProvider> fillingProvider;
-    private final Holder<BlockStateProvider> innerLayerProvider;
-    private final Holder<BlockStateProvider> alternateInnerLayerProvider;
-    private final Holder<BlockStateProvider> middleLayerProvider;
-    private final Holder<BlockStateProvider> outerLayerProvider;
-    private final List<BlockState> innerPlacements;
-    private final HolderSet<Block> cannotReplace;
-    private final HolderSet<Block> invalidBlocks;
+public record GeodeBlockSettings(Holder<BlockStateProvider> fillingProvider, Holder<BlockStateProvider> innerLayerProvider, Holder<BlockStateProvider> alternateInnerLayerProvider, Holder<BlockStateProvider> middleLayerProvider, Holder<BlockStateProvider> outerLayerProvider, List<BlockState> innerPlacements, HolderSet<Block> cannotReplace, HolderSet<Block> invalidBlocks) {
     public static final Codec<GeodeBlockSettings> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("filling_provider").forGetter((v0) -> {
             return v0.fillingProvider();
@@ -176,17 +168,6 @@ public final class GeodeBlockSettings extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.GeodeBlockSettings.equals(java.lang.Object):boolean");
-    }
-
-    public GeodeBlockSettings(Holder<BlockStateProvider> fillingProvider, Holder<BlockStateProvider> innerLayerProvider, Holder<BlockStateProvider> alternateInnerLayerProvider, Holder<BlockStateProvider> middleLayerProvider, Holder<BlockStateProvider> outerLayerProvider, List<BlockState> innerPlacements, HolderSet<Block> cannotReplace, HolderSet<Block> invalidBlocks) {
-        this.fillingProvider = fillingProvider;
-        this.innerLayerProvider = innerLayerProvider;
-        this.alternateInnerLayerProvider = alternateInnerLayerProvider;
-        this.middleLayerProvider = middleLayerProvider;
-        this.outerLayerProvider = outerLayerProvider;
-        this.innerPlacements = innerPlacements;
-        this.cannotReplace = cannotReplace;
-        this.invalidBlocks = invalidBlocks;
     }
 
     public Holder<BlockStateProvider> fillingProvider() {

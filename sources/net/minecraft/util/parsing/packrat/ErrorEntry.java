@@ -1,11 +1,7 @@
 package net.minecraft.util.parsing.packrat;
 
 /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/ErrorEntry.class */
-public final class ErrorEntry extends Record {
-    private final int cursor;
-    private final Suggestion suggestion;
-    private final Object reason;
-
+public record ErrorEntry(int cursor, Suggestion suggestion, Object reason) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -140,12 +136,6 @@ public final class ErrorEntry extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.ErrorEntry.equals(java.lang.Object):boolean");
-    }
-
-    public ErrorEntry(int cursor, Suggestion suggestion, Object reason) {
-        this.cursor = cursor;
-        this.suggestion = suggestion;
-        this.reason = reason;
     }
 
     public int cursor() {

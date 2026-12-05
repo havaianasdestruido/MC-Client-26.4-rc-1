@@ -4,15 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/BlockOutlineRenderState.class */
-public final class BlockOutlineRenderState extends Record {
-    private final BlockPos pos;
-    private final boolean isTranslucent;
-    private final boolean highContrast;
-    private final VoxelShape shape;
-    private final VoxelShape collisionShape;
-    private final VoxelShape occlusionShape;
-    private final VoxelShape interactionShape;
-
+public record BlockOutlineRenderState(BlockPos pos, boolean isTranslucent, boolean highContrast, VoxelShape shape, VoxelShape collisionShape, VoxelShape occlusionShape, VoxelShape interactionShape) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,16 +139,6 @@ public final class BlockOutlineRenderState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.BlockOutlineRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public BlockOutlineRenderState(BlockPos pos, boolean isTranslucent, boolean highContrast, VoxelShape shape, VoxelShape collisionShape, VoxelShape occlusionShape, VoxelShape interactionShape) {
-        this.pos = pos;
-        this.isTranslucent = isTranslucent;
-        this.highContrast = highContrast;
-        this.shape = shape;
-        this.collisionShape = collisionShape;
-        this.occlusionShape = occlusionShape;
-        this.interactionShape = interactionShape;
     }
 
     public BlockPos pos() {

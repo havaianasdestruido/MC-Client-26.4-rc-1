@@ -15,9 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/RuleBasedStateProvider.class */
-public final class RuleBasedStateProvider extends Record implements BlockStateProvider {
-    private final Holder<BlockStateProvider> fallback;
-    private final List<Rule> rules;
+public record RuleBasedStateProvider(Holder<BlockStateProvider> fallback, List<Rule> rules) implements BlockStateProvider {
     public static final MapCodec<RuleBasedStateProvider> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.optionalFieldOf("fallback").forGetter(provider -> {
             return Optional.ofNullable(provider.fallback);
@@ -162,11 +160,6 @@ public final class RuleBasedStateProvider extends Record implements BlockStatePr
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider.equals(java.lang.Object):boolean");
     }
 
-    public RuleBasedStateProvider(Holder<BlockStateProvider> fallback, List<Rule> rules) {
-        this.fallback = fallback;
-        this.rules = rules;
-    }
-
     public Holder<BlockStateProvider> fallback() {
         return this.fallback;
     }
@@ -221,9 +214,7 @@ public final class RuleBasedStateProvider extends Record implements BlockStatePr
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/RuleBasedStateProvider$Rule.class */
-    public static final class Rule extends Record {
-        private final BlockPredicate ifTrue;
-        private final Holder<BlockStateProvider> then;
+    public record Rule(BlockPredicate ifTrue, Holder<BlockStateProvider> then) {
         public static final Codec<Rule> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BlockPredicate.CODEC.fieldOf("if_true").forGetter((v0) -> {
                 return v0.ifTrue();
@@ -369,11 +360,6 @@ public final class RuleBasedStateProvider extends Record implements BlockStatePr
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider.Rule.equals(java.lang.Object):boolean");
-        }
-
-        public Rule(BlockPredicate ifTrue, Holder<BlockStateProvider> then) {
-            this.ifTrue = ifTrue;
-            this.then = then;
         }
 
         public BlockPredicate ifTrue() {

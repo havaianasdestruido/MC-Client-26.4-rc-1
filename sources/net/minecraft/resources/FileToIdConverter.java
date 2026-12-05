@@ -8,10 +8,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /* loaded from: client (1).jar:net/minecraft/resources/FileToIdConverter.class */
-public final class FileToIdConverter extends Record {
-    private final String prefix;
-    private final String extension;
-
+public record FileToIdConverter(String prefix, String extension) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,11 +143,6 @@ public final class FileToIdConverter extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.resources.FileToIdConverter.equals(java.lang.Object):boolean");
-    }
-
-    public FileToIdConverter(String prefix, String extension) {
-        this.prefix = prefix;
-        this.extension = extension;
     }
 
     public String prefix() {

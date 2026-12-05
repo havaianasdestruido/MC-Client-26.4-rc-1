@@ -295,7 +295,7 @@ public class ItemModelGenerator implements UnbakedModel {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/ItemModelGenerator$SideFace.class */
-    public static final class SideFace extends Record {
+    public static final class SideFace {
         private final SideDirection facing;
         private final int startX;
         private final int startY;
@@ -471,7 +471,7 @@ public class ItemModelGenerator implements UnbakedModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/ItemModelGenerator$ItemLayerKey.class */
-    private static final class ItemLayerKey extends Record implements ModelBaker.SharedOperationKey<QuadCollection> {
+    private static final class ItemLayerKey implements ModelBaker.SharedOperationKey<QuadCollection> {
         private final Material.Baked material;
         private final ModelState modelState;
         private final int layerIndex;

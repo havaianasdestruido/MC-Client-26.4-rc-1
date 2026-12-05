@@ -5,8 +5,7 @@ import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionSetSupplier;
 
 /* loaded from: client (1).jar:net/minecraft/server/permissions/PermissionProviderCheck.class */
-public final class PermissionProviderCheck<T extends PermissionSetSupplier> extends Record implements Predicate<T> {
-    private final PermissionCheck test;
+public record PermissionProviderCheck<T extends PermissionSetSupplier>(PermissionCheck test) implements Predicate<T> {
     public static final PermissionProviderCheck<?> ALWAYS_PASS = new PermissionProviderCheck<>(PermissionCheck.AlwaysPass.INSTANCE);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -143,10 +142,6 @@ public final class PermissionProviderCheck<T extends PermissionSetSupplier> exte
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.permissions.PermissionProviderCheck.equals(java.lang.Object):boolean");
-    }
-
-    public PermissionProviderCheck(PermissionCheck test) {
-        this.test = test;
     }
 
     public PermissionCheck test() {

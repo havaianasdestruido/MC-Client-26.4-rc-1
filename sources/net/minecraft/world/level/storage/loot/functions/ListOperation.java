@@ -93,9 +93,7 @@ public interface ListOperation {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ListOperation$ReplaceSection.class */
-    public static final class ReplaceSection extends Record implements ListOperation {
-        private final int offset;
-        private final Optional<Integer> size;
+    public record ReplaceSection(int offset, Optional<Integer> size) implements ListOperation {
         private static final Logger LOGGER = LogUtils.getLogger();
         public static final MapCodec<ReplaceSection> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("offset", 0).forGetter((v0) -> {
@@ -246,11 +244,6 @@ public interface ListOperation {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.functions.ListOperation.ReplaceSection.equals(java.lang.Object):boolean");
         }
 
-        public ReplaceSection(int offset, Optional<Integer> size) {
-            this.offset = offset;
-            this.size = size;
-        }
-
         public int offset() {
             return this.offset;
         }
@@ -292,8 +285,7 @@ public interface ListOperation {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ListOperation$Insert.class */
-    public static final class Insert extends Record implements ListOperation {
-        private final int offset;
+    public record Insert(int offset) implements ListOperation {
         private static final Logger LOGGER = LogUtils.getLogger();
         public static final MapCodec<Insert> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("offset", 0).forGetter((v0) -> {
@@ -442,10 +434,6 @@ public interface ListOperation {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.functions.ListOperation.Insert.equals(java.lang.Object):boolean");
         }
 
-        public Insert(int offset) {
-            this.offset = offset;
-        }
-
         public int offset() {
             return this.offset;
         }
@@ -501,10 +489,7 @@ public interface ListOperation {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/ListOperation$StandAlone.class */
-    public static final class StandAlone<T> extends Record {
-        private final List<T> value;
-        private final ListOperation operation;
-
+    public record StandAlone<T>(List<T> value, ListOperation operation) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -642,11 +627,6 @@ public interface ListOperation {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.functions.ListOperation.StandAlone.equals(java.lang.Object):boolean");
-        }
-
-        public StandAlone(List<T> value, ListOperation operation) {
-            this.value = value;
-            this.operation = operation;
         }
 
         public List<T> value() {

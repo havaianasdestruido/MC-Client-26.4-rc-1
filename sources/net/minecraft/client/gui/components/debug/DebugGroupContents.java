@@ -15,11 +15,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.ARGB;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/components/debug/DebugGroupContents.class */
-public final class DebugGroupContents extends Record {
-    private final DebugGroup group;
-    private final List<String> lines;
-    private final List<Pair<String, Component>> facts;
-    private final List<DebugCustomRenderer> customRenderers;
+public record DebugGroupContents(DebugGroup group, List<String> lines, List<Pair<String, Component>> facts, List<DebugCustomRenderer> customRenderers) {
     private static final int MARGIN_RIGHT = 3;
     private static final int MARGIN_LEFT = 3;
     private static final int TITLE_LEFT_PADDING = 3;
@@ -159,13 +155,6 @@ public final class DebugGroupContents extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.debug.DebugGroupContents.equals(java.lang.Object):boolean");
-    }
-
-    public DebugGroupContents(DebugGroup group, List<String> lines, List<Pair<String, Component>> facts, List<DebugCustomRenderer> customRenderers) {
-        this.group = group;
-        this.lines = lines;
-        this.facts = facts;
-        this.customRenderers = customRenderers;
     }
 
     public DebugGroup group() {

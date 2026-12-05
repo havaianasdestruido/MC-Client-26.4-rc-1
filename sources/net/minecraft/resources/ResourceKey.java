@@ -24,7 +24,7 @@ public class ResourceKey<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/resources/ResourceKey$InternKey.class */
-    public static final class InternKey extends Record {
+    public static final class InternKey {
         private final Identifier registry;
         private final Identifier identifier;
 

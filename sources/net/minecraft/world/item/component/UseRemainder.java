@@ -7,8 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/UseRemainder.class */
-public final class UseRemainder extends Record {
-    private final ItemStackTemplate convertInto;
+public record UseRemainder(ItemStackTemplate convertInto) {
     public static final Codec<UseRemainder> CODEC = ItemStackTemplate.CODEC.xmap(UseRemainder::new, (v0) -> {
         return v0.convertInto();
     });
@@ -156,10 +155,6 @@ public final class UseRemainder extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.UseRemainder.equals(java.lang.Object):boolean");
-    }
-
-    public UseRemainder(ItemStackTemplate convertInto) {
-        this.convertInto = convertInto;
     }
 
     public ItemStackTemplate convertInto() {

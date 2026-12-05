@@ -138,11 +138,7 @@ public class CreativeModeTab {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/CreativeModeTab$ItemDisplayParameters.class */
-    public static final class ItemDisplayParameters extends Record {
-        private final FeatureFlagSet enabledFeatures;
-        private final boolean hasPermissions;
-        private final HolderLookup.Provider holders;
-
+    public record ItemDisplayParameters(FeatureFlagSet enabledFeatures, boolean hasPermissions, HolderLookup.Provider holders) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -280,12 +276,6 @@ public class CreativeModeTab {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters.equals(java.lang.Object):boolean");
-        }
-
-        public ItemDisplayParameters(FeatureFlagSet enabledFeatures, boolean hasPermissions, HolderLookup.Provider holders) {
-            this.enabledFeatures = enabledFeatures;
-            this.hasPermissions = hasPermissions;
-            this.holders = holders;
         }
 
         public FeatureFlagSet enabledFeatures() {

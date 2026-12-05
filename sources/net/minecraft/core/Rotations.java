@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/core/Rotations.class */
-public final class Rotations extends Record {
+public final class Rotations {
     private final float x;
     private final float y;
     private final float z;

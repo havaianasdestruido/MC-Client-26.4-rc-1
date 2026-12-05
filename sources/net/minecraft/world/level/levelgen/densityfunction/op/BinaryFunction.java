@@ -15,10 +15,7 @@ import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunc
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction.class */
-public final class BinaryFunction extends Record implements DensityFunction {
-    private final Type type;
-    private final DensityFunction left;
-    private final DensityFunction right;
+public record BinaryFunction(Type type, DensityFunction left, DensityFunction right) implements DensityFunction {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -155,12 +152,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.equals(java.lang.Object):boolean");
-    }
-
-    public BinaryFunction(Type type, DensityFunction left, DensityFunction right) {
-        this.type = type;
-        this.left = left;
-        this.right = right;
     }
 
     public Type type() {
@@ -397,10 +388,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$AddSampler.class */
-    public static final class AddSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-
+    public record AddSampler(DensitySampler left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -540,11 +528,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.AddSampler.equals(java.lang.Object):boolean");
         }
 
-        public AddSampler(DensitySampler left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -584,10 +567,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstAddSampler.class */
-    public static final class ConstAddSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final float right;
-
+    public record ConstAddSampler(DensitySampler left, float right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -727,11 +707,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstAddSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstAddSampler(DensitySampler left, float right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -755,10 +730,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$MulSampler.class */
-    public static final class MulSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-
+    public record MulSampler(DensitySampler left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -898,11 +870,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.MulSampler.equals(java.lang.Object):boolean");
         }
 
-        public MulSampler(DensitySampler left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -946,10 +913,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstMulSampler.class */
-    public static final class ConstMulSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final float right;
-
+    public record ConstMulSampler(DensitySampler left, float right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1089,11 +1053,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstMulSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstMulSampler(DensitySampler left, float right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -1117,10 +1076,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstDivSampler.class */
-    public static final class ConstDivSampler extends Record implements DensitySampler {
-        private final float left;
-        private final DensitySampler right;
-
+    public record ConstDivSampler(float left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1260,11 +1216,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstDivSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstDivSampler(float left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public float left() {
             return this.left;
         }
@@ -1288,10 +1239,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$SubSampler.class */
-    public static final class SubSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-
+    public record SubSampler(DensitySampler left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1431,11 +1379,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.SubSampler.equals(java.lang.Object):boolean");
         }
 
-        public SubSampler(DensitySampler left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -1475,10 +1418,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstSubSampler.class */
-    public static final class ConstSubSampler extends Record implements DensitySampler {
-        private final float left;
-        private final DensitySampler right;
-
+    public record ConstSubSampler(float left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1618,11 +1558,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstSubSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstSubSampler(float left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public float left() {
             return this.left;
         }
@@ -1646,10 +1581,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$DivSampler.class */
-    public static final class DivSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-
+    public record DivSampler(DensitySampler left, DensitySampler right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1789,11 +1721,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.DivSampler.equals(java.lang.Object):boolean");
         }
 
-        public DivSampler(DensitySampler left, DensitySampler right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -1837,11 +1764,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$MinSampler.class */
-    public static final class MinSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-        private final float rightMinValue;
-
+    public record MinSampler(DensitySampler left, DensitySampler right, float rightMinValue) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1981,12 +1904,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.MinSampler.equals(java.lang.Object):boolean");
         }
 
-        public MinSampler(DensitySampler left, DensitySampler right, float rightMinValue) {
-            this.left = left;
-            this.right = right;
-            this.rightMinValue = rightMinValue;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -2037,11 +1954,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$MaxSampler.class */
-    public static final class MaxSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final DensitySampler right;
-        private final float rightMaxValue;
-
+    public record MaxSampler(DensitySampler left, DensitySampler right, float rightMaxValue) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2181,12 +2094,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.MaxSampler.equals(java.lang.Object):boolean");
         }
 
-        public MaxSampler(DensitySampler left, DensitySampler right, float rightMaxValue) {
-            this.left = left;
-            this.right = right;
-            this.rightMaxValue = rightMaxValue;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -2237,10 +2144,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstMinSampler.class */
-    public static final class ConstMinSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final float right;
-
+    public record ConstMinSampler(DensitySampler left, float right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2380,11 +2284,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstMinSampler.equals(java.lang.Object):boolean");
         }
 
-        public ConstMinSampler(DensitySampler left, float right) {
-            this.left = left;
-            this.right = right;
-        }
-
         public DensitySampler left() {
             return this.left;
         }
@@ -2410,10 +2309,7 @@ public final class BinaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$ConstMaxSampler.class */
-    public static final class ConstMaxSampler extends Record implements DensitySampler {
-        private final DensitySampler left;
-        private final float right;
-
+    public record ConstMaxSampler(DensitySampler left, float right) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2551,11 +2447,6 @@ public final class BinaryFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstMaxSampler.equals(java.lang.Object):boolean");
-        }
-
-        public ConstMaxSampler(DensitySampler left, float right) {
-            this.left = left;
-            this.right = right;
         }
 
         public DensitySampler left() {

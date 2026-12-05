@@ -725,10 +725,7 @@ public class VanillaRecipeProvider extends RecipeProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/data/recipes/packs/VanillaRecipeProvider$TrimTemplateIds.class */
-    public static final class TrimTemplateIds extends Record {
-        private final ResourceKey<Item> templateItem;
-        private final ResourceKey<TrimPattern> pattern;
-
+    public record TrimTemplateIds(ResourceKey<Item> templateItem, ResourceKey<TrimPattern> pattern) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -866,11 +863,6 @@ public class VanillaRecipeProvider extends RecipeProvider {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.data.recipes.packs.VanillaRecipeProvider.TrimTemplateIds.equals(java.lang.Object):boolean");
-        }
-
-        public TrimTemplateIds(ResourceKey<Item> templateItem, ResourceKey<TrimPattern> pattern) {
-            this.templateItem = templateItem;
-            this.pattern = pattern;
         }
 
         public ResourceKey<Item> templateItem() {

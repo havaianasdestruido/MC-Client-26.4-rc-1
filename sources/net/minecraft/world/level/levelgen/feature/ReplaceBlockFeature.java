@@ -10,8 +10,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/ReplaceBlockFeature.class */
-public final class ReplaceBlockFeature extends Record implements Feature {
-    private final List<BlockReplacement> replacements;
+public record ReplaceBlockFeature(List<BlockReplacement> replacements) implements Feature {
     public static final MapCodec<ReplaceBlockFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.list(BlockReplacement.CODEC).fieldOf("targets").forGetter((v0) -> {
             return v0.replacements();
@@ -152,10 +151,6 @@ public final class ReplaceBlockFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.ReplaceBlockFeature.equals(java.lang.Object):boolean");
-    }
-
-    public ReplaceBlockFeature(List<BlockReplacement> replacements) {
-        this.replacements = replacements;
     }
 
     public List<BlockReplacement> replacements() {

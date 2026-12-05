@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ServerboundKeyPacket.class */
-public final class ServerboundKeyPacket extends Record implements Packet<ServerLoginPacketListener> {
-    private final PublicKey clientKey;
-    private final byte[] signature;
+public record ServerboundKeyPacket(PublicKey clientKey, byte[] signature) implements Packet<ServerLoginPacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundKeyPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.X509_XDH_PUBLIC_KEY, (v0) -> {
         return v0.clientKey();
     }, ByteBufCodecs.fixedSizeByteArray(32), (v0) -> {
@@ -151,11 +149,6 @@ public final class ServerboundKeyPacket extends Record implements Packet<ServerL
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ServerboundKeyPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundKeyPacket(PublicKey clientKey, byte[] signature) {
-        this.clientKey = clientKey;
-        this.signature = signature;
     }
 
     public PublicKey clientKey() {

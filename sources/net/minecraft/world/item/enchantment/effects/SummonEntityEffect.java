@@ -22,9 +22,7 @@ import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/SummonEntityEffect.class */
-public final class SummonEntityEffect extends Record implements EnchantmentEntityEffect {
-    private final HolderSet<EntityType<?>> entityTypes;
-    private final boolean joinTeam;
+public record SummonEntityEffect(HolderSet<EntityType<?>> entityTypes, boolean joinTeam) implements EnchantmentEntityEffect {
     public static final MapCodec<SummonEntityEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ENTITY_TYPE).fieldOf(SpawnData.ENTITY_TAG).forGetter((v0) -> {
             return v0.entityTypes();
@@ -169,11 +167,6 @@ public final class SummonEntityEffect extends Record implements EnchantmentEntit
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.SummonEntityEffect.equals(java.lang.Object):boolean");
-    }
-
-    public SummonEntityEffect(HolderSet<EntityType<?>> entityTypes, boolean joinTeam) {
-        this.entityTypes = entityTypes;
-        this.joinTeam = joinTeam;
     }
 
     public HolderSet<EntityType<?>> entityTypes() {

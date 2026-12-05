@@ -13,9 +13,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/equipment/trim/TrimMaterial.class */
-public final class TrimMaterial extends Record {
-    private final Identifier paletteId;
-    private final Component description;
+public record TrimMaterial(Identifier paletteId, Component description) {
     public static final Codec<TrimMaterial> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("palette_id").forGetter((v0) -> {
             return v0.paletteId();
@@ -165,11 +163,6 @@ public final class TrimMaterial extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.equipment.trim.TrimMaterial.equals(java.lang.Object):boolean");
-    }
-
-    public TrimMaterial(Identifier paletteId, Component description) {
-        this.paletteId = paletteId;
-        this.description = description;
     }
 
     public Identifier paletteId() {

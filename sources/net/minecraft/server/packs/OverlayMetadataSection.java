@@ -11,8 +11,7 @@ import net.minecraft.server.packs.metadata.pack.PackFormat;
 import net.minecraft.util.InclusiveRange;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/OverlayMetadataSection.class */
-public final class OverlayMetadataSection extends Record {
-    private final List<OverlayEntry> overlays;
+public record OverlayMetadataSection(List<OverlayEntry> overlays) {
     private static final Pattern DIR_VALIDATOR = Pattern.compile("[-_a-zA-Z0-9.]+");
     public static final MetadataSectionType<OverlayMetadataSection> CLIENT_TYPE = new MetadataSectionType<>("overlays", codecForPackType(PackType.CLIENT_RESOURCES));
     public static final MetadataSectionType<OverlayMetadataSection> SERVER_TYPE = new MetadataSectionType<>("overlays", codecForPackType(PackType.SERVER_DATA));
@@ -153,19 +152,12 @@ public final class OverlayMetadataSection extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.OverlayMetadataSection.equals(java.lang.Object):boolean");
     }
 
-    public OverlayMetadataSection(List<OverlayEntry> overlays) {
-        this.overlays = overlays;
-    }
-
     public List<OverlayEntry> overlays() {
         return this.overlays;
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/OverlayMetadataSection$OverlayEntry.class */
-    public static final class OverlayEntry extends Record {
-        private final InclusiveRange<PackFormat> format;
-        private final String overlay;
-
+    public record OverlayEntry(InclusiveRange<PackFormat> format, String overlay) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -307,7 +299,7 @@ public final class OverlayMetadataSection extends Record {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/server/packs/OverlayMetadataSection$OverlayEntry$IntermediateEntry.class */
-        public static final class IntermediateEntry extends Record implements PackFormat.IntermediaryFormatHolder {
+        public static final class IntermediateEntry implements PackFormat.IntermediaryFormatHolder {
             private final PackFormat.IntermediaryFormat format;
             private final String overlay;
             private static final Codec<IntermediateEntry> CODEC = RecordCodecBuilder.create(i -> {
@@ -420,11 +412,6 @@ public final class OverlayMetadataSection extends Record {
             public String toString() {
                 return this.overlay;
             }
-        }
-
-        public OverlayEntry(InclusiveRange<PackFormat> format, String overlay) {
-            this.format = format;
-            this.overlay = overlay;
         }
 
         public InclusiveRange<PackFormat> format() {

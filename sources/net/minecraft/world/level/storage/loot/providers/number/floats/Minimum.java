@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.AggregateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Minimum.class */
-public final class Minimum extends Record implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
-    private final HolderSet<ContextFloatProvider> inputs;
+public record Minimum(HolderSet<ContextFloatProvider> inputs) implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
     public static final MapCodec<Minimum> MAP_CODEC = AggregateProvider.mapCodec(ContextFloatProviders.LIST_CODEC, Minimum::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class Minimum extends Record implements ContextFloatProvider, Aggre
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Minimum.equals(java.lang.Object):boolean");
-    }
-
-    public Minimum(HolderSet<ContextFloatProvider> inputs) {
-        this.inputs = inputs;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.AggregateProvider

@@ -208,7 +208,7 @@ public class EnvironmentAttributeDebugRenderer implements DebugRenderer.SimpleDe
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/debug/EnvironmentAttributeDebugRenderer$HeatmapSample.class */
-    public static final class HeatmapSample extends Record {
+    public static final class HeatmapSample {
         private final BlockPos pos;
         private final int color;
 

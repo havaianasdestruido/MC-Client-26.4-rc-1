@@ -92,12 +92,7 @@ public class MapItemSavedData extends SavedData {
     private int trackedDecorationCount;
 
     /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapItemSavedData$MapPatch.class */
-    public static final class MapPatch extends Record {
-        private final int startX;
-        private final int startY;
-        private final int width;
-        private final int height;
-        private final byte[] mapColors;
+    public record MapPatch(int startX, int startY, int width, int height, byte[] mapColors) {
         public static final StreamCodec<ByteBuf, Optional<MapPatch>> STREAM_CODEC = StreamCodec.of(MapPatch::write, MapPatch::read);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -237,14 +232,6 @@ public class MapItemSavedData extends SavedData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.saveddata.maps.MapItemSavedData.MapPatch.equals(java.lang.Object):boolean");
-        }
-
-        public MapPatch(int startX, int startY, int width, int height, byte[] mapColors) {
-            this.startX = startX;
-            this.startY = startY;
-            this.width = width;
-            this.height = height;
-            this.mapColors = mapColors;
         }
 
         public int startX() {
@@ -616,7 +603,7 @@ public class MapItemSavedData extends SavedData {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapItemSavedData$MapDecorationLocation.class */
-    public static final class MapDecorationLocation extends Record {
+    public static final class MapDecorationLocation {
         private final Holder<MapDecorationType> type;
         private final byte x;
         private final byte y;

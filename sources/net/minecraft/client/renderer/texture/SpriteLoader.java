@@ -146,14 +146,7 @@ public class SpriteLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/SpriteLoader$Preparations.class */
-    public static final class Preparations extends Record {
-        private final int width;
-        private final int height;
-        private final int mipLevel;
-        private final TextureAtlasSprite missing;
-        private final Map<Identifier, TextureAtlasSprite> regions;
-        private final CompletableFuture<Void> readyForUpload;
-
+    public record Preparations(int width, int height, int mipLevel, TextureAtlasSprite missing, Map<Identifier, TextureAtlasSprite> regions, CompletableFuture<Void> readyForUpload) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -291,15 +284,6 @@ public class SpriteLoader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.SpriteLoader.Preparations.equals(java.lang.Object):boolean");
-        }
-
-        public Preparations(int width, int height, int mipLevel, TextureAtlasSprite missing, Map<Identifier, TextureAtlasSprite> regions, CompletableFuture<Void> readyForUpload) {
-            this.width = width;
-            this.height = height;
-            this.mipLevel = mipLevel;
-            this.missing = missing;
-            this.regions = regions;
-            this.readyForUpload = readyForUpload;
         }
 
         public int width() {

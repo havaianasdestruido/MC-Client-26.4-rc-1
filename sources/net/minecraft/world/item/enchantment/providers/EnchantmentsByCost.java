@@ -17,9 +17,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/providers/EnchantmentsByCost.class */
-public final class EnchantmentsByCost extends Record implements EnchantmentProvider {
-    private final HolderSet<Enchantment> enchantments;
-    private final IntProvider cost;
+public record EnchantmentsByCost(HolderSet<Enchantment> enchantments, IntProvider cost) implements EnchantmentProvider {
     public static final MapCodec<EnchantmentsByCost> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ENCHANTMENT).fieldOf("enchantments").forGetter((v0) -> {
             return v0.enchantments();
@@ -162,11 +160,6 @@ public final class EnchantmentsByCost extends Record implements EnchantmentProvi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.providers.EnchantmentsByCost.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentsByCost(HolderSet<Enchantment> enchantments, IntProvider cost) {
-        this.enchantments = enchantments;
-        this.cost = cost;
     }
 
     public HolderSet<Enchantment> enchantments() {

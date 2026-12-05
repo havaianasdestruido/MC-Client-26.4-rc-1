@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlaceGhostRecipePacket.class */
-public final class ClientboundPlaceGhostRecipePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int containerId;
-    private final RecipeDisplay recipeDisplay;
+public record ClientboundPlaceGhostRecipePacket(int containerId, RecipeDisplay recipeDisplay) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundPlaceGhostRecipePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.CONTAINER_ID, (v0) -> {
         return v0.containerId();
     }, RecipeDisplay.STREAM_CODEC, (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundPlaceGhostRecipePacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlaceGhostRecipePacket(int containerId, RecipeDisplay recipeDisplay) {
-        this.containerId = containerId;
-        this.recipeDisplay = recipeDisplay;
     }
 
     public int containerId() {

@@ -423,10 +423,7 @@ public class Scoreboard {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/scores/Scoreboard$PackedScore.class */
-    public static final class PackedScore extends Record {
-        private final String owner;
-        private final String objective;
-        private final Score.Packed score;
+    public record PackedScore(String owner, String objective, Score.Packed score) {
         public static final Codec<PackedScore> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf(NbtUtils.LEGACY_BLOCK_STATE_ID_TAG).forGetter((v0) -> {
                 return v0.owner();
@@ -574,12 +571,6 @@ public class Scoreboard {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.Scoreboard.PackedScore.equals(java.lang.Object):boolean");
-        }
-
-        public PackedScore(String owner, String objective, Score.Packed score) {
-            this.owner = owner;
-            this.objective = objective;
-            this.score = score;
         }
 
         public String owner() {

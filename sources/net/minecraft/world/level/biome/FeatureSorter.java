@@ -27,10 +27,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 public class FeatureSorter {
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/FeatureSorter$StepFeatureData.class */
-    public static final class StepFeatureData extends Record {
-        private final List<PlacedFeature> features;
-        private final ToIntFunction<PlacedFeature> indexMapping;
-
+    public record StepFeatureData(List<PlacedFeature> features, ToIntFunction<PlacedFeature> indexMapping) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -170,11 +167,6 @@ public class FeatureSorter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.FeatureSorter.StepFeatureData.equals(java.lang.Object):boolean");
         }
 
-        public StepFeatureData(List<PlacedFeature> features, ToIntFunction<PlacedFeature> indexMapping) {
-            this.features = features;
-            this.indexMapping = indexMapping;
-        }
-
         public List<PlacedFeature> features() {
             return this.features;
         }
@@ -272,11 +264,7 @@ public class FeatureSorter {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.world.level.biome.FeatureSorter$1FeatureData  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/FeatureSorter$1FeatureData.class */
-    public static final class C1FeatureData extends Record {
-        private final int featureIndex;
-        private final int step;
-        private final PlacedFeature feature;
-
+    public record C1FeatureData(int featureIndex, int step, PlacedFeature feature) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -414,12 +402,6 @@ public class FeatureSorter {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.FeatureSorter.C1FeatureData.equals(java.lang.Object):boolean");
-        }
-
-        C1FeatureData(int featureIndex, int step, PlacedFeature feature) {
-            this.featureIndex = featureIndex;
-            this.step = step;
-            this.feature = feature;
         }
 
         public int featureIndex() {

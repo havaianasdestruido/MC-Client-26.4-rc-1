@@ -12,15 +12,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStackTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/DisplayInfo.class */
-public final class DisplayInfo extends Record {
-    private final ItemStackTemplate icon;
-    private final Component title;
-    private final Component description;
-    private final Optional<ClientAsset.ResourceTexture> background;
-    private final AdvancementType type;
-    private final boolean showToast;
-    private final boolean announceToChat;
-    private final boolean hidden;
+public record DisplayInfo(ItemStackTemplate icon, Component title, Component description, Optional<ClientAsset.ResourceTexture> background, AdvancementType type, boolean showToast, boolean announceToChat, boolean hidden) {
     public static final Codec<DisplayInfo> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ItemStackTemplate.CODEC.fieldOf("icon").forGetter((v0) -> {
             return v0.icon();
@@ -180,17 +172,6 @@ public final class DisplayInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.DisplayInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DisplayInfo(ItemStackTemplate icon, Component title, Component description, Optional<ClientAsset.ResourceTexture> background, AdvancementType type, boolean showToast, boolean announceToChat, boolean hidden) {
-        this.icon = icon;
-        this.title = title;
-        this.description = description;
-        this.background = background;
-        this.type = type;
-        this.showToast = showToast;
-        this.announceToChat = announceToChat;
-        this.hidden = hidden;
     }
 
     public ItemStackTemplate icon() {

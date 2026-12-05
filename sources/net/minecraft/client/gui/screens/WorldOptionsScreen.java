@@ -568,7 +568,7 @@ public class WorldOptionsScreen extends Screen implements HasGamemasterPermissio
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/WorldOptionsScreen$DifficultyButtons.class */
-    public static final class DifficultyButtons extends Record {
+    public static final class DifficultyButtons {
         private final LayoutElement layout;
         private final CycleButton<Difficulty> difficultyButton;
         private final LockIconButton lockButton;

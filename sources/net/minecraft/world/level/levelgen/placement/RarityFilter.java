@@ -6,8 +6,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/RarityFilter.class */
-public final class RarityFilter extends Record implements PlacementFilter {
-    private final int chance;
+public record RarityFilter(int chance) implements PlacementFilter {
     public static final MapCodec<RarityFilter> CODEC = ExtraCodecs.POSITIVE_INT.fieldOf("chance").xmap((v1) -> {
         return new RarityFilter(v1);
     }, (v0) -> {
@@ -148,10 +147,6 @@ public final class RarityFilter extends Record implements PlacementFilter {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.RarityFilter.equals(java.lang.Object):boolean");
-    }
-
-    public RarityFilter(int chance) {
-        this.chance = chance;
     }
 
     public int chance() {

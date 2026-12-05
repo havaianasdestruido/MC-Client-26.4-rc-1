@@ -108,7 +108,7 @@ public class MergeTerrainChunkStatusFix extends DataFix {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/MergeTerrainChunkStatusFix$FixedAndStatuses.class */
-    public static final class FixedAndStatuses extends Record {
+    public static final class FixedAndStatuses {
         private final Typed<?> fixed;
         private final String oldStatus;
         private final String oldTargetStatus;

@@ -8,9 +8,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.tags.TagKey;
 
 /* loaded from: client (1).jar:net/minecraft/core/registries/EmptyTagLookupWrapper.class */
-public final class EmptyTagLookupWrapper<T> extends Record implements HolderLookup.RegistryLookup.Delegate<T> {
-    private final HolderLookup.RegistryLookup<T> parent;
-
+public record EmptyTagLookupWrapper<T>(HolderLookup.RegistryLookup<T> parent) implements HolderLookup.RegistryLookup.Delegate<T> {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,10 +143,6 @@ public final class EmptyTagLookupWrapper<T> extends Record implements HolderLook
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.registries.EmptyTagLookupWrapper.equals(java.lang.Object):boolean");
-    }
-
-    public EmptyTagLookupWrapper(HolderLookup.RegistryLookup<T> parent) {
-        this.parent = parent;
     }
 
     @Override // net.minecraft.core.HolderLookup.RegistryLookup.Delegate

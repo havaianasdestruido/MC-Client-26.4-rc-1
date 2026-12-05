@@ -22,8 +22,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/SuspiciousStewEffects.class */
-public final class SuspiciousStewEffects extends Record implements ConsumableListener, TooltipProvider {
-    private final List<Entry> effects;
+public record SuspiciousStewEffects(List<Entry> effects) implements ConsumableListener, TooltipProvider {
     public static final int DEFAULT_DURATION = 160;
     public static final SuspiciousStewEffects EMPTY = new SuspiciousStewEffects(List.of());
     public static final Codec<SuspiciousStewEffects> CODEC = Entry.CODEC.listOf().xmap(SuspiciousStewEffects::new, (v0) -> {
@@ -169,10 +168,6 @@ public final class SuspiciousStewEffects extends Record implements ConsumableLis
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.SuspiciousStewEffects.equals(java.lang.Object):boolean");
     }
 
-    public SuspiciousStewEffects(List<Entry> effects) {
-        this.effects = effects;
-    }
-
     public List<Entry> effects() {
         return this.effects;
     }
@@ -200,9 +195,7 @@ public final class SuspiciousStewEffects extends Record implements ConsumableLis
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/SuspiciousStewEffects$Entry.class */
-    public static final class Entry extends Record {
-        private final Holder<MobEffect> effect;
-        private final int duration;
+    public record Entry(Holder<MobEffect> effect, int duration) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(MobEffect.CODEC.fieldOf("id").forGetter((v0) -> {
                 return v0.effect();
@@ -357,11 +350,6 @@ public final class SuspiciousStewEffects extends Record implements ConsumableLis
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.SuspiciousStewEffects.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(Holder<MobEffect> effect, int duration) {
-            this.effect = effect;
-            this.duration = duration;
         }
 
         public Holder<MobEffect> effect() {

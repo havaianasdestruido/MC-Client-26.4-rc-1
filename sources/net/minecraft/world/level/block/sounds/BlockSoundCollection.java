@@ -7,12 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/sounds/BlockSoundCollection.class */
-public final class BlockSoundCollection<T> extends Record {
-    private final T breakSound;
-    private final T stepSound;
-    private final T placeSound;
-    private final T hitSound;
-    private final T fallSound;
+public record BlockSoundCollection<T>(T breakSound, T stepSound, T placeSound, T hitSound, T fallSound) {
     public static final BlockSoundCollection<Boolean> SELECT_ALL = create(true);
     public static final BlockSoundCollection<Boolean> SELECT_NONE = create(false);
 
@@ -150,14 +145,6 @@ public final class BlockSoundCollection<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.sounds.BlockSoundCollection.equals(java.lang.Object):boolean");
-    }
-
-    public BlockSoundCollection(T breakSound, T stepSound, T placeSound, T hitSound, T fallSound) {
-        this.breakSound = breakSound;
-        this.stepSound = stepSound;
-        this.placeSound = placeSound;
-        this.hitSound = hitSound;
-        this.fallSound = fallSound;
     }
 
     public T breakSound() {

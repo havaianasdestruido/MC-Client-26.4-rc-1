@@ -24,25 +24,7 @@ import net.minecraft.util.profiling.jfr.stats.TimedStatSummary;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/parse/JfrStatsResult.class */
-public final class JfrStatsResult extends Record {
-    private final Instant recordingStarted;
-    private final Instant recordingEnded;
-    private final Duration recordingDuration;
-    private final Duration worldCreationDuration;
-    private final List<FpsStat> fps;
-    private final List<TickTimeStat> serverTickTimes;
-    private final List<CpuLoadStat> cpuLoadStats;
-    private final GcHeapStat.Summary heapSummary;
-    private final ThreadAllocationStat.Summary threadAllocationSummary;
-    private final IoSummary<PacketIdentification> receivedPacketsSummary;
-    private final IoSummary<PacketIdentification> sentPacketsSummary;
-    private final IoSummary<ChunkIdentification> writtenChunks;
-    private final IoSummary<ChunkIdentification> readChunks;
-    private final FileIOStat.Summary fileWrites;
-    private final FileIOStat.Summary fileReads;
-    private final List<ChunkGenStat> chunkGenStats;
-    private final List<StructureGenStat> structureGenStats;
-
+public record JfrStatsResult(Instant recordingStarted, Instant recordingEnded, Duration recordingDuration, Duration worldCreationDuration, List<FpsStat> fps, List<TickTimeStat> serverTickTimes, List<CpuLoadStat> cpuLoadStats, GcHeapStat.Summary heapSummary, ThreadAllocationStat.Summary threadAllocationSummary, IoSummary<PacketIdentification> receivedPacketsSummary, IoSummary<PacketIdentification> sentPacketsSummary, IoSummary<ChunkIdentification> writtenChunks, IoSummary<ChunkIdentification> readChunks, FileIOStat.Summary fileWrites, FileIOStat.Summary fileReads, List<ChunkGenStat> chunkGenStats, List<StructureGenStat> structureGenStats) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -177,26 +159,6 @@ public final class JfrStatsResult extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.parse.JfrStatsResult.equals(java.lang.Object):boolean");
-    }
-
-    public JfrStatsResult(Instant recordingStarted, Instant recordingEnded, Duration recordingDuration, Duration worldCreationDuration, List<FpsStat> fps, List<TickTimeStat> serverTickTimes, List<CpuLoadStat> cpuLoadStats, GcHeapStat.Summary heapSummary, ThreadAllocationStat.Summary threadAllocationSummary, IoSummary<PacketIdentification> receivedPacketsSummary, IoSummary<PacketIdentification> sentPacketsSummary, IoSummary<ChunkIdentification> writtenChunks, IoSummary<ChunkIdentification> readChunks, FileIOStat.Summary fileWrites, FileIOStat.Summary fileReads, List<ChunkGenStat> chunkGenStats, List<StructureGenStat> structureGenStats) {
-        this.recordingStarted = recordingStarted;
-        this.recordingEnded = recordingEnded;
-        this.recordingDuration = recordingDuration;
-        this.worldCreationDuration = worldCreationDuration;
-        this.fps = fps;
-        this.serverTickTimes = serverTickTimes;
-        this.cpuLoadStats = cpuLoadStats;
-        this.heapSummary = heapSummary;
-        this.threadAllocationSummary = threadAllocationSummary;
-        this.receivedPacketsSummary = receivedPacketsSummary;
-        this.sentPacketsSummary = sentPacketsSummary;
-        this.writtenChunks = writtenChunks;
-        this.readChunks = readChunks;
-        this.fileWrites = fileWrites;
-        this.fileReads = fileReads;
-        this.chunkGenStats = chunkGenStats;
-        this.structureGenStats = structureGenStats;
     }
 
     public Instant recordingStarted() {

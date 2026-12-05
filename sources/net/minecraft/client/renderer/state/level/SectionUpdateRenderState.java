@@ -3,11 +3,7 @@ package net.minecraft.client.renderer.state.level;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/SectionUpdateRenderState.class */
-public final class SectionUpdateRenderState extends Record {
-    private final long sectionNode;
-    private final boolean playerChanged;
-    private final RenderSectionRegion region;
-
+public record SectionUpdateRenderState(long sectionNode, boolean playerChanged, RenderSectionRegion region) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,12 +138,6 @@ public final class SectionUpdateRenderState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.SectionUpdateRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public SectionUpdateRenderState(long sectionNode, boolean playerChanged, RenderSectionRegion region) {
-        this.sectionNode = sectionNode;
-        this.playerChanged = playerChanged;
-        this.region = region;
     }
 
     public long sectionNode() {

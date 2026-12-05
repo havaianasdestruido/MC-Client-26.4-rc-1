@@ -20,8 +20,7 @@ import net.minecraft.world.item.slot.SlotSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/commands/item/BlockItemAccessor.class */
-public final class BlockItemAccessor extends Record implements ItemAccessor<BlockPos> {
-    private final BlockPos pos;
+public record BlockItemAccessor(BlockPos pos) implements ItemAccessor<BlockPos> {
     public static final ArgProvider.Factory<ItemAccessor<?>> PROVIDER = arg -> {
         return ArgProvider.create("block", () -> {
             return Commands.argument(arg, BlockPosArgument.blockPos());
@@ -171,10 +170,6 @@ public final class BlockItemAccessor extends Record implements ItemAccessor<Bloc
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.commands.item.BlockItemAccessor.equals(java.lang.Object):boolean");
-    }
-
-    public BlockItemAccessor(BlockPos pos) {
-        this.pos = pos;
     }
 
     public BlockPos pos() {

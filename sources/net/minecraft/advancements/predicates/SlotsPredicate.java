@@ -10,8 +10,7 @@ import net.minecraft.world.inventory.SlotRanges;
 import net.minecraft.world.item.ItemInstance;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/SlotsPredicate.class */
-public final class SlotsPredicate extends Record {
-    private final Map<SlotRange, ItemPredicate> slots;
+public record SlotsPredicate(Map<SlotRange, ItemPredicate> slots) {
     public static final Codec<SlotsPredicate> CODEC = Codec.unboundedMap(SlotRanges.CODEC, ItemPredicate.CODEC).xmap(SlotsPredicate::new, (v0) -> {
         return v0.slots();
     });
@@ -150,10 +149,6 @@ public final class SlotsPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.SlotsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public SlotsPredicate(Map<SlotRange, ItemPredicate> slots) {
-        this.slots = slots;
     }
 
     public Map<SlotRange, ItemPredicate> slots() {

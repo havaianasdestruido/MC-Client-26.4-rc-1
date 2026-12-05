@@ -93,9 +93,7 @@ public abstract class ResourceOrIdArgument<Raw, Value> implements SerializableAr
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/ResourceOrIdArgument$InlineResult.class */
-    public static final class InlineResult<T, O> extends Record implements Result<T, O> {
-        private final O value;
-
+    public record InlineResult<T, O>(O value) implements Result<T, O> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -235,10 +233,6 @@ public abstract class ResourceOrIdArgument<Raw, Value> implements SerializableAr
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.ResourceOrIdArgument.InlineResult.equals(java.lang.Object):boolean");
         }
 
-        public InlineResult(O value) {
-            this.value = value;
-        }
-
         public O value() {
             return this.value;
         }
@@ -252,9 +246,7 @@ public abstract class ResourceOrIdArgument<Raw, Value> implements SerializableAr
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/ResourceOrIdArgument$ReferenceResult.class */
-    public static final class ReferenceResult<T, O> extends Record implements Result<T, O> {
-        private final ResourceKey<T> key;
-
+    public record ReferenceResult<T, O>(ResourceKey<T> key) implements Result<T, O> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -392,10 +384,6 @@ public abstract class ResourceOrIdArgument<Raw, Value> implements SerializableAr
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.ResourceOrIdArgument.ReferenceResult.equals(java.lang.Object):boolean");
-        }
-
-        public ReferenceResult(ResourceKey<T> key) {
-            this.key = key;
         }
 
         public ResourceKey<T> key() {

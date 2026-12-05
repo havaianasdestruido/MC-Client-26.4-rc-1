@@ -7,7 +7,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/AlwaysTrueTest.class */
-public final class AlwaysTrueTest extends Record implements RuleTest {
+public final class AlwaysTrueTest implements RuleTest {
     public static final MapCodec<AlwaysTrueTest> CODEC = MapCodec.unit(() -> {
         return INSTANCE;
     });

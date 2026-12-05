@@ -12,9 +12,7 @@ import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/PlayerDto.class */
-public final class PlayerDto extends Record {
-    private final Optional<UUID> id;
-    private final Optional<String> name;
+public record PlayerDto(Optional<UUID> id, Optional<String> name) {
     public static final MapCodec<PlayerDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(UUIDUtil.STRING_CODEC.optionalFieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -157,11 +155,6 @@ public final class PlayerDto extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.PlayerDto.equals(java.lang.Object):boolean");
-    }
-
-    public PlayerDto(Optional<UUID> id, Optional<String> name) {
-        this.id = id;
-        this.name = name;
     }
 
     public Optional<UUID> id() {

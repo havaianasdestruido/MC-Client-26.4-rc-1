@@ -1,16 +1,7 @@
 package net.minecraft.client.model.geom;
 
 /* loaded from: client (1).jar:net/minecraft/client/model/geom/PartPose.class */
-public final class PartPose extends Record {
-    private final float x;
-    private final float y;
-    private final float z;
-    private final float xRot;
-    private final float yRot;
-    private final float zRot;
-    private final float xScale;
-    private final float yScale;
-    private final float zScale;
+public record PartPose(float x, float y, float z, float xRot, float yRot, float zRot, float xScale, float yScale, float zScale) {
     public static final PartPose ZERO = offsetAndRotation(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,18 +138,6 @@ public final class PartPose extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.geom.PartPose.equals(java.lang.Object):boolean");
-    }
-
-    public PartPose(float x, float y, float z, float xRot, float yRot, float zRot, float xScale, float yScale, float zScale) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.xRot = xRot;
-        this.yRot = yRot;
-        this.zRot = zRot;
-        this.xScale = xScale;
-        this.yScale = yScale;
-        this.zScale = zScale;
     }
 
     public float x() {

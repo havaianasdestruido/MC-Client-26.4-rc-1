@@ -34,13 +34,7 @@ import net.minecraft.world.level.block.state.StateHolder;
 import net.minecraft.world.level.gamerules.GameRuleType;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/Schema.class */
-public final class Schema<T> extends Record {
-    private final Optional<URI> reference;
-    private final List<String> type;
-    private final Optional<Schema<?>> items;
-    private final Map<String, Schema<?>> properties;
-    private final List<String> enumValues;
-    private final Codec<T> codec;
+public record Schema<T>(Optional<URI> reference, List<String> type, Optional<Schema<?>> items, Map<String, Schema<?>> properties, List<String> enumValues, Codec<T> codec) {
     public static final Codec<? extends Schema<?>> CODEC = Codec.recursive("Schema", subCodec -> {
         return RecordCodecBuilder.create(i -> {
             return i.group(ReferenceUtil.REFERENCE_CODEC.optionalFieldOf("$ref").forGetter((v0) -> {
@@ -224,15 +218,6 @@ public final class Schema<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.Schema.equals(java.lang.Object):boolean");
-    }
-
-    public Schema(Optional<URI> reference, List<String> type, Optional<Schema<?>> items, Map<String, Schema<?>> properties, List<String> enumValues, Codec<T> codec) {
-        this.reference = reference;
-        this.type = type;
-        this.items = items;
-        this.properties = properties;
-        this.enumValues = enumValues;
-        this.codec = codec;
     }
 
     public Optional<URI> reference() {

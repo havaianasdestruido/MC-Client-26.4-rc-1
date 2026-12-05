@@ -25,9 +25,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/TeleportRandomlyConsumeEffect.class */
-public final class TeleportRandomlyConsumeEffect extends Record implements ConsumeEffect {
-    private final float diameter;
-    private final boolean directionalParticles;
+public record TeleportRandomlyConsumeEffect(float diameter, boolean directionalParticles) implements ConsumeEffect {
     private static final float DEFAULT_DIAMETER = 16.0f;
     public static final MapCodec<TeleportRandomlyConsumeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("diameter", Float.valueOf(16.0f)).forGetter((v0) -> {
@@ -180,11 +178,6 @@ public final class TeleportRandomlyConsumeEffect extends Record implements Consu
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public TeleportRandomlyConsumeEffect(float diameter, boolean directionalParticles) {
-        this.diameter = diameter;
-        this.directionalParticles = directionalParticles;
     }
 
     public float diameter() {

@@ -96,7 +96,7 @@ public class QuadParticleFeatureRenderer implements FeatureRenderer<Submit> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$PreparedGroup.class */
-    public static final class PreparedGroup extends Record {
+    public static final class PreparedGroup {
         private final Map<SingleQuadParticle.Layer, StagedVertexBuffer.Draw> layers;
         private final Map<SingleQuadParticle.Layer, TextureHandle> textures;
         private final boolean translucent;
@@ -260,10 +260,7 @@ public class QuadParticleFeatureRenderer implements FeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final QuadParticleRenderState particles;
-        private final boolean translucent;
-
+    public record Submit(QuadParticleRenderState particles, boolean translucent) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -401,11 +398,6 @@ public class QuadParticleFeatureRenderer implements FeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(QuadParticleRenderState particles, boolean translucent) {
-            this.particles = particles;
-            this.translucent = translucent;
         }
 
         public QuadParticleRenderState particles() {

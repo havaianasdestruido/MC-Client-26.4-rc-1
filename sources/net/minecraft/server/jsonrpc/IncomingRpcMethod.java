@@ -40,11 +40,7 @@ public interface IncomingRpcMethod<Params, Result> {
     JsonElement apply(MinecraftApi minecraftApi, JsonElement paramsJson, ClientInfo clientInfo);
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/IncomingRpcMethod$Attributes.class */
-    public static final class Attributes extends Record {
-        private final boolean runOnMainThread;
-        private final boolean discoverable;
-        private final boolean allowPreServerInit;
-
+    public record Attributes(boolean runOnMainThread, boolean discoverable, boolean allowPreServerInit) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -184,12 +180,6 @@ public interface IncomingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.IncomingRpcMethod.Attributes.equals(java.lang.Object):boolean");
         }
 
-        public Attributes(boolean runOnMainThread, boolean discoverable, boolean allowPreServerInit) {
-            this.runOnMainThread = runOnMainThread;
-            this.discoverable = discoverable;
-            this.allowPreServerInit = allowPreServerInit;
-        }
-
         public boolean runOnMainThread() {
             return this.runOnMainThread;
         }
@@ -204,11 +194,7 @@ public interface IncomingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/IncomingRpcMethod$ParameterlessMethod.class */
-    public static final class ParameterlessMethod<Params, Result> extends Record implements IncomingRpcMethod<Params, Result> {
-        private final MethodInfo<Params, Result> info;
-        private final Attributes attributes;
-        private final ParameterlessRpcMethodFunction<Result> supplier;
-
+    public record ParameterlessMethod<Params, Result>(MethodInfo<Params, Result> info, Attributes attributes, ParameterlessRpcMethodFunction<Result> supplier) implements IncomingRpcMethod<Params, Result> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -348,12 +334,6 @@ public interface IncomingRpcMethod<Params, Result> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.IncomingRpcMethod.ParameterlessMethod.equals(java.lang.Object):boolean");
         }
 
-        public ParameterlessMethod(MethodInfo<Params, Result> info, Attributes attributes, ParameterlessRpcMethodFunction<Result> supplier) {
-            this.info = info;
-            this.attributes = attributes;
-            this.supplier = supplier;
-        }
-
         @Override // net.minecraft.server.jsonrpc.IncomingRpcMethod
         public MethodInfo<Params, Result> info() {
             return this.info;
@@ -385,11 +365,7 @@ public interface IncomingRpcMethod<Params, Result> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/IncomingRpcMethod$Method.class */
-    public static final class Method<Params, Result> extends Record implements IncomingRpcMethod<Params, Result> {
-        private final MethodInfo<Params, Result> info;
-        private final Attributes attributes;
-        private final RpcMethodFunction<Params, Result> function;
-
+    public record Method<Params, Result>(MethodInfo<Params, Result> info, Attributes attributes, RpcMethodFunction<Params, Result> function) implements IncomingRpcMethod<Params, Result> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -527,12 +503,6 @@ public interface IncomingRpcMethod<Params, Result> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.IncomingRpcMethod.Method.equals(java.lang.Object):boolean");
-        }
-
-        public Method(MethodInfo<Params, Result> info, Attributes attributes, RpcMethodFunction<Params, Result> function) {
-            this.info = info;
-            this.attributes = attributes;
-            this.function = function;
         }
 
         @Override // net.minecraft.server.jsonrpc.IncomingRpcMethod

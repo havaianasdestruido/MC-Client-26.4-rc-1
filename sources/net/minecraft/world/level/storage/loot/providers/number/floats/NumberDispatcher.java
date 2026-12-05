@@ -7,9 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.DispatcherProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/NumberDispatcher.class */
-public final class NumberDispatcher extends Record implements ContextFloatProvider, DispatcherProvider<ContextFloatProvider> {
-    private final List<DispatcherProvider.Case<ContextFloatProvider>> cases;
-    private final Holder<ContextFloatProvider> defaultValue;
+public record NumberDispatcher(List<DispatcherProvider.Case<ContextFloatProvider>> cases, Holder<ContextFloatProvider> defaultValue) implements ContextFloatProvider, DispatcherProvider<ContextFloatProvider> {
     public static final MapCodec<NumberDispatcher> MAP_CODEC = DispatcherProvider.mapCodec(ContextFloatProviders.CODEC, ContextFloatProviders.exactly(0.0f), NumberDispatcher::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,11 +144,6 @@ public final class NumberDispatcher extends Record implements ContextFloatProvid
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.NumberDispatcher.equals(java.lang.Object):boolean");
-    }
-
-    public NumberDispatcher(List<DispatcherProvider.Case<ContextFloatProvider>> cases, Holder<ContextFloatProvider> defaultValue) {
-        this.cases = cases;
-        this.defaultValue = defaultValue;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.DispatcherProvider

@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/FromFloat.class */
-public final class FromFloat extends Record implements ContextIntProvider, UnaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> input;
+public record FromFloat(Holder<ContextFloatProvider> input) implements ContextIntProvider, UnaryProvider<ContextFloatProvider> {
     public static final MapCodec<FromFloat> MAP_CODEC = UnaryProvider.codec(ContextFloatProviders.CODEC, FromFloat::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class FromFloat extends Record implements ContextIntProvider, Unary
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.FromFloat.equals(java.lang.Object):boolean");
-    }
-
-    public FromFloat(Holder<ContextFloatProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

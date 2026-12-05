@@ -12,12 +12,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetScorePacket.class */
-public final class ClientboundSetScorePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final String owner;
-    private final String objectiveName;
-    private final int score;
-    private final Optional<Component> display;
-    private final Optional<NumberFormat> numberFormat;
+public record ClientboundSetScorePacket(String owner, String objectiveName, int score, Optional<Component> display, Optional<NumberFormat> numberFormat) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetScorePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.owner();
     }, ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -166,14 +161,6 @@ public final class ClientboundSetScorePacket extends Record implements Packet<Cl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetScorePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetScorePacket(String owner, String objectiveName, int score, Optional<Component> display, Optional<NumberFormat> numberFormat) {
-        this.owner = owner;
-        this.objectiveName = objectiveName;
-        this.score = score;
-        this.display = display;
-        this.numberFormat = numberFormat;
     }
 
     public String owner() {

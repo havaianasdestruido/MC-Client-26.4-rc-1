@@ -13,9 +13,7 @@ import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/FireworksPredicate.class */
-public final class FireworksPredicate extends Record implements SingleComponentItemPredicate<Fireworks> {
-    private final Optional<CollectionPredicate<FireworkExplosion, FireworkExplosionPredicate.FireworkPredicate>> explosions;
-    private final MinMaxBounds.Ints flightDuration;
+public record FireworksPredicate(Optional<CollectionPredicate<FireworkExplosion, FireworkExplosionPredicate.FireworkPredicate>> explosions, MinMaxBounds.Ints flightDuration) implements SingleComponentItemPredicate<Fireworks> {
     public static final Codec<FireworksPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CollectionPredicate.codec(FireworkExplosionPredicate.FireworkPredicate.CODEC).optionalFieldOf("explosions").forGetter((v0) -> {
             return v0.explosions();
@@ -158,11 +156,6 @@ public final class FireworksPredicate extends Record implements SingleComponentI
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.FireworksPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public FireworksPredicate(Optional<CollectionPredicate<FireworkExplosion, FireworkExplosionPredicate.FireworkPredicate>> explosions, MinMaxBounds.Ints flightDuration) {
-        this.explosions = explosions;
-        this.flightDuration = flightDuration;
     }
 
     public Optional<CollectionPredicate<FireworkExplosion, FireworkExplosionPredicate.FireworkPredicate>> explosions() {

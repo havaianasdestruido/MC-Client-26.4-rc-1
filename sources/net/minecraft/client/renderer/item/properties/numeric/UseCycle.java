@@ -9,8 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/UseCycle.class */
-public final class UseCycle extends Record implements RangeSelectItemModelProperty {
-    private final float period;
+public record UseCycle(float period) implements RangeSelectItemModelProperty {
     public static final MapCodec<UseCycle> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("period", Float.valueOf(1.0f)).forGetter((v0) -> {
             return v0.period();
@@ -153,10 +152,6 @@ public final class UseCycle extends Record implements RangeSelectItemModelProper
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.numeric.UseCycle.equals(java.lang.Object):boolean");
-    }
-
-    public UseCycle(float period) {
-        this.period = period;
     }
 
     public float period() {

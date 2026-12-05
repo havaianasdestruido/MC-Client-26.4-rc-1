@@ -333,11 +333,7 @@ public class CloudRenderer extends SimplePreparableReloadListener<Optional<Textu
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/CloudRenderer$TextureData.class */
-    public static final class TextureData extends Record {
-        private final long[] cells;
-        private final int width;
-        private final int height;
-
+    public record TextureData(long[] cells, int width, int height) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -475,12 +471,6 @@ public class CloudRenderer extends SimplePreparableReloadListener<Optional<Textu
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.CloudRenderer.TextureData.equals(java.lang.Object):boolean");
-        }
-
-        public TextureData(long[] cells, int width, int height) {
-            this.cells = cells;
-            this.width = width;
-            this.height = height;
         }
 
         public long[] cells() {

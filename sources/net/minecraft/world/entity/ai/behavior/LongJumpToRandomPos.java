@@ -206,10 +206,7 @@ public class LongJumpToRandomPos<E extends Mob> extends Behavior<E> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/behavior/LongJumpToRandomPos$PossibleJump.class */
-    public static final class PossibleJump extends Record {
-        private final BlockPos targetPos;
-        private final int weight;
-
+    public record PossibleJump(BlockPos targetPos, int weight) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -347,11 +344,6 @@ public class LongJumpToRandomPos<E extends Mob> extends Behavior<E> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.behavior.LongJumpToRandomPos.PossibleJump.equals(java.lang.Object):boolean");
-        }
-
-        public PossibleJump(BlockPos targetPos, int weight) {
-            this.targetPos = targetPos;
-            this.weight = weight;
         }
 
         public BlockPos targetPos() {

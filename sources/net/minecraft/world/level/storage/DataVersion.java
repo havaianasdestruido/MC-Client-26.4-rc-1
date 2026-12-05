@@ -3,9 +3,7 @@ package net.minecraft.world.level.storage;
 import net.minecraft.SharedConstants;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/DataVersion.class */
-public final class DataVersion extends Record {
-    private final int version;
-    private final String series;
+public record DataVersion(int version, String series) {
     public static final String MAIN_SERIES = "main";
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -142,11 +140,6 @@ public final class DataVersion extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.DataVersion.equals(java.lang.Object):boolean");
-    }
-
-    public DataVersion(int version, String series) {
-        this.version = version;
-        this.series = series;
     }
 
     public int version() {

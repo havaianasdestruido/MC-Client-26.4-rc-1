@@ -480,11 +480,7 @@ public class TagValueOutput implements ValueOutput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueOutput$EncodeToFieldFailedProblem.class */
-    public static final class EncodeToFieldFailedProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final Object value;
-        private final DataResult.Error<?> error;
-
+    public record EncodeToFieldFailedProblem(String name, Object value, DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -624,12 +620,6 @@ public class TagValueOutput implements ValueOutput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueOutput.EncodeToFieldFailedProblem.equals(java.lang.Object):boolean");
         }
 
-        public EncodeToFieldFailedProblem(String name, Object value, DataResult.Error<?> error) {
-            this.name = name;
-            this.value = value;
-            this.error = error;
-        }
-
         public String name() {
             return this.name;
         }
@@ -649,11 +639,7 @@ public class TagValueOutput implements ValueOutput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueOutput$EncodeToListFailedProblem.class */
-    public static final class EncodeToListFailedProblem extends Record implements ProblemReporter.Warning {
-        private final String name;
-        private final Object value;
-        private final DataResult.Error<?> error;
-
+    public record EncodeToListFailedProblem(String name, Object value, DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -793,12 +779,6 @@ public class TagValueOutput implements ValueOutput {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueOutput.EncodeToListFailedProblem.equals(java.lang.Object):boolean");
         }
 
-        public EncodeToListFailedProblem(String name, Object value, DataResult.Error<?> error) {
-            this.name = name;
-            this.value = value;
-            this.error = error;
-        }
-
         public String name() {
             return this.name;
         }
@@ -818,10 +798,7 @@ public class TagValueOutput implements ValueOutput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/TagValueOutput$EncodeToMapFailedProblem.class */
-    public static final class EncodeToMapFailedProblem extends Record implements ProblemReporter.Warning {
-        private final Object value;
-        private final DataResult.Error<?> error;
-
+    public record EncodeToMapFailedProblem(Object value, DataResult.Error<?> error) implements ProblemReporter.Warning {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -959,11 +936,6 @@ public class TagValueOutput implements ValueOutput {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.TagValueOutput.EncodeToMapFailedProblem.equals(java.lang.Object):boolean");
-        }
-
-        public EncodeToMapFailedProblem(Object value, DataResult.Error<?> error) {
-            this.value = value;
-            this.error = error;
         }
 
         public Object value() {

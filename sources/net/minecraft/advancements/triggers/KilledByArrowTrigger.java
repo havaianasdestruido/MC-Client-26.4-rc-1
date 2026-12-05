@@ -47,11 +47,7 @@ public class KilledByArrowTrigger extends SimpleCriterionTrigger<TriggerInstance
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/KilledByArrowTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final List<Holder<LootItemCondition>> victims;
-        private final MinMaxBounds.Ints uniqueEntityTypes;
-        private final Optional<ItemPredicate> firedFromWeapon;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, List<Holder<LootItemCondition>> victims, MinMaxBounds.Ints uniqueEntityTypes, Optional<ItemPredicate> firedFromWeapon) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -201,13 +197,6 @@ public class KilledByArrowTrigger extends SimpleCriterionTrigger<TriggerInstance
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.KilledByArrowTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, List<Holder<LootItemCondition>> victims, MinMaxBounds.Ints uniqueEntityTypes, Optional<ItemPredicate> firedFromWeapon) {
-            this.player = player;
-            this.victims = victims;
-            this.uniqueEntityTypes = uniqueEntityTypes;
-            this.firedFromWeapon = firedFromWeapon;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

@@ -75,12 +75,7 @@ public class MovingBlockFeatureRenderer extends RenderTypeFeatureRenderer<Submit
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/MovingBlockFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements TranslucentSubmit {
-        private final Matrix4fc pose;
-        private final MovingBlockRenderState movingBlockRenderState;
-        private final int outlineColor;
-        private final boolean forceTranslucent;
-
+    public record Submit(Matrix4fc pose, MovingBlockRenderState movingBlockRenderState, int outlineColor, boolean forceTranslucent) implements TranslucentSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -218,13 +213,6 @@ public class MovingBlockFeatureRenderer extends RenderTypeFeatureRenderer<Submit
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(Matrix4fc pose, MovingBlockRenderState movingBlockRenderState, int outlineColor, boolean forceTranslucent) {
-            this.pose = pose;
-            this.movingBlockRenderState = movingBlockRenderState;
-            this.outlineColor = outlineColor;
-            this.forceTranslucent = forceTranslucent;
         }
 
         public Matrix4fc pose() {

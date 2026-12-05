@@ -13,9 +13,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 @Deprecated
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/RandomSelectorFeature.class */
-public final class RandomSelectorFeature extends Record implements Feature {
-    private final List<WeightedPlacedFeature> features;
-    private final Holder<PlacedFeature> defaultFeature;
+public record RandomSelectorFeature(List<WeightedPlacedFeature> features, Holder<PlacedFeature> defaultFeature) implements Feature {
     public static final MapCodec<RandomSelectorFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WeightedPlacedFeature.CODEC.listOf().fieldOf("features").forGetter((v0) -> {
             return v0.features();
@@ -166,11 +164,6 @@ public final class RandomSelectorFeature extends Record implements Feature {
 
     public Holder<PlacedFeature> defaultFeature() {
         return this.defaultFeature;
-    }
-
-    public RandomSelectorFeature(List<WeightedPlacedFeature> features, Holder<PlacedFeature> defaultFeature) {
-        this.features = features;
-        this.defaultFeature = defaultFeature;
     }
 
     @Override // net.minecraft.world.level.levelgen.feature.Feature

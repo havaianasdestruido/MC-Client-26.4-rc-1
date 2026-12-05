@@ -11,9 +11,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.class */
-public final class EnvironmentAttributeCheck<Value> extends Record implements LootItemCondition.ContextUser {
-    private final EnvironmentAttribute<Value> attribute;
-    private final Value value;
+public record EnvironmentAttributeCheck<Value>(EnvironmentAttribute<Value> attribute, Value value) implements LootItemCondition.ContextUser {
     public static final MapCodec<EnvironmentAttributeCheck<?>> MAP_CODEC = EnvironmentAttributes.CODEC.dispatchMap("attribute", (v0) -> {
         return v0.attribute();
     }, EnvironmentAttributeCheck::createCodec);
@@ -152,11 +150,6 @@ public final class EnvironmentAttributeCheck<Value> extends Record implements Lo
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.EnvironmentAttributeCheck.equals(java.lang.Object):boolean");
-    }
-
-    public EnvironmentAttributeCheck(EnvironmentAttribute<Value> attribute, Value value) {
-        this.attribute = attribute;
-        this.value = value;
     }
 
     public EnvironmentAttribute<Value> attribute() {

@@ -112,7 +112,7 @@ public enum AdvancementTabType {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/advancements/AdvancementTabType$Sprites.class */
-    private static final class Sprites extends Record {
+    private static final class Sprites {
         private final Identifier first;
         private final Identifier middle;
         private final Identifier last;

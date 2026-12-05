@@ -7,14 +7,7 @@ import net.minecraft.world.entity.Entity;
 import org.apache.commons.lang3.mutable.MutableInt;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/ResolutionContext.class */
-public final class ResolutionContext extends Record {
-    private final CommandSourceStack source;
-    private final Entity defaultScoreboardEntity;
-    private final Predicate<ObjectInfo> objectInfoValidator;
-    private final int depthLimit;
-    private final LimitBehavior depthLimitBehavior;
-    private final int resolvedComponentLimit;
-    private final MutableInt resolvedComponentCount;
+public record ResolutionContext(CommandSourceStack source, Entity defaultScoreboardEntity, Predicate<ObjectInfo> objectInfoValidator, int depthLimit, LimitBehavior depthLimitBehavior, int resolvedComponentLimit, MutableInt resolvedComponentCount) {
     private static final int DEFAULT_RESOLVED_COMPONENT_LIMIT = 65536;
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/ResolutionContext$LimitBehavior.class */
@@ -157,16 +150,6 @@ public final class ResolutionContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ResolutionContext.equals(java.lang.Object):boolean");
-    }
-
-    public ResolutionContext(CommandSourceStack source, Entity defaultScoreboardEntity, Predicate<ObjectInfo> objectInfoValidator, int depthLimit, LimitBehavior depthLimitBehavior, int resolvedComponentLimit, MutableInt resolvedComponentCount) {
-        this.source = source;
-        this.defaultScoreboardEntity = defaultScoreboardEntity;
-        this.objectInfoValidator = objectInfoValidator;
-        this.depthLimit = depthLimit;
-        this.depthLimitBehavior = depthLimitBehavior;
-        this.resolvedComponentLimit = resolvedComponentLimit;
-        this.resolvedComponentCount = resolvedComponentCount;
     }
 
     public CommandSourceStack source() {

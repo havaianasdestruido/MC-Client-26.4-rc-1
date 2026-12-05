@@ -11,9 +11,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/SeededContainerLoot.class */
-public final class SeededContainerLoot extends Record implements TooltipProvider {
-    private final ResourceKey<LootTable> lootTable;
-    private final long seed;
+public record SeededContainerLoot(ResourceKey<LootTable> lootTable, long seed) implements TooltipProvider {
     private static final Component UNKNOWN_CONTENTS = Component.translatable("item.container.loot_table.unknown");
     public static final Codec<SeededContainerLoot> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(LootTable.KEY_CODEC.fieldOf("loot_table").forGetter((v0) -> {
@@ -159,11 +157,6 @@ public final class SeededContainerLoot extends Record implements TooltipProvider
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.SeededContainerLoot.equals(java.lang.Object):boolean");
-    }
-
-    public SeededContainerLoot(ResourceKey<LootTable> lootTable, long seed) {
-        this.lootTable = lootTable;
-        this.seed = seed;
     }
 
     public ResourceKey<LootTable> lootTable() {

@@ -17,9 +17,7 @@ public interface OutgoingChatMessage {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/OutgoingChatMessage$Player.class */
-    public static final class Player extends Record implements OutgoingChatMessage {
-        private final PlayerChatMessage message;
-
+    public record Player(PlayerChatMessage message) implements OutgoingChatMessage {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -159,10 +157,6 @@ public interface OutgoingChatMessage {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.OutgoingChatMessage.Player.equals(java.lang.Object):boolean");
         }
 
-        public Player(PlayerChatMessage message) {
-            this.message = message;
-        }
-
         public PlayerChatMessage message() {
             return this.message;
         }
@@ -182,9 +176,7 @@ public interface OutgoingChatMessage {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/OutgoingChatMessage$Disguised.class */
-    public static final class Disguised extends Record implements OutgoingChatMessage {
-        private final Component content;
-
+    public record Disguised(Component content) implements OutgoingChatMessage {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -322,10 +314,6 @@ public interface OutgoingChatMessage {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.OutgoingChatMessage.Disguised.equals(java.lang.Object):boolean");
-        }
-
-        public Disguised(Component content) {
-            this.content = content;
         }
 
         @Override // net.minecraft.network.chat.OutgoingChatMessage

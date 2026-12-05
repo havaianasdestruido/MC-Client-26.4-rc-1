@@ -4,16 +4,11 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsConfigurationDto.class */
-public final class RealmsConfigurationDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("options")
-    private final RealmsSlotUpdateDto options;
-    @SerializedName("settings")
-    private final List<RealmsSetting> settings;
-    @SerializedName("regionSelectionPreference")
-    private final RegionSelectionPreferenceDto regionSelectionPreference;
-    @SerializedName("description")
-    private final RealmsDescriptionDto description;
-
+public record RealmsConfigurationDto(@SerializedName(         )
+    private final RealmsSlotUpdateDto options, @SerializedName(          )
+    private final List<RealmsSetting> settings, @SerializedName(                           )
+    private final RegionSelectionPreferenceDto regionSelectionPreference, @SerializedName(             )
+    private final RealmsDescriptionDto description) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,13 +143,6 @@ public final class RealmsConfigurationDto extends Record implements ReflectionBa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsConfigurationDto.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsConfigurationDto(RealmsSlotUpdateDto options, List<RealmsSetting> settings, RegionSelectionPreferenceDto regionSelectionPreference, RealmsDescriptionDto description) {
-        this.options = options;
-        this.settings = settings;
-        this.regionSelectionPreference = regionSelectionPreference;
-        this.description = description;
     }
 
     @SerializedName("options")

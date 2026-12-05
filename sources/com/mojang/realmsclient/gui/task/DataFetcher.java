@@ -41,7 +41,7 @@ public class DataFetcher {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/gui/task/DataFetcher$ComputationResult.class */
-    public static final class ComputationResult<T> extends Record {
+    public static final class ComputationResult<T> {
         private final Either<T, Exception> value;
         private final long time;
 
@@ -200,7 +200,7 @@ public class DataFetcher {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/gui/task/DataFetcher$SuccessfulComputationResult.class */
-    public static final class SuccessfulComputationResult<T> extends Record {
+    public static final class SuccessfulComputationResult<T> {
         private final T value;
         private final long time;
 

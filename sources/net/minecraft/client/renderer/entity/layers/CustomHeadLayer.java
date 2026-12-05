@@ -87,12 +87,7 @@ public class CustomHeadLayer<S extends LivingEntityRenderState, M extends Entity
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.class */
-    public static final class Transforms extends Record {
-        private final float yOffset;
-        private final float skullYOffset;
-        private final float horizontalScale;
-        private final float verticalScale;
-        private final Function<PlayerSkinRenderCache.RenderInfo, RenderType> playerSkinRenderTypeResolver;
+    public record Transforms(float yOffset, float skullYOffset, float horizontalScale, float verticalScale, Function<PlayerSkinRenderCache.RenderInfo, RenderType> playerSkinRenderTypeResolver) {
         public static final Function<PlayerSkinRenderCache.RenderInfo, RenderType> TRANSLUCENT_PLAYER_SKIN_RESOLVER = (v0) -> {
             return v0.renderType();
         };
@@ -238,14 +233,6 @@ public class CustomHeadLayer<S extends LivingEntityRenderState, M extends Entity
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.entity.layers.CustomHeadLayer.Transforms.equals(java.lang.Object):boolean");
-        }
-
-        public Transforms(float yOffset, float skullYOffset, float horizontalScale, float verticalScale, Function<PlayerSkinRenderCache.RenderInfo, RenderType> playerSkinRenderTypeResolver) {
-            this.yOffset = yOffset;
-            this.skullYOffset = skullYOffset;
-            this.horizontalScale = horizontalScale;
-            this.verticalScale = verticalScale;
-            this.playerSkinRenderTypeResolver = playerSkinRenderTypeResolver;
         }
 
         public float yOffset() {

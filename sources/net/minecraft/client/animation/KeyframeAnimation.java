@@ -73,7 +73,7 @@ public class KeyframeAnimation {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/animation/KeyframeAnimation$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final ModelPart part;
         private final AnimationChannel.Target target;
         private final Keyframe[] keyframes;

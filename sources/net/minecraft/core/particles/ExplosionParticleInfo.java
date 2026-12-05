@@ -9,10 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/ExplosionParticleInfo.class */
-public final class ExplosionParticleInfo extends Record {
-    private final ParticleOptions particle;
-    private final float scaling;
-    private final float speed;
+public record ExplosionParticleInfo(ParticleOptions particle, float scaling, float speed) {
     public static final MapCodec<ExplosionParticleInfo> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ParticleTypes.CODEC.fieldOf(UnbakedModel.PARTICLE_TEXTURE_REFERENCE).forGetter((v0) -> {
             return v0.particle();
@@ -168,12 +165,6 @@ public final class ExplosionParticleInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.ExplosionParticleInfo.equals(java.lang.Object):boolean");
-    }
-
-    public ExplosionParticleInfo(ParticleOptions particle, float scaling, float speed) {
-        this.particle = particle;
-        this.scaling = scaling;
-        this.speed = speed;
     }
 
     public ParticleOptions particle() {

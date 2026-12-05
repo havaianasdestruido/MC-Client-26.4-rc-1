@@ -7,10 +7,7 @@ import java.net.SocketAddress;
 import net.minecraft.network.protocol.handshake.ClientIntentionPacket;
 
 /* loaded from: client (1).jar:net/minecraft/network/ServerConnectionDetails.class */
-public final class ServerConnectionDetails extends Record {
-    private final String host;
-    private final int port;
-    private final QueryProperties properties;
+public record ServerConnectionDetails(String host, int port, QueryProperties properties) {
     public static final char QUERY_START = '?';
     public static final char QUERY_SEPARATOR = '&';
     public static final char QUERY_KEY_VALUE_SEPARATOR = '=';
@@ -151,12 +148,6 @@ public final class ServerConnectionDetails extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.ServerConnectionDetails.equals(java.lang.Object):boolean");
-    }
-
-    public ServerConnectionDetails(String host, int port, QueryProperties properties) {
-        this.host = host;
-        this.port = port;
-        this.properties = properties;
     }
 
     public String host() {

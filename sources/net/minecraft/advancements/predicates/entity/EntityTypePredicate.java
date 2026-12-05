@@ -13,8 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityTypePredicate.class */
-public final class EntityTypePredicate extends Record implements EntitySubPredicate {
-    private final HolderSet<EntityType<?>> types;
+public record EntityTypePredicate(HolderSet<EntityType<?>> types) implements EntitySubPredicate {
     public static final Codec<EntityTypePredicate> CODEC = RegistryCodecs.holderSet(Registries.ENTITY_TYPE).xmap(EntityTypePredicate::new, (v0) -> {
         return v0.types();
     });
@@ -153,10 +152,6 @@ public final class EntityTypePredicate extends Record implements EntitySubPredic
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityTypePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityTypePredicate(HolderSet<EntityType<?>> types) {
-        this.types = types;
     }
 
     public HolderSet<EntityType<?>> types() {

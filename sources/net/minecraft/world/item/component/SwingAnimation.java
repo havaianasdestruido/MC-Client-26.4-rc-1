@@ -10,9 +10,7 @@ import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 import net.minecraft.world.item.SwingAnimationType;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/SwingAnimation.class */
-public final class SwingAnimation extends Record {
-    private final SwingAnimationType type;
-    private final int duration;
+public record SwingAnimation(SwingAnimationType type, int duration) {
     public static final SwingAnimation DEFAULT = new SwingAnimation(SwingAnimationType.WHACK, 6);
     public static final Codec<SwingAnimation> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SwingAnimationType.CODEC.optionalFieldOf(ChunkRegionIoEvent.Fields.TYPE, DEFAULT.type).forGetter((v0) -> {
@@ -165,11 +163,6 @@ public final class SwingAnimation extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.SwingAnimation.equals(java.lang.Object):boolean");
-    }
-
-    public SwingAnimation(SwingAnimationType type, int duration) {
-        this.type = type;
-        this.duration = duration;
     }
 
     public SwingAnimationType type() {

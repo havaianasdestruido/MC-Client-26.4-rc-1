@@ -161,11 +161,7 @@ public class NoiseStack implements Noise {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.class */
-    public static final class Layer extends Record {
-        private final Noise noise;
-        private final double frequency;
-        private final float amplitude;
-
+    public record Layer(Noise noise, double frequency, float amplitude) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -303,12 +299,6 @@ public class NoiseStack implements Noise {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.synth.NoiseStack.Layer.equals(java.lang.Object):boolean");
-        }
-
-        protected Layer(Noise noise, double frequency, float amplitude) {
-            this.noise = noise;
-            this.frequency = frequency;
-            this.amplitude = amplitude;
         }
 
         public Noise noise() {

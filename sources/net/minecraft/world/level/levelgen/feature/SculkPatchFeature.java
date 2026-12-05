@@ -17,12 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SculkPatchFeature.class */
-public final class SculkPatchFeature extends Record implements Feature {
-    private final int chargeCount;
-    private final int amountPerCharge;
-    private final int spreadAttempts;
-    private final int growthRounds;
-    private final int spreadRounds;
+public record SculkPatchFeature(int chargeCount, int amountPerCharge, int spreadAttempts, int growthRounds, int spreadRounds) implements Feature {
     public static final MapCodec<SculkPatchFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.intRange(1, 32).fieldOf("charge_count").forGetter((v0) -> {
             return v0.chargeCount();
@@ -173,14 +168,6 @@ public final class SculkPatchFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SculkPatchFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SculkPatchFeature(int chargeCount, int amountPerCharge, int spreadAttempts, int growthRounds, int spreadRounds) {
-        this.chargeCount = chargeCount;
-        this.amountPerCharge = amountPerCharge;
-        this.spreadAttempts = spreadAttempts;
-        this.growthRounds = growthRounds;
-        this.spreadRounds = spreadRounds;
     }
 
     public int chargeCount() {
