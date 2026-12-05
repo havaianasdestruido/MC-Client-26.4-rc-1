@@ -50,18 +50,17 @@ jobs:
       # dependency resolution below fails.
       # ---------------------------------------------------------------------
       - name: Audit decompiled sources
-        run: ./gradlew decompilationReport --console=plain
+        run: ci/run-gradle.sh decompilationReport
 
       - name: Verify resource tree
-        run: ./gradlew verifyResources --console=plain
+        run: ci/run-gradle.sh verifyResources
 
       - name: Validate build scripts
-        run: ./gradlew help --console=plain
+        run: ci/run-gradle.sh help
 
       - name: Resolve dependencies
-        id: resolve
         continue-on-error: true
-        run: ./gradlew dependencies --configuration runtimeClasspath --console=plain 2>&1 | tee resolve.log
+        run: ci/run-gradle.sh dependencies --configuration runtimeClasspath
 
       - name: Assemble client jar
         id: assemble
@@ -69,9 +68,7 @@ jobs:
         # DECOMPILATION.md). Set the repository variable
         # REQUIRE_COMPILABLE_SOURCES=true to turn this into a hard gate.
         continue-on-error: ${{ vars.REQUIRE_COMPILABLE_SOURCES != 'true' }}
-        run: |
-          ./gradlew assemble --console=plain 2>&1 | tee assemble.log
-          exit ${PIPESTATUS[0]}
+        run: ci/run-gradle.sh assemble
 
       - name: Upload client jar
         if: steps.assemble.outcome == 'success'
@@ -88,6 +85,14 @@ jobs:
         with:
           name: decompilation-audit
           path: build/reports/decompilation-audit.txt
+          if-no-files-found: warn
+
+      - name: Upload Gradle logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-logs
+          path: .ci-logs/*.log
           if-no-files-found: warn
 
       - name: Summarise build
@@ -116,19 +121,23 @@ jobs:
       # Build logs are not fetchable from the API, so surface failures that
       # happen before packaging as a PR comment. Removed once the build is green.
       - name: Report failure on the pull request
-        if: failure() && github.event_name == 'pull_request'
+        if: failure() && github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          pr="${{ github.event.pull_request.number }}"
+          if [ -z "$pr" ]; then
+            pr=$(gh pr list --head "$GITHUB_REF_NAME" --state open --json number -q '.[0].number' || true)
+          fi
+          [ -z "$pr" ] && exit 0
           {
             echo "Build failed: $RUN_URL"
             echo
             echo '```'
-            for f in resolve.log assemble.log; do
-              [ -f "$f" ] && grep -vE '^\s*$' "$f" | tail -n 60
-            done | tail -n 100
+            for f in .ci-logs/*.log; do
+              [ -f "$f" ] && grep -vE '^\s*$' "$f" | tail -n 40
+            done | tail -n 120
             echo '```'
           } > /tmp/report.md
-          gh pr comment "$PR" --body-file /tmp/report.md || true
+          gh pr comment "$pr" --body-file /tmp/report.md || true
