@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
@@ -81,9 +81,10 @@ jobs:
           fi
           if [ "${{ steps.assemble.outcome }}" = "failure" ]; then
             echo "::warning title=Client jar not produced::javac rejected the decompiled sources (see DECOMPILATION.md); dependency resolution and packaging config are exercised up to compilation."
-            grep -E "^e: |error: |What went wrong" ci-logs/assemble.log.txt 2>/dev/null | head -5 | cut -c1-400 | while IFS= read -r l; do
-              echo "::warning title=javac::${l}"
-            done
+            awk '/What went wrong/{c=1} c{print} c&&++n>6{exit}' ci-logs/assemble.log.txt 2>/dev/null \
+              | cut -c1-400 | while IFS= read -r l; do
+                echo "::warning title=javac::${l}"
+              done
           else
             echo "::notice title=Client jar::packaged successfully"
           fi
