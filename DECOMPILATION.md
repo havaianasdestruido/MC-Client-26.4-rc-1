@@ -42,12 +42,53 @@ up so that this is visible and actionable rather than a mystery:
    string-concat handling). These blocks usually come with a broken method
    alongside them.
 
+## Automated repair: records
+
+`tools/jadx_repair.py` fixes the mechanical `extends Record` artifact:
+
+```bash
+tools/jadx_repair.py records --dry-run   # what would change
+tools/jadx_repair.py records             # rewrite sources/ in place
+tools/jadx_repair.py report              # current counts
+```
+
+It makes two decisions per class:
+
+| Class shape | Action |
+| --- | --- |
+| constructor only assigns its parameters to `final` fields | rewritten to `record Name(Type a, ...)` |
+| constructor does more (validation, normalisation) | keeps the fields, drops `extends Record`, and gains `equals`/`hashCode`/`toString` only where they are missing |
+| component has an initialiser, extra instance fields, or a non-public constructor | left as a class (a record cannot express it) |
+
+A dry run over this tree reports **1,712 classes convertible to records and 436
+kept as classes**. `./gradlew verifyRecordRepair` runs the transformer against
+`tools/fixtures/RecordShapes.java`, compiles the result with javac and fails the
+build if the output is not valid Java or still contains `extends Record`.
+
+## What actually blocks compilation
+
+Fixing records alone does not produce a jar. The numbers:
+
+| | files |
+| --- | --- |
+| contain `extends Record` | 1,612 |
+| ... of those, **also** contain a JADX error block or a decompiled-stub method | **1,607** |
+| contain a JADX error block or a decompiled-stub method (total) | 1,702 |
+| only need the record fix | 5 |
+
+So 1,607 files have two independent problems: the record rendering, and a method
+whose body JADX could not decode (`throws new UnsupportedOperationException(...)`
+plus the `/* JADX ERROR ... */` block that explains why — usually an
+`invokedynamic` call site, i.e. string concatenation or a lambda factory). Those
+bodies must be recovered before `assemble` can succeed.
+
 ## Turning this into a working jar
 
 In rough order of effort:
 
 1. **Prefer upstream sources.** If the client jar was built from Mojang's own
-   sources, use those instead of a decompilation.
+   sources, use those instead of a decompilation. This is by far the cheapest
+   route: 1,607 files carry an unrecoverable method body.
 2. **Re-decompile with a better pipeline.** Modern JADX (`--show-bad-code` off,
    latest `jadx` release), or Vineflower/Fernflower, produce far fewer invalid
    constructs. Then re-run the audit until it reports 0 files.

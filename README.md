@@ -24,6 +24,15 @@ protocol version 1073742176, Java 25 runtime).
 ./gradlew build             # assemble + check
 ./gradlew dependencies --configuration runtimeClasspath  # verify every coordinate resolves
 ./gradlew decompilationReport # audit sources/ and print a summary
+./gradlew verifyRecordRepair # run the record repair on a fixture and compile it
+```
+
+Repairing the `extends Record` artifact (see [DECOMPILATION.md](DECOMPILATION.md)
+for what it does and does not fix):
+
+```bash
+tools/jadx_repair.py records --dry-run
+tools/jadx_repair.py records
 ```
 
 Cross-platform artifact (all LWJGL natives instead of just the host's):
@@ -47,6 +56,8 @@ Cross-platform artifact (all LWJGL natives instead of just the host's):
 | `gradle.properties` | Minecraft version, Java version, every library version, build memory |
 | `gradle/wrapper/` | Wrapper pinned to Gradle 9.9.3 |
 | `ci/run-gradle.sh` | CI helper: runs Gradle, keeps the log, annotates failures |
+| `tools/jadx_repair.py` | Repairs mechanical JADX artifacts (`records`, `report`) |
+| `tools/fixtures/` | Sample sources used by `verifyRecordRepair` |
 
 ### Things the build does on purpose
 
