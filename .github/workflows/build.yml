@@ -51,6 +51,12 @@ jobs:
           ci/run-gradle.sh --version
           ci/run-gradle.sh help --stacktrace
 
+      - name: List validation tasks
+        continue-on-error: true
+        run: |
+          ci/run-gradle.sh tasks --all > /dev/null
+          ci/run-gradle.sh help
+
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
       # dependency resolution below fails.

@@ -20,6 +20,8 @@ plugins {
     java
 }
 
+logger.lifecycle("[build-script] marker-1 after plugins")
+
 group = "net.minecraft"
 version = providers.gradleProperty("minecraftVersion").get()
 
@@ -314,3 +316,6 @@ val verifyResources = tasks.register("verifyResources") {
 tasks.named("check") {
     dependsOn(verifyDecompiledSources, verifyResources)
 }
+
+logger.lifecycle("[build-script] marker-2 end of script; registered: " +
+    tasks.names.filter { it == "decompilationReport" || it == "verifyResources" || it == "verifyDecompiledSources" }.sorted())
