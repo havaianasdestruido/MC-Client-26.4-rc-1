@@ -71,16 +71,21 @@ public final class RecordShapes {
         }
     }
 
-    /** Field initialiser: must stay a class. */
+    /** Field initialiser on one component: must stay a class. */
     public static final class Defaulted extends Record {
         private final String label = "unset";
+        private final int id;
 
-        public Defaulted(String label) {
-            this.label = label;
+        public Defaulted(int id) {
+            this.id = id;
         }
 
         public String label() {
             return this.label;
+        }
+
+        public int id() {
+            return this.id;
         }
     }
 

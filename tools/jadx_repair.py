@@ -560,7 +560,7 @@ def apply_class_fallback(text: str, cls: RecordClass, components: list) -> str:
     close = cls2.body_close
     line_start = text.rfind("\n", 0, close) + 1
     if text[line_start:close].strip() == "":
-        text = text[:line_start] + block + "\n\n" + text[line_start:]
+        text = text[:line_start] + "\n" + block + "\n" + text[line_start:]
     else:
         text = text[:close] + "\n\n" + block + "\n" + text[close:]
     return text
