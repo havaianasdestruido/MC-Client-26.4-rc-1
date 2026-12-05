@@ -12,6 +12,8 @@
  * contains the JADX artifacts that make a class uncompilable (DECOMPILATION.md).
  */
 
+import groovy.transform.Field
+
 plugins {
     id 'java'
 }
@@ -190,11 +192,13 @@ tasks.withType(Test).configureEach {
 // Source-tree validation
 // ---------------------------------------------------------------------------
 
-File sourcesDir = layout.projectDirectory.dir('sources').asFile
+// @Field so that the audit methods below can read them (script methods do not
+// see local variables declared at the top of the script).
+@Field File sourcesDir = new File(project.projectDir, 'sources')
 
 // JADX artifacts that make a decompiled class uncompilable. Plain substring
 // checks keep the scan cheap; the audit report names the matching line.
-List<String> decompiledMarkers = [
+@Field List<String> decompiledMarkers = [
         'Method not decompiled',  // JADX emitted a throwing stub instead of a body
         'JADX ERROR',             // call-site decoding failed, class is half-translated
         'extends Record',         // records are emitted as `extends Record`, which javac rejects
