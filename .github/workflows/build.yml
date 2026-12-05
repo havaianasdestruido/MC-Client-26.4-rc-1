@@ -70,6 +70,24 @@ jobs:
         continue-on-error: ${{ vars.REQUIRE_COMPILABLE_SOURCES != 'true' }}
         run: ci/run-gradle.sh assemble
 
+      - name: Report packaging status
+        if: always()
+        run: |
+          audit=ci-logs/decompilationReport.log.txt
+          if [ -f "$audit" ]; then
+            grep -m1 "Source audit:" "$audit" | cut -c1-300 | while IFS= read -r l; do
+              echo "::notice title=Source audit::${l}"
+            done
+          fi
+          if [ "${{ steps.assemble.outcome }}" = "failure" ]; then
+            echo "::warning title=Client jar not produced::javac rejected the decompiled sources (see DECOMPILATION.md); dependency resolution and packaging config are exercised up to compilation."
+            grep -E "^e: |error: |What went wrong" ci-logs/assemble.log.txt 2>/dev/null | head -5 | cut -c1-400 | while IFS= read -r l; do
+              echo "::warning title=javac::${l}"
+            done
+          else
+            echo "::notice title=Client jar::packaged successfully"
+          fi
+
       - name: Upload client jar
         if: steps.assemble.outcome == 'success'
         uses: actions/upload-artifact@v4
