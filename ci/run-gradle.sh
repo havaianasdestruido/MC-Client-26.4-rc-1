@@ -12,11 +12,11 @@ log="ci-logs/${safe_name}.log"
 ./gradlew "$@" --console=plain 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 
+# Gradle emits progress with CR; always keep a normalised copy.
+tr '\r' '\n' < "$log" | sed 's/[[:space:]]*$//' | grep -vE '^[[:space:]]*$' > "${log}.txt"
+
 if [ "$status" -ne 0 ]; then
   echo "::error title=gradle $*::gradlew $* failed with exit code $status"
-
-  # Gradle emits progress with CR; work on a normalised copy.
-  tr '\r' '\n' < "$log" | sed 's/[[:space:]]*$//' | grep -vE '^[[:space:]]*$' > "${log}.txt"
 
   # Prefer the "What went wrong" section; fall back to the tail.
   if grep -q 'What went wrong' "${log}.txt"; then
