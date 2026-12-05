@@ -1,0 +1,22 @@
+plugins {
+    id 'base'
+}
+
+group = 'net.minecraft'
+version = '26.4-rc-1'
+
+// These are decompiled sources, not a compilable Java project. See README.md.
+// Keep the original layout and signatures intact in the source distribution.
+tasks.register('sourceDistribution', Zip) {
+    description = 'Packages the checked-in decompiled sources and resources.'
+    group = 'build'
+    archiveClassifier = 'sources-and-resources'
+    from('sources') { into 'sources' }
+    from('resources') { into 'resources' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('sourceDistribution')
+}
