@@ -56,10 +56,12 @@ jobs:
         run: |
           ci/run-gradle.sh help --info > /dev/null || true
           d=$(ls -t "$HOME"/.gradle/daemon/9.9.3/daemon-*.out.log 2>/dev/null | head -1)
-          echo "::warning title=daemon::log=$d size=$(wc -c < "$d" 2>/dev/null || echo 0)"
-          tr '\r' '\n' < "$d" | grep -nE "build-script|decompilationReport|Evaluating root project|What went wrong|Exception|not found" | head -20 | cut -c1-500 | while IFS= read -r l; do
-            echo "::warning title=daemon-line::$l"
-          done
+          sed -n '60,200p' < <(tr '\r' '\n' < "$d") | cut -c1-500 | head -140 > /tmp/excerpt.txt
+          n=0
+          while IFS= read -r l; do
+            n=$((n+1))
+            echo "::warning title=ex$n::$(printf '%s' "$l")"
+          done < /tmp/excerpt.txt
 
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
