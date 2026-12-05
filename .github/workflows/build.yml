@@ -51,11 +51,22 @@ jobs:
           ci/run-gradle.sh --version
           ci/run-gradle.sh help --stacktrace
 
-      - name: List validation tasks
+      - name: Inspect build script application
         continue-on-error: true
         run: |
-          ci/run-gradle.sh tasks --all > /dev/null
-          ci/run-gradle.sh help
+          ci/run-gradle.sh help --info > /dev/null || true
+          f=ci-logs/help_--info.log.txt
+          echo "::warning title=debug::log file: $f ($(wc -l < "$f" 2>/dev/null || echo missing) lines)"
+          for pat in "build-script" "decompilationReport" "Evaluating root project" "build.gradle.kts"; do
+            n=$(grep -c -- "$pat" "$f" 2>/dev/null || echo 0)
+            echo "::warning title=debug::$pat -> $n"
+          done
+          grep -m5 -n "build-script" "$f" 2>/dev/null | cut -c1-400 | while IFS= read -r l; do
+            echo "::warning title=debug-marker::$l"
+          done
+          head -3 "$f" 2>/dev/null | cut -c1-300 | while IFS= read -r l; do
+            echo "::warning title=debug-head::$l"
+          done
 
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
