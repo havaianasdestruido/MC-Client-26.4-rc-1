@@ -56,17 +56,12 @@ jobs:
         run: |
           ci/run-gradle.sh help --info > /dev/null || true
           f=ci-logs/help_--info.log.txt
-          echo "::warning title=debug::log file: $f ($(wc -l < "$f" 2>/dev/null || echo missing) lines)"
-          for pat in "build-script" "decompilationReport" "Evaluating root project" "build.gradle.kts"; do
-            n=$(grep -c -- "$pat" "$f" 2>/dev/null || echo 0)
-            echo "::warning title=debug::$pat -> $n"
-          done
-          grep -m5 -n "build-script" "$f" 2>/dev/null | cut -c1-400 | while IFS= read -r l; do
-            echo "::warning title=debug-marker::$l"
-          done
-          head -3 "$f" 2>/dev/null | cut -c1-300 | while IFS= read -r l; do
-            echo "::warning title=debug-head::$l"
-          done
+          n=0
+          while IFS= read -r l; do
+            n=$((n+1))
+            [ $n -gt 45 ] && break
+            echo "::warning title=line$n::$(printf '%s' "$l" | cut -c1-500)"
+          done < "$f"
 
       # ---------------------------------------------------------------------
       # No-network checks first: they still produce useful output when the
