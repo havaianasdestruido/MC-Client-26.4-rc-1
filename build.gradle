@@ -313,6 +313,84 @@ def verifyResources = tasks.register('verifyResources') {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Unused resources (advisory, never gates the build)
+// ---------------------------------------------------------------------------
+// The client jar must ship the complete resource tree, so this only reports:
+// `./gradlew reportUnusedResources` lists assets/entries no source references.
+def reportUnusedResources = tasks.register('reportUnusedResources') {
+    group = 'verification'
+    description = 'Lists resource files not referenced from sources/ (advisory).'
+    outputs.upToDateWhen { false }
+    doLast {
+        def refs = new StringBuilder()
+        fileTree('sources') { include '**/*.java' }.files.each { f ->
+            refs.append(f.getText('UTF-8'))
+        }
+        String haystack = refs.toString()
+        def candidates = fileTree('resources/assets') { include '**/*.json', '**/*.png' }
+        def unused = candidates.files.findAll { f ->
+            String name = f.name
+            !haystack.contains(name) && !haystack.contains(name.substring(0, name.lastIndexOf('.')))
+        }
+        File out = layout.buildDirectory.file('reports/unused-resources.txt').get().asFile
+        out.parentFile.mkdirs()
+        out.text = unused.collect { it.path.replace(projectDir.path + File.separator, '') }.sort().join('\n') + '\n'
+        logger.lifecycle("${unused.size()} unreferenced resource file(s) -> ${out}")
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Record repair regression check
+// ---------------------------------------------------------------------------
+// tools/jadx_repair.py rewrites `class X extends Record` (JADX's rendering of
+// records) into valid Java. This runs the transformer over a fixture and
+// compiles the result, so a regression in the tool fails the build.
+
+def recordRepairDir = layout.buildDirectory.dir('tmp/recordRepair')
+
+def copyRecordFixture = tasks.register('copyRecordFixture', Copy) {
+    description = 'Stages the record-repair fixture in the build directory.'
+    from 'tools/fixtures/RecordShapes.java'
+    into recordRepairDir.map { it.dir('sources/fixtures') }
+}
+
+def repairRecordFixture = tasks.register('repairRecordFixture', Exec) {
+    description = 'Runs tools/jadx_repair.py over the staged fixture.'
+    dependsOn copyRecordFixture
+    workingDir projectDir
+    commandLine 'python3', 'tools/jadx_repair.py', 'records', '--only',
+            recordRepairDir.get().file('sources/fixtures/RecordShapes.java').asFile.absolutePath
+}
+
+def compileRepairedFixture = tasks.register('compileRepairedFixture', JavaCompile) {
+    description = 'Compiles the repaired fixture with javac.'
+    dependsOn repairRecordFixture
+    source recordRepairDir.map { it.dir('sources') }
+    classpath = files()
+    destinationDirectory = recordRepairDir.map { it.dir('classes') }
+    options.release = javaVersion
+    options.encoding = 'UTF-8'
+}
+
+def verifyRecordRepair = tasks.register('verifyRecordRepair') {
+    group = 'verification'
+    description = 'Checks that the record repair produces valid, compilable Java.'
+    dependsOn compileRepairedFixture
+    outputs.upToDateWhen { false }
+    doLast {
+        File repaired = recordRepairDir.get().file('sources/fixtures/RecordShapes.java').asFile
+        if (repaired.text.contains('extends Record')) {
+            throw new GradleException('record repair left `extends Record` in the fixture')
+        }
+        def classes = fileTree(recordRepairDir.get().dir('classes')) { include '**/*.class' }
+        if (classes.isEmpty()) {
+            throw new GradleException('record repair produced no compilable classes')
+        }
+        logger.lifecycle("record repair OK (${classes.files.size()} classes compiled from the repaired fixture)")
+    }
+}
+
 tasks.named('check') {
-    dependsOn verifyDecompiledSources, verifyResources
+    dependsOn verifyDecompiledSources, verifyResources, verifyRecordRepair
 }

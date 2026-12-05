@@ -55,6 +55,13 @@ jobs:
       - name: Verify resource tree
         run: ci/run-gradle.sh verifyResources
 
+      - name: Verify record repair
+        run: ci/run-gradle.sh verifyRecordRepair
+
+      - name: Report unused resources
+        continue-on-error: true
+        run: ci/run-gradle.sh reportUnusedResources
+
       - name: Validate build scripts
         run: ci/run-gradle.sh tasks --stacktrace
 
