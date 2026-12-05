@@ -256,14 +256,14 @@ fun writeSourceAudit(issues: List<DecompiledIssue>): File {
     return out
 }
 
-val decompilationReport by tasks.registering {
+val decompilationReport = tasks.register("decompilationReport") {
     group = "verification"
     description = "Writes a report of the JADX artifacts left in sources/ (never fails)."
     outputs.file(layout.buildDirectory.file("reports/decompilation-audit.txt"))
     doLast { writeSourceAudit(decompiledIssues.get()) }
 }
 
-val verifyDecompiledSources by tasks.registering {
+val verifyDecompiledSources = tasks.register("verifyDecompiledSources") {
     group = "verification"
     description = "Fails when sources/ still contains uncompilable JADX artifacts."
     outputs.upToDateWhen { false }
@@ -286,7 +286,7 @@ val verifyDecompiledSources by tasks.registering {
     }
 }
 
-val verifyResources by tasks.registering {
+val verifyResources = tasks.register("verifyResources") {
     group = "verification"
     description = "Checks that the resource tree carries everything the client jar needs."
     outputs.upToDateWhen { false }
