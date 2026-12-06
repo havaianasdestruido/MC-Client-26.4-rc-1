@@ -37,7 +37,7 @@ public class StatsCounterFix extends DataFix {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/datafix/fixes/StatsCounterFix$StatType.class */
-    public static final class StatType extends Record {
+    public static final class StatType {
         private final String type;
         private final String typeKey;
 

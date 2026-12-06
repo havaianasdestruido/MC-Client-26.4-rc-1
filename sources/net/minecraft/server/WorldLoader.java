@@ -67,12 +67,7 @@ public class WorldLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/WorldLoader$DataLoadContext.class */
-    public static final class DataLoadContext extends Record {
-        private final ResourceManager resources;
-        private final WorldDataConfiguration dataConfiguration;
-        private final HolderLookup.Provider datapackWorldRegistries;
-        private final RegistryAccess.Frozen datapackDimensions;
-
+    public record DataLoadContext(ResourceManager resources, WorldDataConfiguration dataConfiguration, HolderLookup.Provider datapackWorldRegistries, RegistryAccess.Frozen datapackDimensions) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -212,13 +207,6 @@ public class WorldLoader {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.WorldLoader.DataLoadContext.equals(java.lang.Object):boolean");
         }
 
-        public DataLoadContext(ResourceManager resources, WorldDataConfiguration dataConfiguration, HolderLookup.Provider datapackWorldRegistries, RegistryAccess.Frozen datapackDimensions) {
-            this.resources = resources;
-            this.dataConfiguration = dataConfiguration;
-            this.datapackWorldRegistries = datapackWorldRegistries;
-            this.datapackDimensions = datapackDimensions;
-        }
-
         public ResourceManager resources() {
             return this.resources;
         }
@@ -237,10 +225,7 @@ public class WorldLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/WorldLoader$DataLoadOutput.class */
-    public static final class DataLoadOutput<D> extends Record {
-        private final D cookie;
-        private final RegistryAccess.Frozen finalDimensions;
-
+    public record DataLoadOutput<D>(D cookie, RegistryAccess.Frozen finalDimensions) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -380,11 +365,6 @@ public class WorldLoader {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.WorldLoader.DataLoadOutput.equals(java.lang.Object):boolean");
         }
 
-        public DataLoadOutput(D cookie, RegistryAccess.Frozen finalDimensions) {
-            this.cookie = cookie;
-            this.finalDimensions = finalDimensions;
-        }
-
         public D cookie() {
             return this.cookie;
         }
@@ -395,12 +375,7 @@ public class WorldLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/WorldLoader$PackConfig.class */
-    public static final class PackConfig extends Record {
-        private final PackRepository packRepository;
-        private final WorldDataConfiguration initialDataConfig;
-        private final boolean safeMode;
-        private final boolean initMode;
-
+    public record PackConfig(PackRepository packRepository, WorldDataConfiguration initialDataConfig, boolean safeMode, boolean initMode) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -540,13 +515,6 @@ public class WorldLoader {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.WorldLoader.PackConfig.equals(java.lang.Object):boolean");
         }
 
-        public PackConfig(PackRepository packRepository, WorldDataConfiguration initialDataConfig, boolean safeMode, boolean initMode) {
-            this.packRepository = packRepository;
-            this.initialDataConfig = initialDataConfig;
-            this.safeMode = safeMode;
-            this.initMode = initMode;
-        }
-
         public PackRepository packRepository() {
             return this.packRepository;
         }
@@ -572,11 +540,7 @@ public class WorldLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/WorldLoader$InitConfig.class */
-    public static final class InitConfig extends Record {
-        private final PackConfig packConfig;
-        private final Commands.CommandSelection commandSelection;
-        private final PermissionSet functionCompilationPermissions;
-
+    public record InitConfig(PackConfig packConfig, Commands.CommandSelection commandSelection, PermissionSet functionCompilationPermissions) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -714,12 +678,6 @@ public class WorldLoader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.WorldLoader.InitConfig.equals(java.lang.Object):boolean");
-        }
-
-        public InitConfig(PackConfig packConfig, Commands.CommandSelection commandSelection, PermissionSet functionCompilationPermissions) {
-            this.packConfig = packConfig;
-            this.commandSelection = commandSelection;
-            this.functionCompilationPermissions = functionCompilationPermissions;
         }
 
         public PackConfig packConfig() {

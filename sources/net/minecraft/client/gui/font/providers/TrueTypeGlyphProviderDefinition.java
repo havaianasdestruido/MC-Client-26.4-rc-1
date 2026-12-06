@@ -24,12 +24,7 @@ import org.lwjgl.util.freetype.FT_Face;
 import org.lwjgl.util.freetype.FreeType;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition.class */
-public final class TrueTypeGlyphProviderDefinition extends Record implements GlyphProviderDefinition {
-    private final Identifier location;
-    private final float size;
-    private final float oversample;
-    private final Shift shift;
-    private final String skip;
+public record TrueTypeGlyphProviderDefinition(Identifier location, float size, float oversample, Shift shift, String skip) implements GlyphProviderDefinition {
     private static final Codec<String> SKIP_LIST_CODEC = Codec.withAlternative(Codec.STRING, Codec.STRING.listOf(), list -> {
         return String.join(LocalTime.ROOT_LOCALE, list);
     });
@@ -185,14 +180,6 @@ public final class TrueTypeGlyphProviderDefinition extends Record implements Gly
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.TrueTypeGlyphProviderDefinition.equals(java.lang.Object):boolean");
     }
 
-    public TrueTypeGlyphProviderDefinition(Identifier location, float size, float oversample, Shift shift, String skip) {
-        this.location = location;
-        this.size = size;
-        this.oversample = oversample;
-        this.shift = shift;
-        this.skip = skip;
-    }
-
     public Identifier location() {
         return this.location;
     }
@@ -214,9 +201,7 @@ public final class TrueTypeGlyphProviderDefinition extends Record implements Gly
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition$Shift.class */
-    public static final class Shift extends Record {
-        private final float x;
-        private final float y;
+    public record Shift(float x, float y) {
         public static final Shift NONE = new Shift(0.0f, 0.0f);
         public static final Codec<Shift> CODEC = Codec.floatRange(-512.0f, 512.0f).listOf().comapFlatMap(input -> {
             return Util.fixedSize(input, 2).map(floats -> {
@@ -363,11 +348,6 @@ public final class TrueTypeGlyphProviderDefinition extends Record implements Gly
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.TrueTypeGlyphProviderDefinition.Shift.equals(java.lang.Object):boolean");
-        }
-
-        public Shift(float x, float y) {
-            this.x = x;
-            this.y = y;
         }
 
         public float x() {

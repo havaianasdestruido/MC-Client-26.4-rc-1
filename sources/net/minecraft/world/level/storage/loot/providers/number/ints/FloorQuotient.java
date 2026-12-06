@@ -6,9 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.BinaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/FloorQuotient.class */
-public final class FloorQuotient extends Record implements ContextIntProvider, BinaryProvider<ContextIntProvider> {
-    private final Holder<ContextIntProvider> left;
-    private final Holder<ContextIntProvider> right;
+public record FloorQuotient(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) implements ContextIntProvider, BinaryProvider<ContextIntProvider> {
     public static final MapCodec<FloorQuotient> MAP_CODEC = BinaryProvider.mapCodec(ContextIntProviders.CODEC, FloorQuotient::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,11 +143,6 @@ public final class FloorQuotient extends Record implements ContextIntProvider, B
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.FloorQuotient.equals(java.lang.Object):boolean");
-    }
-
-    public FloorQuotient(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) {
-        this.left = left;
-        this.right = right;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.BinaryProvider

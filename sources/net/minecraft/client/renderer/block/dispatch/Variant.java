@@ -11,9 +11,7 @@ import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/Variant.class */
-public final class Variant extends Record implements BlockStateModelPart.Unbaked {
-    private final Identifier modelLocation;
-    private final SimpleModelState modelState;
+public record Variant(Identifier modelLocation, SimpleModelState modelState) implements BlockStateModelPart.Unbaked {
     public static final MapCodec<Variant> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("model").forGetter((v0) -> {
             return v0.modelLocation();
@@ -159,11 +157,6 @@ public final class Variant extends Record implements BlockStateModelPart.Unbaked
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.Variant.equals(java.lang.Object):boolean");
     }
 
-    public Variant(Identifier modelLocation, SimpleModelState modelState) {
-        this.modelLocation = modelLocation;
-        this.modelState = modelState;
-    }
-
     public Identifier modelLocation() {
         return this.modelLocation;
     }
@@ -215,11 +208,7 @@ public final class Variant extends Record implements BlockStateModelPart.Unbaked
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/Variant$SimpleModelState.class */
-    public static final class SimpleModelState extends Record {
-        private final Quadrant x;
-        private final Quadrant y;
-        private final Quadrant z;
-        private final boolean uvLock;
+    public record SimpleModelState(Quadrant x, Quadrant y, Quadrant z, boolean uvLock) {
         public static final MapCodec<SimpleModelState> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Quadrant.CODEC.optionalFieldOf("x", Quadrant.R0).forGetter((v0) -> {
                 return v0.x();
@@ -372,13 +361,6 @@ public final class Variant extends Record implements BlockStateModelPart.Unbaked
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.Variant.SimpleModelState.equals(java.lang.Object):boolean");
-        }
-
-        public SimpleModelState(Quadrant x, Quadrant y, Quadrant z, boolean uvLock) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
-            this.uvLock = uvLock;
         }
 
         public Quadrant x() {

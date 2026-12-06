@@ -17,8 +17,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/commands/suggestions/SuggestLiteralString.class */
-public final class SuggestLiteralString extends Record implements SerializableCustomSuggestion {
-    private final List<String> values;
+public record SuggestLiteralString(List<String> values) implements SerializableCustomSuggestion {
     private static final MapCodec<SuggestLiteralString> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.STRING.listOf().fieldOf("values").forGetter((v0) -> {
             return v0.values();
@@ -163,10 +162,6 @@ public final class SuggestLiteralString extends Record implements SerializableCu
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.suggestions.SuggestLiteralString.equals(java.lang.Object):boolean");
-    }
-
-    public SuggestLiteralString(List<String> values) {
-        this.values = values;
     }
 
     public List<String> values() {

@@ -8,8 +8,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsNews.class */
-public final class RealmsNews extends Record {
-    private final URI newsLink;
+public record RealmsNews(URI newsLink) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class RealmsNews extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsNews.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsNews(URI newsLink) {
-        this.newsLink = newsLink;
     }
 
     public URI newsLink() {

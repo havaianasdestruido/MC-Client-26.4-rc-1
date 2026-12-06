@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.server.packs.repository.KnownPack;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/configuration/ClientboundSelectKnownPacks.class */
-public final class ClientboundSelectKnownPacks extends Record implements Packet<ClientConfigurationPacketListener> {
-    private final List<KnownPack> knownPacks;
+public record ClientboundSelectKnownPacks(List<KnownPack> knownPacks) implements Packet<ClientConfigurationPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundSelectKnownPacks> STREAM_CODEC = StreamCodec.composite(KnownPack.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.knownPacks();
     }, ClientboundSelectKnownPacks::new);
@@ -149,10 +148,6 @@ public final class ClientboundSelectKnownPacks extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.configuration.ClientboundSelectKnownPacks.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSelectKnownPacks(List<KnownPack> knownPacks) {
-        this.knownPacks = knownPacks;
     }
 
     public List<KnownPack> knownPacks() {

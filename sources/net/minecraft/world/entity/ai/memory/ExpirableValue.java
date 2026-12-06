@@ -6,10 +6,7 @@ import java.util.Optional;
 import net.minecraft.client.renderer.item.properties.select.LocalTime;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/ai/memory/ExpirableValue.class */
-public final class ExpirableValue<T> extends Record {
-    private final T value;
-    private final Optional<Long> timeToLive;
-
+public record ExpirableValue<T>(T value, Optional<Long> timeToLive) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -99,11 +96,6 @@ public final class ExpirableValue<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.memory.ExpirableValue.equals(java.lang.Object):boolean");
-    }
-
-    public ExpirableValue(T value, Optional<Long> timeToLive) {
-        this.value = value;
-        this.timeToLive = timeToLive;
     }
 
     public T value() {

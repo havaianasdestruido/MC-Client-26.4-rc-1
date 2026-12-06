@@ -4,10 +4,7 @@ import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/util/TextureViewAndSampler.class */
-public final class TextureViewAndSampler extends Record {
-    private final GpuTextureView view;
-    private final GpuSampler sampler;
-
+public record TextureViewAndSampler(GpuTextureView view, GpuSampler sampler) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class TextureViewAndSampler extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.util.TextureViewAndSampler.equals(java.lang.Object):boolean");
-    }
-
-    public TextureViewAndSampler(GpuTextureView view, GpuSampler sampler) {
-        this.view = view;
-        this.sampler = sampler;
     }
 
     public GpuTextureView view() {

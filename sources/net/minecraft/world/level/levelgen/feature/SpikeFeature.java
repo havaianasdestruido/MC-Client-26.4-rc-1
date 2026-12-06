@@ -12,10 +12,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SpikeFeature.class */
-public final class SpikeFeature extends Record implements Feature {
-    private final BlockState state;
-    private final BlockPredicate canPlaceOn;
-    private final BlockPredicate canReplace;
+public record SpikeFeature(BlockState state, BlockPredicate canPlaceOn, BlockPredicate canReplace) implements Feature {
     public static final MapCodec<SpikeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf(StructureTemplate.BLOCK_TAG_STATE).forGetter((v0) -> {
             return v0.state();
@@ -160,12 +157,6 @@ public final class SpikeFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SpikeFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SpikeFeature(BlockState state, BlockPredicate canPlaceOn, BlockPredicate canReplace) {
-        this.state = state;
-        this.canPlaceOn = canPlaceOn;
-        this.canReplace = canReplace;
     }
 
     public BlockState state() {

@@ -7,8 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/rule/SequenceRule.class */
-public final class SequenceRule extends Record implements MaterialRule {
-    private final List<MaterialRule> sequence;
+public record SequenceRule(List<MaterialRule> sequence) implements MaterialRule {
     public static final MapCodec<SequenceRule> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(MaterialRule.CODEC.listOf().fieldOf("sequence").forGetter((v0) -> {
             return v0.sequence();
@@ -149,10 +148,6 @@ public final class SequenceRule extends Record implements MaterialRule {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.rule.SequenceRule.equals(java.lang.Object):boolean");
-    }
-
-    public SequenceRule(List<MaterialRule> sequence) {
-        this.sequence = sequence;
     }
 
     public List<MaterialRule> sequence() {

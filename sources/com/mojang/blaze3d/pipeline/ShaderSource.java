@@ -16,9 +16,7 @@ public interface ShaderSource extends AutoCloseable {
     void close();
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/pipeline/ShaderSource$CachedIncludeSource.class */
-    public static final class CachedIncludeSource extends Record implements AutoCloseable {
-        private final long includeResultPtr;
-
+    public record CachedIncludeSource(long includeResultPtr) implements AutoCloseable {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -156,10 +154,6 @@ public interface ShaderSource extends AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.pipeline.ShaderSource.CachedIncludeSource.equals(java.lang.Object):boolean");
-        }
-
-        public CachedIncludeSource(long includeResultPtr) {
-            this.includeResultPtr = includeResultPtr;
         }
 
         public long includeResultPtr() {

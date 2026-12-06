@@ -5,12 +5,7 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/BlockRenderPipelineVariant.class */
-public final class BlockRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final boolean supportsOit;
-    private final boolean hasAlphaCutout;
-    private final float alphaCutoutThreshold;
+public record BlockRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, boolean hasAlphaCutout, float alphaCutoutThreshold) implements RenderPipelineVariant {
     private static final VariantValuesList<BlockRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final BlockRenderPipelineVariant SOLID = VALUES.add(new BlockRenderPipelineVariant("solid", ColorTargetState.DEFAULT, false, false, 0.0f));
     public static final BlockRenderPipelineVariant CUTOUT = VALUES.add(new BlockRenderPipelineVariant("cutout", ColorTargetState.DEFAULT, false, true, 0.5f));
@@ -150,14 +145,6 @@ public final class BlockRenderPipelineVariant extends Record implements RenderPi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public BlockRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, boolean hasAlphaCutout, float alphaCutoutThreshold) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.supportsOit = supportsOit;
-        this.hasAlphaCutout = hasAlphaCutout;
-        this.alphaCutoutThreshold = alphaCutoutThreshold;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

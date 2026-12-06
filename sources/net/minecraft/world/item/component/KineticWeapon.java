@@ -29,16 +29,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/KineticWeapon.class */
-public final class KineticWeapon extends Record {
-    private final int contactCooldownTicks;
-    private final int delayTicks;
-    private final Optional<Condition> dismountConditions;
-    private final Optional<Condition> knockbackConditions;
-    private final Optional<Condition> damageConditions;
-    private final float forwardMovement;
-    private final float damageMultiplier;
-    private final Optional<Holder<SoundEvent>> sound;
-    private final Optional<Holder<SoundEvent>> hitSound;
+public record KineticWeapon(int contactCooldownTicks, int delayTicks, Optional<Condition> dismountConditions, Optional<Condition> knockbackConditions, Optional<Condition> damageConditions, float forwardMovement, float damageMultiplier, Optional<Holder<SoundEvent>> sound, Optional<Holder<SoundEvent>> hitSound) {
     public static final int HIT_FEEDBACK_TICKS = 10;
     public static final Codec<KineticWeapon> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("contact_cooldown_ticks", 10).forGetter((v0) -> {
@@ -221,18 +212,6 @@ public final class KineticWeapon extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.KineticWeapon.equals(java.lang.Object):boolean");
     }
 
-    public KineticWeapon(int contactCooldownTicks, int delayTicks, Optional<Condition> dismountConditions, Optional<Condition> knockbackConditions, Optional<Condition> damageConditions, float forwardMovement, float damageMultiplier, Optional<Holder<SoundEvent>> sound, Optional<Holder<SoundEvent>> hitSound) {
-        this.contactCooldownTicks = contactCooldownTicks;
-        this.delayTicks = delayTicks;
-        this.dismountConditions = dismountConditions;
-        this.knockbackConditions = knockbackConditions;
-        this.damageConditions = damageConditions;
-        this.forwardMovement = forwardMovement;
-        this.damageMultiplier = damageMultiplier;
-        this.sound = sound;
-        this.hitSound = hitSound;
-    }
-
     public int contactCooldownTicks() {
         return this.contactCooldownTicks;
     }
@@ -344,10 +323,7 @@ public final class KineticWeapon extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/KineticWeapon$Condition.class */
-    public static final class Condition extends Record {
-        private final int maxDurationTicks;
-        private final float minSpeed;
-        private final float minRelativeSpeed;
+    public record Condition(int maxDurationTicks, float minSpeed, float minRelativeSpeed) {
         public static final Codec<Condition> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("max_duration_ticks").forGetter((v0) -> {
                 return v0.maxDurationTicks();
@@ -506,12 +482,6 @@ public final class KineticWeapon extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.KineticWeapon.Condition.equals(java.lang.Object):boolean");
-        }
-
-        public Condition(int maxDurationTicks, float minSpeed, float minRelativeSpeed) {
-            this.maxDurationTicks = maxDurationTicks;
-            this.minSpeed = minSpeed;
-            this.minRelativeSpeed = minRelativeSpeed;
         }
 
         public int maxDurationTicks() {

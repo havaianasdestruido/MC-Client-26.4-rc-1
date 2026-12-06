@@ -19,10 +19,7 @@ public interface PackReloadConfig {
     void scheduleReload(Callbacks callbacks);
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/PackReloadConfig$IdAndPath.class */
-    public static final class IdAndPath extends Record {
-        private final UUID id;
-        private final Path path;
-
+    public record IdAndPath(UUID id, Path path) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -160,11 +157,6 @@ public interface PackReloadConfig {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.server.PackReloadConfig.IdAndPath.equals(java.lang.Object):boolean");
-        }
-
-        public IdAndPath(UUID id, Path path) {
-            this.id = id;
-            this.path = path;
         }
 
         public UUID id() {

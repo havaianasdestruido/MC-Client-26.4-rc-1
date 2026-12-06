@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.TickRateManager;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTickingStatePacket.class */
-public final class ClientboundTickingStatePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final float tickRate;
-    private final boolean isFrozen;
+public record ClientboundTickingStatePacket(float tickRate, boolean isFrozen) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundTickingStatePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundTickingStatePacket::new);
@@ -148,11 +146,6 @@ public final class ClientboundTickingStatePacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTickingStatePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTickingStatePacket(float tickRate, boolean isFrozen) {
-        this.tickRate = tickRate;
-        this.isFrozen = isFrozen;
     }
 
     public float tickRate() {

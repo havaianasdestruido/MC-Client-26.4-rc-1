@@ -30,10 +30,7 @@ public class CuredZombieVillagerTrigger extends SimpleCriterionTrigger<TriggerIn
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/CuredZombieVillagerTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<Holder<LootItemCondition>> zombie;
-        private final Optional<Holder<LootItemCondition>> villager;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> zombie, Optional<Holder<LootItemCondition>> villager) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -181,12 +178,6 @@ public class CuredZombieVillagerTrigger extends SimpleCriterionTrigger<TriggerIn
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.CuredZombieVillagerTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> zombie, Optional<Holder<LootItemCondition>> villager) {
-            this.player = player;
-            this.zombie = zombie;
-            this.villager = villager;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

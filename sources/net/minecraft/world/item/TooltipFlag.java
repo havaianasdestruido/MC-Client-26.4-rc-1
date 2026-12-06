@@ -10,10 +10,7 @@ public interface TooltipFlag {
     boolean isCreative();
 
     /* loaded from: client (1).jar:net/minecraft/world/item/TooltipFlag$Default.class */
-    public static final class Default extends Record implements TooltipFlag {
-        private final boolean advanced;
-        private final boolean creative;
-
+    public record Default(boolean advanced, boolean creative) implements TooltipFlag {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,11 +148,6 @@ public interface TooltipFlag {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.TooltipFlag.Default.equals(java.lang.Object):boolean");
-        }
-
-        public Default(boolean advanced, boolean creative) {
-            this.advanced = advanced;
-            this.creative = creative;
         }
 
         public boolean advanced() {

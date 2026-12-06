@@ -10,21 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket.class */
-public final class ClientboundLevelParticlesPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final ParticleOptions particle;
-    private final boolean overrideLimiter;
-    private final boolean alwaysShow;
-    private final double x;
-    private final double y;
-    private final double z;
-    private final float xDist;
-    private final float yDist;
-    private final float zDist;
-    private final float xMaxSpeed;
-    private final float yMaxSpeed;
-    private final float zMaxSpeed;
-    private final int count;
-    private final RandomizationType randomizationType;
+public record ClientboundLevelParticlesPacket(ParticleOptions particle, boolean overrideLimiter, boolean alwaysShow, double x, double y, double z, float xDist, float yDist, float zDist, float xMaxSpeed, float yMaxSpeed, float zMaxSpeed, int count, RandomizationType randomizationType) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundLevelParticlesPacket> STREAM_CODEC = StreamCodec.composite(ParticleTypes.STREAM_CODEC, (v0) -> {
         return v0.particle();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -191,23 +177,6 @@ public final class ClientboundLevelParticlesPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLevelParticlesPacket(ParticleOptions particle, boolean overrideLimiter, boolean alwaysShow, double x, double y, double z, float xDist, float yDist, float zDist, float xMaxSpeed, float yMaxSpeed, float zMaxSpeed, int count, RandomizationType randomizationType) {
-        this.particle = particle;
-        this.overrideLimiter = overrideLimiter;
-        this.alwaysShow = alwaysShow;
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.xDist = xDist;
-        this.yDist = yDist;
-        this.zDist = zDist;
-        this.xMaxSpeed = xMaxSpeed;
-        this.yMaxSpeed = yMaxSpeed;
-        this.zMaxSpeed = zMaxSpeed;
-        this.count = count;
-        this.randomizationType = randomizationType;
     }
 
     public ParticleOptions particle() {

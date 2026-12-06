@@ -24,7 +24,7 @@ public class ConduitSpecialRenderer implements NoDataSpecialModelRenderer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/ConduitSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
+    public static final class Unbaked implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

@@ -8,15 +8,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DensitySamplerSet;
 import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseRouter.class */
-public final class NoiseRouter extends Record {
-    private final DensityFunction temperature;
-    private final DensityFunction vegetation;
-    private final DensityFunction continents;
-    private final DensityFunction erosion;
-    private final DensityFunction depth;
-    private final DensityFunction ridges;
-    private final DensityFunction chunkSurfaceLevel;
-    private final DensityFunction finalDensity;
+public record NoiseRouter(DensityFunction temperature, DensityFunction vegetation, DensityFunction continents, DensityFunction erosion, DensityFunction depth, DensityFunction ridges, DensityFunction chunkSurfaceLevel, DensityFunction finalDensity) {
     public static final Codec<NoiseRouter> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("temperature").forGetter((v0) -> {
             return v0.temperature();
@@ -171,17 +163,6 @@ public final class NoiseRouter extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.NoiseRouter.equals(java.lang.Object):boolean");
-    }
-
-    public NoiseRouter(DensityFunction temperature, DensityFunction vegetation, DensityFunction continents, DensityFunction erosion, DensityFunction depth, DensityFunction ridges, DensityFunction chunkSurfaceLevel, DensityFunction finalDensity) {
-        this.temperature = temperature;
-        this.vegetation = vegetation;
-        this.continents = continents;
-        this.erosion = erosion;
-        this.depth = depth;
-        this.ridges = ridges;
-        this.chunkSurfaceLevel = chunkSurfaceLevel;
-        this.finalDensity = finalDensity;
     }
 
     public DensityFunction temperature() {

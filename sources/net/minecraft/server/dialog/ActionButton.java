@@ -6,9 +6,7 @@ import java.util.Optional;
 import net.minecraft.server.dialog.action.Action;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/ActionButton.class */
-public final class ActionButton extends Record {
-    private final CommonButtonData button;
-    private final Optional<Action> action;
+public record ActionButton(CommonButtonData button, Optional<Action> action) {
     public static final Codec<ActionButton> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CommonButtonData.MAP_CODEC.forGetter((v0) -> {
             return v0.button();
@@ -151,11 +149,6 @@ public final class ActionButton extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.ActionButton.equals(java.lang.Object):boolean");
-    }
-
-    public ActionButton(CommonButtonData button, Optional<Action> action) {
-        this.button = button;
-        this.action = action;
     }
 
     public CommonButtonData button() {

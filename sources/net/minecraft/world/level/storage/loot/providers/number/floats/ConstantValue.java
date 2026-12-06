@@ -7,8 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/ConstantValue.class */
-public final class ConstantValue extends Record implements ContextFloatProvider {
-    private final float value;
+public record ConstantValue(float value) implements ContextFloatProvider {
     public static final MapCodec<ConstantValue> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("value").forGetter((v0) -> {
             return v0.value();
@@ -156,10 +155,6 @@ public final class ConstantValue extends Record implements ContextFloatProvider 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue.equals(java.lang.Object):boolean");
-    }
-
-    public ConstantValue(float value) {
-        this.value = value;
     }
 
     public float value() {

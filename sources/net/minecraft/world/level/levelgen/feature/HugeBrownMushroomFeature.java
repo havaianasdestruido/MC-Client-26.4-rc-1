@@ -13,11 +13,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/HugeBrownMushroomFeature.class */
-public final class HugeBrownMushroomFeature extends Record implements AbstractHugeMushroomFeature {
-    private final Holder<BlockStateProvider> capProvider;
-    private final Holder<BlockStateProvider> stemProvider;
-    private final int foliageRadius;
-    private final BlockPredicate canPlaceOn;
+public record HugeBrownMushroomFeature(Holder<BlockStateProvider> capProvider, Holder<BlockStateProvider> stemProvider, int foliageRadius, BlockPredicate canPlaceOn) implements AbstractHugeMushroomFeature {
     public static final MapCodec<HugeBrownMushroomFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("cap_provider").forGetter((v0) -> {
             return v0.capProvider();
@@ -166,13 +162,6 @@ public final class HugeBrownMushroomFeature extends Record implements AbstractHu
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.HugeBrownMushroomFeature.equals(java.lang.Object):boolean");
-    }
-
-    public HugeBrownMushroomFeature(Holder<BlockStateProvider> capProvider, Holder<BlockStateProvider> stemProvider, int foliageRadius, BlockPredicate canPlaceOn) {
-        this.capProvider = capProvider;
-        this.stemProvider = stemProvider;
-        this.foliageRadius = foliageRadius;
-        this.canPlaceOn = canPlaceOn;
     }
 
     @Override // net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature

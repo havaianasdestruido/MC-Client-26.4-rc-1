@@ -10,8 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerInfoRemovePacket.class */
-public final class ClientboundPlayerInfoRemovePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final List<UUID> profileIds;
+public record ClientboundPlayerInfoRemovePacket(List<UUID> profileIds) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundPlayerInfoRemovePacket> STREAM_CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.profileIds();
     }, ClientboundPlayerInfoRemovePacket::new);
@@ -150,10 +149,6 @@ public final class ClientboundPlayerInfoRemovePacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlayerInfoRemovePacket(List<UUID> profileIds) {
-        this.profileIds = profileIds;
     }
 
     public List<UUID> profileIds() {

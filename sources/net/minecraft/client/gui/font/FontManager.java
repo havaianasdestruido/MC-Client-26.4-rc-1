@@ -86,7 +86,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$BuilderId.class */
-    public static final class BuilderId extends Record {
+    public static final class BuilderId {
         private final Identifier fontId;
         private final String pack;
         private final int index;
@@ -209,7 +209,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$BuilderResult.class */
-    public static final class BuilderResult extends Record {
+    public static final class BuilderResult {
         private final BuilderId id;
         private final FontOption.Filter filter;
         private final Either<CompletableFuture<Optional<GlyphProvider>>, Identifier> result;
@@ -393,7 +393,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$UnresolvedBuilderBundle.class */
-    public static final class UnresolvedBuilderBundle extends Record implements DependencySorter.Entry<Identifier> {
+    public static final class UnresolvedBuilderBundle implements DependencySorter.Entry<Identifier> {
         private final Identifier fontId;
         private final List<BuilderResult> builders;
         private final Set<Identifier> dependencies;
@@ -599,7 +599,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$Preparation.class */
-    public static final class Preparation extends Record {
+    public static final class Preparation {
         private final Map<Identifier, List<GlyphProvider.Conditional>> fontSets;
         private final List<GlyphProvider> allProviders;
 
@@ -963,7 +963,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$FontDefinitionFile.class */
-    public static final class FontDefinitionFile extends Record {
+    public static final class FontDefinitionFile {
         private final List<GlyphProviderDefinition.Conditional> providers;
         public static final Codec<FontDefinitionFile> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(GlyphProviderDefinition.Conditional.CODEC.listOf().fieldOf("providers").forGetter((v0) -> {
@@ -1223,7 +1223,7 @@ public class FontManager implements AutoCloseable, PreparableReloadListener {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontManager$CachedFontProvider$CachedEntry.class */
-        public static final class CachedEntry extends Record {
+        public static final class CachedEntry {
             private final FontDescription description;
             private final GlyphSource source;
 

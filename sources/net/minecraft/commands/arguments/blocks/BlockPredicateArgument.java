@@ -79,7 +79,7 @@ public class BlockPredicateArgument implements SerializableArgument<Result> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/blocks/BlockPredicateArgument$BlockPredicate.class */
-    public static final class BlockPredicate extends Record implements Result {
+    public static final class BlockPredicate implements Result {
         private final BlockState state;
         private final Set<Property<?>> properties;
         private final CompoundTag nbt;
@@ -262,7 +262,7 @@ public class BlockPredicateArgument implements SerializableArgument<Result> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/blocks/BlockPredicateArgument$TagPredicate.class */
-    public static final class TagPredicate extends Record implements Result {
+    public static final class TagPredicate implements Result {
         private final HolderSet<Block> tag;
         private final Map<String, String> vagueProperties;
         private final CompoundTag nbt;

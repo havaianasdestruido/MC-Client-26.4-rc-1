@@ -1,11 +1,7 @@
 package net.minecraft.client.input;
 
 /* loaded from: client (1).jar:net/minecraft/client/input/MouseButtonEvent.class */
-public final class MouseButtonEvent extends Record implements InputWithModifiers {
-    private final double x;
-    private final double y;
-    private final MouseButtonInfo buttonInfo;
-
+public record MouseButtonEvent(double x, double y, MouseButtonInfo buttonInfo) implements InputWithModifiers {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -140,12 +136,6 @@ public final class MouseButtonEvent extends Record implements InputWithModifiers
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.input.MouseButtonEvent.equals(java.lang.Object):boolean");
-    }
-
-    public MouseButtonEvent(double x, double y, MouseButtonInfo buttonInfo) {
-        this.x = x;
-        this.y = y;
-        this.buttonInfo = buttonInfo;
     }
 
     public double x() {

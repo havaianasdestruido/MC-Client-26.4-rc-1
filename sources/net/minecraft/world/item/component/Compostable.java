@@ -9,8 +9,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Compostable.class */
-public final class Compostable extends Record {
-    private final ResolvableInt layers;
+public record Compostable(ResolvableInt layers) {
     public static final Codec<Compostable> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ResolvableInt.CODEC.fieldOf("layers").forGetter((v0) -> {
             return v0.layers();
@@ -154,10 +153,6 @@ public final class Compostable extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Compostable.equals(java.lang.Object):boolean");
-    }
-
-    public Compostable(ResolvableInt layers) {
-        this.layers = layers;
     }
 
     public ResolvableInt layers() {

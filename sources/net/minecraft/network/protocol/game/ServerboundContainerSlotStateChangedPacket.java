@@ -6,10 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundContainerSlotStateChangedPacket.class */
-public final class ServerboundContainerSlotStateChangedPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int slotId;
-    private final int containerId;
-    private final boolean newState;
+public record ServerboundContainerSlotStateChangedPacket(int slotId, int containerId, boolean newState) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundContainerSlotStateChangedPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundContainerSlotStateChangedPacket::new);
@@ -148,12 +145,6 @@ public final class ServerboundContainerSlotStateChangedPacket extends Record imp
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundContainerSlotStateChangedPacket(int slotId, int containerId, boolean newState) {
-        this.slotId = slotId;
-        this.containerId = containerId;
-        this.newState = newState;
     }
 
     public int slotId() {

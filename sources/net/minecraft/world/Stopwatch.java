@@ -1,10 +1,7 @@
 package net.minecraft.world;
 
 /* loaded from: client (1).jar:net/minecraft/world/Stopwatch.class */
-public final class Stopwatch extends Record {
-    private final long creationTime;
-    private final long accumulatedElapsedTime;
-
+public record Stopwatch(long creationTime, long accumulatedElapsedTime) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class Stopwatch extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.Stopwatch.equals(java.lang.Object):boolean");
-    }
-
-    public Stopwatch(long creationTime, long accumulatedElapsedTime) {
-        this.creationTime = creationTime;
-        this.accumulatedElapsedTime = accumulatedElapsedTime;
     }
 
     public long creationTime() {

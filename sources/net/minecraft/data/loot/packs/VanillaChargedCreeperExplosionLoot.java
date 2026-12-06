@@ -50,7 +50,7 @@ public class VanillaChargedCreeperExplosionLoot implements LootTableSubProvider 
     }
 
     /* loaded from: client (1).jar:net/minecraft/data/loot/packs/VanillaChargedCreeperExplosionLoot$Entry.class */
-    private static final class Entry extends Record {
+    private static final class Entry {
         private final ResourceKey<LootTable> lootTable;
         private final EntityType<?> entityType;
         private final Item item;

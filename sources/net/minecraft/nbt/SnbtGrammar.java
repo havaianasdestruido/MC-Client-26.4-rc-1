@@ -236,7 +236,7 @@ public class SnbtGrammar {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/nbt/SnbtGrammar$IntegerSuffix.class */
-    public static final class IntegerSuffix extends Record {
+    public static final class IntegerSuffix {
         private final SignedPrefix signed;
         private final TypeSuffix type;
         public static final IntegerSuffix EMPTY = new IntegerSuffix(null, null);
@@ -615,7 +615,7 @@ public class SnbtGrammar {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/nbt/SnbtGrammar$IntegerLiteral.class */
-    public static final class IntegerLiteral extends Record {
+    public static final class IntegerLiteral {
         private final Sign sign;
         private final Base base;
         private final String digits;
@@ -873,7 +873,7 @@ public class SnbtGrammar {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/nbt/SnbtGrammar$Signed.class */
-    public static final class Signed<T> extends Record {
+    public static final class Signed<T> {
         private final Sign sign;
         private final T value;
 

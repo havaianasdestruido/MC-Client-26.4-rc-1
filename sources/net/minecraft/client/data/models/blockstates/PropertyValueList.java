@@ -8,8 +8,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /* loaded from: client (1).jar:net/minecraft/client/data/models/blockstates/PropertyValueList.class */
-public final class PropertyValueList extends Record {
-    private final List<Property.Value<?>> values;
+public record PropertyValueList(List<Property.Value<?>> values) {
     public static final PropertyValueList EMPTY = new PropertyValueList(List.of());
     private static final Comparator<Property.Value<?>> COMPARE_BY_NAME = Comparator.comparing(p -> {
         return p.property().getName();
@@ -104,10 +103,6 @@ public final class PropertyValueList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.data.models.blockstates.PropertyValueList.equals(java.lang.Object):boolean");
-    }
-
-    public PropertyValueList(List<Property.Value<?>> values) {
-        this.values = values;
     }
 
     public List<Property.Value<?>> values() {

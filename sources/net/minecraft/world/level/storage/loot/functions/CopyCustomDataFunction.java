@@ -43,7 +43,7 @@ public class CopyCustomDataFunction extends LootItemConditionalFunction {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/CopyCustomDataFunction$CopyOperation.class */
-    public static final class CopyOperation extends Record {
+    public static final class CopyOperation {
         private final NbtPathArgument.NbtPath sourcePath;
         private final NbtPathArgument.NbtPath targetPath;
         private final MergeStrategy op;

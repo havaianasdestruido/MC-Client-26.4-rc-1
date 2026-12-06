@@ -177,11 +177,7 @@ public class FallbackResourceManager implements ResourceManager {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.server.packs.resources.FallbackResourceManager$1ResourceWithSourceAndIndex  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/server/packs/resources/FallbackResourceManager$1ResourceWithSourceAndIndex.class */
-    public static final class C1ResourceWithSourceAndIndex extends Record {
-        private final PackResources packResources;
-        private final IoSupplier<InputStream> resource;
-        private final int packIndex;
-
+    public record C1ResourceWithSourceAndIndex(PackResources packResources, IoSupplier<InputStream> resource, int packIndex) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -321,12 +317,6 @@ public class FallbackResourceManager implements ResourceManager {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.resources.FallbackResourceManager.C1ResourceWithSourceAndIndex.equals(java.lang.Object):boolean");
         }
 
-        C1ResourceWithSourceAndIndex(PackResources packResources, IoSupplier<InputStream> resource, int packIndex) {
-            this.packResources = packResources;
-            this.resource = resource;
-            this.packIndex = packIndex;
-        }
-
         public PackResources packResources() {
             return this.packResources;
         }
@@ -425,7 +415,7 @@ public class FallbackResourceManager implements ResourceManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/packs/resources/FallbackResourceManager$EntryStack.class */
-    public static final class EntryStack extends Record {
+    public static final class EntryStack {
         private final Identifier fileLocation;
         private final Identifier metadataLocation;
         private final List<ResourceWithSource> fileSources;
@@ -661,7 +651,7 @@ public class FallbackResourceManager implements ResourceManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/packs/resources/FallbackResourceManager$PackEntry.class */
-    public static final class PackEntry extends Record {
+    public static final class PackEntry {
         private final String name;
         private final PackResources resources;
         private final PackResources.Filter filter;
@@ -838,7 +828,7 @@ public class FallbackResourceManager implements ResourceManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/packs/resources/FallbackResourceManager$ResourceWithSource.class */
-    public static final class ResourceWithSource extends Record {
+    public static final class ResourceWithSource {
         private final PackResources source;
         private final IoSupplier<InputStream> resource;
 

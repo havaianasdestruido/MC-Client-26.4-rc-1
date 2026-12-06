@@ -15,10 +15,7 @@ import org.lwjgl.vulkan.VkSemaphoreSubmitInfo;
 import org.lwjgl.vulkan.VkSubmitInfo2;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanQueue.class */
-public final class VulkanQueue extends Record {
-    private final VkQueue vkQueue;
-    private final int queueFamilyIndex;
-
+public record VulkanQueue(VkQueue vkQueue, int queueFamilyIndex) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,11 +152,6 @@ public final class VulkanQueue extends Record {
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.VulkanQueue.equals(java.lang.Object):boolean");
     }
 
-    public VulkanQueue(VkQueue vkQueue, int queueFamilyIndex) {
-        this.vkQueue = vkQueue;
-        this.queueFamilyIndex = queueFamilyIndex;
-    }
-
     public VkQueue vkQueue() {
         return this.vkQueue;
     }
@@ -209,7 +201,7 @@ public final class VulkanQueue extends Record {
         final /* synthetic */ VulkanQueue this$0;
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanQueue$Submission$SemaphoreOp.class */
-        private static final class SemaphoreOp extends Record {
+        private static final class SemaphoreOp {
             private final long vkSemaphore;
             private final long value;
             private final long stageMask;
@@ -361,7 +353,7 @@ public final class VulkanQueue extends Record {
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanQueue$Submission$SubmitStage.class */
-        private static final class SubmitStage extends Record {
+        private static final class SubmitStage {
             private final List<SemaphoreOp> waits;
             private final List<VkCommandBuffer> commandBuffers;
             private final List<SemaphoreOp> signals;

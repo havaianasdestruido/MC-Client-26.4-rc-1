@@ -22,7 +22,7 @@ import net.minecraft.world.item.component.ContainerComponent;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/ChargedProjectiles.class */
-public final class ChargedProjectiles extends Record implements ContainerComponent<ChargedProjectiles>, TooltipProvider {
+public final class ChargedProjectiles implements ContainerComponent<ChargedProjectiles>, TooltipProvider {
     private final List<ItemStackTemplate> items;
     private static final int MAX_SIZE = 1024;
     private static final Logger LOGGER = LogUtils.getLogger();

@@ -9,9 +9,7 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.dimension.DimensionType;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseSettings.class */
-public final class NoiseSettings extends Record {
-    private final int minY;
-    private final int height;
+public record NoiseSettings(int minY, int height) {
     public static final Codec<NoiseSettings> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.intRange(DimensionType.MIN_Y, DimensionType.MAX_Y).fieldOf("min_y").forGetter((v0) -> {
             return v0.minY();
@@ -161,11 +159,6 @@ public final class NoiseSettings extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.NoiseSettings.equals(java.lang.Object):boolean");
-    }
-
-    public NoiseSettings(int minY, int height) {
-        this.minY = minY;
-        this.height = height;
     }
 
     public int minY() {

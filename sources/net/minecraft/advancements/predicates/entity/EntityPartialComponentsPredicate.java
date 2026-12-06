@@ -8,8 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityPartialComponentsPredicate.class */
-public final class EntityPartialComponentsPredicate extends Record implements EntitySubPredicate {
-    private final Map<DataComponentPredicate.Type<?>, DataComponentPredicate> predicates;
+public record EntityPartialComponentsPredicate(Map<DataComponentPredicate.Type<?>, DataComponentPredicate> predicates) implements EntitySubPredicate {
     public static final Codec<EntityPartialComponentsPredicate> CODEC = DataComponentPredicate.CODEC.xmap(EntityPartialComponentsPredicate::new, (v0) -> {
         return v0.predicates();
     });
@@ -148,10 +147,6 @@ public final class EntityPartialComponentsPredicate extends Record implements En
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityPartialComponentsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityPartialComponentsPredicate(Map<DataComponentPredicate.Type<?>, DataComponentPredicate> predicates) {
-        this.predicates = predicates;
     }
 
     public Map<DataComponentPredicate.Type<?>, DataComponentPredicate> predicates() {

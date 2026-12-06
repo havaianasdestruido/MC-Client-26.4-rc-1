@@ -563,7 +563,7 @@ public class TestCommand {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestCommand$Info.class */
-    public static final class Info extends Record {
+    public static final class Info {
         private final ServerPlayer player;
         private final BlockPos playerPos;
         private final BlockPos testPos;
@@ -841,7 +841,7 @@ public class TestCommand {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestCommand$TestBatchSummaryDisplayer.class */
-    public static final class TestBatchSummaryDisplayer extends Record implements GameTestBatchListener {
+    public static final class TestBatchSummaryDisplayer implements GameTestBatchListener {
         private final CommandSourceStack source;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

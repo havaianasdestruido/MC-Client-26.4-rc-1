@@ -11,9 +11,7 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/BinomialDistributionGenerator.class */
-public final class BinomialDistributionGenerator extends Record implements ContextIntProvider {
-    private final Holder<ContextIntProvider> n;
-    private final Holder<ContextFloatProvider> p;
+public record BinomialDistributionGenerator(Holder<ContextIntProvider> n, Holder<ContextFloatProvider> p) implements ContextIntProvider {
     public static final MapCodec<BinomialDistributionGenerator> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ContextIntProviders.CODEC.fieldOf("n").forGetter((v0) -> {
             return v0.n();
@@ -156,11 +154,6 @@ public final class BinomialDistributionGenerator extends Record implements Conte
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.BinomialDistributionGenerator.equals(java.lang.Object):boolean");
-    }
-
-    public BinomialDistributionGenerator(Holder<ContextIntProvider> n, Holder<ContextFloatProvider> p) {
-        this.n = n;
-        this.p = p;
     }
 
     public Holder<ContextIntProvider> n() {

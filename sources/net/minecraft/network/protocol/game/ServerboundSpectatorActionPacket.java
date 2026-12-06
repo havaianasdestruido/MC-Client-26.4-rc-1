@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSpectatorActionPacket.class */
-public final class ServerboundSpectatorActionPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final OptionalInt spectateEntityId;
+public record ServerboundSpectatorActionPacket(OptionalInt spectateEntityId) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundSpectatorActionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.OPTIONAL_VAR_INT, (v0) -> {
         return v0.spectateEntityId();
     }, ServerboundSpectatorActionPacket::new);
@@ -148,10 +147,6 @@ public final class ServerboundSpectatorActionPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSpectatorActionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSpectatorActionPacket(OptionalInt spectateEntityId) {
-        this.spectateEntityId = spectateEntityId;
     }
 
     public OptionalInt spectateEntityId() {

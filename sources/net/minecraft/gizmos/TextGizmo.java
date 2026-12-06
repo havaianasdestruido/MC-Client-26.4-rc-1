@@ -6,11 +6,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/TextGizmo.class */
-public final class TextGizmo extends Record implements Gizmo {
-    private final Vec3 pos;
-    private final String text;
-    private final Style style;
-
+public record TextGizmo(Vec3 pos, String text, Style style) implements Gizmo {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,12 +143,6 @@ public final class TextGizmo extends Record implements Gizmo {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.TextGizmo.equals(java.lang.Object):boolean");
     }
 
-    public TextGizmo(Vec3 pos, String text, Style style) {
-        this.pos = pos;
-        this.text = text;
-        this.style = style;
-    }
-
     public Vec3 pos() {
         return this.pos;
     }
@@ -177,10 +167,7 @@ public final class TextGizmo extends Record implements Gizmo {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gizmos/TextGizmo$Style.class */
-    public static final class Style extends Record {
-        private final int color;
-        private final float scale;
-        private final OptionalDouble adjustLeft;
+    public record Style(int color, float scale, OptionalDouble adjustLeft) {
         public static final float DEFAULT_SCALE = 0.32f;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -320,12 +307,6 @@ public final class TextGizmo extends Record implements Gizmo {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.TextGizmo.Style.equals(java.lang.Object):boolean");
-        }
-
-        public Style(int color, float scale, OptionalDouble adjustLeft) {
-            this.color = color;
-            this.scale = scale;
-            this.adjustLeft = adjustLeft;
         }
 
         public int color() {

@@ -71,7 +71,7 @@ public class RealmsGenericErrorScreen extends RealmsScreen {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/gui/screens/RealmsGenericErrorScreen$ErrorMessage.class */
-    private static final class ErrorMessage extends Record {
+    private static final class ErrorMessage {
         private final Component title;
         private final Component detail;
 

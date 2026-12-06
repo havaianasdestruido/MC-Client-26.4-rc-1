@@ -10,16 +10,7 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/FeatureFrameContext.class */
-public final class FeatureFrameContext extends Record {
-    private final OptionsRenderState options;
-    private final Font font;
-    private final BlockStateModelSet blockStateModelSet;
-    private final BlockColors blockColors;
-    private final TextureManager textureManager;
-    private final AtlasManager atlasManager;
-    private final GpuTextureView lightmap;
-    private final StagedVertexBuffer stagedVertexBuffer;
-
+public record FeatureFrameContext(OptionsRenderState options, Font font, BlockStateModelSet blockStateModelSet, BlockColors blockColors, TextureManager textureManager, AtlasManager atlasManager, GpuTextureView lightmap, StagedVertexBuffer stagedVertexBuffer) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -154,17 +145,6 @@ public final class FeatureFrameContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.FeatureFrameContext.equals(java.lang.Object):boolean");
-    }
-
-    public FeatureFrameContext(OptionsRenderState options, Font font, BlockStateModelSet blockStateModelSet, BlockColors blockColors, TextureManager textureManager, AtlasManager atlasManager, GpuTextureView lightmap, StagedVertexBuffer stagedVertexBuffer) {
-        this.options = options;
-        this.font = font;
-        this.blockStateModelSet = blockStateModelSet;
-        this.blockColors = blockColors;
-        this.textureManager = textureManager;
-        this.atlasManager = atlasManager;
-        this.lightmap = lightmap;
-        this.stagedVertexBuffer = stagedVertexBuffer;
     }
 
     public OptionsRenderState options() {

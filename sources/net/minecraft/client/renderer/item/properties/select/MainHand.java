@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/MainHand.class */
-public final class MainHand extends Record implements SelectItemModelProperty<HumanoidArm> {
+public final class MainHand implements SelectItemModelProperty<HumanoidArm> {
     public static final Codec<HumanoidArm> VALUE_CODEC = HumanoidArm.CODEC;
     public static final SelectItemModelProperty.Type<MainHand, HumanoidArm> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new MainHand()), VALUE_CODEC);
 

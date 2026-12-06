@@ -20,13 +20,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/SpawnParticlesEffect.class */
-public final class SpawnParticlesEffect extends Record implements EnchantmentEntityEffect {
-    private final ParticleOptions particle;
-    private final PositionSource horizontalPosition;
-    private final PositionSource verticalPosition;
-    private final VelocitySource horizontalVelocity;
-    private final VelocitySource verticalVelocity;
-    private final FloatProvider speed;
+public record SpawnParticlesEffect(ParticleOptions particle, PositionSource horizontalPosition, PositionSource verticalPosition, VelocitySource horizontalVelocity, VelocitySource verticalVelocity, FloatProvider speed) implements EnchantmentEntityEffect {
     public static final MapCodec<SpawnParticlesEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ParticleTypes.CODEC.fieldOf(UnbakedModel.PARTICLE_TEXTURE_REFERENCE).forGetter((v0) -> {
             return v0.particle();
@@ -179,15 +173,6 @@ public final class SpawnParticlesEffect extends Record implements EnchantmentEnt
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.SpawnParticlesEffect.equals(java.lang.Object):boolean");
     }
 
-    public SpawnParticlesEffect(ParticleOptions particle, PositionSource horizontalPosition, PositionSource verticalPosition, VelocitySource horizontalVelocity, VelocitySource verticalVelocity, FloatProvider speed) {
-        this.particle = particle;
-        this.horizontalPosition = horizontalPosition;
-        this.verticalPosition = verticalPosition;
-        this.horizontalVelocity = horizontalVelocity;
-        this.verticalVelocity = verticalVelocity;
-        this.speed = speed;
-    }
-
     public ParticleOptions particle() {
         return this.particle;
     }
@@ -248,10 +233,7 @@ public final class SpawnParticlesEffect extends Record implements EnchantmentEnt
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/SpawnParticlesEffect$PositionSource.class */
-    public static final class PositionSource extends Record {
-        private final PositionSourceType type;
-        private final float offset;
-        private final float scale;
+    public record PositionSource(PositionSourceType type, float offset, float scale) {
         public static final MapCodec<PositionSource> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PositionSourceType.CODEC.fieldOf(ChunkRegionIoEvent.Fields.TYPE).forGetter((v0) -> {
                 return v0.type();
@@ -410,12 +392,6 @@ public final class SpawnParticlesEffect extends Record implements EnchantmentEnt
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.SpawnParticlesEffect.PositionSource.equals(java.lang.Object):boolean");
         }
 
-        public PositionSource(PositionSourceType type, float offset, float scale) {
-            this.type = type;
-            this.offset = offset;
-            this.scale = scale;
-        }
-
         public PositionSourceType type() {
             return this.type;
         }
@@ -442,9 +418,7 @@ public final class SpawnParticlesEffect extends Record implements EnchantmentEnt
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/SpawnParticlesEffect$VelocitySource.class */
-    public static final class VelocitySource extends Record {
-        private final float movementScale;
-        private final FloatProvider base;
+    public record VelocitySource(float movementScale, FloatProvider base) {
         public static final MapCodec<VelocitySource> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.optionalFieldOf("movement_scale", Float.valueOf(0.0f)).forGetter((v0) -> {
                 return v0.movementScale();
@@ -592,11 +566,6 @@ public final class SpawnParticlesEffect extends Record implements EnchantmentEnt
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.SpawnParticlesEffect.VelocitySource.equals(java.lang.Object):boolean");
-        }
-
-        public VelocitySource(float movementScale, FloatProvider base) {
-            this.movementScale = movementScale;
-            this.base = base;
         }
 
         public float movementScale() {

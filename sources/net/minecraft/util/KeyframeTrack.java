@@ -12,7 +12,7 @@ import java.util.Optional;
 import net.minecraft.world.attribute.LerpFunction;
 
 /* loaded from: client (1).jar:net/minecraft/util/KeyframeTrack.class */
-public final class KeyframeTrack<T> extends Record {
+public final class KeyframeTrack<T> {
     private final List<Keyframe<T>> keyframes;
     private final EasingType easingType;
 

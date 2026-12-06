@@ -14,10 +14,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/TimeCheck.class */
-public final class TimeCheck extends Record implements LootItemCondition {
-    private final Holder<WorldClock> clock;
-    private final Optional<Long> period;
-    private final IntRangePredicate value;
+public record TimeCheck(Holder<WorldClock> clock, Optional<Long> period, IntRangePredicate value) implements LootItemCondition {
     public static final MapCodec<TimeCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WorldClock.CODEC.fieldOf("clock").forGetter((v0) -> {
             return v0.clock();
@@ -162,12 +159,6 @@ public final class TimeCheck extends Record implements LootItemCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.TimeCheck.equals(java.lang.Object):boolean");
-    }
-
-    public TimeCheck(Holder<WorldClock> clock, Optional<Long> period, IntRangePredicate value) {
-        this.clock = clock;
-        this.period = period;
-        this.value = value;
     }
 
     public Holder<WorldClock> clock() {

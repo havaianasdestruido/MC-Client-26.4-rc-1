@@ -40,11 +40,7 @@ public class DiscoveryService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/DiscoveryService$DiscoverResponse.class */
-    public static final class DiscoverResponse extends Record {
-        private final String jsonRpcProtocolVersion;
-        private final DiscoverInfo discoverInfo;
-        private final List<MethodInfo.Named<?, ?>> methods;
-        private final DiscoverComponents components;
+    public record DiscoverResponse(String jsonRpcProtocolVersion, DiscoverInfo discoverInfo, List<MethodInfo.Named<?, ?>> methods, DiscoverComponents components) {
         public static final MapCodec<DiscoverResponse> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.STRING.fieldOf("openrpc").forGetter((v0) -> {
                 return v0.jsonRpcProtocolVersion();
@@ -196,13 +192,6 @@ public class DiscoveryService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.DiscoveryService.DiscoverResponse.equals(java.lang.Object):boolean");
         }
 
-        public DiscoverResponse(String jsonRpcProtocolVersion, DiscoverInfo discoverInfo, List<MethodInfo.Named<?, ?>> methods, DiscoverComponents components) {
-            this.jsonRpcProtocolVersion = jsonRpcProtocolVersion;
-            this.discoverInfo = discoverInfo;
-            this.methods = methods;
-            this.components = components;
-        }
-
         public String jsonRpcProtocolVersion() {
             return this.jsonRpcProtocolVersion;
         }
@@ -221,8 +210,7 @@ public class DiscoveryService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/DiscoveryService$DiscoverComponents.class */
-    public static final class DiscoverComponents extends Record {
-        private final Map<String, Schema<?>> schemas;
+    public record DiscoverComponents(Map<String, Schema<?>> schemas) {
         public static final MapCodec<DiscoverComponents> CODEC = typedSchema();
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -364,10 +352,6 @@ public class DiscoveryService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.DiscoveryService.DiscoverComponents.equals(java.lang.Object):boolean");
         }
 
-        public DiscoverComponents(Map<String, Schema<?>> schemas) {
-            this.schemas = schemas;
-        }
-
         public Map<String, Schema<?>> schemas() {
             return this.schemas;
         }
@@ -382,9 +366,7 @@ public class DiscoveryService {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/DiscoveryService$DiscoverInfo.class */
-    public static final class DiscoverInfo extends Record {
-        private final String title;
-        private final String version;
+    public record DiscoverInfo(String title, String version) {
         public static final MapCodec<DiscoverInfo> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.STRING.fieldOf("title").forGetter((v0) -> {
                 return v0.title();
@@ -530,11 +512,6 @@ public class DiscoveryService {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.DiscoveryService.DiscoverInfo.equals(java.lang.Object):boolean");
-        }
-
-        public DiscoverInfo(String title, String version) {
-            this.title = title;
-            this.version = version;
         }
 
         public String title() {

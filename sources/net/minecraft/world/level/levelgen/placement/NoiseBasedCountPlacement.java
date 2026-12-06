@@ -9,10 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/NoiseBasedCountPlacement.class */
-public final class NoiseBasedCountPlacement extends Record implements RepeatingPlacement {
-    private final int noiseToCountRatio;
-    private final double noiseFactor;
-    private final double noiseOffset;
+public record NoiseBasedCountPlacement(int noiseToCountRatio, double noiseFactor, double noiseOffset) implements RepeatingPlacement {
     public static final MapCodec<NoiseBasedCountPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("noise_to_count_ratio").forGetter((v0) -> {
             return v0.noiseToCountRatio();
@@ -159,12 +156,6 @@ public final class NoiseBasedCountPlacement extends Record implements RepeatingP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public NoiseBasedCountPlacement(int noiseToCountRatio, double noiseFactor, double noiseOffset) {
-        this.noiseToCountRatio = noiseToCountRatio;
-        this.noiseFactor = noiseFactor;
-        this.noiseOffset = noiseOffset;
     }
 
     public int noiseToCountRatio() {

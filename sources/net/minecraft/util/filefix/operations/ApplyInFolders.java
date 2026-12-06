@@ -7,10 +7,7 @@ import net.minecraft.util.filefix.access.FileRelation;
 import net.minecraft.util.worldupdate.UpgradeProgress;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/operations/ApplyInFolders.class */
-public final class ApplyInFolders extends Record implements FileFixOperation {
-    private final FileRelation folders;
-    private final List<FileFixOperation> fileFixOperations;
-
+public record ApplyInFolders(FileRelation folders, List<FileFixOperation> fileFixOperations) implements FileFixOperation {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class ApplyInFolders extends Record implements FileFixOperation {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.operations.ApplyInFolders.equals(java.lang.Object):boolean");
-    }
-
-    public ApplyInFolders(FileRelation folders, List<FileFixOperation> fileFixOperations) {
-        this.folders = folders;
-        this.fileFixOperations = fileFixOperations;
     }
 
     public FileRelation folders() {

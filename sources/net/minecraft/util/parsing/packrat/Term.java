@@ -12,10 +12,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$Marker.class */
-    public static final class Marker<S, T> extends Record implements Term<S> {
-        private final Atom<T> name;
-        private final T value;
-
+    public record Marker<S, T>(Atom<T> name, T value) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,11 +152,6 @@ public interface Term<S> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.Marker.equals(java.lang.Object):boolean");
         }
 
-        public Marker(Atom<T> name, T value) {
-            this.name = name;
-            this.value = value;
-        }
-
         public Atom<T> name() {
             return this.name;
         }
@@ -181,9 +173,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$Sequence.class */
-    public static final class Sequence<S> extends Record implements Term<S> {
-        private final Term<S>[] elements;
-
+    public record Sequence<S>(Term<S>[] elements) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -323,10 +313,6 @@ public interface Term<S> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.Sequence.equals(java.lang.Object):boolean");
         }
 
-        public Sequence(Term<S>[] elements) {
-            this.elements = elements;
-        }
-
         public Term<S>[] elements() {
             return this.elements;
         }
@@ -351,9 +337,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$Alternative.class */
-    public static final class Alternative<S> extends Record implements Term<S> {
-        private final Term<S>[] elements;
-
+    public record Alternative<S>(Term<S>[] elements) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -493,10 +477,6 @@ public interface Term<S> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.Alternative.equals(java.lang.Object):boolean");
         }
 
-        public Alternative(Term<S>[] elements) {
-            this.elements = elements;
-        }
-
         public Term<S>[] elements() {
             return this.elements;
         }
@@ -535,9 +515,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$Maybe.class */
-    public static final class Maybe<S> extends Record implements Term<S> {
-        private final Term<S> term;
-
+    public record Maybe<S>(Term<S> term) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -677,10 +655,6 @@ public interface Term<S> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.Maybe.equals(java.lang.Object):boolean");
         }
 
-        public Maybe(Term<S> term) {
-            this.term = term;
-        }
-
         public Term<S> term() {
             return this.term;
         }
@@ -705,11 +679,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$Repeated.class */
-    public static final class Repeated<S, T> extends Record implements Term<S> {
-        private final NamedRule<S, T> element;
-        private final Atom<List<T>> listName;
-        private final int minRepetitions;
-
+    public record Repeated<S, T>(NamedRule<S, T> element, Atom<List<T>> listName, int minRepetitions) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -849,12 +819,6 @@ public interface Term<S> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.Repeated.equals(java.lang.Object):boolean");
         }
 
-        public Repeated(NamedRule<S, T> element, Atom<List<T>> listName, int minRepetitions) {
-            this.element = element;
-            this.listName = listName;
-            this.minRepetitions = minRepetitions;
-        }
-
         public NamedRule<S, T> element() {
             return this.element;
         }
@@ -907,13 +871,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$RepeatedWithSeparator.class */
-    public static final class RepeatedWithSeparator<S, T> extends Record implements Term<S> {
-        private final NamedRule<S, T> element;
-        private final Atom<List<T>> listName;
-        private final Term<S> separator;
-        private final int minRepetitions;
-        private final boolean allowTrailingSeparator;
-
+    public record RepeatedWithSeparator<S, T>(NamedRule<S, T> element, Atom<List<T>> listName, Term<S> separator, int minRepetitions, boolean allowTrailingSeparator) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1051,14 +1009,6 @@ public interface Term<S> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.RepeatedWithSeparator.equals(java.lang.Object):boolean");
-        }
-
-        public RepeatedWithSeparator(NamedRule<S, T> element, Atom<List<T>> listName, Term<S> separator, int minRepetitions, boolean allowTrailingSeparator) {
-            this.element = element;
-            this.listName = listName;
-            this.separator = separator;
-            this.minRepetitions = minRepetitions;
-            this.allowTrailingSeparator = allowTrailingSeparator;
         }
 
         public NamedRule<S, T> element() {
@@ -1205,10 +1155,7 @@ public interface Term<S> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Term$LookAhead.class */
-    public static final class LookAhead<S> extends Record implements Term<S> {
-        private final Term<S> term;
-        private final boolean positive;
-
+    public record LookAhead<S>(Term<S> term, boolean positive) implements Term<S> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1346,11 +1293,6 @@ public interface Term<S> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.Term.LookAhead.equals(java.lang.Object):boolean");
-        }
-
-        public LookAhead(Term<S> term, boolean positive) {
-            this.term = term;
-            this.positive = positive;
         }
 
         public Term<S> term() {

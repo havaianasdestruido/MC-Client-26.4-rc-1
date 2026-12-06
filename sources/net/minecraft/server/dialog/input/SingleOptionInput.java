@@ -13,11 +13,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/input/SingleOptionInput.class */
-public final class SingleOptionInput extends Record implements InputControl {
-    private final int width;
-    private final List<Entry> entries;
-    private final Component label;
-    private final boolean labelVisible;
+public record SingleOptionInput(int width, List<Entry> entries, Component label, boolean labelVisible) implements InputControl {
     public static final MapCodec<SingleOptionInput> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Dialog.WIDTH_CODEC.optionalFieldOf(Display.TAG_WIDTH, 200).forGetter((v0) -> {
             return v0.width();
@@ -178,13 +174,6 @@ public final class SingleOptionInput extends Record implements InputControl {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.SingleOptionInput.equals(java.lang.Object):boolean");
     }
 
-    public SingleOptionInput(int width, List<Entry> entries, Component label, boolean labelVisible) {
-        this.width = width;
-        this.entries = entries;
-        this.label = label;
-        this.labelVisible = labelVisible;
-    }
-
     public int width() {
         return this.width;
     }
@@ -213,10 +202,7 @@ public final class SingleOptionInput extends Record implements InputControl {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/dialog/input/SingleOptionInput$Entry.class */
-    public static final class Entry extends Record {
-        private final String id;
-        private final Optional<Component> display;
-        private final boolean initial;
+    public record Entry(String id, Optional<Component> display, boolean initial) {
         public static final Codec<Entry> FULL_CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf("id").forGetter((v0) -> {
                 return v0.id();
@@ -369,12 +355,6 @@ public final class SingleOptionInput extends Record implements InputControl {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.SingleOptionInput.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(String id, Optional<Component> display, boolean initial) {
-            this.id = id;
-            this.display = display;
-            this.initial = initial;
         }
 
         public String id() {

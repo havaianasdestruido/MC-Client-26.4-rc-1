@@ -39,11 +39,7 @@ public class ScoreboardSaveData extends SavedData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/scores/ScoreboardSaveData$Packed.class */
-    public static final class Packed extends Record {
-        private final List<Objective.Packed> objectives;
-        private final List<Scoreboard.PackedScore> scores;
-        private final Map<DisplaySlot, String> displaySlots;
-        private final List<PlayerTeam.Packed> teams;
+    public record Packed(List<Objective.Packed> objectives, List<Scoreboard.PackedScore> scores, Map<DisplaySlot, String> displaySlots, List<PlayerTeam.Packed> teams) {
         public static final Packed EMPTY = new Packed(List.of(), List.of(), Map.of(), List.of());
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Objective.Packed.CODEC.listOf().optionalFieldOf("Objectives", List.of()).forGetter((v0) -> {
@@ -194,13 +190,6 @@ public class ScoreboardSaveData extends SavedData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.ScoreboardSaveData.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(List<Objective.Packed> objectives, List<Scoreboard.PackedScore> scores, Map<DisplaySlot, String> displaySlots, List<PlayerTeam.Packed> teams) {
-            this.objectives = objectives;
-            this.scores = scores;
-            this.displaySlots = displaySlots;
-            this.teams = teams;
         }
 
         public List<Objective.Packed> objectives() {

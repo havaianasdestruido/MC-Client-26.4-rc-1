@@ -17,11 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/trading/ItemCost.class */
-public final class ItemCost extends Record {
-    private final Holder<Item> item;
-    private final int count;
-    private final DataComponentExactPredicate components;
-    private final ItemStack itemStack;
+public record ItemCost(Holder<Item> item, int count, DataComponentExactPredicate components, ItemStack itemStack) {
     public static final Codec<ItemCost> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Item.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.item();
@@ -178,13 +174,6 @@ public final class ItemCost extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.trading.ItemCost.equals(java.lang.Object):boolean");
-    }
-
-    public ItemCost(Holder<Item> item, int count, DataComponentExactPredicate components, ItemStack itemStack) {
-        this.item = item;
-        this.count = count;
-        this.components = components;
-        this.itemStack = itemStack;
     }
 
     public Holder<Item> item() {

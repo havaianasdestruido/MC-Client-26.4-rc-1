@@ -176,9 +176,7 @@ public class BookViewScreen extends Screen {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/inventory/BookViewScreen$BookAccess.class */
-    public static final class BookAccess extends Record {
-        private final List<Component> pages;
-
+    public record BookAccess(List<Component> pages) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -316,10 +314,6 @@ public class BookViewScreen extends Screen {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.equals(java.lang.Object):boolean");
-        }
-
-        public BookAccess(List<Component> pages) {
-            this.pages = pages;
         }
 
         public List<Component> pages() {

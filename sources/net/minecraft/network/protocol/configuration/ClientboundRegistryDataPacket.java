@@ -13,9 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/configuration/ClientboundRegistryDataPacket.class */
-public final class ClientboundRegistryDataPacket extends Record implements Packet<ClientConfigurationPacketListener> {
-    private final ResourceKey<? extends Registry<?>> registry;
-    private final List<RegistrySynchronization.PackedRegistryEntry> entries;
+public record ClientboundRegistryDataPacket(ResourceKey<? extends Registry<?>> registry, List<RegistrySynchronization.PackedRegistryEntry> entries) implements Packet<ClientConfigurationPacketListener> {
     private static final StreamCodec<ByteBuf, ResourceKey<? extends Registry<?>>> REGISTRY_KEY_STREAM_CODEC = Identifier.STREAM_CODEC.map(ResourceKey::createRegistryKey, (v0) -> {
         return v0.identifier();
     });
@@ -159,11 +157,6 @@ public final class ClientboundRegistryDataPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRegistryDataPacket(ResourceKey<? extends Registry<?>> registry, List<RegistrySynchronization.PackedRegistryEntry> entries) {
-        this.registry = registry;
-        this.entries = entries;
     }
 
     public ResourceKey<? extends Registry<?>> registry() {

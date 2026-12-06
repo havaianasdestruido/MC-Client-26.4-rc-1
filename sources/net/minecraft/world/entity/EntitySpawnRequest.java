@@ -1,10 +1,7 @@
 package net.minecraft.world.entity;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/EntitySpawnRequest.class */
-public final class EntitySpawnRequest extends Record {
-    private final EntitySpawnReason reason;
-    private final boolean ignoreChecks;
-
+public record EntitySpawnRequest(EntitySpawnReason reason, boolean ignoreChecks) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class EntitySpawnRequest extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.EntitySpawnRequest.equals(java.lang.Object):boolean");
-    }
-
-    public EntitySpawnRequest(EntitySpawnReason reason, boolean ignoreChecks) {
-        this.reason = reason;
-        this.ignoreChecks = ignoreChecks;
     }
 
     public EntitySpawnReason reason() {

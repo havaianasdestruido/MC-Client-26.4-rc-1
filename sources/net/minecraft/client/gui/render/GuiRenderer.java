@@ -107,7 +107,7 @@ public class GuiRenderer implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/render/GuiRenderer$Draw.class */
-    public static final class Draw extends Record {
+    public static final class Draw {
         private final StagedVertexBuffer.Draw draw;
         private final RenderPipeline pipeline;
         private final TextureSetup textureSetup;

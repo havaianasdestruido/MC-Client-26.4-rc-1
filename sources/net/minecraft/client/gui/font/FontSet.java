@@ -218,7 +218,7 @@ public class FontSet implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/FontSet$SelectedGlyphs.class */
-    public static final class SelectedGlyphs extends Record {
+    public static final class SelectedGlyphs {
         private final Supplier<BakedGlyph> any;
         private final Supplier<BakedGlyph> nonFishy;
 

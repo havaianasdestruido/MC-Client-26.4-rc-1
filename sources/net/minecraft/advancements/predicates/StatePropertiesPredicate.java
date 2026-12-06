@@ -19,8 +19,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/StatePropertiesPredicate.class */
-public final class StatePropertiesPredicate extends Record {
-    private final List<PropertyMatcher> properties;
+public record StatePropertiesPredicate(List<PropertyMatcher> properties) {
     private static final Codec<List<PropertyMatcher>> PROPERTIES_CODEC = Codec.unboundedMap(Codec.STRING, ValueMatcher.CODEC).xmap(map -> {
         return map.entrySet().stream().map(entry -> {
             return new PropertyMatcher((String) entry.getKey(), (ValueMatcher) entry.getValue());
@@ -205,17 +204,13 @@ public final class StatePropertiesPredicate extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.StatePropertiesPredicate.equals(java.lang.Object):boolean");
     }
 
-    public StatePropertiesPredicate(List<PropertyMatcher> properties) {
-        this.properties = properties;
-    }
-
     public List<PropertyMatcher> properties() {
         return this.properties;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/StatePropertiesPredicate$PropertyMatcher.class */
-    public static final class PropertyMatcher extends Record {
+    public static final class PropertyMatcher {
         private final String name;
         private final ValueMatcher valueMatcher;
         public static final StreamCodec<ByteBuf, PropertyMatcher> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -389,7 +384,7 @@ public final class StatePropertiesPredicate extends Record {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/StatePropertiesPredicate$ExactMatcher.class */
-    public static final class ExactMatcher extends Record implements ValueMatcher {
+    public static final class ExactMatcher implements ValueMatcher {
         private final String value;
         public static final Codec<ExactMatcher> CODEC = Codec.STRING.xmap(ExactMatcher::new, (v0) -> {
             return v0.value();
@@ -555,7 +550,7 @@ public final class StatePropertiesPredicate extends Record {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/StatePropertiesPredicate$RangedMatcher.class */
-    public static final class RangedMatcher extends Record implements ValueMatcher {
+    public static final class RangedMatcher implements ValueMatcher {
         private final Optional<String> minValue;
         private final Optional<String> maxValue;
         public static final Codec<RangedMatcher> CODEC = RecordCodecBuilder.create(i -> {

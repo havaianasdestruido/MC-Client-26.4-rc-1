@@ -7,9 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugStructureInfo.class */
-public final class DebugStructureInfo extends Record {
-    private final BoundingBox boundingBox;
-    private final List<Piece> pieces;
+public record DebugStructureInfo(BoundingBox boundingBox, List<Piece> pieces) {
     public static final StreamCodec<ByteBuf, DebugStructureInfo> STREAM_CODEC = StreamCodec.composite(BoundingBox.STREAM_CODEC, (v0) -> {
         return v0.boundingBox();
     }, Piece.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
@@ -152,11 +150,6 @@ public final class DebugStructureInfo extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugStructureInfo.equals(java.lang.Object):boolean");
     }
 
-    public DebugStructureInfo(BoundingBox boundingBox, List<Piece> pieces) {
-        this.boundingBox = boundingBox;
-        this.pieces = pieces;
-    }
-
     public BoundingBox boundingBox() {
         return this.boundingBox;
     }
@@ -166,9 +159,7 @@ public final class DebugStructureInfo extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/debug/DebugStructureInfo$Piece.class */
-    public static final class Piece extends Record {
-        private final BoundingBox boundingBox;
-        private final boolean isStart;
+    public record Piece(BoundingBox boundingBox, boolean isStart) {
         public static final StreamCodec<ByteBuf, Piece> STREAM_CODEC = StreamCodec.composite(BoundingBox.STREAM_CODEC, (v0) -> {
             return v0.boundingBox();
         }, ByteBufCodecs.BOOL, (v0) -> {
@@ -314,11 +305,6 @@ public final class DebugStructureInfo extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugStructureInfo.Piece.equals(java.lang.Object):boolean");
-        }
-
-        public Piece(BoundingBox boundingBox, boolean isStart) {
-            this.boundingBox = boundingBox;
-            this.isStart = isStart;
         }
 
         public BoundingBox boundingBox() {

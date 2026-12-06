@@ -5,13 +5,7 @@ import net.minecraft.client.renderer.state.gui.GuiItemRenderState;
 import org.joml.Matrix3x2fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/OversizedItemRenderState.class */
-public final class OversizedItemRenderState extends Record implements PictureInPictureRenderState {
-    private final GuiItemRenderState guiItemRenderState;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-
+public record OversizedItemRenderState(GuiItemRenderState guiItemRenderState, int x0, int y0, int x1, int y1) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,14 +140,6 @@ public final class OversizedItemRenderState extends Record implements PictureInP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public OversizedItemRenderState(GuiItemRenderState guiItemRenderState, int x0, int y0, int x1, int y1) {
-        this.guiItemRenderState = guiItemRenderState;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
     }
 
     public GuiItemRenderState guiItemRenderState() {

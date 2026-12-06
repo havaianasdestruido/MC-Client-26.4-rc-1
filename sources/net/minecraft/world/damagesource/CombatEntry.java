@@ -1,12 +1,7 @@
 package net.minecraft.world.damagesource;
 
 /* loaded from: client (1).jar:net/minecraft/world/damagesource/CombatEntry.class */
-public final class CombatEntry extends Record {
-    private final DamageSource source;
-    private final float damage;
-    private final FellFromLocation fellFromLocation;
-    private final float fallDistance;
-
+public record CombatEntry(DamageSource source, float damage, FellFromLocation fellFromLocation, float fallDistance) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,13 +136,6 @@ public final class CombatEntry extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.damagesource.CombatEntry.equals(java.lang.Object):boolean");
-    }
-
-    public CombatEntry(DamageSource source, float damage, FellFromLocation fellFromLocation, float fallDistance) {
-        this.source = source;
-        this.damage = damage;
-        this.fellFromLocation = fellFromLocation;
-        this.fallDistance = fallDistance;
     }
 
     public DamageSource source() {

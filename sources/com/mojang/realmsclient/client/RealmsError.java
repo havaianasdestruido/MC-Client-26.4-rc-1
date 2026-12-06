@@ -23,12 +23,7 @@ public interface RealmsError {
     String logMessage();
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/RealmsError$ErrorWithJsonPayload.class */
-    public static final class ErrorWithJsonPayload extends Record implements RealmsError {
-        private final int httpCode;
-        private final int code;
-        private final String reason;
-        private final String message;
-
+    public record ErrorWithJsonPayload(int httpCode, int code, String reason, String message) implements RealmsError {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -168,13 +163,6 @@ public interface RealmsError {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.client.RealmsError.ErrorWithJsonPayload.equals(java.lang.Object):boolean");
         }
 
-        public ErrorWithJsonPayload(int httpCode, int code, String reason, String message) {
-            this.httpCode = httpCode;
-            this.code = code;
-            this.reason = reason;
-            this.message = message;
-        }
-
         public int httpCode() {
             return this.httpCode;
         }
@@ -218,10 +206,7 @@ public interface RealmsError {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/RealmsError$ErrorWithRawPayload.class */
-    public static final class ErrorWithRawPayload extends Record implements RealmsError {
-        private final int httpCode;
-        private final String payload;
-
+    public record ErrorWithRawPayload(int httpCode, String payload) implements RealmsError {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -361,11 +346,6 @@ public interface RealmsError {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.client.RealmsError.ErrorWithRawPayload.equals(java.lang.Object):boolean");
         }
 
-        public ErrorWithRawPayload(int httpCode, String payload) {
-            this.httpCode = httpCode;
-            this.payload = payload;
-        }
-
         public int httpCode() {
             return this.httpCode;
         }
@@ -391,8 +371,7 @@ public interface RealmsError {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/RealmsError$AuthenticationError.class */
-    public static final class AuthenticationError extends Record implements RealmsError {
-        private final String message;
+    public record AuthenticationError(String message) implements RealmsError {
         public static final int ERROR_CODE = 401;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -534,10 +513,6 @@ public interface RealmsError {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.client.RealmsError.AuthenticationError.equals(java.lang.Object):boolean");
         }
 
-        public AuthenticationError(String message) {
-            this.message = message;
-        }
-
         public String message() {
             return this.message;
         }
@@ -559,9 +534,7 @@ public interface RealmsError {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/RealmsError$CustomError.class */
-    public static final class CustomError extends Record implements RealmsError {
-        private final int httpCode;
-        private final Component payload;
+    public record CustomError(int httpCode, Component payload) implements RealmsError {
         public static final CustomError SERVICE_BUSY = new CustomError(429, Component.translatable("mco.errorMessage.serviceBusy"));
         public static final Component RETRY_MESSAGE = Component.translatable("mco.errorMessage.retry");
         public static final String BODY_TAG = "<body>";
@@ -704,11 +677,6 @@ public interface RealmsError {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.client.RealmsError.CustomError.equals(java.lang.Object):boolean");
-        }
-
-        public CustomError(int httpCode, Component payload) {
-            this.httpCode = httpCode;
-            this.payload = payload;
         }
 
         public int httpCode() {

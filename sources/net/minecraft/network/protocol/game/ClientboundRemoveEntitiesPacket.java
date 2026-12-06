@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRemoveEntitiesPacket.class */
-public final class ClientboundRemoveEntitiesPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final IntList entityIds;
+public record ClientboundRemoveEntitiesPacket(IntList entityIds) implements Packet<ClientGamePacketListener> {
     private static final StreamCodec<ByteBuf, IntList> ID_LIST_STREAM_CODEC = ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.collection(IntArrayList::new));
     public static final StreamCodec<ByteBuf, ClientboundRemoveEntitiesPacket> STREAM_CODEC = StreamCodec.composite(ID_LIST_STREAM_CODEC, (v0) -> {
         return v0.entityIds();
@@ -150,10 +149,6 @@ public final class ClientboundRemoveEntitiesPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRemoveEntitiesPacket(IntList entityIds) {
-        this.entityIds = entityIds;
     }
 
     public IntList entityIds() {

@@ -18,15 +18,7 @@ import net.minecraft.world.level.levelgen.WorldGenSettings;
 import net.minecraft.world.level.levelgen.WorldOptions;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/WorldCreationContext.class */
-public final class WorldCreationContext extends Record {
-    private final WorldOptions options;
-    private final Registry<LevelStem> datapackDimensions;
-    private final WorldDimensions selectedDimensions;
-    private final LayeredRegistryAccess<RegistryLayer> worldgenRegistries;
-    private final ReloadableServerResources dataPackResources;
-    private final WorldDataConfiguration dataConfiguration;
-    private final InitialWorldCreationOptions initialWorldCreationOptions;
-
+public record WorldCreationContext(WorldOptions options, Registry<LevelStem> datapackDimensions, WorldDimensions selectedDimensions, LayeredRegistryAccess<RegistryLayer> worldgenRegistries, ReloadableServerResources dataPackResources, WorldDataConfiguration dataConfiguration, InitialWorldCreationOptions initialWorldCreationOptions) {
     @FunctionalInterface
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/WorldCreationContext$DimensionsUpdater.class */
     public interface DimensionsUpdater extends BiFunction<RegistryAccess.Frozen, WorldDimensions, WorldDimensions> {
@@ -170,16 +162,6 @@ public final class WorldCreationContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.worldselection.WorldCreationContext.equals(java.lang.Object):boolean");
-    }
-
-    public WorldCreationContext(WorldOptions options, Registry<LevelStem> datapackDimensions, WorldDimensions selectedDimensions, LayeredRegistryAccess<RegistryLayer> worldgenRegistries, ReloadableServerResources dataPackResources, WorldDataConfiguration dataConfiguration, InitialWorldCreationOptions initialWorldCreationOptions) {
-        this.options = options;
-        this.datapackDimensions = datapackDimensions;
-        this.selectedDimensions = selectedDimensions;
-        this.worldgenRegistries = worldgenRegistries;
-        this.dataPackResources = dataPackResources;
-        this.dataConfiguration = dataConfiguration;
-        this.initialWorldCreationOptions = initialWorldCreationOptions;
     }
 
     public WorldOptions options() {

@@ -6,17 +6,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/GuiBannerResultRenderState.class */
-public final class GuiBannerResultRenderState extends Record implements PictureInPictureRenderState {
-    private final BannerFlagModel flag;
-    private final DyeColor baseColor;
-    private final BannerPatternLayers resultBannerPatterns;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record GuiBannerResultRenderState(BannerFlagModel flag, DyeColor baseColor, BannerPatternLayers resultBannerPatterns, int x0, int y0, int x1, int y1, ScreenRectangle scissorArea, ScreenRectangle bounds) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,18 +141,6 @@ public final class GuiBannerResultRenderState extends Record implements PictureI
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.GuiBannerResultRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GuiBannerResultRenderState(BannerFlagModel flag, DyeColor baseColor, BannerPatternLayers resultBannerPatterns, int x0, int y0, int x1, int y1, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.flag = flag;
-        this.baseColor = baseColor;
-        this.resultBannerPatterns = resultBannerPatterns;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     public BannerFlagModel flag() {

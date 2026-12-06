@@ -81,13 +81,7 @@ public class ProfiledReloadInstance extends SimpleReloadInstance<State> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/resources/ProfiledReloadInstance$State.class */
-    public static final class State extends Record {
-        private final String name;
-        private final AtomicLong preparationNanos;
-        private final AtomicLong preparationCount;
-        private final AtomicLong reloadNanos;
-        private final AtomicLong reloadCount;
-
+    public record State(String name, AtomicLong preparationNanos, AtomicLong preparationCount, AtomicLong reloadNanos, AtomicLong reloadCount) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -225,14 +219,6 @@ public class ProfiledReloadInstance extends SimpleReloadInstance<State> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.resources.ProfiledReloadInstance.State.equals(java.lang.Object):boolean");
-        }
-
-        public State(String name, AtomicLong preparationNanos, AtomicLong preparationCount, AtomicLong reloadNanos, AtomicLong reloadCount) {
-            this.name = name;
-            this.preparationNanos = preparationNanos;
-            this.preparationCount = preparationCount;
-            this.reloadNanos = reloadNanos;
-            this.reloadCount = reloadCount;
         }
 
         public String name() {

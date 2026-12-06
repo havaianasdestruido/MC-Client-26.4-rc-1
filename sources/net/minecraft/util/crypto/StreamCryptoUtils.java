@@ -42,10 +42,7 @@ public class StreamCryptoUtils {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/crypto/StreamCryptoUtils$IVPair.class */
-    public static final class IVPair extends Record {
-        private final IvParameterSpec serverToClient;
-        private final IvParameterSpec clientToServer;
-
+    public record IVPair(IvParameterSpec serverToClient, IvParameterSpec clientToServer) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -183,11 +180,6 @@ public class StreamCryptoUtils {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.crypto.StreamCryptoUtils.IVPair.equals(java.lang.Object):boolean");
-        }
-
-        public IVPair(IvParameterSpec serverToClient, IvParameterSpec clientToServer) {
-            this.serverToClient = serverToClient;
-            this.clientToServer = clientToServer;
         }
 
         public IvParameterSpec serverToClient() {

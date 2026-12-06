@@ -112,11 +112,7 @@ public class TransientBlockAllocator<T extends Allocator.Block> implements Unche
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/util/TransientBlockAllocator$Allocation.class */
-    public static final class Allocation<T> extends Record {
-        private final T block;
-        private final long offset;
-        private final long size;
-
+    public record Allocation<T>(T block, long offset, long size) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -256,12 +252,6 @@ public class TransientBlockAllocator<T extends Allocator.Block> implements Unche
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.util.TransientBlockAllocator.Allocation.equals(java.lang.Object):boolean");
         }
 
-        public Allocation(T block, long offset, long size) {
-            this.block = block;
-            this.offset = offset;
-            this.size = size;
-        }
-
         public T block() {
             return this.block;
         }
@@ -346,7 +336,7 @@ public class TransientBlockAllocator<T extends Allocator.Block> implements Unche
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/backend/util/TransientBlockAllocator$Allocator$CpuBlock.class */
-        public static final class CpuBlock extends Record implements Block {
+        public static final class CpuBlock implements Block {
             private final long address;
 
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

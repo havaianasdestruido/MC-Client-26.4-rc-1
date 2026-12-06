@@ -203,7 +203,7 @@ public class MobEffect implements FeatureElement {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/effect/MobEffect$AttributeTemplate.class */
-    public static final class AttributeTemplate extends Record {
+    public static final class AttributeTemplate {
         private final Identifier id;
         private final double amount;
         private final AttributeModifier.Operation operation;

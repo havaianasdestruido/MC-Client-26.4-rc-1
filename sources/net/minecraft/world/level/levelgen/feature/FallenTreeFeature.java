@@ -23,11 +23,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/FallenTreeFeature.class */
-public final class FallenTreeFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> trunkProvider;
-    private final IntProvider logLength;
-    private final List<TreeDecorator> stumpDecorators;
-    private final List<TreeDecorator> logDecorators;
+public record FallenTreeFeature(Holder<BlockStateProvider> trunkProvider, IntProvider logLength, List<TreeDecorator> stumpDecorators, List<TreeDecorator> logDecorators) implements Feature {
     private static final int STUMP_HEIGHT = 1;
     private static final int STUMP_HEIGHT_PLUS_EMPTY_SPACE = 2;
     private static final int FALLEN_LOG_MAX_FALL_HEIGHT_TO_GROUND = 5;
@@ -179,13 +175,6 @@ public final class FallenTreeFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.FallenTreeFeature.equals(java.lang.Object):boolean");
-    }
-
-    public FallenTreeFeature(Holder<BlockStateProvider> trunkProvider, IntProvider logLength, List<TreeDecorator> stumpDecorators, List<TreeDecorator> logDecorators) {
-        this.trunkProvider = trunkProvider;
-        this.logLength = logLength;
-        this.stumpDecorators = stumpDecorators;
-        this.logDecorators = logDecorators;
     }
 
     public Holder<BlockStateProvider> trunkProvider() {

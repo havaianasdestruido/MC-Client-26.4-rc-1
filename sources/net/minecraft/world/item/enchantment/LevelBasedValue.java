@@ -62,8 +62,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Constant.class */
-    public static final class Constant extends Record implements LevelBasedValue {
-        private final float value;
+    public record Constant(float value) implements LevelBasedValue {
         public static final Codec<Constant> CODEC = Codec.FLOAT.xmap((v1) -> {
             return new Constant(v1);
         }, (v0) -> {
@@ -216,10 +215,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Constant.equals(java.lang.Object):boolean");
         }
 
-        public Constant(float value) {
-            this.value = value;
-        }
-
         public float value() {
             return this.value;
         }
@@ -236,9 +231,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Lookup.class */
-    public static final class Lookup extends Record implements LevelBasedValue {
-        private final List<Float> values;
-        private final LevelBasedValue fallback;
+    public record Lookup(List<Float> values, LevelBasedValue fallback) implements LevelBasedValue {
         public static final MapCodec<Lookup> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.listOf().fieldOf("values").forGetter((v0) -> {
                 return v0.values();
@@ -386,11 +379,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Lookup.equals(java.lang.Object):boolean");
         }
 
-        public Lookup(List<Float> values, LevelBasedValue fallback) {
-            this.values = values;
-            this.fallback = fallback;
-        }
-
         public List<Float> values() {
             return this.values;
         }
@@ -411,9 +399,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Linear.class */
-    public static final class Linear extends Record implements LevelBasedValue {
-        private final float base;
-        private final float perLevelAboveFirst;
+    public record Linear(float base, float perLevelAboveFirst) implements LevelBasedValue {
         public static final MapCodec<Linear> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.fieldOf("base").forGetter((v0) -> {
                 return v0.base();
@@ -563,11 +549,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Linear.equals(java.lang.Object):boolean");
         }
 
-        public Linear(float base, float perLevelAboveFirst) {
-            this.base = base;
-            this.perLevelAboveFirst = perLevelAboveFirst;
-        }
-
         public float base() {
             return this.base;
         }
@@ -588,10 +569,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Clamped.class */
-    public static final class Clamped extends Record implements LevelBasedValue {
-        private final LevelBasedValue value;
-        private final float min;
-        private final float max;
+    public record Clamped(LevelBasedValue value, float min, float max) implements LevelBasedValue {
         public static final MapCodec<Clamped> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(LevelBasedValue.CODEC.fieldOf("value").forGetter((v0) -> {
                 return v0.value();
@@ -750,12 +728,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Clamped.equals(java.lang.Object):boolean");
         }
 
-        public Clamped(LevelBasedValue value, float min, float max) {
-            this.value = value;
-            this.min = min;
-            this.max = max;
-        }
-
         public LevelBasedValue value() {
             return this.value;
         }
@@ -780,9 +752,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Fraction.class */
-    public static final class Fraction extends Record implements LevelBasedValue {
-        private final LevelBasedValue numerator;
-        private final LevelBasedValue denominator;
+    public record Fraction(LevelBasedValue numerator, LevelBasedValue denominator) implements LevelBasedValue {
         public static final MapCodec<Fraction> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(LevelBasedValue.CODEC.fieldOf("numerator").forGetter((v0) -> {
                 return v0.numerator();
@@ -930,11 +900,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Fraction.equals(java.lang.Object):boolean");
         }
 
-        public Fraction(LevelBasedValue numerator, LevelBasedValue denominator) {
-            this.numerator = numerator;
-            this.denominator = denominator;
-        }
-
         public LevelBasedValue numerator() {
             return this.numerator;
         }
@@ -959,9 +924,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$Exponent.class */
-    public static final class Exponent extends Record implements LevelBasedValue {
-        private final LevelBasedValue base;
-        private final LevelBasedValue power;
+    public record Exponent(LevelBasedValue base, LevelBasedValue power) implements LevelBasedValue {
         public static final MapCodec<Exponent> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(LevelBasedValue.CODEC.fieldOf("base").forGetter((v0) -> {
                 return v0.base();
@@ -1109,11 +1072,6 @@ public interface LevelBasedValue {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.Exponent.equals(java.lang.Object):boolean");
         }
 
-        public Exponent(LevelBasedValue base, LevelBasedValue power) {
-            this.base = base;
-            this.power = power;
-        }
-
         public LevelBasedValue base() {
             return this.base;
         }
@@ -1134,8 +1092,7 @@ public interface LevelBasedValue {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/LevelBasedValue$LevelsSquared.class */
-    public static final class LevelsSquared extends Record implements LevelBasedValue {
-        private final float added;
+    public record LevelsSquared(float added) implements LevelBasedValue {
         public static final MapCodec<LevelsSquared> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.fieldOf("added").forGetter((v0) -> {
                 return v0.added();
@@ -1281,10 +1238,6 @@ public interface LevelBasedValue {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.LevelBasedValue.LevelsSquared.equals(java.lang.Object):boolean");
-        }
-
-        public LevelsSquared(float added) {
-            this.added = added;
         }
 
         public float added() {

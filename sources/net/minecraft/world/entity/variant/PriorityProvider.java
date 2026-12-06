@@ -20,10 +20,7 @@ public interface PriorityProvider<Context, Condition extends SelectorCondition<C
     List<Selector<Context, Condition>> selectors();
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/variant/PriorityProvider$Selector.class */
-    public static final class Selector<Context, Condition extends SelectorCondition<Context>> extends Record {
-        private final Optional<Condition> condition;
-        private final int priority;
-
+    public record Selector<Context, Condition extends SelectorCondition<Context>>(Optional<Condition> condition, int priority) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -163,11 +160,6 @@ public interface PriorityProvider<Context, Condition extends SelectorCondition<C
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.PriorityProvider.Selector.equals(java.lang.Object):boolean");
         }
 
-        public Selector(Optional<Condition> condition, int priority) {
-            this.condition = condition;
-            this.priority = priority;
-        }
-
         public Optional<Condition> condition() {
             return this.condition;
         }
@@ -208,10 +200,7 @@ public interface PriorityProvider<Context, Condition extends SelectorCondition<C
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/variant/PriorityProvider$UnpackedEntry.class */
-    public static final class UnpackedEntry<C, T> extends Record {
-        private final T entry;
-        private final int priority;
-        private final SelectorCondition<C> condition;
+    public record UnpackedEntry<C, T>(T entry, int priority, SelectorCondition<C> condition) {
         public static final Comparator<UnpackedEntry<?, ?>> HIGHEST_PRIORITY_FIRST = Comparator.comparingInt((v0) -> {
             return v0.priority();
         }).reversed();
@@ -353,12 +342,6 @@ public interface PriorityProvider<Context, Condition extends SelectorCondition<C
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.PriorityProvider.UnpackedEntry.equals(java.lang.Object):boolean");
-        }
-
-        public UnpackedEntry(T entry, int priority, SelectorCondition<C> condition) {
-            this.entry = entry;
-            this.priority = priority;
-            this.condition = condition;
         }
 
         public T entry() {

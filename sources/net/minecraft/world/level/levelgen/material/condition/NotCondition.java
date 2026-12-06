@@ -5,8 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/NotCondition.class */
-public final class NotCondition extends Record implements MaterialCondition {
-    private final MaterialCondition target;
+public record NotCondition(MaterialCondition target) implements MaterialCondition {
     public static final MapCodec<NotCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(MaterialCondition.CODEC.fieldOf("invert").forGetter((v0) -> {
             return v0.target();
@@ -147,10 +146,6 @@ public final class NotCondition extends Record implements MaterialCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.NotCondition.equals(java.lang.Object):boolean");
-    }
-
-    public NotCondition(MaterialCondition target) {
-        this.target = target;
     }
 
     public MaterialCondition target() {

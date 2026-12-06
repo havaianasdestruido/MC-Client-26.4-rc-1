@@ -13,13 +13,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/input/TextInput.class */
-public final class TextInput extends Record implements InputControl {
-    private final int width;
-    private final Component label;
-    private final boolean labelVisible;
-    private final String initial;
-    private final int maxLength;
-    private final Optional<MultilineOptions> multiline;
+public record TextInput(int width, Component label, boolean labelVisible, String initial, int maxLength, Optional<MultilineOptions> multiline) implements InputControl {
     public static final MapCodec<TextInput> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Dialog.WIDTH_CODEC.optionalFieldOf(Display.TAG_WIDTH, 200).forGetter((v0) -> {
             return v0.width();
@@ -181,15 +175,6 @@ public final class TextInput extends Record implements InputControl {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.TextInput.equals(java.lang.Object):boolean");
     }
 
-    public TextInput(int width, Component label, boolean labelVisible, String initial, int maxLength, Optional<MultilineOptions> multiline) {
-        this.width = width;
-        this.label = label;
-        this.labelVisible = labelVisible;
-        this.initial = initial;
-        this.maxLength = maxLength;
-        this.multiline = multiline;
-    }
-
     public int width() {
         return this.width;
     }
@@ -215,9 +200,7 @@ public final class TextInput extends Record implements InputControl {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/dialog/input/TextInput$MultilineOptions.class */
-    public static final class MultilineOptions extends Record {
-        private final Optional<Integer> maxLines;
-        private final Optional<Integer> height;
+    public record MultilineOptions(Optional<Integer> maxLines, Optional<Integer> height) {
         public static final int MAX_HEIGHT = 512;
         public static final Codec<MultilineOptions> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.POSITIVE_INT.optionalFieldOf("max_lines").forGetter((v0) -> {
@@ -364,11 +347,6 @@ public final class TextInput extends Record implements InputControl {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.TextInput.MultilineOptions.equals(java.lang.Object):boolean");
-        }
-
-        public MultilineOptions(Optional<Integer> maxLines, Optional<Integer> height) {
-            this.maxLines = maxLines;
-            this.height = height;
         }
 
         public Optional<Integer> maxLines() {

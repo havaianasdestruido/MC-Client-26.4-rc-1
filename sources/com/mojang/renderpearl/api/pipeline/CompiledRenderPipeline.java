@@ -21,19 +21,7 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
     boolean isClosed();
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline$CreateInfo.class */
-    public static final class CreateInfo extends Record {
-        private final String name;
-        private final List<SpvModule> shaders;
-        private final List<VertexBuffer> vertexBuffers;
-        private final List<AttribBinding> attribBindings;
-        private final List<Uniform> uniforms;
-        private final int pushConstantsSize;
-        private final DepthStencilState depthStencilState;
-        private final PolygonMode polygonMode;
-        private final boolean cull;
-        private final List<ColorTargetState> colorTargetStates;
-        private final PrimitiveTopology primitiveTopology;
-        private final RenderPassLayout.Subpass subpass;
+    public record CreateInfo(String name, List<SpvModule> shaders, List<VertexBuffer> vertexBuffers, List<AttribBinding> attribBindings, List<Uniform> uniforms, int pushConstantsSize, DepthStencilState depthStencilState, PolygonMode polygonMode, boolean cull, List<ColorTargetState> colorTargetStates, PrimitiveTopology primitiveTopology, RenderPassLayout.Subpass subpass) {
         public static int MIN_VERTEX_STRIDE_ALIGNMENT = 4;
         public static int MAX_VERTEX_BUFFERS = 8;
         public static int MAX_VERTEX_ATTRIBS = 16;
@@ -177,21 +165,6 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline.CreateInfo.equals(java.lang.Object):boolean");
         }
 
-        public CreateInfo(String name, List<SpvModule> shaders, List<VertexBuffer> vertexBuffers, List<AttribBinding> attribBindings, List<Uniform> uniforms, int pushConstantsSize, DepthStencilState depthStencilState, PolygonMode polygonMode, boolean cull, List<ColorTargetState> colorTargetStates, PrimitiveTopology primitiveTopology, RenderPassLayout.Subpass subpass) {
-            this.name = name;
-            this.shaders = shaders;
-            this.vertexBuffers = vertexBuffers;
-            this.attribBindings = attribBindings;
-            this.uniforms = uniforms;
-            this.pushConstantsSize = pushConstantsSize;
-            this.depthStencilState = depthStencilState;
-            this.polygonMode = polygonMode;
-            this.cull = cull;
-            this.colorTargetStates = colorTargetStates;
-            this.primitiveTopology = primitiveTopology;
-            this.subpass = subpass;
-        }
-
         public String name() {
             return this.name;
         }
@@ -241,11 +214,7 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline$CreateInfo$VertexBuffer.class */
-        public static final class VertexBuffer extends Record {
-            private final int bufferSlot;
-            private final int stride;
-            private final int stepRate;
-
+        public record VertexBuffer(int bufferSlot, int stride, int stepRate) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -373,12 +342,6 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
                 throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline.CreateInfo.VertexBuffer.equals(java.lang.Object):boolean");
             }
 
-            public VertexBuffer(int bufferSlot, int stride, int stepRate) {
-                this.bufferSlot = bufferSlot;
-                this.stride = stride;
-                this.stepRate = stepRate;
-            }
-
             public int bufferSlot() {
                 return this.bufferSlot;
             }
@@ -393,12 +356,7 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline$CreateInfo$AttribBinding.class */
-        public static final class AttribBinding extends Record {
-            private final int bufferSlot;
-            private final int location;
-            private final int offset;
-            private final GpuFormat format;
-
+        public record AttribBinding(int bufferSlot, int location, int offset, GpuFormat format) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -526,13 +484,6 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
                 throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline.CreateInfo.AttribBinding.equals(java.lang.Object):boolean");
             }
 
-            public AttribBinding(int bufferSlot, int location, int offset, GpuFormat format) {
-                this.bufferSlot = bufferSlot;
-                this.location = location;
-                this.offset = offset;
-                this.format = format;
-            }
-
             public int bufferSlot() {
                 return this.bufferSlot;
             }
@@ -551,13 +502,7 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline$CreateInfo$Uniform.class */
-        public static final class Uniform extends Record {
-            private final String name;
-            private final int inputAttachmentIndex;
-            private final int binding;
-            private final UniformType type;
-            private final GpuFormat gpuFormat;
-
+        public record Uniform(String name, int inputAttachmentIndex, int binding, UniformType type, GpuFormat gpuFormat) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -683,14 +628,6 @@ public interface CompiledRenderPipeline extends UncheckedAutoCloseable {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline.CreateInfo.Uniform.equals(java.lang.Object):boolean");
-            }
-
-            public Uniform(String name, int inputAttachmentIndex, int binding, UniformType type, GpuFormat gpuFormat) {
-                this.name = name;
-                this.inputAttachmentIndex = inputAttachmentIndex;
-                this.binding = binding;
-                this.type = type;
-                this.gpuFormat = gpuFormat;
             }
 
             public String name() {

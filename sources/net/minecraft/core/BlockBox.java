@@ -8,7 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.AABB;
 
 /* loaded from: client (1).jar:net/minecraft/core/BlockBox.class */
-public final class BlockBox extends Record implements Iterable<BlockPos> {
+public final class BlockBox implements Iterable<BlockPos> {
     private final BlockPos min;
     private final BlockPos max;
     public static final StreamCodec<ByteBuf, BlockBox> STREAM_CODEC = new StreamCodec<ByteBuf, BlockBox>() { // from class: net.minecraft.core.BlockBox.1

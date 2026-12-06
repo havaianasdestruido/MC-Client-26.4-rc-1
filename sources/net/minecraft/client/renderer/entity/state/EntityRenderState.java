@@ -57,13 +57,7 @@ public class EntityRenderState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.class */
-    public static final class ShadowPiece extends Record {
-        private final float relativeX;
-        private final float relativeY;
-        private final float relativeZ;
-        private final VoxelShape shapeBelow;
-        private final float alpha;
-
+    public record ShadowPiece(float relativeX, float relativeY, float relativeZ, VoxelShape shapeBelow, float alpha) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -201,14 +195,6 @@ public class EntityRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.entity.state.EntityRenderState.ShadowPiece.equals(java.lang.Object):boolean");
-        }
-
-        public ShadowPiece(float relativeX, float relativeY, float relativeZ, VoxelShape shapeBelow, float alpha) {
-            this.relativeX = relativeX;
-            this.relativeY = relativeY;
-            this.relativeZ = relativeZ;
-            this.shapeBelow = shapeBelow;
-            this.alpha = alpha;
         }
 
         public float relativeX() {

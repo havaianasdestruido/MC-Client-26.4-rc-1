@@ -16,9 +16,7 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/LootDataType.class */
-public final class LootDataType<T extends Validatable> extends Record {
-    private final ResourceKey<Registry<T>> registryKey;
-    private final ContextGetter<T> contextGetter;
+public record LootDataType<T extends Validatable>(ResourceKey<Registry<T>> registryKey, ContextGetter<T> contextGetter) {
     public static final LootDataType<LootItemCondition> PREDICATE = new LootDataType<>(Registries.PREDICATE, ContextGetter.constant(LootContextParamSets.ALL_PARAMS));
     public static final LootDataType<LootItemFunction> MODIFIER = new LootDataType<>(Registries.ITEM_MODIFIER, ContextGetter.constant(LootContextParamSets.ALL_PARAMS));
     public static final LootDataType<SlotSource> SLOT_SOURCE = new LootDataType<>(Registries.SLOT_SOURCE, ContextGetter.constant(LootContextParamSets.ALL_PARAMS));
@@ -162,11 +160,6 @@ public final class LootDataType<T extends Validatable> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.LootDataType.equals(java.lang.Object):boolean");
-    }
-
-    public LootDataType(ResourceKey<Registry<T>> registryKey, ContextGetter<T> contextGetter) {
-        this.registryKey = registryKey;
-        this.contextGetter = contextGetter;
     }
 
     public ResourceKey<Registry<T>> registryKey() {

@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.util.debug.DebugSubscription;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDebugBlockValuePacket.class */
-public final class ClientboundDebugBlockValuePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final BlockPos blockPos;
-    private final DebugSubscription.Update<?> update;
+public record ClientboundDebugBlockValuePacket(BlockPos blockPos, DebugSubscription.Update<?> update) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundDebugBlockValuePacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.blockPos();
     }, DebugSubscription.Update.STREAM_CODEC, (v0) -> {
@@ -151,11 +149,6 @@ public final class ClientboundDebugBlockValuePacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDebugBlockValuePacket(BlockPos blockPos, DebugSubscription.Update<?> update) {
-        this.blockPos = blockPos;
-        this.update = update;
     }
 
     public BlockPos blockPos() {

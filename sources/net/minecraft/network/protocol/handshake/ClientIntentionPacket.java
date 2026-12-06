@@ -7,11 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/handshake/ClientIntentionPacket.class */
-public final class ClientIntentionPacket extends Record implements Packet<ServerHandshakePacketListener> {
-    private final int protocolVersion;
-    private final String hostName;
-    private final int port;
-    private final ClientIntent intention;
+public record ClientIntentionPacket(int protocolVersion, String hostName, int port, ClientIntent intention) implements Packet<ServerHandshakePacketListener> {
     private static final int MAX_HOST_LENGTH = 1024;
     public static final StreamCodec<FriendlyByteBuf, ClientIntentionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.protocolVersion();
@@ -178,12 +174,6 @@ public final class ClientIntentionPacket extends Record implements Packet<Server
     }
 
     @Deprecated
-    public ClientIntentionPacket(int protocolVersion, String hostName, int port, ClientIntent intention) {
-        this.protocolVersion = protocolVersion;
-        this.hostName = hostName;
-        this.port = port;
-        this.intention = intention;
-    }
 
     @Override // net.minecraft.network.protocol.Packet
     public PacketType<? extends Packet<ServerHandshakePacketListener>> type() {

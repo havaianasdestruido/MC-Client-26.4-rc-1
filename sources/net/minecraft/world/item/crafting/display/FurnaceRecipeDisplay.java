@@ -10,13 +10,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/FurnaceRecipeDisplay.class */
-public final class FurnaceRecipeDisplay extends Record implements RecipeDisplay {
-    private final SlotDisplay ingredient;
-    private final SlotDisplay fuel;
-    private final SlotDisplay result;
-    private final SlotDisplay craftingStation;
-    private final int duration;
-    private final float experience;
+public record FurnaceRecipeDisplay(SlotDisplay ingredient, SlotDisplay fuel, SlotDisplay result, SlotDisplay craftingStation, int duration, float experience) implements RecipeDisplay {
     public static final MapCodec<FurnaceRecipeDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(SlotDisplay.CODEC.fieldOf("ingredient").forGetter((v0) -> {
             return v0.ingredient();
@@ -185,15 +179,6 @@ public final class FurnaceRecipeDisplay extends Record implements RecipeDisplay 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay.equals(java.lang.Object):boolean");
-    }
-
-    public FurnaceRecipeDisplay(SlotDisplay ingredient, SlotDisplay fuel, SlotDisplay result, SlotDisplay craftingStation, int duration, float experience) {
-        this.ingredient = ingredient;
-        this.fuel = fuel;
-        this.result = result;
-        this.craftingStation = craftingStation;
-        this.duration = duration;
-        this.experience = experience;
     }
 
     public SlotDisplay ingredient() {

@@ -8,19 +8,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/RecipeHolder.class */
-public final class RecipeHolder<T extends Recipe<?>> extends Record {
-    private final ResourceKey<Recipe<?>> id;
-    private final T value;
+public record RecipeHolder<T extends Recipe<?>>(ResourceKey<Recipe<?>> id, T value) {
     public static final StreamCodec<RegistryFriendlyByteBuf, RecipeHolder<?>> STREAM_CODEC = StreamCodec.composite(ResourceKey.streamCodec(Registries.RECIPE), (v0) -> {
         return v0.id();
     }, Recipe.STREAM_CODEC, (v0) -> {
         return v0.value();
     }, RecipeHolder::new);
-
-    public RecipeHolder(ResourceKey<Recipe<?>> id, T value) {
-        this.id = id;
-        this.value = value;
-    }
 
     public ResourceKey<Recipe<?>> id() {
         return this.id;

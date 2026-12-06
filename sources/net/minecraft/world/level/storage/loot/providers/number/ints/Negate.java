@@ -6,8 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/Negate.class */
-public final class Negate extends Record implements ContextIntProvider, UnaryProvider<ContextIntProvider> {
-    private final Holder<ContextIntProvider> input;
+public record Negate(Holder<ContextIntProvider> input) implements ContextIntProvider, UnaryProvider<ContextIntProvider> {
     public static final MapCodec<Negate> MAP_CODEC = UnaryProvider.codec(ContextIntProviders.CODEC, Negate::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,10 +143,6 @@ public final class Negate extends Record implements ContextIntProvider, UnaryPro
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.Negate.equals(java.lang.Object):boolean");
-    }
-
-    public Negate(Holder<ContextIntProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

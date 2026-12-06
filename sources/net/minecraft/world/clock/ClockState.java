@@ -5,11 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/clock/ClockState.class */
-public final class ClockState extends Record {
-    private final long totalTicks;
-    private final float partialTick;
-    private final float rate;
-    private final boolean paused;
+public record ClockState(long totalTicks, float partialTick, float rate, boolean paused) {
     public static final Codec<ClockState> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.LONG.fieldOf("total_ticks").forGetter((v0) -> {
             return v0.totalTicks();
@@ -158,13 +154,6 @@ public final class ClockState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.clock.ClockState.equals(java.lang.Object):boolean");
-    }
-
-    public ClockState(long totalTicks, float partialTick, float rate, boolean paused) {
-        this.totalTicks = totalTicks;
-        this.partialTick = partialTick;
-        this.rate = rate;
-        this.paused = paused;
     }
 
     public long totalTicks() {

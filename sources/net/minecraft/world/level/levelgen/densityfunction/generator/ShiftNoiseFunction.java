@@ -34,8 +34,7 @@ public interface ShiftNoiseFunction extends DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/ShiftNoiseFunction$Shift.class */
-    public static final class Shift extends Record implements ShiftNoiseFunction {
-        private final Holder<NormalNoise> offsetNoise;
+    public record Shift(Holder<NormalNoise> offsetNoise) implements ShiftNoiseFunction {
         public static final MapCodec<Shift> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(NormalNoise.CODEC.fieldOf("noise").forGetter((v0) -> {
                 return v0.offsetNoise();
@@ -181,10 +180,6 @@ public interface ShiftNoiseFunction extends DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction.Shift.equals(java.lang.Object):boolean");
         }
 
-        public Shift(Holder<NormalNoise> offsetNoise) {
-            this.offsetNoise = offsetNoise;
-        }
-
         @Override // net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction
         public Holder<NormalNoise> offsetNoise() {
             return this.offsetNoise;
@@ -213,8 +208,7 @@ public interface ShiftNoiseFunction extends DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/ShiftNoiseFunction$ShiftA.class */
-    public static final class ShiftA extends Record implements ShiftNoiseFunction {
-        private final Holder<NormalNoise> offsetNoise;
+    public record ShiftA(Holder<NormalNoise> offsetNoise) implements ShiftNoiseFunction {
         public static final MapCodec<ShiftA> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(NormalNoise.CODEC.fieldOf("noise").forGetter((v0) -> {
                 return v0.offsetNoise();
@@ -360,10 +354,6 @@ public interface ShiftNoiseFunction extends DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction.ShiftA.equals(java.lang.Object):boolean");
         }
 
-        public ShiftA(Holder<NormalNoise> offsetNoise) {
-            this.offsetNoise = offsetNoise;
-        }
-
         @Override // net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction
         public Holder<NormalNoise> offsetNoise() {
             return this.offsetNoise;
@@ -392,8 +382,7 @@ public interface ShiftNoiseFunction extends DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/ShiftNoiseFunction$ShiftB.class */
-    public static final class ShiftB extends Record implements ShiftNoiseFunction {
-        private final Holder<NormalNoise> offsetNoise;
+    public record ShiftB(Holder<NormalNoise> offsetNoise) implements ShiftNoiseFunction {
         public static final MapCodec<ShiftB> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(NormalNoise.CODEC.fieldOf("noise").forGetter((v0) -> {
                 return v0.offsetNoise();
@@ -537,10 +526,6 @@ public interface ShiftNoiseFunction extends DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction.ShiftB.equals(java.lang.Object):boolean");
-        }
-
-        public ShiftB(Holder<NormalNoise> offsetNoise) {
-            this.offsetNoise = offsetNoise;
         }
 
         @Override // net.minecraft.world.level.levelgen.densityfunction.generator.ShiftNoiseFunction

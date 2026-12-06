@@ -11,8 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.gamerules.GameRule;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSetGameRulePacket.class */
-public final class ServerboundSetGameRulePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final List<Entry> entries;
+public record ServerboundSetGameRulePacket(List<Entry> entries) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundSetGameRulePacket> STREAM_CODEC = StreamCodec.composite(Entry.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.entries();
     }, ServerboundSetGameRulePacket::new);
@@ -153,10 +152,6 @@ public final class ServerboundSetGameRulePacket extends Record implements Packet
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSetGameRulePacket.equals(java.lang.Object):boolean");
     }
 
-    public ServerboundSetGameRulePacket(List<Entry> entries) {
-        this.entries = entries;
-    }
-
     public List<Entry> entries() {
         return this.entries;
     }
@@ -172,9 +167,7 @@ public final class ServerboundSetGameRulePacket extends Record implements Packet
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSetGameRulePacket$Entry.class */
-    public static final class Entry extends Record {
-        private final ResourceKey<GameRule<?>> gameRuleKey;
-        private final String value;
+    public record Entry(ResourceKey<GameRule<?>> gameRuleKey, String value) {
         public static final StreamCodec<ByteBuf, Entry> STREAM_CODEC = StreamCodec.composite(ResourceKey.streamCodec(Registries.GAME_RULE), (v0) -> {
             return v0.gameRuleKey();
         }, ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -318,11 +311,6 @@ public final class ServerboundSetGameRulePacket extends Record implements Packet
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSetGameRulePacket.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(ResourceKey<GameRule<?>> gameRuleKey, String value) {
-            this.gameRuleKey = gameRuleKey;
-            this.value = value;
         }
 
         public ResourceKey<GameRule<?>> gameRuleKey() {

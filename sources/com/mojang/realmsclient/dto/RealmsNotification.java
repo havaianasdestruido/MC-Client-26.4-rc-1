@@ -200,7 +200,7 @@ public class RealmsNotification {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsNotification$UrlButton.class */
-    public static final class UrlButton extends Record {
+    public static final class UrlButton {
         private final URI url;
         private final RealmsText urlText;
         private static final String URL = "url";

@@ -16,8 +16,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/CornerConstraint.class */
-public final class CornerConstraint extends Record {
-    private final List<DensityPredicate> densityPredicates;
+public record CornerConstraint(List<DensityPredicate> densityPredicates) {
     public static final Codec<CornerConstraint> CODEC = DensityPredicate.CODEC.listOf(1, 10).xmap(CornerConstraint::new, (v0) -> {
         return v0.densityPredicates();
     });
@@ -158,10 +157,6 @@ public final class CornerConstraint extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint.equals(java.lang.Object):boolean");
     }
 
-    public CornerConstraint(List<DensityPredicate> densityPredicates) {
-        this.densityPredicates = densityPredicates;
-    }
-
     public List<DensityPredicate> densityPredicates() {
         return this.densityPredicates;
     }
@@ -176,12 +171,7 @@ public final class CornerConstraint extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/CornerConstraint$DensityPredicate.class */
-    public static final class DensityPredicate extends Record {
-        private final Holder<DensityFunction> densityFunction;
-        private final InclusiveRange<Double> acceptableDensity;
-        private final int padding;
-        private final CornersToCheck corners;
-        private final InclusiveRange<Integer> requiredCorners;
+    public record DensityPredicate(Holder<DensityFunction> densityFunction, InclusiveRange<Double> acceptableDensity, int padding, CornersToCheck corners, InclusiveRange<Integer> requiredCorners) {
         public static final Codec<DensityPredicate> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(DensityFunction.REFERENCE_CODEC.fieldOf("density_function").forGetter((v0) -> {
                 return v0.densityFunction();
@@ -342,14 +332,6 @@ public final class CornerConstraint extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint.DensityPredicate.equals(java.lang.Object):boolean");
-        }
-
-        public DensityPredicate(Holder<DensityFunction> densityFunction, InclusiveRange<Double> acceptableDensity, int padding, CornersToCheck corners, InclusiveRange<Integer> requiredCorners) {
-            this.densityFunction = densityFunction;
-            this.acceptableDensity = acceptableDensity;
-            this.padding = padding;
-            this.corners = corners;
-            this.requiredCorners = requiredCorners;
         }
 
         public Holder<DensityFunction> densityFunction() {

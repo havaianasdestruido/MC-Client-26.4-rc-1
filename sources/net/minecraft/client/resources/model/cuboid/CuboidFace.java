@@ -13,12 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.GsonHelper;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidFace.class */
-public final class CuboidFace extends Record {
-    private final Direction cullForDirection;
-    private final int tintIndex;
-    private final String texture;
-    private final UVs uvs;
-    private final Quadrant rotation;
+public record CuboidFace(Direction cullForDirection, int tintIndex, String texture, UVs uvs, Quadrant rotation) {
     public static final int NO_TINT = -1;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -157,14 +152,6 @@ public final class CuboidFace extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidFace.equals(java.lang.Object):boolean");
     }
 
-    public CuboidFace(Direction cullForDirection, int tintIndex, String texture, UVs uvs, Quadrant rotation) {
-        this.cullForDirection = cullForDirection;
-        this.tintIndex = tintIndex;
-        this.texture = texture;
-        this.uvs = uvs;
-        this.rotation = rotation;
-    }
-
     public Direction cullForDirection() {
         return this.cullForDirection;
     }
@@ -194,12 +181,7 @@ public final class CuboidFace extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidFace$UVs.class */
-    public static final class UVs extends Record {
-        private final float minU;
-        private final float minV;
-        private final float maxU;
-        private final float maxV;
-
+    public record UVs(float minU, float minV, float maxU, float maxV) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -337,13 +319,6 @@ public final class CuboidFace extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidFace.UVs.equals(java.lang.Object):boolean");
-        }
-
-        public UVs(float minU, float minV, float maxU, float maxV) {
-            this.minU = minU;
-            this.minV = minV;
-            this.maxU = maxU;
-            this.maxV = maxV;
         }
 
         public float minU() {

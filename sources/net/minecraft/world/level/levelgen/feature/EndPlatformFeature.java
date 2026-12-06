@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/EndPlatformFeature.class */
-public final class EndPlatformFeature extends Record implements Feature {
+public final class EndPlatformFeature implements Feature {
     public static final MapCodec<EndPlatformFeature> CODEC = MapCodec.unit(EndPlatformFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

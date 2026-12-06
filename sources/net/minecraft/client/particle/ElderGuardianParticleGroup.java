@@ -31,7 +31,7 @@ public class ElderGuardianParticleGroup extends ParticleGroup<ElderGuardianParti
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/ElderGuardianParticleGroup$State.class */
-    private static final class State extends Record implements ParticleGroupRenderState {
+    private static final class State implements ParticleGroupRenderState {
         private final List<ElderGuardianParticleRenderState> states;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -191,7 +191,7 @@ public class ElderGuardianParticleGroup extends ParticleGroup<ElderGuardianParti
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/particle/ElderGuardianParticleGroup$ElderGuardianParticleRenderState.class */
-    public static final class ElderGuardianParticleRenderState extends Record {
+    public static final class ElderGuardianParticleRenderState {
         private final Model<Unit> model;
         private final PoseStack poseStack;
         private final RenderType renderType;

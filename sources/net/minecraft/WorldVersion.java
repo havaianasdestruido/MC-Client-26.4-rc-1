@@ -22,16 +22,7 @@ public interface WorldVersion {
     boolean stable();
 
     /* loaded from: client (1).jar:net/minecraft/WorldVersion$Simple.class */
-    public static final class Simple extends Record implements WorldVersion {
-        private final String id;
-        private final String name;
-        private final DataVersion dataVersion;
-        private final int protocolVersion;
-        private final PackFormat resourcePackVersion;
-        private final PackFormat datapackVersion;
-        private final Date buildTime;
-        private final boolean stable;
-
+    public record Simple(String id, String name, DataVersion dataVersion, int protocolVersion, PackFormat resourcePackVersion, PackFormat datapackVersion, Date buildTime, boolean stable) implements WorldVersion {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -169,17 +160,6 @@ public interface WorldVersion {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.WorldVersion.Simple.equals(java.lang.Object):boolean");
-        }
-
-        public Simple(String id, String name, DataVersion dataVersion, int protocolVersion, PackFormat resourcePackVersion, PackFormat datapackVersion, Date buildTime, boolean stable) {
-            this.id = id;
-            this.name = name;
-            this.dataVersion = dataVersion;
-            this.protocolVersion = protocolVersion;
-            this.resourcePackVersion = resourcePackVersion;
-            this.datapackVersion = datapackVersion;
-            this.buildTime = buildTime;
-            this.stable = stable;
         }
 
         @Override // net.minecraft.WorldVersion

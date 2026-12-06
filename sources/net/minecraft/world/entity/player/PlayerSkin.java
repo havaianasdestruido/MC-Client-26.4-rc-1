@@ -10,13 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/player/PlayerSkin.class */
-public final class PlayerSkin extends Record {
-    private final ClientAsset.Texture body;
-    private final ClientAsset.Texture cape;
-    private final ClientAsset.Texture elytra;
-    private final PlayerModelType model;
-    private final boolean secure;
-
+public record PlayerSkin(ClientAsset.Texture body, ClientAsset.Texture cape, ClientAsset.Texture elytra, PlayerModelType model, boolean secure) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,14 +147,6 @@ public final class PlayerSkin extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.PlayerSkin.equals(java.lang.Object):boolean");
     }
 
-    public PlayerSkin(ClientAsset.Texture body, ClientAsset.Texture cape, ClientAsset.Texture elytra, PlayerModelType model, boolean secure) {
-        this.body = body;
-        this.cape = cape;
-        this.elytra = elytra;
-        this.model = model;
-        this.secure = secure;
-    }
-
     public ClientAsset.Texture body() {
         return this.body;
     }
@@ -193,11 +179,7 @@ public final class PlayerSkin extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/player/PlayerSkin$Patch.class */
-    public static final class Patch extends Record {
-        private final Optional<ClientAsset.ResourceTexture> body;
-        private final Optional<ClientAsset.ResourceTexture> cape;
-        private final Optional<ClientAsset.ResourceTexture> elytra;
-        private final Optional<PlayerModelType> model;
+    public record Patch(Optional<ClientAsset.ResourceTexture> body, Optional<ClientAsset.ResourceTexture> cape, Optional<ClientAsset.ResourceTexture> elytra, Optional<PlayerModelType> model) {
         public static final Patch EMPTY = new Patch(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
         public static final MapCodec<Patch> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ClientAsset.ResourceTexture.CODEC.optionalFieldOf("texture").forGetter((v0) -> {
@@ -357,13 +339,6 @@ public final class PlayerSkin extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.PlayerSkin.Patch.equals(java.lang.Object):boolean");
-        }
-
-        public Patch(Optional<ClientAsset.ResourceTexture> body, Optional<ClientAsset.ResourceTexture> cape, Optional<ClientAsset.ResourceTexture> elytra, Optional<PlayerModelType> model) {
-            this.body = body;
-            this.cape = cape;
-            this.elytra = elytra;
-            this.model = model;
         }
 
         public Optional<ClientAsset.ResourceTexture> body() {

@@ -221,10 +221,7 @@ public class EventLogDirectory {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/eventlog/EventLogDirectory$RawFile.class */
-    public static final class RawFile extends Record implements File {
-        private final Path path;
-        private final FileId id;
-
+    public record RawFile(Path path, FileId id) implements File {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -364,11 +361,6 @@ public class EventLogDirectory {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.eventlog.EventLogDirectory.RawFile.equals(java.lang.Object):boolean");
         }
 
-        public RawFile(Path path, FileId id) {
-            this.path = path;
-            this.id = id;
-        }
-
         @Override // net.minecraft.util.eventlog.EventLogDirectory.File
         public Path path() {
             return this.path;
@@ -400,10 +392,7 @@ public class EventLogDirectory {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/eventlog/EventLogDirectory$CompressedFile.class */
-    public static final class CompressedFile extends Record implements File {
-        private final Path path;
-        private final FileId id;
-
+    public record CompressedFile(Path path, FileId id) implements File {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -543,11 +532,6 @@ public class EventLogDirectory {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.eventlog.EventLogDirectory.CompressedFile.equals(java.lang.Object):boolean");
         }
 
-        public CompressedFile(Path path, FileId id) {
-            this.path = path;
-            this.id = id;
-        }
-
         @Override // net.minecraft.util.eventlog.EventLogDirectory.File
         public Path path() {
             return this.path;
@@ -573,9 +557,7 @@ public class EventLogDirectory {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/eventlog/EventLogDirectory$FileId.class */
-    public static final class FileId extends Record {
-        private final LocalDate date;
-        private final int index;
+    public record FileId(LocalDate date, int index) {
         private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.BASIC_ISO_DATE;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -669,11 +651,6 @@ public class EventLogDirectory {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.eventlog.EventLogDirectory.FileId.equals(java.lang.Object):boolean");
-        }
-
-        public FileId(LocalDate date, int index) {
-            this.date = date;
-            this.index = index;
         }
 
         public LocalDate date() {

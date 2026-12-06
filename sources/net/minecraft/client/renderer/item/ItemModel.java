@@ -27,14 +27,7 @@ public interface ItemModel {
     void update(ItemStackRenderState output, ItemStack item, ItemModelResolver resolver, ItemDisplayContext displayContext, ClientLevel level, ItemOwner owner, int seed);
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/ItemModel$BakingContext.class */
-    public static final class BakingContext extends Record implements SpecialModelRenderer.BakingContext {
-        private final ModelBaker blockModelBaker;
-        private final EntityModelSet entityModelSet;
-        private final SpriteGetter sprites;
-        private final PlayerSkinRenderCache playerSkinRenderCache;
-        private final MissingItemModel missingItemModel;
-        private final RegistryContextSwapper contextSwapper;
-
+    public record BakingContext(ModelBaker blockModelBaker, EntityModelSet entityModelSet, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache, MissingItemModel missingItemModel, RegistryContextSwapper contextSwapper) implements SpecialModelRenderer.BakingContext {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -172,15 +165,6 @@ public interface ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.ItemModel.BakingContext.equals(java.lang.Object):boolean");
-        }
-
-        public BakingContext(ModelBaker blockModelBaker, EntityModelSet entityModelSet, SpriteGetter sprites, PlayerSkinRenderCache playerSkinRenderCache, MissingItemModel missingItemModel, RegistryContextSwapper contextSwapper) {
-            this.blockModelBaker = blockModelBaker;
-            this.entityModelSet = entityModelSet;
-            this.sprites = sprites;
-            this.playerSkinRenderCache = playerSkinRenderCache;
-            this.missingItemModel = missingItemModel;
-            this.contextSwapper = contextSwapper;
         }
 
         public ModelBaker blockModelBaker() {

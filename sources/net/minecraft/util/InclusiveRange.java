@@ -6,7 +6,7 @@ import java.lang.Comparable;
 import java.util.function.Function;
 
 /* loaded from: client (1).jar:net/minecraft/util/InclusiveRange.class */
-public final class InclusiveRange<T extends Comparable<T>> extends Record {
+public final class InclusiveRange<T extends Comparable<T>> {
     private final T minInclusive;
     private final T maxInclusive;
     public static final Codec<InclusiveRange<Integer>> INT = codec(Codec.INT);

@@ -184,7 +184,7 @@ public abstract class FlowingFluid extends Fluid {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/material/FlowingFluid$BlockStatePairKey.class */
-    public static final class BlockStatePairKey extends Record {
+    public static final class BlockStatePairKey {
         private final BlockState first;
         private final BlockState second;
         private final Direction direction;

@@ -6,11 +6,7 @@ import net.minecraft.world.level.gamerules.GameRuleMap;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorPreset;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/InitialWorldCreationOptions.class */
-public final class InitialWorldCreationOptions extends Record {
-    private final WorldCreationUiState.SelectedGameMode selectedGameMode;
-    private final GameRuleMap gameRuleOverwrites;
-    private final ResourceKey<FlatLevelGeneratorPreset> flatLevelPreset;
-
+public record InitialWorldCreationOptions(WorldCreationUiState.SelectedGameMode selectedGameMode, GameRuleMap gameRuleOverwrites, ResourceKey<FlatLevelGeneratorPreset> flatLevelPreset) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,12 +141,6 @@ public final class InitialWorldCreationOptions extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.worldselection.InitialWorldCreationOptions.equals(java.lang.Object):boolean");
-    }
-
-    public InitialWorldCreationOptions(WorldCreationUiState.SelectedGameMode selectedGameMode, GameRuleMap gameRuleOverwrites, ResourceKey<FlatLevelGeneratorPreset> flatLevelPreset) {
-        this.selectedGameMode = selectedGameMode;
-        this.gameRuleOverwrites = gameRuleOverwrites;
-        this.flatLevelPreset = flatLevelPreset;
     }
 
     public WorldCreationUiState.SelectedGameMode selectedGameMode() {

@@ -4,11 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/level/BlockBreakingRenderState.class */
-public final class BlockBreakingRenderState extends Record {
-    private final BlockPos blockPos;
-    private final BlockState blockState;
-    private final int progress;
-
+public record BlockBreakingRenderState(BlockPos blockPos, BlockState blockState, int progress) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class BlockBreakingRenderState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.level.BlockBreakingRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public BlockBreakingRenderState(BlockPos blockPos, BlockState blockState, int progress) {
-        this.blockPos = blockPos;
-        this.blockState = blockState;
-        this.progress = progress;
     }
 
     public BlockPos blockPos() {

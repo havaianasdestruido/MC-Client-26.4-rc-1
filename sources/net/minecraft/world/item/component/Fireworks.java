@@ -15,7 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Fireworks.class */
-public final class Fireworks extends Record implements TooltipProvider {
+public final class Fireworks implements TooltipProvider {
     private final int flightDuration;
     private final List<FireworkExplosion> explosions;
     public static final int MAX_EXPLOSIONS = 256;

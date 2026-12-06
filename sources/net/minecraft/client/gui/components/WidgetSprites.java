@@ -3,12 +3,7 @@ package net.minecraft.client.gui.components;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/components/WidgetSprites.class */
-public final class WidgetSprites extends Record {
-    private final Identifier enabled;
-    private final Identifier disabled;
-    private final Identifier enabledFocused;
-    private final Identifier disabledFocused;
-
+public record WidgetSprites(Identifier enabled, Identifier disabled, Identifier enabledFocused, Identifier disabledFocused) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,13 +138,6 @@ public final class WidgetSprites extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.WidgetSprites.equals(java.lang.Object):boolean");
-    }
-
-    public WidgetSprites(Identifier enabled, Identifier disabled, Identifier enabledFocused, Identifier disabledFocused) {
-        this.enabled = enabled;
-        this.disabled = disabled;
-        this.enabledFocused = enabledFocused;
-        this.disabledFocused = disabledFocused;
     }
 
     public Identifier enabled() {

@@ -8,11 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ClientboundKeyPacket.class */
-public final class ClientboundKeyPacket extends Record implements Packet<ClientLoginPacketListener> {
-    private final long salt;
-    private final String serverId;
-    private final PublicKey serverKey;
-    private final boolean shouldAuthenticate;
+public record ClientboundKeyPacket(long salt, String serverId, PublicKey serverKey, boolean shouldAuthenticate) implements Packet<ClientLoginPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundKeyPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.LONG, (v0) -> {
         return v0.salt();
     }, ByteBufCodecs.stringUtf8(20), (v0) -> {
@@ -159,13 +155,6 @@ public final class ClientboundKeyPacket extends Record implements Packet<ClientL
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ClientboundKeyPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundKeyPacket(long salt, String serverId, PublicKey serverKey, boolean shouldAuthenticate) {
-        this.salt = salt;
-        this.serverId = serverId;
-        this.serverKey = serverKey;
-        this.shouldAuthenticate = shouldAuthenticate;
     }
 
     public long salt() {

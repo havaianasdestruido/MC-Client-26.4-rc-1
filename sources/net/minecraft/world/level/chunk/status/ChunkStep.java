@@ -13,13 +13,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/status/ChunkStep.class */
-public final class ChunkStep extends Record {
-    private final ChunkStatus targetStatus;
-    private final ChunkDependencies directDependencies;
-    private final ChunkDependencies accumulatedDependencies;
-    private final int blockStateWriteRadius;
-    private final ChunkStatusTask task;
-
+public record ChunkStep(ChunkStatus targetStatus, ChunkDependencies directDependencies, ChunkDependencies accumulatedDependencies, int blockStateWriteRadius, ChunkStatusTask task) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -154,14 +148,6 @@ public final class ChunkStep extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.status.ChunkStep.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkStep(ChunkStatus targetStatus, ChunkDependencies directDependencies, ChunkDependencies accumulatedDependencies, int blockStateWriteRadius, ChunkStatusTask task) {
-        this.targetStatus = targetStatus;
-        this.directDependencies = directDependencies;
-        this.accumulatedDependencies = accumulatedDependencies;
-        this.blockStateWriteRadius = blockStateWriteRadius;
-        this.task = task;
     }
 
     public ChunkStatus targetStatus() {

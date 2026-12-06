@@ -4,10 +4,7 @@ import com.mojang.serialization.Codec;
 import java.util.Optional;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/metadata/MetadataSectionType.class */
-public final class MetadataSectionType<T> extends Record {
-    private final String name;
-    private final Codec<T> codec;
-
+public record MetadataSectionType<T>(String name, Codec<T> codec) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class MetadataSectionType<T> extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.metadata.MetadataSectionType.equals(java.lang.Object):boolean");
     }
 
-    public MetadataSectionType(String name, Codec<T> codec) {
-        this.name = name;
-        this.codec = codec;
-    }
-
     public String name() {
         return this.name;
     }
@@ -162,10 +154,7 @@ public final class MetadataSectionType<T> extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/packs/metadata/MetadataSectionType$WithValue.class */
-    public static final class WithValue<T> extends Record {
-        private final MetadataSectionType<T> type;
-        private final T value;
-
+    public record WithValue<T>(MetadataSectionType<T> type, T value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -303,11 +292,6 @@ public final class MetadataSectionType<T> extends Record {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.metadata.MetadataSectionType.WithValue.equals(java.lang.Object):boolean");
-        }
-
-        public WithValue(MetadataSectionType<T> type, T value) {
-            this.type = type;
-            this.value = value;
         }
 
         public MetadataSectionType<T> type() {

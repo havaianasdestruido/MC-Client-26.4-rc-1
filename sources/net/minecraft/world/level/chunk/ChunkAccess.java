@@ -349,10 +349,7 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/ChunkAccess$PackedTicks.class */
-    public static final class PackedTicks extends Record {
-        private final List<SavedTick<Block>> blocks;
-        private final List<SavedTick<Fluid>> fluids;
-
+    public record PackedTicks(List<SavedTick<Block>> blocks, List<SavedTick<Fluid>> fluids) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -492,11 +489,6 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.ChunkAccess.PackedTicks.equals(java.lang.Object):boolean");
         }
 
-        public PackedTicks(List<SavedTick<Block>> blocks, List<SavedTick<Fluid>> fluids) {
-            this.blocks = blocks;
-            this.fluids = fluids;
-        }
-
         public List<SavedTick<Block>> blocks() {
             return this.blocks;
         }
@@ -616,7 +608,7 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/ChunkAccess$ChunkPathElement.class */
-    public static final class ChunkPathElement extends Record implements ProblemReporter.PathElement {
+    public static final class ChunkPathElement implements ProblemReporter.PathElement {
         private final ChunkPos pos;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

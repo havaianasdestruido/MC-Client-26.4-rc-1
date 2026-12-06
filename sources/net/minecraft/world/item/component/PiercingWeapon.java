@@ -23,11 +23,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.EntityHitResult;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/PiercingWeapon.class */
-public final class PiercingWeapon extends Record {
-    private final boolean dealsKnockback;
-    private final boolean dismounts;
-    private final Optional<Holder<SoundEvent>> sound;
-    private final Optional<Holder<SoundEvent>> hitSound;
+public record PiercingWeapon(boolean dealsKnockback, boolean dismounts, Optional<Holder<SoundEvent>> sound, Optional<Holder<SoundEvent>> hitSound) {
     public static final Codec<PiercingWeapon> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("deals_knockback", true).forGetter((v0) -> {
             return v0.dealsKnockback();
@@ -187,13 +183,6 @@ public final class PiercingWeapon extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.PiercingWeapon.equals(java.lang.Object):boolean");
-    }
-
-    public PiercingWeapon(boolean dealsKnockback, boolean dismounts, Optional<Holder<SoundEvent>> sound, Optional<Holder<SoundEvent>> hitSound) {
-        this.dealsKnockback = dealsKnockback;
-        this.dismounts = dismounts;
-        this.sound = sound;
-        this.hitSound = hitSound;
     }
 
     public boolean dealsKnockback() {

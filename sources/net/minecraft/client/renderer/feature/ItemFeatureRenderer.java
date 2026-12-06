@@ -104,16 +104,7 @@ public class ItemFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/ItemFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements TranslucentSubmit {
-        private final PoseStack.Pose pose;
-        private final ItemDisplayContext displayContext;
-        private final int lightCoords;
-        private final int overlayCoords;
-        private final int outlineColor;
-        private final int[] tintLayers;
-        private final List<BakedQuad> quads;
-        private final ItemStackRenderState.FoilType foilType;
-
+    public record Submit(PoseStack.Pose pose, ItemDisplayContext displayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, List<BakedQuad> quads, ItemStackRenderState.FoilType foilType) implements TranslucentSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -251,17 +242,6 @@ public class ItemFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.ItemFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(PoseStack.Pose pose, ItemDisplayContext displayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, List<BakedQuad> quads, ItemStackRenderState.FoilType foilType) {
-            this.pose = pose;
-            this.displayContext = displayContext;
-            this.lightCoords = lightCoords;
-            this.overlayCoords = overlayCoords;
-            this.outlineColor = outlineColor;
-            this.tintLayers = tintLayers;
-            this.quads = quads;
-            this.foilType = foilType;
         }
 
         public PoseStack.Pose pose() {

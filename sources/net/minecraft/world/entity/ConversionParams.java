@@ -3,12 +3,7 @@ package net.minecraft.world.entity;
 import net.minecraft.world.scores.PlayerTeam;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/ConversionParams.class */
-public final class ConversionParams extends Record {
-    private final ConversionType type;
-    private final boolean keepEquipment;
-    private final boolean preserveCanPickUpLoot;
-    private final PlayerTeam team;
-
+public record ConversionParams(ConversionType type, boolean keepEquipment, boolean preserveCanPickUpLoot, PlayerTeam team) {
     @FunctionalInterface
     /* loaded from: client (1).jar:net/minecraft/world/entity/ConversionParams$AfterConversion.class */
     public interface AfterConversion<T extends Mob> {
@@ -149,13 +144,6 @@ public final class ConversionParams extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ConversionParams.equals(java.lang.Object):boolean");
-    }
-
-    public ConversionParams(ConversionType type, boolean keepEquipment, boolean preserveCanPickUpLoot, PlayerTeam team) {
-        this.type = type;
-        this.keepEquipment = keepEquipment;
-        this.preserveCanPickUpLoot = preserveCanPickUpLoot;
-        this.team = team;
     }
 
     public ConversionType type() {

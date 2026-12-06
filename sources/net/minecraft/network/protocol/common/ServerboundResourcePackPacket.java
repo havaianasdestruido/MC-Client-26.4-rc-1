@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ServerboundResourcePackPacket.class */
-public final class ServerboundResourcePackPacket extends Record implements Packet<ServerCommonPacketListener> {
-    private final UUID id;
-    private final Action action;
+public record ServerboundResourcePackPacket(UUID id, Action action) implements Packet<ServerCommonPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundResourcePackPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundResourcePackPacket::new);
@@ -148,11 +146,6 @@ public final class ServerboundResourcePackPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ServerboundResourcePackPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundResourcePackPacket(UUID id, Action action) {
-        this.id = id;
-        this.action = action;
     }
 
     public UUID id() {

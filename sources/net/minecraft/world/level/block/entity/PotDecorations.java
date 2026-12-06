@@ -20,11 +20,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/PotDecorations.class */
-public final class PotDecorations extends Record implements TooltipProvider {
-    private final Optional<ItemStackTemplate> back;
-    private final Optional<ItemStackTemplate> left;
-    private final Optional<ItemStackTemplate> right;
-    private final Optional<ItemStackTemplate> front;
+public record PotDecorations(Optional<ItemStackTemplate> back, Optional<ItemStackTemplate> left, Optional<ItemStackTemplate> right, Optional<ItemStackTemplate> front) implements TooltipProvider {
     public static final PotDecorations EMPTY = new PotDecorations(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
     public static final Codec<PotDecorations> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ItemStackTemplate.CODEC.optionalFieldOf("back").forGetter((v0) -> {
@@ -181,13 +177,6 @@ public final class PotDecorations extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.PotDecorations.equals(java.lang.Object):boolean");
-    }
-
-    public PotDecorations(Optional<ItemStackTemplate> back, Optional<ItemStackTemplate> left, Optional<ItemStackTemplate> right, Optional<ItemStackTemplate> front) {
-        this.back = back;
-        this.left = left;
-        this.right = right;
-        this.front = front;
     }
 
     public Optional<ItemStackTemplate> back() {

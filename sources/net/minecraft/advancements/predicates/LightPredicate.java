@@ -7,8 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/LightPredicate.class */
-public final class LightPredicate extends Record {
-    private final MinMaxBounds.Ints composite;
+public record LightPredicate(MinMaxBounds.Ints composite) {
     public static final Codec<LightPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("light", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
             return v0.composite();
@@ -149,10 +148,6 @@ public final class LightPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.LightPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public LightPredicate(MinMaxBounds.Ints composite) {
-        this.composite = composite;
     }
 
     public MinMaxBounds.Ints composite() {

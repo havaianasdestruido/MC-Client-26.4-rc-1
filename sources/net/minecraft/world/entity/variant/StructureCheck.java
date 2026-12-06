@@ -8,8 +8,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/StructureCheck.class */
-public final class StructureCheck extends Record implements SpawnCondition {
-    private final HolderSet<Structure> requiredStructures;
+public record StructureCheck(HolderSet<Structure> requiredStructures) implements SpawnCondition {
     public static final MapCodec<StructureCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.STRUCTURE).fieldOf("structures").forGetter((v0) -> {
             return v0.requiredStructures();
@@ -150,10 +149,6 @@ public final class StructureCheck extends Record implements SpawnCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.StructureCheck.equals(java.lang.Object):boolean");
-    }
-
-    public StructureCheck(HolderSet<Structure> requiredStructures) {
-        this.requiredStructures = requiredStructures;
     }
 
     public HolderSet<Structure> requiredStructures() {

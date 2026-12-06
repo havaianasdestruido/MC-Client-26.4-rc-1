@@ -14,11 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RoundFunction.class */
-public final class RoundFunction extends Record implements DensityFunction {
-    private final Type type;
-    private final DensityFunction input;
-    private final DensityFunction multiple;
-
+public record RoundFunction(Type type, DensityFunction input, DensityFunction multiple) implements DensityFunction {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,12 +151,6 @@ public final class RoundFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.RoundFunction.equals(java.lang.Object):boolean");
     }
 
-    public RoundFunction(Type type, DensityFunction input, DensityFunction multiple) {
-        this.type = type;
-        this.input = input;
-        this.multiple = multiple;
-    }
-
     public Type type() {
         return this.type;
     }
@@ -257,7 +247,7 @@ public final class RoundFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RoundFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final Type type;
         private final DensitySampler input;
         private final DensitySampler multiple;
@@ -461,7 +451,7 @@ public final class RoundFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/RoundFunction$IntegerMultipleSampler.class */
-    private static final class IntegerMultipleSampler extends Record implements DensitySampler {
+    private static final class IntegerMultipleSampler implements DensitySampler {
         private final Type type;
         private final DensitySampler input;
 

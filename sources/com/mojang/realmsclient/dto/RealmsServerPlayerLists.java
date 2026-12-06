@@ -18,8 +18,7 @@ import net.minecraft.world.item.component.ResolvableProfile;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsServerPlayerLists.class */
-public final class RealmsServerPlayerLists extends Record {
-    private final Map<Long, List<ResolvableProfile>> servers;
+public record RealmsServerPlayerLists(Map<Long, List<ResolvableProfile>> servers) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -156,10 +155,6 @@ public final class RealmsServerPlayerLists extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsServerPlayerLists.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsServerPlayerLists(Map<Long, List<ResolvableProfile>> servers) {
-        this.servers = servers;
     }
 
     public Map<Long, List<ResolvableProfile>> servers() {

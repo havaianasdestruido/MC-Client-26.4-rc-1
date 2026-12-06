@@ -3,10 +3,7 @@ package net.minecraft.gizmos;
 import net.minecraft.util.ARGB;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/GizmoStyle.class */
-public final class GizmoStyle extends Record {
-    private final int stroke;
-    private final float strokeWidth;
-    private final int fill;
+public record GizmoStyle(int stroke, float strokeWidth, int fill) {
     private static final float DEFAULT_WIDTH = 2.5f;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -143,12 +140,6 @@ public final class GizmoStyle extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.GizmoStyle.equals(java.lang.Object):boolean");
-    }
-
-    public GizmoStyle(int stroke, float strokeWidth, int fill) {
-        this.stroke = stroke;
-        this.strokeWidth = strokeWidth;
-        this.fill = fill;
     }
 
     public int stroke() {

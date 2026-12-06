@@ -12,7 +12,7 @@ public interface InteractionResult {
     public static final TryEmptyHandInteraction TRY_WITH_EMPTY_HAND = new TryEmptyHandInteraction();
 
     /* loaded from: client (1).jar:net/minecraft/world/InteractionResult$Fail.class */
-    public static final class Fail extends Record implements InteractionResult {
+    public static final class Fail implements InteractionResult {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -154,7 +154,7 @@ public interface InteractionResult {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/InteractionResult$Pass.class */
-    public static final class Pass extends Record implements InteractionResult {
+    public static final class Pass implements InteractionResult {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -303,7 +303,7 @@ public interface InteractionResult {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/InteractionResult$TryEmptyHandInteraction.class */
-    public static final class TryEmptyHandInteraction extends Record implements InteractionResult {
+    public static final class TryEmptyHandInteraction implements InteractionResult {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -449,10 +449,7 @@ public interface InteractionResult {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/InteractionResult$Success.class */
-    public static final class Success extends Record implements InteractionResult {
-        private final SwingSource swingSource;
-        private final ItemContext itemContext;
-
+    public record Success(SwingSource swingSource, ItemContext itemContext) implements InteractionResult {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -592,11 +589,6 @@ public interface InteractionResult {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.InteractionResult.Success.equals(java.lang.Object):boolean");
         }
 
-        public Success(SwingSource swingSource, ItemContext itemContext) {
-            this.swingSource = swingSource;
-            this.itemContext = itemContext;
-        }
-
         public SwingSource swingSource() {
             return this.swingSource;
         }
@@ -632,9 +624,7 @@ public interface InteractionResult {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/InteractionResult$ItemContext.class */
-    public static final class ItemContext extends Record {
-        private final boolean wasItemInteraction;
-        private final ItemStack heldItemTransformedTo;
+    public record ItemContext(boolean wasItemInteraction, ItemStack heldItemTransformedTo) {
         public static final ItemContext NONE = new ItemContext(false, null);
         public static final ItemContext DEFAULT = new ItemContext(true, null);
 
@@ -775,11 +765,6 @@ public interface InteractionResult {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.InteractionResult.ItemContext.equals(java.lang.Object):boolean");
-        }
-
-        public ItemContext(boolean wasItemInteraction, ItemStack heldItemTransformedTo) {
-            this.wasItemInteraction = wasItemInteraction;
-            this.heldItemTransformedTo = heldItemTransformedTo;
         }
 
         public boolean wasItemInteraction() {

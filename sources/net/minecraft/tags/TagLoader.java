@@ -79,10 +79,7 @@ public class TagLoader<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/tags/TagLoader$EntryWithSource.class */
-    public static final class EntryWithSource extends Record {
-        private final TagEntry entry;
-        private final String source;
-
+    public record EntryWithSource(TagEntry entry, String source) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -176,11 +173,6 @@ public class TagLoader<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.tags.TagLoader.EntryWithSource.equals(java.lang.Object):boolean");
         }
 
-        public EntryWithSource(TagEntry entry, String source) {
-            this.entry = entry;
-            this.source = source;
-        }
-
         public TagEntry entry() {
             return this.entry;
         }
@@ -196,7 +188,7 @@ public class TagLoader<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/tags/TagLoader$SortingEntry.class */
-    public static final class SortingEntry extends Record implements DependencySorter.Entry<Identifier> {
+    public static final class SortingEntry implements DependencySorter.Entry<Identifier> {
         private final List<EntryWithSource> entries;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -466,10 +458,7 @@ public class TagLoader<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/tags/TagLoader$LoadResult.class */
-    public static final class LoadResult<T> extends Record {
-        private final ResourceKey<? extends Registry<T>> key;
-        private final Map<TagKey<T>, List<Holder<T>>> tags;
-
+    public record LoadResult<T>(ResourceKey<? extends Registry<T>> key, Map<TagKey<T>, List<Holder<T>>> tags) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -607,11 +596,6 @@ public class TagLoader<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.tags.TagLoader.LoadResult.equals(java.lang.Object):boolean");
-        }
-
-        public LoadResult(ResourceKey<? extends Registry<T>> key, Map<TagKey<T>, List<Holder<T>>> tags) {
-            this.key = key;
-            this.tags = tags;
         }
 
         public ResourceKey<? extends Registry<T>> key() {

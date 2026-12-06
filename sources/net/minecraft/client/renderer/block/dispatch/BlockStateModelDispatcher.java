@@ -24,9 +24,7 @@ import net.minecraft.world.level.block.state.StateHolder;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/BlockStateModelDispatcher.class */
-public final class BlockStateModelDispatcher extends Record {
-    private final Optional<SimpleModelSelectors> simpleModels;
-    private final Optional<MultiPartDefinition> multiPart;
+public record BlockStateModelDispatcher(Optional<SimpleModelSelectors> simpleModels, Optional<MultiPartDefinition> multiPart) {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<BlockStateModelDispatcher> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SimpleModelSelectors.CODEC.optionalFieldOf("variants").forGetter((v0) -> {
@@ -179,11 +177,6 @@ public final class BlockStateModelDispatcher extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.equals(java.lang.Object):boolean");
     }
 
-    public BlockStateModelDispatcher(Optional<SimpleModelSelectors> simpleModels, Optional<MultiPartDefinition> multiPart) {
-        this.simpleModels = simpleModels;
-        this.multiPart = multiPart;
-    }
-
     public Optional<SimpleModelSelectors> simpleModels() {
         return this.simpleModels;
     }
@@ -213,8 +206,7 @@ public final class BlockStateModelDispatcher extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/BlockStateModelDispatcher$SimpleModelSelectors.class */
-    public static final class SimpleModelSelectors extends Record {
-        private final Map<String, BlockStateModel.Unbaked> models;
+    public record SimpleModelSelectors(Map<String, BlockStateModel.Unbaked> models) {
         public static final Codec<SimpleModelSelectors> CODEC = ExtraCodecs.nonEmptyMap(Codec.unboundedMap(Codec.STRING, BlockStateModel.Unbaked.CODEC)).xmap(SimpleModelSelectors::new, (v0) -> {
             return v0.models();
         });
@@ -358,10 +350,6 @@ public final class BlockStateModelDispatcher extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.SimpleModelSelectors.equals(java.lang.Object):boolean");
         }
 
-        public SimpleModelSelectors(Map<String, BlockStateModel.Unbaked> models) {
-            this.models = models;
-        }
-
         public Map<String, BlockStateModel.Unbaked> models() {
             return this.models;
         }
@@ -386,8 +374,7 @@ public final class BlockStateModelDispatcher extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/BlockStateModelDispatcher$MultiPartDefinition.class */
-    public static final class MultiPartDefinition extends Record {
-        private final List<Selector> selectors;
+    public record MultiPartDefinition(List<Selector> selectors) {
         public static final Codec<MultiPartDefinition> CODEC = ExtraCodecs.nonEmptyList(Selector.CODEC.listOf()).xmap(MultiPartDefinition::new, (v0) -> {
             return v0.selectors();
         });
@@ -529,10 +516,6 @@ public final class BlockStateModelDispatcher extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.MultiPartDefinition.equals(java.lang.Object):boolean");
-        }
-
-        public MultiPartDefinition(List<Selector> selectors) {
-            this.selectors = selectors;
         }
 
         public List<Selector> selectors() {

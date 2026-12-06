@@ -6,8 +6,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugGoalInfo.class */
-public final class DebugGoalInfo extends Record {
-    private final List<DebugGoal> goals;
+public record DebugGoalInfo(List<DebugGoal> goals) {
     public static final StreamCodec<ByteBuf, DebugGoalInfo> STREAM_CODEC = StreamCodec.composite(DebugGoal.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.goals();
     }, DebugGoalInfo::new);
@@ -148,19 +147,12 @@ public final class DebugGoalInfo extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugGoalInfo.equals(java.lang.Object):boolean");
     }
 
-    public DebugGoalInfo(List<DebugGoal> goals) {
-        this.goals = goals;
-    }
-
     public List<DebugGoal> goals() {
         return this.goals;
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/debug/DebugGoalInfo$DebugGoal.class */
-    public static final class DebugGoal extends Record {
-        private final int priority;
-        private final boolean isRunning;
-        private final String name;
+    public record DebugGoal(int priority, boolean isRunning, String name) {
         public static final StreamCodec<ByteBuf, DebugGoal> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
             return v0.priority();
         }, ByteBufCodecs.BOOL, (v0) -> {
@@ -308,12 +300,6 @@ public final class DebugGoalInfo extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugGoalInfo.DebugGoal.equals(java.lang.Object):boolean");
-        }
-
-        public DebugGoal(int priority, boolean isRunning, String name) {
-            this.priority = priority;
-            this.isRunning = isRunning;
-            this.name = name;
         }
 
         public int priority() {

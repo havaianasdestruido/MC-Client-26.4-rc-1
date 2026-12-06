@@ -80,12 +80,7 @@ public interface RenderPass extends UncheckedAutoCloseable {
     void drawIndirect(GpuBufferSlice commands, final int drawCount);
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/commands/RenderPass$Draw.class */
-    public static final class Draw<T> extends Record {
-        private final int firstIndex;
-        private final int indexCount;
-        private final int baseVertex;
-        private final BiConsumer<T, UniformUploader> uniformUploaderConsumer;
-
+    public record Draw<T>(int firstIndex, int indexCount, int baseVertex, BiConsumer<T, UniformUploader> uniformUploaderConsumer) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -225,13 +220,6 @@ public interface RenderPass extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.commands.RenderPass.Draw.equals(java.lang.Object):boolean");
         }
 
-        public Draw(int firstIndex, int indexCount, int baseVertex, BiConsumer<T, UniformUploader> uniformUploaderConsumer) {
-            this.firstIndex = firstIndex;
-            this.indexCount = indexCount;
-            this.baseVertex = baseVertex;
-            this.uniformUploaderConsumer = uniformUploaderConsumer;
-        }
-
         public int firstIndex() {
             return this.firstIndex;
         }
@@ -254,12 +242,7 @@ public interface RenderPass extends UncheckedAutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/commands/RenderPass$RenderArea.class */
-    public static final class RenderArea extends Record {
-        private final int x;
-        private final int y;
-        private final int width;
-        private final int height;
-
+    public record RenderArea(int x, int y, int width, int height) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -397,13 +380,6 @@ public interface RenderPass extends UncheckedAutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.commands.RenderPass.RenderArea.equals(java.lang.Object):boolean");
-        }
-
-        public RenderArea(int x, int y, int width, int height) {
-            this.x = x;
-            this.y = y;
-            this.width = width;
-            this.height = height;
         }
 
         public int x() {

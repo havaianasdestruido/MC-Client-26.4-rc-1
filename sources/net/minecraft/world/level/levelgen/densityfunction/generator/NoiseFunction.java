@@ -18,14 +18,8 @@ import net.minecraft.world.level.levelgen.synth.Noise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/NoiseFunction.class */
-public final class NoiseFunction extends Record implements DensityFunction {
-    private final Holder<NormalNoise> noise;
-    @Deprecated
-    private final double xzScale;
-    private final double yScale;
-    private final DensityFunction shiftX;
-    private final DensityFunction shiftY;
-    private final DensityFunction shiftZ;
+public record NoiseFunction(Holder<NormalNoise> noise, @Deprecated
+    private final double xzScale, double yScale, DensityFunction shiftX, DensityFunction shiftY, DensityFunction shiftZ) implements DensityFunction {
     public static final MapCodec<NoiseFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(NormalNoise.CODEC.fieldOf("noise").forGetter((v0) -> {
             return v0.noise();
@@ -180,15 +174,6 @@ public final class NoiseFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction.equals(java.lang.Object):boolean");
     }
 
-    public NoiseFunction(Holder<NormalNoise> noise, @Deprecated double xzScale, double yScale, DensityFunction shiftX, DensityFunction shiftY, DensityFunction shiftZ) {
-        this.noise = noise;
-        this.xzScale = xzScale;
-        this.yScale = yScale;
-        this.shiftX = shiftX;
-        this.shiftY = shiftY;
-        this.shiftZ = shiftZ;
-    }
-
     public Holder<NormalNoise> noise() {
         return this.noise;
     }
@@ -268,11 +253,7 @@ public final class NoiseFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/NoiseFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final Noise noise;
-        private final double xzScale;
-        private final double yScale;
-
+    public record Sampler(Noise noise, double xzScale, double yScale) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -412,12 +393,6 @@ public final class NoiseFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction.Sampler.equals(java.lang.Object):boolean");
         }
 
-        public Sampler(Noise noise, double xzScale, double yScale) {
-            this.noise = noise;
-            this.xzScale = xzScale;
-            this.yScale = yScale;
-        }
-
         public Noise noise() {
             return this.noise;
         }
@@ -443,13 +418,7 @@ public final class NoiseFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/NoiseFunction$ShiftedXzSampler.class */
-    public static final class ShiftedXzSampler extends Record implements DensitySampler {
-        private final DensitySampler shiftX;
-        private final DensitySampler shiftZ;
-        private final Noise noise;
-        private final double xzScale;
-        private final double yScale;
-
+    public record ShiftedXzSampler(DensitySampler shiftX, DensitySampler shiftZ, Noise noise, double xzScale, double yScale) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -589,14 +558,6 @@ public final class NoiseFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction.ShiftedXzSampler.equals(java.lang.Object):boolean");
         }
 
-        public ShiftedXzSampler(DensitySampler shiftX, DensitySampler shiftZ, Noise noise, double xzScale, double yScale) {
-            this.shiftX = shiftX;
-            this.shiftZ = shiftZ;
-            this.noise = noise;
-            this.xzScale = xzScale;
-            this.yScale = yScale;
-        }
-
         public DensitySampler shiftX() {
             return this.shiftX;
         }
@@ -662,14 +623,7 @@ public final class NoiseFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/NoiseFunction$ShiftedXyzSampler.class */
-    public static final class ShiftedXyzSampler extends Record implements DensitySampler {
-        private final DensitySampler shiftX;
-        private final DensitySampler shiftY;
-        private final DensitySampler shiftZ;
-        private final Noise noise;
-        private final double xzScale;
-        private final double yScale;
-
+    public record ShiftedXyzSampler(DensitySampler shiftX, DensitySampler shiftY, DensitySampler shiftZ, Noise noise, double xzScale, double yScale) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -807,15 +761,6 @@ public final class NoiseFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction.ShiftedXyzSampler.equals(java.lang.Object):boolean");
-        }
-
-        public ShiftedXyzSampler(DensitySampler shiftX, DensitySampler shiftY, DensitySampler shiftZ, Noise noise, double xzScale, double yScale) {
-            this.shiftX = shiftX;
-            this.shiftY = shiftY;
-            this.shiftZ = shiftZ;
-            this.noise = noise;
-            this.xzScale = xzScale;
-            this.yScale = yScale;
         }
 
         public DensitySampler shiftX() {

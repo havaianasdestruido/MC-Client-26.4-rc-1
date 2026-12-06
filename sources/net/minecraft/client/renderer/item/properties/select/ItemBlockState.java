@@ -12,8 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/ItemBlockState.class */
-public final class ItemBlockState extends Record implements SelectItemModelProperty<String> {
-    private final String property;
+public record ItemBlockState(String property) implements SelectItemModelProperty<String> {
     public static final PrimitiveCodec<String> VALUE_CODEC = Codec.STRING;
     public static final SelectItemModelProperty.Type<ItemBlockState, String> TYPE = SelectItemModelProperty.Type.create(RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.STRING.fieldOf("block_state_property").forGetter((v0) -> {
@@ -155,10 +154,6 @@ public final class ItemBlockState extends Record implements SelectItemModelPrope
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.select.ItemBlockState.equals(java.lang.Object):boolean");
-    }
-
-    public ItemBlockState(String property) {
-        this.property = property;
     }
 
     public String property() {

@@ -1,10 +1,7 @@
 package net.minecraft.network.chat;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/LastSeenTrackedEntry.class */
-public final class LastSeenTrackedEntry extends Record {
-    private final MessageSignature signature;
-    private final boolean pending;
-
+public record LastSeenTrackedEntry(MessageSignature signature, boolean pending) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class LastSeenTrackedEntry extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LastSeenTrackedEntry.equals(java.lang.Object):boolean");
-    }
-
-    public LastSeenTrackedEntry(MessageSignature signature, boolean pending) {
-        this.signature = signature;
-        this.pending = pending;
     }
 
     public MessageSignature signature() {

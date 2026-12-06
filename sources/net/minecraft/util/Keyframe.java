@@ -4,10 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /* loaded from: client (1).jar:net/minecraft/util/Keyframe.class */
-public final class Keyframe<T> extends Record {
-    private final int ticks;
-    private final T value;
-
+public record Keyframe<T>(int ticks, T value) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class Keyframe<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.Keyframe.equals(java.lang.Object):boolean");
-    }
-
-    public Keyframe(int ticks, T value) {
-        this.ticks = ticks;
-        this.value = value;
     }
 
     public int ticks() {

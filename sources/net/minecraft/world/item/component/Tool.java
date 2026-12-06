@@ -16,11 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Tool.class */
-public final class Tool extends Record {
-    private final List<Rule> rules;
-    private final float defaultMiningSpeed;
-    private final int damagePerBlock;
-    private final boolean canDestroyBlocksInCreative;
+public record Tool(List<Rule> rules, float defaultMiningSpeed, int damagePerBlock, boolean canDestroyBlocksInCreative) {
     public static final Codec<Tool> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Rule.CODEC.listOf().fieldOf("rules").forGetter((v0) -> {
             return v0.rules();
@@ -182,13 +178,6 @@ public final class Tool extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Tool.equals(java.lang.Object):boolean");
     }
 
-    public Tool(List<Rule> rules, float defaultMiningSpeed, int damagePerBlock, boolean canDestroyBlocksInCreative) {
-        this.rules = rules;
-        this.defaultMiningSpeed = defaultMiningSpeed;
-        this.damagePerBlock = damagePerBlock;
-        this.canDestroyBlocksInCreative = canDestroyBlocksInCreative;
-    }
-
     public List<Rule> rules() {
         return this.rules;
     }
@@ -224,10 +213,7 @@ public final class Tool extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/Tool$Rule.class */
-    public static final class Rule extends Record {
-        private final HolderSet<Block> blocks;
-        private final Optional<Float> speed;
-        private final Optional<Boolean> correctForDrops;
+    public record Rule(HolderSet<Block> blocks, Optional<Float> speed, Optional<Boolean> correctForDrops) {
         public static final Codec<Rule> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(RegistryCodecs.holderSet(Registries.BLOCK).fieldOf(StructureTemplate.BLOCKS_TAG).forGetter((v0) -> {
                 return v0.blocks();
@@ -382,12 +368,6 @@ public final class Tool extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Tool.Rule.equals(java.lang.Object):boolean");
-        }
-
-        public Rule(HolderSet<Block> blocks, Optional<Float> speed, Optional<Boolean> correctForDrops) {
-            this.blocks = blocks;
-            this.speed = speed;
-            this.correctForDrops = correctForDrops;
         }
 
         public HolderSet<Block> blocks() {

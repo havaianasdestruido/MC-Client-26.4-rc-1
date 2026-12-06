@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.Difficulty;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChangeDifficultyPacket.class */
-public final class ServerboundChangeDifficultyPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final Difficulty difficulty;
+public record ServerboundChangeDifficultyPacket(Difficulty difficulty) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundChangeDifficultyPacket> STREAM_CODEC = StreamCodec.composite(Difficulty.STREAM_CODEC, (v0) -> {
         return v0.difficulty();
     }, ServerboundChangeDifficultyPacket::new);
@@ -147,10 +146,6 @@ public final class ServerboundChangeDifficultyPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChangeDifficultyPacket(Difficulty difficulty) {
-        this.difficulty = difficulty;
     }
 
     public Difficulty difficulty() {

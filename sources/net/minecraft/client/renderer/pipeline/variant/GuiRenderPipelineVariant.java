@@ -7,10 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/GuiRenderPipelineVariant.class */
-public final class GuiRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final boolean isTextured;
-    private final ColorTargetState colorTargetState;
+public record GuiRenderPipelineVariant(String name, boolean isTextured, ColorTargetState colorTargetState) implements RenderPipelineVariant {
     private static final VariantValuesList<GuiRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final GuiRenderPipelineVariant DEFAULT = VALUES.add(new GuiRenderPipelineVariant("default", false, new ColorTargetState(BlendFunction.TRANSLUCENT)));
     public static final GuiRenderPipelineVariant INVERT = VALUES.add(new GuiRenderPipelineVariant("invert", false, new ColorTargetState(BlendFunction.INVERT)));
@@ -157,12 +154,6 @@ public final class GuiRenderPipelineVariant extends Record implements RenderPipe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public GuiRenderPipelineVariant(String name, boolean isTextured, ColorTargetState colorTargetState) {
-        this.name = name;
-        this.isTextured = isTextured;
-        this.colorTargetState = colorTargetState;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

@@ -10,10 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityTagPredicate.class */
-public final class EntityTagPredicate extends Record implements EntitySubPredicate {
-    private final Optional<List<String>> anyOf;
-    private final Optional<List<String>> allOf;
-    private final Optional<List<String>> noneOf;
+public record EntityTagPredicate(Optional<List<String>> anyOf, Optional<List<String>> allOf, Optional<List<String>> noneOf) implements EntitySubPredicate {
     public static final Codec<EntityTagPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.STRING.listOf().optionalFieldOf("any_of").forGetter((v0) -> {
             return v0.anyOf();
@@ -158,12 +155,6 @@ public final class EntityTagPredicate extends Record implements EntitySubPredica
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityTagPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityTagPredicate(Optional<List<String>> anyOf, Optional<List<String>> allOf, Optional<List<String>> noneOf) {
-        this.anyOf = anyOf;
-        this.allOf = allOf;
-        this.noneOf = noneOf;
     }
 
     public Optional<List<String>> anyOf() {

@@ -8,9 +8,7 @@ import net.minecraft.client.model.geom.PartNames;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pools/DimensionPadding.class */
-public final class DimensionPadding extends Record {
-    private final int bottom;
-    private final int top;
+public record DimensionPadding(int bottom, int top) {
     private static final Codec<DimensionPadding> RECORD_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.lenientOptionalFieldOf(PartNames.BOTTOM, 0).forGetter(r -> {
             return Integer.valueOf(r.bottom);
@@ -163,11 +161,6 @@ public final class DimensionPadding extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.pools.DimensionPadding.equals(java.lang.Object):boolean");
-    }
-
-    public DimensionPadding(int bottom, int top) {
-        this.bottom = bottom;
-        this.top = top;
     }
 
     public int bottom() {

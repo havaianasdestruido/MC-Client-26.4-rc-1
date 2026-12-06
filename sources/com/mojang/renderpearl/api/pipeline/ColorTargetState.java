@@ -7,9 +7,7 @@ import java.lang.annotation.Target;
 import java.util.Optional;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/ColorTargetState.class */
-public final class ColorTargetState extends Record {
-    private final Optional<BlendFunction> blendFunction;
-    private final int writeMask;
+public record ColorTargetState(Optional<BlendFunction> blendFunction, int writeMask) {
     public static final int WRITE_RED = 1;
     public static final int WRITE_GREEN = 2;
     public static final int WRITE_BLUE = 4;
@@ -160,11 +158,6 @@ public final class ColorTargetState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.ColorTargetState.equals(java.lang.Object):boolean");
-    }
-
-    public ColorTargetState(Optional<BlendFunction> blendFunction, int writeMask) {
-        this.blendFunction = blendFunction;
-        this.writeMask = writeMask;
     }
 
     public Optional<BlendFunction> blendFunction() {

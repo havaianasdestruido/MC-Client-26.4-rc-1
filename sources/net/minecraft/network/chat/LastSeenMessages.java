@@ -14,8 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.SignatureUpdater;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/LastSeenMessages.class */
-public final class LastSeenMessages extends Record {
-    private final List<MessageSignature> entries;
+public record LastSeenMessages(List<MessageSignature> entries) {
     public static final Codec<LastSeenMessages> CODEC = MessageSignature.CODEC.listOf().xmap(LastSeenMessages::new, (v0) -> {
         return v0.entries();
     });
@@ -158,10 +157,6 @@ public final class LastSeenMessages extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LastSeenMessages.equals(java.lang.Object):boolean");
     }
 
-    public LastSeenMessages(List<MessageSignature> entries) {
-        this.entries = entries;
-    }
-
     public List<MessageSignature> entries() {
         return this.entries;
     }
@@ -192,8 +187,7 @@ public final class LastSeenMessages extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/LastSeenMessages$Packed.class */
-    public static final class Packed extends Record {
-        private final List<MessageSignature.Packed> entries;
+    public record Packed(List<MessageSignature.Packed> entries) {
         public static final Packed EMPTY = new Packed(List.of());
         public static final StreamCodec<ByteBuf, Packed> STREAM_CODEC = StreamCodec.composite(MessageSignature.Packed.STREAM_CODEC.apply(ByteBufCodecs.list(20)), (v0) -> {
             return v0.entries();
@@ -338,10 +332,6 @@ public final class LastSeenMessages extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LastSeenMessages.Packed.equals(java.lang.Object):boolean");
         }
 
-        public Packed(List<MessageSignature.Packed> entries) {
-            this.entries = entries;
-        }
-
         public List<MessageSignature.Packed> entries() {
             return this.entries;
         }
@@ -360,10 +350,7 @@ public final class LastSeenMessages extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/LastSeenMessages$Update.class */
-    public static final class Update extends Record {
-        private final int offset;
-        private final BitSet acknowledged;
-        private final byte checksum;
+    public record Update(int offset, BitSet acknowledged, byte checksum) {
         public static final byte IGNORE_CHECKSUM = 0;
         public static final StreamCodec<ByteBuf, Update> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
             return v0.offset();
@@ -512,12 +499,6 @@ public final class LastSeenMessages extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LastSeenMessages.Update.equals(java.lang.Object):boolean");
-        }
-
-        public Update(int offset, BitSet acknowledged, byte checksum) {
-            this.offset = offset;
-            this.acknowledged = acknowledged;
-            this.checksum = checksum;
         }
 
         public int offset() {

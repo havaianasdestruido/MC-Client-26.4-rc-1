@@ -15,15 +15,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.GsonHelper;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidModelElement.class */
-public final class CuboidModelElement extends Record {
-    private final Vector3fc from;
-    private final Vector3fc to;
-    private final Map<Direction, CuboidFace> faces;
-    private final CuboidRotation rotation;
-    private final Direction shadeDirectionOverride;
-    private final int lightEmission;
+public record CuboidModelElement(Vector3fc from, Vector3fc to, Map<Direction, CuboidFace> faces, CuboidRotation rotation, Direction shadeDirectionOverride, int lightEmission) {
     private static final boolean DEFAULT_RESCALE = false;
     private static final float MIN_EXTENT = -16.0f;
     private static final float MAX_EXTENT = 32.0f;
@@ -162,15 +157,6 @@ public final class CuboidModelElement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidModelElement.equals(java.lang.Object):boolean");
-    }
-
-    public CuboidModelElement(Vector3fc from, Vector3fc to, Map<Direction, CuboidFace> faces, CuboidRotation rotation, Direction shadeDirectionOverride, int lightEmission) {
-        this.from = from;
-        this.to = to;
-        this.faces = faces;
-        this.rotation = rotation;
-        this.shadeDirectionOverride = shadeDirectionOverride;
-        this.lightEmission = lightEmission;
     }
 
     public Vector3fc from() {

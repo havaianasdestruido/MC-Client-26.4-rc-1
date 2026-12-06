@@ -91,25 +91,7 @@ import net.minecraft.world.ticks.SavedTick;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/SerializableChunkData.class */
-public final class SerializableChunkData extends Record {
-    private final PalettedContainerFactory containerFactory;
-    private final ChunkPos chunkPos;
-    private final int minSectionY;
-    private final long lastUpdateTime;
-    private final long inhabitedTime;
-    private final ChunkStatus chunkStatus;
-    private final BlendingData.Packed blendingData;
-    private final RetroGen retroGen;
-    private final UpgradeData upgradeData;
-    private final Map<Heightmap.Types, long[]> heightmaps;
-    private final ChunkAccess.PackedTicks packedTicks;
-    private final ShortList[] postProcessingSections;
-    private final boolean lightCorrect;
-    private final List<SectionData> sectionData;
-    private final NoiseBiomeChunk noiseBiomeChunk;
-    private final List<CompoundTag> entities;
-    private final List<CompoundTag> blockEntities;
-    private final CompoundTag structureData;
+public record SerializableChunkData(PalettedContainerFactory containerFactory, ChunkPos chunkPos, int minSectionY, long lastUpdateTime, long inhabitedTime, ChunkStatus chunkStatus, BlendingData.Packed blendingData, RetroGen retroGen, UpgradeData upgradeData, Map<Heightmap.Types, long[]> heightmaps, ChunkAccess.PackedTicks packedTicks, ShortList[] postProcessingSections, boolean lightCorrect, List<SectionData> sectionData, NoiseBiomeChunk noiseBiomeChunk, List<CompoundTag> entities, List<CompoundTag> blockEntities, CompoundTag structureData) {
     private static final Codec<List<SavedTick<Block>>> BLOCK_TICKS_CODEC = SavedTick.codec(BuiltInRegistries.BLOCK.byNameCodec()).listOf();
     private static final Codec<List<SavedTick<Fluid>>> FLUID_TICKS_CODEC = SavedTick.codec(BuiltInRegistries.FLUID.byNameCodec()).listOf();
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -263,27 +245,6 @@ public final class SerializableChunkData extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.storage.SerializableChunkData.equals(java.lang.Object):boolean");
     }
 
-    public SerializableChunkData(PalettedContainerFactory containerFactory, ChunkPos chunkPos, int minSectionY, long lastUpdateTime, long inhabitedTime, ChunkStatus chunkStatus, BlendingData.Packed blendingData, RetroGen retroGen, UpgradeData upgradeData, Map<Heightmap.Types, long[]> heightmaps, ChunkAccess.PackedTicks packedTicks, ShortList[] postProcessingSections, boolean lightCorrect, List<SectionData> sectionData, NoiseBiomeChunk noiseBiomeChunk, List<CompoundTag> entities, List<CompoundTag> blockEntities, CompoundTag structureData) {
-        this.containerFactory = containerFactory;
-        this.chunkPos = chunkPos;
-        this.minSectionY = minSectionY;
-        this.lastUpdateTime = lastUpdateTime;
-        this.inhabitedTime = inhabitedTime;
-        this.chunkStatus = chunkStatus;
-        this.blendingData = blendingData;
-        this.retroGen = retroGen;
-        this.upgradeData = upgradeData;
-        this.heightmaps = heightmaps;
-        this.packedTicks = packedTicks;
-        this.postProcessingSections = postProcessingSections;
-        this.lightCorrect = lightCorrect;
-        this.sectionData = sectionData;
-        this.noiseBiomeChunk = noiseBiomeChunk;
-        this.entities = entities;
-        this.blockEntities = blockEntities;
-        this.structureData = structureData;
-    }
-
     public PalettedContainerFactory containerFactory() {
         return this.containerFactory;
     }
@@ -357,12 +318,7 @@ public final class SerializableChunkData extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/SerializableChunkData$SectionData.class */
-    public static final class SectionData extends Record {
-        private final int y;
-        private final LevelChunkSection chunkSection;
-        private final DataLayer blockLight;
-        private final DataLayer skyLight;
-
+    public record SectionData(int y, LevelChunkSection chunkSection, DataLayer blockLight, DataLayer skyLight) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -500,13 +456,6 @@ public final class SerializableChunkData extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.storage.SerializableChunkData.SectionData.equals(java.lang.Object):boolean");
-        }
-
-        public SectionData(int y, LevelChunkSection chunkSection, DataLayer blockLight, DataLayer skyLight) {
-            this.y = y;
-            this.chunkSection = chunkSection;
-            this.blockLight = blockLight;
-            this.skyLight = skyLight;
         }
 
         public int y() {
@@ -978,10 +927,7 @@ public final class SerializableChunkData extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/SerializableChunkData$StructureData.class */
-    public static final class StructureData extends Record {
-        private final HolderGetter.Provider registryAccess;
-        private final CompoundTag structuresTag;
-
+    public record StructureData(HolderGetter.Provider registryAccess, CompoundTag structuresTag) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1119,11 +1065,6 @@ public final class SerializableChunkData extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.storage.SerializableChunkData.StructureData.equals(java.lang.Object):boolean");
-        }
-
-        public StructureData(HolderGetter.Provider registryAccess, CompoundTag structuresTag) {
-            this.registryAccess = registryAccess;
-            this.structuresTag = structuresTag;
         }
 
         public HolderGetter.Provider registryAccess() {

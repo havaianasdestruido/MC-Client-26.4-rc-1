@@ -23,9 +23,7 @@ public interface SelectItemModelProperty<T> {
     Type<? extends SelectItemModelProperty<T>, T> type();
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/SelectItemModelProperty$Type.class */
-    public static final class Type<P extends SelectItemModelProperty<T>, T> extends Record {
-        private final MapCodec<SelectItemModel.UnbakedSwitch<P, T>> switchCodec;
-
+    public record Type<P extends SelectItemModelProperty<T>, T>(MapCodec<SelectItemModel.UnbakedSwitch<P, T>> switchCodec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -163,10 +161,6 @@ public interface SelectItemModelProperty<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty.Type.equals(java.lang.Object):boolean");
-        }
-
-        public Type(MapCodec<SelectItemModel.UnbakedSwitch<P, T>> switchCodec) {
-            this.switchCodec = switchCodec;
         }
 
         public MapCodec<SelectItemModel.UnbakedSwitch<P, T>> switchCodec() {

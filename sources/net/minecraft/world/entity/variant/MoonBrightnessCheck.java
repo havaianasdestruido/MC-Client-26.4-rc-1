@@ -9,8 +9,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/MoonBrightnessCheck.class */
-public final class MoonBrightnessCheck extends Record implements SpawnCondition {
-    private final MinMaxBounds.Doubles range;
+public record MoonBrightnessCheck(MinMaxBounds.Doubles range) implements SpawnCondition {
     public static final MapCodec<MoonBrightnessCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(MinMaxBounds.Doubles.CODEC.fieldOf("range").forGetter((v0) -> {
             return v0.range();
@@ -151,10 +150,6 @@ public final class MoonBrightnessCheck extends Record implements SpawnCondition 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.MoonBrightnessCheck.equals(java.lang.Object):boolean");
-    }
-
-    public MoonBrightnessCheck(MinMaxBounds.Doubles range) {
-        this.range = range;
     }
 
     public MinMaxBounds.Doubles range() {

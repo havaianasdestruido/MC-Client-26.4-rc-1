@@ -14,10 +14,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/ChatTypeDecoration.class */
-public final class ChatTypeDecoration extends Record {
-    private final String translationKey;
-    private final List<Parameter> parameters;
-    private final Style style;
+public record ChatTypeDecoration(String translationKey, List<Parameter> parameters, Style style) {
     public static final Codec<ChatTypeDecoration> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.STRING.fieldOf("translation_key").forGetter((v0) -> {
             return v0.translationKey();
@@ -169,12 +166,6 @@ public final class ChatTypeDecoration extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.ChatTypeDecoration.equals(java.lang.Object):boolean");
-    }
-
-    public ChatTypeDecoration(String translationKey, List<Parameter> parameters, Style style) {
-        this.translationKey = translationKey;
-        this.parameters = parameters;
-        this.style = style;
     }
 
     public String translationKey() {

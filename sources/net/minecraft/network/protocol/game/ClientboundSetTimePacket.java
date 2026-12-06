@@ -12,9 +12,7 @@ import net.minecraft.world.clock.ClockNetworkState;
 import net.minecraft.world.clock.WorldClock;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetTimePacket.class */
-public final class ClientboundSetTimePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final long gameTime;
-    private final Map<Holder<WorldClock>, ClockNetworkState> clockUpdates;
+public record ClientboundSetTimePacket(long gameTime, Map<Holder<WorldClock>, ClockNetworkState> clockUpdates) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetTimePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.LONG, (v0) -> {
         return v0.gameTime();
     }, ByteBufCodecs.map(HashMap::new, WorldClock.STREAM_CODEC, ClockNetworkState.STREAM_CODEC), (v0) -> {
@@ -157,11 +155,6 @@ public final class ClientboundSetTimePacket extends Record implements Packet<Cli
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetTimePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetTimePacket(long gameTime, Map<Holder<WorldClock>, ClockNetworkState> clockUpdates) {
-        this.gameTime = gameTime;
-        this.clockUpdates = clockUpdates;
     }
 
     public long gameTime() {

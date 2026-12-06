@@ -3,10 +3,8 @@ package com.mojang.realmsclient.dto;
 import com.google.gson.annotations.SerializedName;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/DownloadSessionResponseDto.class */
-public final class DownloadSessionResponseDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("result")
-    private final Result result;
-
+public record DownloadSessionResponseDto(@SerializedName(        )
+    private final Result result) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,26 +141,17 @@ public final class DownloadSessionResponseDto extends Record implements Reflecti
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.DownloadSessionResponseDto.equals(java.lang.Object):boolean");
     }
 
-    public DownloadSessionResponseDto(Result result) {
-        this.result = result;
-    }
-
     @SerializedName("result")
     public Result result() {
         return this.result;
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/DownloadSessionResponseDto$Result.class */
-    public static final class Result extends Record implements ReflectionBasedSerialization {
-        @SerializedName("downloadUrl")
-        private final String downloadUrl;
-        @SerializedName("status")
-        private final String status;
-        @SerializedName("resourcePackUrl")
-        private final String resourcePackUrl;
-        @SerializedName("resourcePackHash")
-        private final String resourcePackHash;
-
+    public record Result(@SerializedName(             )
+        private final String downloadUrl, @SerializedName(        )
+        private final String status, @SerializedName(                 )
+        private final String resourcePackUrl, @SerializedName(                  )
+        private final String resourcePackHash) implements ReflectionBasedSerialization {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -300,13 +289,6 @@ public final class DownloadSessionResponseDto extends Record implements Reflecti
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.DownloadSessionResponseDto.Result.equals(java.lang.Object):boolean");
-        }
-
-        public Result(String downloadUrl, String status, String resourcePackUrl, String resourcePackHash) {
-            this.downloadUrl = downloadUrl;
-            this.status = status;
-            this.resourcePackUrl = resourcePackUrl;
-            this.resourcePackHash = resourcePackHash;
         }
 
         @SerializedName("downloadUrl")

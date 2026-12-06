@@ -83,11 +83,7 @@ public class BlockStateParser {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/blocks/BlockStateParser$BlockResult.class */
-    public static final class BlockResult extends Record {
-        private final BlockState blockState;
-        private final Map<Property<?>, Comparable<?>> properties;
-        private final CompoundTag nbt;
-
+    public record BlockResult(BlockState blockState, Map<Property<?>, Comparable<?>> properties, CompoundTag nbt) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -227,12 +223,6 @@ public class BlockStateParser {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.blocks.BlockStateParser.BlockResult.equals(java.lang.Object):boolean");
         }
 
-        public BlockResult(BlockState blockState, Map<Property<?>, Comparable<?>> properties, CompoundTag nbt) {
-            this.blockState = blockState;
-            this.properties = properties;
-            this.nbt = nbt;
-        }
-
         public BlockState blockState() {
             return this.blockState;
         }
@@ -247,11 +237,7 @@ public class BlockStateParser {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/blocks/BlockStateParser$TagResult.class */
-    public static final class TagResult extends Record {
-        private final HolderSet<Block> tag;
-        private final Map<String, String> vagueProperties;
-        private final CompoundTag nbt;
-
+    public record TagResult(HolderSet<Block> tag, Map<String, String> vagueProperties, CompoundTag nbt) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -389,12 +375,6 @@ public class BlockStateParser {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.blocks.BlockStateParser.TagResult.equals(java.lang.Object):boolean");
-        }
-
-        public TagResult(HolderSet<Block> tag, Map<String, String> vagueProperties, CompoundTag nbt) {
-            this.tag = tag;
-            this.vagueProperties = vagueProperties;
-            this.nbt = nbt;
         }
 
         public HolderSet<Block> tag() {

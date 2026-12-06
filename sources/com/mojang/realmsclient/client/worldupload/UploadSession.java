@@ -11,7 +11,7 @@ import java.util.Set;
 import net.minecraft.client.renderer.item.properties.select.LocalTime;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/client/worldupload/UploadSession.class */
-public final class UploadSession extends Record {
+public final class UploadSession {
     private final String token;
     private final URI uploadUrl;
     private final URI statusUrl;

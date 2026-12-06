@@ -5,10 +5,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/SpriteId.class */
-public final class SpriteId extends Record {
-    private final Identifier atlasLocation;
-    private final Identifier texture;
-
+public record SpriteId(Identifier atlasLocation, Identifier texture) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,11 +140,6 @@ public final class SpriteId extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.sprite.SpriteId.equals(java.lang.Object):boolean");
-    }
-
-    public SpriteId(Identifier atlasLocation, Identifier texture) {
-        this.atlasLocation = atlasLocation;
-        this.texture = texture;
     }
 
     public Identifier atlasLocation() {

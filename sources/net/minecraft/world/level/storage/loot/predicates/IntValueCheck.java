@@ -12,9 +12,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/IntValueCheck.class */
-public final class IntValueCheck extends Record implements LootItemCondition {
-    private final Holder<ContextIntProvider> value;
-    private final IntRangePredicate range;
+public record IntValueCheck(Holder<ContextIntProvider> value, IntRangePredicate range) implements LootItemCondition {
     public static final MapCodec<IntValueCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ContextIntProviders.CODEC.fieldOf("value").forGetter((v0) -> {
             return v0.value();
@@ -157,11 +155,6 @@ public final class IntValueCheck extends Record implements LootItemCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.IntValueCheck.equals(java.lang.Object):boolean");
-    }
-
-    public IntValueCheck(Holder<ContextIntProvider> value, IntRangePredicate range) {
-        this.value = value;
-        this.range = range;
     }
 
     public Holder<ContextIntProvider> value() {

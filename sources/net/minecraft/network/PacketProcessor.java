@@ -51,7 +51,7 @@ public class PacketProcessor implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/PacketProcessor$ListenerAndPacket.class */
-    public static final class ListenerAndPacket<T extends PacketListener & Handler> extends Record {
+    public static final class ListenerAndPacket<T extends PacketListener & Handler> {
         private final T listener;
         private final Packet<? super T> packet;
 

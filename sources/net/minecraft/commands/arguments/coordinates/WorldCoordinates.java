@@ -11,10 +11,7 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/commands/arguments/coordinates/WorldCoordinates.class */
-public final class WorldCoordinates extends Record implements Coordinates {
-    private final WorldCoordinate x;
-    private final WorldCoordinate y;
-    private final WorldCoordinate z;
+public record WorldCoordinates(WorldCoordinate x, WorldCoordinate y, WorldCoordinate z) implements Coordinates {
     public static final WorldCoordinates ZERO_ROTATION = absolute(new Vec2(0.0f, 0.0f));
     public static final SimpleCommandExceptionType ERROR_NOT_COMPLETE_2D = new SimpleCommandExceptionType(Component.translatable("argument.pos2d.incomplete"));
     public static final SimpleCommandExceptionType ERROR_NOT_COMPLETE_3D = new SimpleCommandExceptionType(Component.translatable("argument.pos3d.incomplete"));
@@ -155,12 +152,6 @@ public final class WorldCoordinates extends Record implements Coordinates {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.coordinates.WorldCoordinates.equals(java.lang.Object):boolean");
-    }
-
-    public WorldCoordinates(WorldCoordinate x, WorldCoordinate y, WorldCoordinate z) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
     }
 
     public WorldCoordinate x() {

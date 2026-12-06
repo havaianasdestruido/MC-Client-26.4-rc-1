@@ -6,12 +6,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /* loaded from: client (1).jar:net/minecraft/client/input/KeyEvent.class */
-public final class KeyEvent extends Record implements InputWithModifiers {
-    private final int key;
-    private final int keycode;
-    private final int modifiers;
-    private final boolean repeat;
-
+public record KeyEvent(int key, int keycode, int modifiers, boolean repeat) implements InputWithModifiers {
     @Target({ElementType.TYPE_USE})
     @Retention(RetentionPolicy.CLASS)
     /* loaded from: client (1).jar:net/minecraft/client/input/KeyEvent$Action.class */
@@ -152,13 +147,6 @@ public final class KeyEvent extends Record implements InputWithModifiers {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.input.KeyEvent.equals(java.lang.Object):boolean");
-    }
-
-    public KeyEvent(int key, int keycode, int modifiers, boolean repeat) {
-        this.key = key;
-        this.keycode = keycode;
-        this.modifiers = modifiers;
-        this.repeat = repeat;
     }
 
     public int key() {

@@ -87,11 +87,7 @@ public interface VecDelta {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/VecDelta$Linear.class */
-    public static final class Linear extends Record implements VecDelta {
-        private final short xa;
-        private final short ya;
-        private final short za;
-
+    public record Linear(short xa, short ya, short za) implements VecDelta {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -231,12 +227,6 @@ public interface VecDelta {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.VecDelta.Linear.equals(java.lang.Object):boolean");
         }
 
-        public Linear(short xa, short ya, short za) {
-            this.xa = xa;
-            this.ya = ya;
-            this.za = za;
-        }
-
         public short xa() {
             return this.xa;
         }
@@ -272,9 +262,7 @@ public interface VecDelta {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/VecDelta$Stepped.class */
-    public static final class Stepped extends Record implements VecDelta {
-        private final List<DeltaStep> steps;
-        private final boolean startImmediately;
+    public record Stepped(List<DeltaStep> steps, boolean startImmediately) implements VecDelta {
         private static final int MIN_BYTES_PER_STEP = 7;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -416,11 +404,6 @@ public interface VecDelta {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.VecDelta.Stepped.equals(java.lang.Object):boolean");
         }
 
-        public Stepped(List<DeltaStep> steps, boolean startImmediately) {
-            this.steps = steps;
-            this.startImmediately = startImmediately;
-        }
-
         public List<DeltaStep> steps() {
             return this.steps;
         }
@@ -493,12 +476,7 @@ public interface VecDelta {
         }
 
         /* loaded from: client (1).jar:net/minecraft/network/protocol/game/VecDelta$Stepped$DeltaStep.class */
-        public static final class DeltaStep extends Record {
-            private final short xa;
-            private final short ya;
-            private final short za;
-            private final int ticks;
-
+        public record DeltaStep(short xa, short ya, short za, int ticks) {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -624,13 +602,6 @@ public interface VecDelta {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.VecDelta.Stepped.DeltaStep.equals(java.lang.Object):boolean");
-            }
-
-            public DeltaStep(short xa, short ya, short za, int ticks) {
-                this.xa = xa;
-                this.ya = ya;
-                this.za = za;
-                this.ticks = ticks;
             }
 
             public short xa() {

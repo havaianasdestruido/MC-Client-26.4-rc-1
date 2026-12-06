@@ -28,7 +28,7 @@ public class RepeatedNarrator {
     }
 
     /* loaded from: client (1).jar:net/minecraft/realms/RepeatedNarrator$Params.class */
-    private static final class Params extends Record {
+    private static final class Params {
         private final Component narration;
         private final RateLimiter rateLimiter;
 

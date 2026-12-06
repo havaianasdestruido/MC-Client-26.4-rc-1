@@ -10,10 +10,7 @@ import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket.class */
-public final class ClientboundPlayerPositionPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final PositionMoveRotation change;
-    private final Set<Relative> relatives;
+public record ClientboundPlayerPositionPacket(int id, PositionMoveRotation change, Set<Relative> relatives) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundPlayerPositionPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, PositionMoveRotation.STREAM_CODEC, (v0) -> {
@@ -158,12 +155,6 @@ public final class ClientboundPlayerPositionPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPlayerPositionPacket(int id, PositionMoveRotation change, Set<Relative> relatives) {
-        this.id = id;
-        this.change = change;
-        this.relatives = relatives;
     }
 
     public int id() {

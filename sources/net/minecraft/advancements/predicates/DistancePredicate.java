@@ -6,12 +6,7 @@ import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.util.Mth;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/DistancePredicate.class */
-public final class DistancePredicate extends Record {
-    private final MinMaxBounds.Doubles x;
-    private final MinMaxBounds.Doubles y;
-    private final MinMaxBounds.Doubles z;
-    private final MinMaxBounds.Doubles horizontal;
-    private final MinMaxBounds.Doubles absolute;
+public record DistancePredicate(MinMaxBounds.Doubles x, MinMaxBounds.Doubles y, MinMaxBounds.Doubles z, MinMaxBounds.Doubles horizontal, MinMaxBounds.Doubles absolute) {
     public static final Codec<DistancePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Doubles.CODEC.optionalFieldOf("x", MinMaxBounds.Doubles.ANY).forGetter((v0) -> {
             return v0.x();
@@ -160,14 +155,6 @@ public final class DistancePredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.DistancePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public DistancePredicate(MinMaxBounds.Doubles x, MinMaxBounds.Doubles y, MinMaxBounds.Doubles z, MinMaxBounds.Doubles horizontal, MinMaxBounds.Doubles absolute) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.horizontal = horizontal;
-        this.absolute = absolute;
     }
 
     public MinMaxBounds.Doubles x() {

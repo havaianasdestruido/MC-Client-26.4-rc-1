@@ -15,9 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SimpleBlockFeature.class */
-public final class SimpleBlockFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> toPlace;
-    private final boolean scheduleTick;
+public record SimpleBlockFeature(Holder<BlockStateProvider> toPlace, boolean scheduleTick) implements Feature {
     public static final MapCodec<SimpleBlockFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("to_place").forGetter((v0) -> {
             return v0.toPlace();
@@ -162,11 +160,6 @@ public final class SimpleBlockFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SimpleBlockFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SimpleBlockFeature(Holder<BlockStateProvider> toPlace, boolean scheduleTick) {
-        this.toPlace = toPlace;
-        this.scheduleTick = scheduleTick;
     }
 
     public Holder<BlockStateProvider> toPlace() {

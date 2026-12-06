@@ -1,12 +1,7 @@
 package com.mojang.renderpearl.api.pipeline;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/DepthStencilState.class */
-public final class DepthStencilState extends Record {
-    private final CompareOp depthTest;
-    private final boolean writeDepth;
-    private final float depthBiasScaleFactor;
-    private final float depthBiasConstant;
-    private final StencilTest stencilTest;
+public record DepthStencilState(CompareOp depthTest, boolean writeDepth, float depthBiasScaleFactor, float depthBiasConstant, StencilTest stencilTest) {
     public static final DepthStencilState DEFAULT = new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -143,14 +138,6 @@ public final class DepthStencilState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.DepthStencilState.equals(java.lang.Object):boolean");
-    }
-
-    public DepthStencilState(CompareOp depthTest, boolean writeDepth, float depthBiasScaleFactor, float depthBiasConstant, StencilTest stencilTest) {
-        this.depthTest = depthTest;
-        this.writeDepth = writeDepth;
-        this.depthBiasScaleFactor = depthBiasScaleFactor;
-        this.depthBiasConstant = depthBiasConstant;
-        this.stencilTest = stencilTest;
     }
 
     public CompareOp depthTest() {

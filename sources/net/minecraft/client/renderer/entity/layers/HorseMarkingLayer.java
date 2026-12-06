@@ -34,7 +34,7 @@ public class HorseMarkingLayer extends RenderLayer<HorseRenderState, HorseModel>
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures.class */
-    public static final class HorseMarkingTextures extends Record {
+    public static final class HorseMarkingTextures {
         private final Identifier adult;
         private final Identifier baby;
 

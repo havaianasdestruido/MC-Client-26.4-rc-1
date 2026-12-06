@@ -81,9 +81,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$RootFieldPathElement.class */
-    public static final class RootFieldPathElement extends Record implements PathElement {
-        private final String name;
-
+    public record RootFieldPathElement(String name) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -223,10 +221,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.RootFieldPathElement.equals(java.lang.Object):boolean");
         }
 
-        public RootFieldPathElement(String name) {
-            this.name = name;
-        }
-
         public String name() {
             return this.name;
         }
@@ -238,9 +232,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$RootElementPathElement.class */
-    public static final class RootElementPathElement extends Record implements PathElement {
-        private final ResourceKey<?> id;
-
+    public record RootElementPathElement(ResourceKey<?> id) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -380,10 +372,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.RootElementPathElement.equals(java.lang.Object):boolean");
         }
 
-        public RootElementPathElement(ResourceKey<?> id) {
-            this.id = id;
-        }
-
         public ResourceKey<?> id() {
             return this.id;
         }
@@ -395,9 +383,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$FieldPathElement.class */
-    public static final class FieldPathElement extends Record implements PathElement {
-        private final String name;
-
+    public record FieldPathElement(String name) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -537,10 +523,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.FieldPathElement.equals(java.lang.Object):boolean");
         }
 
-        public FieldPathElement(String name) {
-            this.name = name;
-        }
-
         public String name() {
             return this.name;
         }
@@ -552,10 +534,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$IndexedFieldPathElement.class */
-    public static final class IndexedFieldPathElement extends Record implements PathElement {
-        private final String name;
-        private final int index;
-
+    public record IndexedFieldPathElement(String name, int index) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -695,11 +674,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.IndexedFieldPathElement.equals(java.lang.Object):boolean");
         }
 
-        public IndexedFieldPathElement(String name, int index) {
-            this.name = name;
-            this.index = index;
-        }
-
         public String name() {
             return this.name;
         }
@@ -715,9 +689,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$IndexedPathElement.class */
-    public static final class IndexedPathElement extends Record implements PathElement {
-        private final int index;
-
+    public record IndexedPathElement(int index) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -857,10 +829,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.IndexedPathElement.equals(java.lang.Object):boolean");
         }
 
-        public IndexedPathElement(int index) {
-            this.index = index;
-        }
-
         public int index() {
             return this.index;
         }
@@ -872,10 +840,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$MapEntryPathElement.class */
-    public static final class MapEntryPathElement extends Record implements PathElement {
-        private final String name;
-        private final String key;
-
+    public record MapEntryPathElement(String name, String key) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1015,11 +980,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.MapEntryPathElement.equals(java.lang.Object):boolean");
         }
 
-        public MapEntryPathElement(String name, String key) {
-            this.name = name;
-            this.key = key;
-        }
-
         public String name() {
             return this.name;
         }
@@ -1035,9 +995,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$ElementReferencePathElement.class */
-    public static final class ElementReferencePathElement extends Record implements PathElement {
-        private final ResourceKey<?> id;
-
+    public record ElementReferencePathElement(ResourceKey<?> id) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1177,10 +1135,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.ElementReferencePathElement.equals(java.lang.Object):boolean");
         }
 
-        public ElementReferencePathElement(ResourceKey<?> id) {
-            this.id = id;
-        }
-
         public ResourceKey<?> id() {
             return this.id;
         }
@@ -1192,9 +1146,7 @@ public interface ProblemReporter {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$CollectionReferencePathElement.class */
-    public static final class CollectionReferencePathElement extends Record implements PathElement {
-        private final TagKey<?> id;
-
+    public record CollectionReferencePathElement(TagKey<?> id) implements PathElement {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1334,10 +1286,6 @@ public interface ProblemReporter {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ProblemReporter.CollectionReferencePathElement.equals(java.lang.Object):boolean");
         }
 
-        public CollectionReferencePathElement(TagKey<?> id) {
-            this.id = id;
-        }
-
         public TagKey<?> id() {
             return this.id;
         }
@@ -1360,7 +1308,7 @@ public interface ProblemReporter {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$Collector$Entry.class */
-        public static final class Entry extends Record {
+        public static final class Entry {
             private final Collector source;
             private final Problem problem;
 
@@ -1619,7 +1567,7 @@ public interface ProblemReporter {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/util/ProblemReporter$Collector$ProblemTreeNode.class */
-        public static final class ProblemTreeNode extends Record {
+        public static final class ProblemTreeNode {
             private final PathElement element;
             private final List<Problem> problems;
             private final Map<PathElement, ProblemTreeNode> children;

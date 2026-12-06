@@ -10,11 +10,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionPredicate.class */
-public final class CollectionPredicate<T, P extends Predicate<T>> extends Record implements Predicate<Iterable<? extends T>> {
-    private final Optional<CollectionContentsPredicate<T, P>> contains;
-    private final Optional<CollectionCountsPredicate<T, P>> counts;
-    private final Optional<MinMaxBounds.Ints> size;
-
+public record CollectionPredicate<T, P extends Predicate<T>>(Optional<CollectionContentsPredicate<T, P>> contains, Optional<CollectionCountsPredicate<T, P>> counts, Optional<MinMaxBounds.Ints> size) implements Predicate<Iterable<? extends T>> {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,12 +145,6 @@ public final class CollectionPredicate<T, P extends Predicate<T>> extends Record
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public CollectionPredicate(Optional<CollectionContentsPredicate<T, P>> contains, Optional<CollectionCountsPredicate<T, P>> counts, Optional<MinMaxBounds.Ints> size) {
-        this.contains = contains;
-        this.counts = counts;
-        this.size = size;
     }
 
     public Optional<CollectionContentsPredicate<T, P>> contains() {

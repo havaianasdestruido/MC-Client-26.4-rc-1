@@ -200,7 +200,7 @@ public class ClientboundCommandsPacket implements Packet<ClientCommonPacketListe
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandsPacket$LiteralNodeStub.class */
-    public static final class LiteralNodeStub extends Record implements NodeStub {
+    public static final class LiteralNodeStub implements NodeStub {
         private final String id;
         public static final StreamCodec<ByteBuf, LiteralNodeStub> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
             return v0.id();
@@ -366,7 +366,7 @@ public class ClientboundCommandsPacket implements Packet<ClientCommonPacketListe
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandsPacket$ArgumentNodeStubWithoutSuggestion.class */
-    public static final class ArgumentNodeStubWithoutSuggestion extends Record implements NodeStub {
+    public static final class ArgumentNodeStubWithoutSuggestion implements NodeStub {
         private final String id;
         private final SerializableArgument<?> argument;
         public static final StreamCodec<RegistryFriendlyByteBuf, ArgumentNodeStubWithoutSuggestion> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -540,7 +540,7 @@ public class ClientboundCommandsPacket implements Packet<ClientCommonPacketListe
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandsPacket$ArgumentNodeStubWithSuggestion.class */
-    public static final class ArgumentNodeStubWithSuggestion extends Record implements NodeStub {
+    public static final class ArgumentNodeStubWithSuggestion implements NodeStub {
         private final String id;
         private final SerializableArgument<?> argument;
         private final SerializableCustomSuggestion customSuggestion;
@@ -754,7 +754,7 @@ public class ClientboundCommandsPacket implements Packet<ClientCommonPacketListe
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCommandsPacket$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final NodeStub stub;
         private final int flags;
         private final int redirect;

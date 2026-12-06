@@ -24,9 +24,7 @@ import net.minecraft.world.item.equipment.trim.TrimPattern;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/EquipmentClientInfo.class */
-public final class EquipmentClientInfo extends Record {
-    private final Map<LayerType, List<Layer>> layers;
-    private final List<TrimOverride> trimOverrides;
+public record EquipmentClientInfo(Map<LayerType, List<Layer>> layers, List<TrimOverride> trimOverrides) {
     private static final Codec<List<Layer>> LAYER_LIST_CODEC = ExtraCodecs.nonEmptyList(Layer.CODEC.listOf());
     public static final Codec<EquipmentClientInfo> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.nonEmptyMap(Codec.unboundedMap(LayerType.CODEC, LAYER_LIST_CODEC)).fieldOf("layers").forGetter((v0) -> {
@@ -172,11 +170,6 @@ public final class EquipmentClientInfo extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.EquipmentClientInfo.equals(java.lang.Object):boolean");
     }
 
-    public EquipmentClientInfo(Map<LayerType, List<Layer>> layers, List<TrimOverride> trimOverrides) {
-        this.layers = layers;
-        this.trimOverrides = trimOverrides;
-    }
-
     public Map<LayerType, List<Layer>> layers() {
         return this.layers;
     }
@@ -194,10 +187,7 @@ public final class EquipmentClientInfo extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/EquipmentClientInfo$Layer.class */
-    public static final class Layer extends Record {
-        private final Identifier textureId;
-        private final Optional<Dyeable> dyeable;
-        private final boolean usePlayerTexture;
+    public record Layer(Identifier textureId, Optional<Dyeable> dyeable, boolean usePlayerTexture) {
         public static final Codec<Layer> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Identifier.CODEC.fieldOf("texture").forGetter((v0) -> {
                 return v0.textureId();
@@ -349,12 +339,6 @@ public final class EquipmentClientInfo extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.EquipmentClientInfo.Layer.equals(java.lang.Object):boolean");
         }
 
-        public Layer(Identifier textureId, Optional<Dyeable> dyeable, boolean usePlayerTexture) {
-            this.textureId = textureId;
-            this.dyeable = dyeable;
-            this.usePlayerTexture = usePlayerTexture;
-        }
-
         public Identifier textureId() {
             return this.textureId;
         }
@@ -387,8 +371,7 @@ public final class EquipmentClientInfo extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/EquipmentClientInfo$Dyeable.class */
-    public static final class Dyeable extends Record {
-        private final Optional<Integer> colorWhenUndyed;
+    public record Dyeable(Optional<Integer> colorWhenUndyed) {
         public static final Codec<Dyeable> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.RGB_COLOR_CODEC.optionalFieldOf("color_when_undyed").forGetter((v0) -> {
                 return v0.colorWhenUndyed();
@@ -534,10 +517,6 @@ public final class EquipmentClientInfo extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.EquipmentClientInfo.Dyeable.equals(java.lang.Object):boolean");
         }
 
-        public Dyeable(Optional<Integer> colorWhenUndyed) {
-            this.colorWhenUndyed = colorWhenUndyed;
-        }
-
         public Optional<Integer> colorWhenUndyed() {
             return this.colorWhenUndyed;
         }
@@ -629,10 +608,7 @@ public final class EquipmentClientInfo extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/EquipmentClientInfo$TrimOverride.class */
-    public static final class TrimOverride extends Record {
-        private final TrimPredicate predicate;
-        private final Optional<Identifier> textureId;
-        private final Optional<Identifier> paletteId;
+    public record TrimOverride(TrimPredicate predicate, Optional<Identifier> textureId, Optional<Identifier> paletteId) {
         public static final Codec<TrimOverride> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(TrimPredicate.CODEC.fieldOf("when").forGetter((v0) -> {
                 return v0.predicate();
@@ -782,12 +758,6 @@ public final class EquipmentClientInfo extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.EquipmentClientInfo.TrimOverride.equals(java.lang.Object):boolean");
         }
 
-        public TrimOverride(TrimPredicate predicate, Optional<Identifier> textureId, Optional<Identifier> paletteId) {
-            this.predicate = predicate;
-            this.textureId = textureId;
-            this.paletteId = paletteId;
-        }
-
         public TrimPredicate predicate() {
             return this.predicate;
         }
@@ -811,9 +781,7 @@ public final class EquipmentClientInfo extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/EquipmentClientInfo$TrimPredicate.class */
-    public static final class TrimPredicate extends Record {
-        private final Optional<ResourceKey<TrimMaterial>> material;
-        private final Optional<ResourceKey<TrimPattern>> pattern;
+    public record TrimPredicate(Optional<ResourceKey<TrimMaterial>> material, Optional<ResourceKey<TrimPattern>> pattern) {
         public static final Codec<TrimPredicate> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ResourceKey.codec(Registries.TRIM_MATERIAL).optionalFieldOf("material").forGetter((v0) -> {
                 return v0.material();
@@ -959,11 +927,6 @@ public final class EquipmentClientInfo extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.EquipmentClientInfo.TrimPredicate.equals(java.lang.Object):boolean");
-        }
-
-        public TrimPredicate(Optional<ResourceKey<TrimMaterial>> material, Optional<ResourceKey<TrimPattern>> pattern) {
-            this.material = material;
-            this.pattern = pattern;
         }
 
         public Optional<ResourceKey<TrimMaterial>> material() {

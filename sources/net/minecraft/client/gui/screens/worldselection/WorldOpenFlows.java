@@ -154,11 +154,7 @@ public class WorldOpenFlows {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.client.gui.screens.worldselection.WorldOpenFlows$1Data  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/WorldOpenFlows$1Data.class */
-    public static final class C1Data extends Record {
-        private final LevelSettings levelSettings;
-        private final WorldOptions options;
-        private final Registry<LevelStem> existingDimensions;
-
+    public record C1Data(LevelSettings levelSettings, WorldOptions options, Registry<LevelStem> existingDimensions) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -296,12 +292,6 @@ public class WorldOpenFlows {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.C1Data.equals(java.lang.Object):boolean");
-        }
-
-        C1Data(LevelSettings levelSettings, WorldOptions options, Registry<LevelStem> existingDimensions) {
-            this.levelSettings = levelSettings;
-            this.options = options;
-            this.existingDimensions = existingDimensions;
         }
 
         public LevelSettings levelSettings() {

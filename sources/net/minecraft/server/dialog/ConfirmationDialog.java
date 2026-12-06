@@ -7,10 +7,7 @@ import java.util.Optional;
 import net.minecraft.server.dialog.action.Action;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/ConfirmationDialog.class */
-public final class ConfirmationDialog extends Record implements SimpleDialog {
-    private final CommonDialogData common;
-    private final ActionButton yesButton;
-    private final ActionButton noButton;
+public record ConfirmationDialog(CommonDialogData common, ActionButton yesButton, ActionButton noButton) implements SimpleDialog {
     public static final MapCodec<ConfirmationDialog> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(CommonDialogData.MAP_CODEC.forGetter((v0) -> {
             return v0.common();
@@ -155,12 +152,6 @@ public final class ConfirmationDialog extends Record implements SimpleDialog {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.ConfirmationDialog.equals(java.lang.Object):boolean");
-    }
-
-    public ConfirmationDialog(CommonDialogData common, ActionButton yesButton, ActionButton noButton) {
-        this.common = common;
-        this.yesButton = yesButton;
-        this.noButton = noButton;
     }
 
     @Override // net.minecraft.server.dialog.Dialog

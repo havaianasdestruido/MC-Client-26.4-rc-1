@@ -65,11 +65,7 @@ public class BookModel extends Model<State> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/model/object/book/BookModel$State.class */
-    public static final class State extends Record {
-        private final float openness;
-        private final float pageFlip1;
-        private final float pageFlip2;
-
+    public record State(float openness, float pageFlip1, float pageFlip2) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -207,12 +203,6 @@ public class BookModel extends Model<State> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.object.book.BookModel.State.equals(java.lang.Object):boolean");
-        }
-
-        public State(float openness, float pageFlip1, float pageFlip2) {
-            this.openness = openness;
-            this.pageFlip1 = pageFlip1;
-            this.pageFlip2 = pageFlip2;
         }
 
         public float openness() {

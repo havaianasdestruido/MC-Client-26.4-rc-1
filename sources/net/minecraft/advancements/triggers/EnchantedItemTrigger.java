@@ -27,10 +27,7 @@ public class EnchantedItemTrigger extends SimpleCriterionTrigger<TriggerInstance
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/EnchantedItemTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<ItemPredicate> item;
-        private final MinMaxBounds.Ints levels;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, MinMaxBounds.Ints levels) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -178,12 +175,6 @@ public class EnchantedItemTrigger extends SimpleCriterionTrigger<TriggerInstance
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.EnchantedItemTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, MinMaxBounds.Ints levels) {
-            this.player = player;
-            this.item = item;
-            this.levels = levels;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

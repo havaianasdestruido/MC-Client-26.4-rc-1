@@ -13,8 +13,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/ComponentContents.class */
-public final class ComponentContents<T> extends Record implements SelectItemModelProperty<T> {
-    private final DataComponentType<T> componentType;
+public record ComponentContents<T>(DataComponentType<T> componentType) implements SelectItemModelProperty<T> {
     private static final SelectItemModelProperty.Type<? extends ComponentContents<?>, ?> TYPE = createType();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -151,10 +150,6 @@ public final class ComponentContents<T> extends Record implements SelectItemMode
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.select.ComponentContents.equals(java.lang.Object):boolean");
-    }
-
-    public ComponentContents(DataComponentType<T> componentType) {
-        this.componentType = componentType;
     }
 
     public DataComponentType<T> componentType() {

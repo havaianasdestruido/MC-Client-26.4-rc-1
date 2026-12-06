@@ -6,11 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/ParamInfo.class */
-public final class ParamInfo<Param> extends Record {
-    private final String name;
-    private final Schema<Param> schema;
-    private final boolean required;
-
+public record ParamInfo<Param>(String name, Schema<Param> schema, boolean required) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,12 +141,6 @@ public final class ParamInfo<Param> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.ParamInfo.equals(java.lang.Object):boolean");
-    }
-
-    public ParamInfo(String name, Schema<Param> schema, boolean required) {
-        this.name = name;
-        this.schema = schema;
-        this.required = required;
     }
 
     public String name() {

@@ -9,12 +9,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/PlacementContext.class */
-public final class PlacementContext extends Record {
-    private final VerticalAnchor.Context verticalAnchorContext;
-    private final WorldGenLevel level;
-    private final ChunkGenerator generator;
-    private final Optional<PlacedFeature> topFeature;
-
+public record PlacementContext(VerticalAnchor.Context verticalAnchorContext, WorldGenLevel level, ChunkGenerator generator, Optional<PlacedFeature> topFeature) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,13 +144,6 @@ public final class PlacementContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.PlacementContext.equals(java.lang.Object):boolean");
-    }
-
-    public PlacementContext(VerticalAnchor.Context verticalAnchorContext, WorldGenLevel level, ChunkGenerator generator, Optional<PlacedFeature> topFeature) {
-        this.verticalAnchorContext = verticalAnchorContext;
-        this.level = level;
-        this.generator = generator;
-        this.topFeature = topFeature;
     }
 
     public VerticalAnchor.Context verticalAnchorContext() {

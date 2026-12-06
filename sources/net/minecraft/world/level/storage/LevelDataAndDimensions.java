@@ -4,10 +4,7 @@ import net.minecraft.world.level.levelgen.WorldDimensions;
 import net.minecraft.world.level.levelgen.WorldGenSettings;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelDataAndDimensions.class */
-public final class LevelDataAndDimensions extends Record {
-    private final WorldDataAndGenSettings worldDataAndGenSettings;
-    private final WorldDimensions.Complete dimensions;
-
+public record LevelDataAndDimensions(WorldDataAndGenSettings worldDataAndGenSettings, WorldDimensions.Complete dimensions) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class LevelDataAndDimensions extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelDataAndDimensions.equals(java.lang.Object):boolean");
     }
 
-    public LevelDataAndDimensions(WorldDataAndGenSettings worldDataAndGenSettings, WorldDimensions.Complete dimensions) {
-        this.worldDataAndGenSettings = worldDataAndGenSettings;
-        this.dimensions = dimensions;
-    }
-
     public WorldDataAndGenSettings worldDataAndGenSettings() {
         return this.worldDataAndGenSettings;
     }
@@ -162,10 +154,7 @@ public final class LevelDataAndDimensions extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelDataAndDimensions$WorldDataAndGenSettings.class */
-    public static final class WorldDataAndGenSettings extends Record {
-        private final WorldData data;
-        private final WorldGenSettings genSettings;
-
+    public record WorldDataAndGenSettings(WorldData data, WorldGenSettings genSettings) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -303,11 +292,6 @@ public final class LevelDataAndDimensions extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelDataAndDimensions.WorldDataAndGenSettings.equals(java.lang.Object):boolean");
-        }
-
-        public WorldDataAndGenSettings(WorldData data, WorldGenSettings genSettings) {
-            this.data = data;
-            this.genSettings = genSettings;
         }
 
         public WorldData data() {

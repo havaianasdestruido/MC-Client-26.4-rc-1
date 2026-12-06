@@ -9,11 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/MethodInfo.class */
-public final class MethodInfo<Params, Result> extends Record {
-    private final String description;
-    private final Optional<ParamInfo<Params>> params;
-    private final Optional<ResultInfo<Result>> result;
-
+public record MethodInfo<Params, Result>(String description, Optional<ParamInfo<Params>> params, Optional<ResultInfo<Result>> result) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,12 +146,6 @@ public final class MethodInfo<Params, Result> extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.MethodInfo.equals(java.lang.Object):boolean");
     }
 
-    public MethodInfo(String description, Optional<ParamInfo<Params>> params, Optional<ResultInfo<Result>> result) {
-        this.description = description;
-        this.params = params;
-        this.result = result;
-    }
-
     public String description() {
         return this.description;
     }
@@ -204,9 +194,7 @@ public final class MethodInfo<Params, Result> extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/api/MethodInfo$Named.class */
-    public static final class Named<Params, Result> extends Record {
-        private final Identifier name;
-        private final MethodInfo<Params, Result> contents;
+    public record Named<Params, Result>(Identifier name, MethodInfo<Params, Result> contents) {
         public static final Codec<Named<?, ?>> CODEC = typedCodec();
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -346,11 +334,6 @@ public final class MethodInfo<Params, Result> extends Record {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.api.MethodInfo.Named.equals(java.lang.Object):boolean");
-        }
-
-        public Named(Identifier name, MethodInfo<Params, Result> contents) {
-            this.name = name;
-            this.contents = contents;
         }
 
         public Identifier name() {

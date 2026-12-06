@@ -51,10 +51,7 @@ public class PipelineCache implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/pipeline/PipelineCache$Key.class */
-    public static final class Key extends Record {
-        private final RenderPipeline pipeline;
-        private final RenderPassLayout.Subpass subpass;
-
+    public record Key(RenderPipeline pipeline, RenderPassLayout.Subpass subpass) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -192,11 +189,6 @@ public class PipelineCache implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.pipeline.PipelineCache.Key.equals(java.lang.Object):boolean");
-        }
-
-        public Key(RenderPipeline pipeline, RenderPassLayout.Subpass subpass) {
-            this.pipeline = pipeline;
-            this.subpass = subpass;
         }
 
         public RenderPipeline pipeline() {

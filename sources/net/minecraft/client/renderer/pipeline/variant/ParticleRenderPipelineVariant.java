@@ -7,12 +7,7 @@ import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant.class */
-public final class ParticleRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final DepthStencilState nonOitDepthStencilState;
-    private final boolean supportsOit;
-    private final boolean cull;
+public record ParticleRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, boolean supportsOit, boolean cull) implements RenderPipelineVariant {
     private static final VariantValuesList<ParticleRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final ParticleRenderPipelineVariant OPAQUE = VALUES.add(new ParticleRenderPipelineVariant("opaque", ColorTargetState.DEFAULT, DepthStencilState.DEFAULT, false, true));
     public static final ParticleRenderPipelineVariant TRANSLUCENT = VALUES.add(new ParticleRenderPipelineVariant("translucent", new ColorTargetState(BlendFunction.TRANSLUCENT), DepthStencilState.DEFAULT, true, true));
@@ -152,14 +147,6 @@ public final class ParticleRenderPipelineVariant extends Record implements Rende
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public ParticleRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, boolean supportsOit, boolean cull) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.nonOitDepthStencilState = nonOitDepthStencilState;
-        this.supportsOit = supportsOit;
-        this.cull = cull;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

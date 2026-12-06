@@ -16,11 +16,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/FindTopSurfaceFunction.class */
-public final class FindTopSurfaceFunction extends Record implements DensityFunction {
-    private final DensityFunction density;
-    private final DensityFunction upperBound;
-    private final int lowerBound;
-    private final int cellHeight;
+public record FindTopSurfaceFunction(DensityFunction density, DensityFunction upperBound, int lowerBound, int cellHeight) implements DensityFunction {
     public static final MapCodec<FindTopSurfaceFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("density").forGetter((v0) -> {
             return v0.density();
@@ -171,13 +167,6 @@ public final class FindTopSurfaceFunction extends Record implements DensityFunct
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.FindTopSurfaceFunction.equals(java.lang.Object):boolean");
     }
 
-    public FindTopSurfaceFunction(DensityFunction density, DensityFunction upperBound, int lowerBound, int cellHeight) {
-        this.density = density;
-        this.upperBound = upperBound;
-        this.lowerBound = lowerBound;
-        this.cellHeight = cellHeight;
-    }
-
     public DensityFunction density() {
         return this.density;
     }
@@ -226,7 +215,7 @@ public final class FindTopSurfaceFunction extends Record implements DensityFunct
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/FindTopSurfaceFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler density;
         private final DensitySampler upperBound;
         private final int lowerBound;

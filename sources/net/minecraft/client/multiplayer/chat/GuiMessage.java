@@ -8,12 +8,7 @@ import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.util.FormattedCharSequence;
 
 /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/GuiMessage.class */
-public final class GuiMessage extends Record {
-    private final int addedTime;
-    private final Component content;
-    private final MessageSignature signature;
-    private final GuiMessageSource source;
-    private final GuiMessageTag tag;
+public record GuiMessage(int addedTime, Component content, MessageSignature signature, GuiMessageSource source, GuiMessageTag tag) {
     private static final int MESSAGE_TAG_MARGIN_LEFT = 4;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -152,14 +147,6 @@ public final class GuiMessage extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.GuiMessage.equals(java.lang.Object):boolean");
     }
 
-    public GuiMessage(int addedTime, Component content, MessageSignature signature, GuiMessageSource source, GuiMessageTag tag) {
-        this.addedTime = addedTime;
-        this.content = content;
-        this.signature = signature;
-        this.source = source;
-        this.tag = tag;
-    }
-
     public int addedTime() {
         return this.addedTime;
     }
@@ -181,11 +168,7 @@ public final class GuiMessage extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/GuiMessage$Line.class */
-    public static final class Line extends Record {
-        private final GuiMessage parent;
-        private final FormattedCharSequence content;
-        private final boolean endOfEntry;
-
+    public record Line(GuiMessage parent, FormattedCharSequence content, boolean endOfEntry) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -323,12 +306,6 @@ public final class GuiMessage extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.GuiMessage.Line.equals(java.lang.Object):boolean");
-        }
-
-        public Line(GuiMessage parent, FormattedCharSequence content, boolean endOfEntry) {
-            this.parent = parent;
-            this.content = content;
-            this.endOfEntry = endOfEntry;
         }
 
         public GuiMessage parent() {

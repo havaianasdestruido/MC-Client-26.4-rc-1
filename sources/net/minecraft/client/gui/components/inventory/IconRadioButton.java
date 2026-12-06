@@ -155,9 +155,7 @@ public final class IconRadioButton extends Button {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/inventory/IconRadioButton$ItemIcon.class */
-    public static final class ItemIcon extends Record implements Icon {
-        private final ItemStack stack;
-
+    public record ItemIcon(ItemStack stack) implements Icon {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -297,18 +295,13 @@ public final class IconRadioButton extends Button {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.inventory.IconRadioButton.ItemIcon.equals(java.lang.Object):boolean");
         }
 
-        public ItemIcon(ItemStack stack) {
-            this.stack = stack;
-        }
-
         public ItemStack stack() {
             return this.stack;
         }
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/inventory/IconRadioButton$BannerPatternIcon.class */
-    public static final class BannerPatternIcon extends Record implements Icon {
-        private final SpriteId sprite;
+    public record BannerPatternIcon(SpriteId sprite) implements Icon {
         private static final float TEXTURE_SIZE = 64.0f;
         private static final float PATTERN_WIDTH = 21.0f;
         private static final float PATTERN_HEIGHT = 40.0f;
@@ -450,10 +443,6 @@ public final class IconRadioButton extends Button {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.inventory.IconRadioButton.BannerPatternIcon.equals(java.lang.Object):boolean");
-        }
-
-        public BannerPatternIcon(SpriteId sprite) {
-            this.sprite = sprite;
         }
 
         public SpriteId sprite() {

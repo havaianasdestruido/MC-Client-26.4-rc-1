@@ -13,8 +13,7 @@ import net.minecraft.network.protocol.common.custom.DiscardedPayload;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundCustomPayloadPacket.class */
-public final class ClientboundCustomPayloadPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final CustomPacketPayload payload;
+public record ClientboundCustomPayloadPacket(CustomPacketPayload payload) implements Packet<ClientCommonPacketListener> {
     private static final int MAX_PAYLOAD_SIZE = 1048576;
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundCustomPayloadPacket> GAMEPLAY_STREAM_CODEC = CustomPacketPayload.codec(id -> {
         return DiscardedPayload.codec(id, 1048576);
@@ -163,10 +162,6 @@ public final class ClientboundCustomPayloadPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCustomPayloadPacket(CustomPacketPayload payload) {
-        this.payload = payload;
     }
 
     public CustomPacketPayload payload() {

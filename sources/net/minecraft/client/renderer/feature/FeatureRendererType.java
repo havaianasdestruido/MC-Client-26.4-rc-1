@@ -4,9 +4,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/FeatureRendererType.class */
-public final class FeatureRendererType<Submit extends SubmitNode> extends Record {
-    private final int id;
-    private final String name;
+public record FeatureRendererType<Submit extends SubmitNode>(int id, String name) {
     private static final AtomicInteger NEXT_ID = new AtomicInteger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -109,10 +107,6 @@ public final class FeatureRendererType<Submit extends SubmitNode> extends Record
     }
 
     @Deprecated
-    public FeatureRendererType(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
 
     public static <Submit extends SubmitNode> FeatureRendererType<Submit> create(final String name) {
         return new FeatureRendererType<>(NEXT_ID.getAndIncrement(), name);

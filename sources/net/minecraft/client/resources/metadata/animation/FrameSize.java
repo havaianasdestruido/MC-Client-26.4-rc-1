@@ -1,10 +1,7 @@
 package net.minecraft.client.resources.metadata.animation;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/animation/FrameSize.class */
-public final class FrameSize extends Record {
-    private final int width;
-    private final int height;
-
+public record FrameSize(int width, int height) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class FrameSize extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.animation.FrameSize.equals(java.lang.Object):boolean");
-    }
-
-    public FrameSize(int width, int height) {
-        this.width = width;
-        this.height = height;
     }
 
     public int width() {

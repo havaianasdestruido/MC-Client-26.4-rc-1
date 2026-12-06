@@ -8,15 +8,11 @@ import com.mojang.realmsclient.dto.ServiceQuality;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsJoinInformation.class */
-public final class RealmsJoinInformation extends Record implements ReflectionBasedSerialization {
-    @SerializedName("address")
-    private final String address;
-    @SerializedName("resourcePackUrl")
-    private final String resourcePackUrl;
-    @SerializedName("resourcePackHash")
-    private final String resourcePackHash;
-    @SerializedName("sessionRegionData")
-    private final RegionData regionData;
+public record RealmsJoinInformation(@SerializedName(         )
+    private final String address, @SerializedName(                 )
+    private final String resourcePackUrl, @SerializedName(                  )
+    private final String resourcePackHash, @SerializedName(                   )
+    private final RegionData regionData) implements ReflectionBasedSerialization {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final RealmsJoinInformation EMPTY = new RealmsJoinInformation(null, null, null, null);
 
@@ -156,13 +152,6 @@ public final class RealmsJoinInformation extends Record implements ReflectionBas
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsJoinInformation.equals(java.lang.Object):boolean");
     }
 
-    public RealmsJoinInformation(String address, String resourcePackUrl, String resourcePackHash, RegionData regionData) {
-        this.address = address;
-        this.resourcePackUrl = resourcePackUrl;
-        this.resourcePackHash = resourcePackHash;
-        this.regionData = regionData;
-    }
-
     @SerializedName("address")
     public String address() {
         return this.address;
@@ -184,14 +173,11 @@ public final class RealmsJoinInformation extends Record implements ReflectionBas
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsJoinInformation$RegionData.class */
-    public static final class RegionData extends Record implements ReflectionBasedSerialization {
-        @SerializedName("regionName")
+    public record RegionData(@SerializedName(            )
         @JsonAdapter(RealmsRegion.RealmsRegionJsonAdapter.class)
-        private final RealmsRegion region;
-        @SerializedName("serviceQuality")
+        private final RealmsRegion region, @SerializedName(                )
         @JsonAdapter(ServiceQuality.RealmsServiceQualityJsonAdapter.class)
-        private final ServiceQuality serviceQuality;
-
+        private final ServiceQuality serviceQuality) implements ReflectionBasedSerialization {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -329,11 +315,6 @@ public final class RealmsJoinInformation extends Record implements ReflectionBas
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsJoinInformation.RegionData.equals(java.lang.Object):boolean");
-        }
-
-        public RegionData(RealmsRegion region, ServiceQuality serviceQuality) {
-            this.region = region;
-            this.serviceQuality = serviceQuality;
         }
 
         @SerializedName("regionName")

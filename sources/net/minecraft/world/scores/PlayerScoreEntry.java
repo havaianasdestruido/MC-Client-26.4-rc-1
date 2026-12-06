@@ -6,12 +6,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.numbers.NumberFormat;
 
 /* loaded from: client (1).jar:net/minecraft/world/scores/PlayerScoreEntry.class */
-public final class PlayerScoreEntry extends Record {
-    private final String owner;
-    private final int value;
-    private final Component display;
-    private final NumberFormat numberFormatOverride;
-
+public record PlayerScoreEntry(String owner, int value, Component display, NumberFormat numberFormatOverride) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,13 +141,6 @@ public final class PlayerScoreEntry extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.PlayerScoreEntry.equals(java.lang.Object):boolean");
-    }
-
-    public PlayerScoreEntry(String owner, int value, Component display, NumberFormat numberFormatOverride) {
-        this.owner = owner;
-        this.value = value;
-        this.display = display;
-        this.numberFormatOverride = numberFormatOverride;
     }
 
     public String owner() {

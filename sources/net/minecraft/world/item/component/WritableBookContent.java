@@ -10,7 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.network.Filterable;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/WritableBookContent.class */
-public final class WritableBookContent extends Record implements BookContent<String, WritableBookContent> {
+public final class WritableBookContent implements BookContent<String, WritableBookContent> {
     private final List<Filterable<String>> pages;
     public static final int PAGE_EDIT_LENGTH = 1024;
     public static final int MAX_PAGES = 100;

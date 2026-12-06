@@ -113,7 +113,7 @@ public class CollectingNeighborUpdater implements NeighborUpdater {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/redstone/CollectingNeighborUpdater$SimpleNeighborUpdate.class */
-    public static final class SimpleNeighborUpdate extends Record implements NeighborUpdates {
+    public static final class SimpleNeighborUpdate implements NeighborUpdates {
         private final BlockPos pos;
         private final Block block;
         private final Orientation orientation;
@@ -290,7 +290,7 @@ public class CollectingNeighborUpdater implements NeighborUpdater {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/redstone/CollectingNeighborUpdater$FullNeighborUpdate.class */
-    public static final class FullNeighborUpdate extends Record implements NeighborUpdates {
+    public static final class FullNeighborUpdate implements NeighborUpdates {
         private final BlockState state;
         private final BlockPos pos;
         private final Block block;
@@ -531,7 +531,7 @@ public class CollectingNeighborUpdater implements NeighborUpdater {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/redstone/CollectingNeighborUpdater$ShapeUpdate.class */
-    public static final class ShapeUpdate extends Record implements NeighborUpdates {
+    public static final class ShapeUpdate implements NeighborUpdates {
         private final Direction direction;
         private final BlockState neighborState;
         private final BlockPos pos;

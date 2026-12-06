@@ -10,10 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.SwingAnimation;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSwingAnimationPacket.class */
-public final class ClientboundSwingAnimationPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int entityId;
-    private final InteractionHand hand;
-    private final SwingAnimation animation;
+public record ClientboundSwingAnimationPacket(int entityId, InteractionHand hand, SwingAnimation animation) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundSwingAnimationPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, InteractionHand.STREAM_CODEC, (v0) -> {
@@ -158,12 +155,6 @@ public final class ClientboundSwingAnimationPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSwingAnimationPacket(int entityId, InteractionHand hand, SwingAnimation animation) {
-        this.entityId = entityId;
-        this.hand = hand;
-        this.animation = animation;
     }
 
     public int entityId() {

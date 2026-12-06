@@ -8,14 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/sounds/BlockSoundSet.class */
-public final class BlockSoundSet extends Record {
-    private final float volume;
-    private final float pitch;
-    private final Optional<Holder<SoundEvent>> breakSound;
-    private final Optional<Holder<SoundEvent>> stepSound;
-    private final Optional<Holder<SoundEvent>> placeSound;
-    private final Optional<Holder<SoundEvent>> hitSound;
-    private final Optional<Holder<SoundEvent>> fallSound;
+public record BlockSoundSet(float volume, float pitch, Optional<Holder<SoundEvent>> breakSound, Optional<Holder<SoundEvent>> stepSound, Optional<Holder<SoundEvent>> placeSound, Optional<Holder<SoundEvent>> hitSound, Optional<Holder<SoundEvent>> fallSound) {
     public static final BlockSoundSet EMPTY = new BlockSoundSet(1.0f, 1.0f, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
     public static final Codec<BlockSoundSet> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.floatRange(1.0E-5f, 10.0f).optionalFieldOf("volume", Float.valueOf(1.0f)).forGetter((v0) -> {
@@ -171,16 +164,6 @@ public final class BlockSoundSet extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.sounds.BlockSoundSet.equals(java.lang.Object):boolean");
-    }
-
-    public BlockSoundSet(float volume, float pitch, Optional<Holder<SoundEvent>> breakSound, Optional<Holder<SoundEvent>> stepSound, Optional<Holder<SoundEvent>> placeSound, Optional<Holder<SoundEvent>> hitSound, Optional<Holder<SoundEvent>> fallSound) {
-        this.volume = volume;
-        this.pitch = pitch;
-        this.breakSound = breakSound;
-        this.stepSound = stepSound;
-        this.placeSound = placeSound;
-        this.hitSound = hitSound;
-        this.fallSound = fallSound;
     }
 
     public float volume() {

@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetSubtitleTextPacket.class */
-public final class ClientboundSetSubtitleTextPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component text;
+public record ClientboundSetSubtitleTextPacket(Component text) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetSubtitleTextPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
         return v0.text();
     }, ClientboundSetSubtitleTextPacket::new);
@@ -148,10 +147,6 @@ public final class ClientboundSetSubtitleTextPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetSubtitleTextPacket(Component text) {
-        this.text = text;
     }
 
     public Component text() {

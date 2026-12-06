@@ -226,7 +226,7 @@ public class ChatListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/ChatListener$Message.class */
-    public static final class Message extends Record {
+    public static final class Message {
         private final MessageSignature signature;
         private final BooleanSupplier handler;
 

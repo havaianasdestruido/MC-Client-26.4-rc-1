@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCooldownPacket.class */
-public final class ClientboundCooldownPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Identifier cooldownGroup;
-    private final int duration;
+public record ClientboundCooldownPacket(Identifier cooldownGroup, int duration) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundCooldownPacket> STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, (v0) -> {
         return v0.cooldownGroup();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundCooldownPacket extends Record implements Packet<Cl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundCooldownPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCooldownPacket(Identifier cooldownGroup, int duration) {
-        this.cooldownGroup = cooldownGroup;
-        this.duration = duration;
     }
 
     public Identifier cooldownGroup() {

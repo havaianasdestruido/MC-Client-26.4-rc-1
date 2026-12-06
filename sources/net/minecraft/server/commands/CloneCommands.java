@@ -68,7 +68,7 @@ public class CloneCommands {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/commands/CloneCommands$DimensionAndPosition.class */
-    public static final class DimensionAndPosition extends Record {
+    public static final class DimensionAndPosition {
         private final ServerLevel dimension;
         private final BlockPos position;
 
@@ -404,7 +404,7 @@ public class CloneCommands {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/commands/CloneCommands$CloneBlockEntityInfo.class */
-    public static final class CloneBlockEntityInfo extends Record {
+    public static final class CloneBlockEntityInfo {
         private final CompoundTag tag;
         private final DataComponentMap components;
 
@@ -563,7 +563,7 @@ public class CloneCommands {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/commands/CloneCommands$CloneBlockInfo.class */
-    public static final class CloneBlockInfo extends Record {
+    public static final class CloneBlockInfo {
         private final BlockPos pos;
         private final BlockState state;
         private final CloneBlockEntityInfo blockEntityInfo;

@@ -9,8 +9,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.scores.ScoreHolder;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/score/FixedScoreboardNameProvider.class */
-public final class FixedScoreboardNameProvider extends Record implements ScoreboardNameProvider {
-    private final String name;
+public record FixedScoreboardNameProvider(String name) implements ScoreboardNameProvider {
     public static final MapCodec<FixedScoreboardNameProvider> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.STRING.fieldOf(JigsawBlockEntity.NAME).forGetter((v0) -> {
             return v0.name();
@@ -151,10 +150,6 @@ public final class FixedScoreboardNameProvider extends Record implements Scorebo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.score.FixedScoreboardNameProvider.equals(java.lang.Object):boolean");
-    }
-
-    public FixedScoreboardNameProvider(String name) {
-        this.name = name;
     }
 
     public String name() {

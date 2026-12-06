@@ -9,8 +9,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.EnvironmentAttributeProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/EnvironmentAttributeValue.class */
-public final class EnvironmentAttributeValue extends Record implements ContextFloatProvider, EnvironmentAttributeProvider {
-    private final EnvironmentAttribute<?> attribute;
+public record EnvironmentAttributeValue(EnvironmentAttribute<?> attribute) implements ContextFloatProvider, EnvironmentAttributeProvider {
     private static final Codec<EnvironmentAttribute<?>> ATTRIBUTE_CODEC = EnvironmentAttributes.CODEC.validate(attribute -> {
         if (attribute.type().toFloat() == null) {
             return DataResult.error(() -> {
@@ -155,10 +154,6 @@ public final class EnvironmentAttributeValue extends Record implements ContextFl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.EnvironmentAttributeValue.equals(java.lang.Object):boolean");
-    }
-
-    public EnvironmentAttributeValue(EnvironmentAttribute<?> attribute) {
-        this.attribute = attribute;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.EnvironmentAttributeProvider

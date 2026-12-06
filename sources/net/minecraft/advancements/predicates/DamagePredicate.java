@@ -11,12 +11,7 @@ import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 import net.minecraft.world.damagesource.DamageSource;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/DamagePredicate.class */
-public final class DamagePredicate extends Record {
-    private final MinMaxBounds.Doubles dealtDamage;
-    private final MinMaxBounds.Doubles takenDamage;
-    private final Optional<EntityPredicate> sourceEntity;
-    private final Optional<Boolean> blocked;
-    private final Optional<DamageSourcePredicate> type;
+public record DamagePredicate(MinMaxBounds.Doubles dealtDamage, MinMaxBounds.Doubles takenDamage, Optional<EntityPredicate> sourceEntity, Optional<Boolean> blocked, Optional<DamageSourcePredicate> type) {
     public static final Codec<DamagePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Doubles.CODEC.optionalFieldOf("dealt", MinMaxBounds.Doubles.ANY).forGetter((v0) -> {
             return v0.dealtDamage();
@@ -165,14 +160,6 @@ public final class DamagePredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.DamagePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public DamagePredicate(MinMaxBounds.Doubles dealtDamage, MinMaxBounds.Doubles takenDamage, Optional<EntityPredicate> sourceEntity, Optional<Boolean> blocked, Optional<DamageSourcePredicate> type) {
-        this.dealtDamage = dealtDamage;
-        this.takenDamage = takenDamage;
-        this.sourceEntity = sourceEntity;
-        this.blocked = blocked;
-        this.type = type;
     }
 
     public MinMaxBounds.Doubles dealtDamage() {

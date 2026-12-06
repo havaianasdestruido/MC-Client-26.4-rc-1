@@ -11,10 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/TagPredicate.class */
-public final class TagPredicate<T> extends Record {
-    private final HolderSet<T> tag;
-    private final boolean expected;
-
+public record TagPredicate<T>(HolderSet<T> tag, boolean expected) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,11 +146,6 @@ public final class TagPredicate<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.TagPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public TagPredicate(HolderSet<T> tag, boolean expected) {
-        this.tag = tag;
-        this.expected = expected;
     }
 
     public HolderSet<T> tag() {

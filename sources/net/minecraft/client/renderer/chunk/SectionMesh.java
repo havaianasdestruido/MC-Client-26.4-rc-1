@@ -11,11 +11,7 @@ public interface SectionMesh extends AutoCloseable {
     boolean facesCanSeeEachother(Direction direction1, Direction direction2);
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/chunk/SectionMesh$SectionDraw.class */
-    public static final class SectionDraw extends Record {
-        private final int indexCount;
-        private final IndexType indexType;
-        private final boolean hasCustomIndexBuffer;
-
+    public record SectionDraw(int indexCount, IndexType indexType, boolean hasCustomIndexBuffer) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,12 +149,6 @@ public interface SectionMesh extends AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.chunk.SectionMesh.SectionDraw.equals(java.lang.Object):boolean");
-        }
-
-        public SectionDraw(int indexCount, IndexType indexType, boolean hasCustomIndexBuffer) {
-            this.indexCount = indexCount;
-            this.indexType = indexType;
-            this.hasCustomIndexBuffer = hasCustomIndexBuffer;
         }
 
         public int indexCount() {

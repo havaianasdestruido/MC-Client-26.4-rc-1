@@ -13,16 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/equipment/ArmorMaterial.class */
-public final class ArmorMaterial extends Record {
-    private final int durability;
-    private final Map<ArmorType, Integer> defense;
-    private final int enchantmentValue;
-    private final Holder<SoundEvent> equipSound;
-    private final float toughness;
-    private final float knockbackResistance;
-    private final TagKey<Item> repairIngredient;
-    private final ResourceKey<EquipmentAsset> assetId;
-
+public record ArmorMaterial(int durability, Map<ArmorType, Integer> defense, int enchantmentValue, Holder<SoundEvent> equipSound, float toughness, float knockbackResistance, TagKey<Item> repairIngredient, ResourceKey<EquipmentAsset> assetId) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -157,17 +148,6 @@ public final class ArmorMaterial extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.equipment.ArmorMaterial.equals(java.lang.Object):boolean");
-    }
-
-    public ArmorMaterial(int durability, Map<ArmorType, Integer> defense, int enchantmentValue, Holder<SoundEvent> equipSound, float toughness, float knockbackResistance, TagKey<Item> repairIngredient, ResourceKey<EquipmentAsset> assetId) {
-        this.durability = durability;
-        this.defense = defense;
-        this.enchantmentValue = enchantmentValue;
-        this.equipSound = equipSound;
-        this.toughness = toughness;
-        this.knockbackResistance = knockbackResistance;
-        this.repairIngredient = repairIngredient;
-        this.assetId = assetId;
     }
 
     public int durability() {

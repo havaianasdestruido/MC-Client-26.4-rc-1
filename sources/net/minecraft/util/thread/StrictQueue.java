@@ -46,10 +46,7 @@ public interface StrictQueue<T extends Runnable> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/thread/StrictQueue$RunnableWithPriority.class */
-    public static final class RunnableWithPriority extends Record implements Runnable {
-        private final int priority;
-        private final Runnable task;
-
+    public record RunnableWithPriority(int priority, Runnable task) implements Runnable {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -187,11 +184,6 @@ public interface StrictQueue<T extends Runnable> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.thread.StrictQueue.RunnableWithPriority.equals(java.lang.Object):boolean");
-        }
-
-        public RunnableWithPriority(int priority, Runnable task) {
-            this.priority = priority;
-            this.task = task;
         }
 
         public int priority() {

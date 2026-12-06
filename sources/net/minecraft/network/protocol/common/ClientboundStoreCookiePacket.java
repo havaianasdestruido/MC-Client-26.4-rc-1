@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundStoreCookiePacket.class */
-public final class ClientboundStoreCookiePacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Identifier key;
-    private final byte[] payload;
+public record ClientboundStoreCookiePacket(Identifier key, byte[] payload) implements Packet<ClientCommonPacketListener> {
     private static final int MAX_PAYLOAD_SIZE = 5120;
     public static final StreamCodec<FriendlyByteBuf, ClientboundStoreCookiePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
@@ -152,11 +150,6 @@ public final class ClientboundStoreCookiePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundStoreCookiePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundStoreCookiePacket(Identifier key, byte[] payload) {
-        this.key = key;
-        this.payload = payload;
     }
 
     public Identifier key() {

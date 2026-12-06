@@ -16,9 +16,7 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/frog/FrogVariant.class */
-public final class FrogVariant extends Record implements PriorityProvider<SpawnContext, SpawnCondition> {
-    private final ClientAsset.ResourceTexture assetInfo;
-    private final SpawnPrioritySelectors spawnConditions;
+public record FrogVariant(ClientAsset.ResourceTexture assetInfo, SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<FrogVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ClientAsset.ResourceTexture.DEFAULT_FIELD_CODEC.forGetter((v0) -> {
             return v0.assetInfo();
@@ -168,11 +166,6 @@ public final class FrogVariant extends Record implements PriorityProvider<SpawnC
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.frog.FrogVariant.equals(java.lang.Object):boolean");
-    }
-
-    public FrogVariant(ClientAsset.ResourceTexture assetInfo, SpawnPrioritySelectors spawnConditions) {
-        this.assetInfo = assetInfo;
-        this.spawnConditions = spawnConditions;
     }
 
     public ClientAsset.ResourceTexture assetInfo() {

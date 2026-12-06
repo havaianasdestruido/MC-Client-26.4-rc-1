@@ -33,10 +33,7 @@ public class PlayerInteractTrigger extends SimpleCriterionTrigger<TriggerInstanc
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/PlayerInteractTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<ItemPredicate> item;
-        private final Optional<Holder<LootItemCondition>> entity;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, Optional<Holder<LootItemCondition>> entity) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -184,12 +181,6 @@ public class PlayerInteractTrigger extends SimpleCriterionTrigger<TriggerInstanc
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.PlayerInteractTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, Optional<Holder<LootItemCondition>> entity) {
-            this.player = player;
-            this.item = item;
-            this.entity = entity;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

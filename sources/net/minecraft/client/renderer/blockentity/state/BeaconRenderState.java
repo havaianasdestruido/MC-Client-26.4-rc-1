@@ -10,10 +10,7 @@ public class BeaconRenderState extends BlockEntityRenderState {
     public List<Section> sections = new ArrayList();
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/blockentity/state/BeaconRenderState$Section.class */
-    public static final class Section extends Record {
-        private final int color;
-        private final int height;
-
+    public record Section(int color, int height) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,11 +148,6 @@ public class BeaconRenderState extends BlockEntityRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.blockentity.state.BeaconRenderState.Section.equals(java.lang.Object):boolean");
-        }
-
-        public Section(int color, int height) {
-            this.color = color;
-            this.height = height;
         }
 
         public int color() {

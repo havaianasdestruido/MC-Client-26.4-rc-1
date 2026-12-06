@@ -9,8 +9,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensitySamplerSet;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/SpawnTargetPoint.class */
-public final class SpawnTargetPoint extends Record {
-    private final Map<Holder<DensityFunction>, Climate.Parameter> parameters;
+public record SpawnTargetPoint(Map<Holder<DensityFunction>, Climate.Parameter> parameters) {
     public static final Codec<SpawnTargetPoint> CODEC = Codec.unboundedMap(DensityFunction.REFERENCE_CODEC, Climate.Parameter.CODEC).xmap(SpawnTargetPoint::new, (v0) -> {
         return v0.parameters();
     });
@@ -149,10 +148,6 @@ public final class SpawnTargetPoint extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.SpawnTargetPoint.equals(java.lang.Object):boolean");
-    }
-
-    public SpawnTargetPoint(Map<Holder<DensityFunction>, Climate.Parameter> parameters) {
-        this.parameters = parameters;
     }
 
     public Map<Holder<DensityFunction>, Climate.Parameter> parameters() {

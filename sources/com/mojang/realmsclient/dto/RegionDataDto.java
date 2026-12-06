@@ -6,14 +6,11 @@ import com.mojang.realmsclient.dto.RealmsRegion;
 import com.mojang.realmsclient.dto.ServiceQuality;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RegionDataDto.class */
-public final class RegionDataDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("regionName")
+public record RegionDataDto(@SerializedName(            )
     @JsonAdapter(RealmsRegion.RealmsRegionJsonAdapter.class)
-    private final RealmsRegion region;
-    @SerializedName("serviceQuality")
+    private final RealmsRegion region, @SerializedName(                )
     @JsonAdapter(ServiceQuality.RealmsServiceQualityJsonAdapter.class)
-    private final ServiceQuality serviceQuality;
-
+    private final ServiceQuality serviceQuality) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,11 +145,6 @@ public final class RegionDataDto extends Record implements ReflectionBasedSerial
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RegionDataDto.equals(java.lang.Object):boolean");
-    }
-
-    public RegionDataDto(RealmsRegion region, ServiceQuality serviceQuality) {
-        this.region = region;
-        this.serviceQuality = serviceQuality;
     }
 
     @SerializedName("regionName")

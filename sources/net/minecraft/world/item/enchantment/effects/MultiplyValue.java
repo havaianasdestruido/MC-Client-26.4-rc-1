@@ -6,8 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/MultiplyValue.class */
-public final class MultiplyValue extends Record implements EnchantmentValueEffect {
-    private final LevelBasedValue factor;
+public record MultiplyValue(LevelBasedValue factor) implements EnchantmentValueEffect {
     public static final MapCodec<MultiplyValue> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("factor").forGetter((v0) -> {
             return v0.factor();
@@ -148,10 +147,6 @@ public final class MultiplyValue extends Record implements EnchantmentValueEffec
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.MultiplyValue.equals(java.lang.Object):boolean");
-    }
-
-    public MultiplyValue(LevelBasedValue factor) {
-        this.factor = factor;
     }
 
     public LevelBasedValue factor() {

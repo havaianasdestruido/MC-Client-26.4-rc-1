@@ -584,11 +584,7 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers$TransportItemTarget.class */
-    public static final class TransportItemTarget extends Record {
-        private final BlockPos pos;
-        private final BlockEntity blockEntity;
-        private final BlockState state;
-
+    public record TransportItemTarget(BlockPos pos, BlockEntity blockEntity, BlockState state) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -726,12 +722,6 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.TransportItemTarget.equals(java.lang.Object):boolean");
-        }
-
-        public TransportItemTarget(BlockPos pos, BlockEntity blockEntity, BlockState state) {
-            this.pos = pos;
-            this.blockEntity = blockEntity;
-            this.state = state;
         }
 
         public BlockPos pos() {

@@ -5,11 +5,7 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/ItemRenderPipelineVariant.class */
-public final class ItemRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final boolean supportsOit;
-    private final GlintType glintType;
+public record ItemRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, GlintType glintType) implements RenderPipelineVariant {
     private static final VariantValuesList<ItemRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final ItemRenderPipelineVariant CUTOUT = VALUES.add(new ItemRenderPipelineVariant("cutout", ColorTargetState.DEFAULT, false, GlintType.NONE));
     public static final ItemRenderPipelineVariant CUTOUT_GLINT = VALUES.add(new ItemRenderPipelineVariant("cutout_glint", ColorTargetState.DEFAULT, false, GlintType.NORMAL));
@@ -159,13 +155,6 @@ public final class ItemRenderPipelineVariant extends Record implements RenderPip
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public ItemRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, boolean supportsOit, GlintType glintType) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.supportsOit = supportsOit;
-        this.glintType = glintType;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

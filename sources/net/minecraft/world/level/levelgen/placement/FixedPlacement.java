@@ -11,8 +11,7 @@ import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/FixedPlacement.class */
-public final class FixedPlacement extends Record implements PlacementModifier {
-    private final List<BlockPos> positions;
+public record FixedPlacement(List<BlockPos> positions) implements PlacementModifier {
     public static final MapCodec<FixedPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.nonEmptyList(BlockPos.CODEC.listOf()).fieldOf("positions").forGetter(c -> {
             return c.positions;
@@ -153,10 +152,6 @@ public final class FixedPlacement extends Record implements PlacementModifier {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.FixedPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public FixedPlacement(List<BlockPos> positions) {
-        this.positions = positions;
     }
 
     public List<BlockPos> positions() {

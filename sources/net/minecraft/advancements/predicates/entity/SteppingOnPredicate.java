@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/SteppingOnPredicate.class */
-public final class SteppingOnPredicate extends Record implements EntitySubPredicate {
-    private final LocationPredicate predicate;
+public record SteppingOnPredicate(LocationPredicate predicate) implements EntitySubPredicate {
     public static final Codec<SteppingOnPredicate> CODEC = LocationPredicate.CODEC.xmap(SteppingOnPredicate::new, (v0) -> {
         return v0.predicate();
     });
@@ -147,10 +146,6 @@ public final class SteppingOnPredicate extends Record implements EntitySubPredic
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.SteppingOnPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public SteppingOnPredicate(LocationPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public LocationPredicate predicate() {

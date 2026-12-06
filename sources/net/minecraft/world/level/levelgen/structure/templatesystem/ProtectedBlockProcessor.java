@@ -11,8 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/ProtectedBlockProcessor.class */
-public final class ProtectedBlockProcessor extends Record implements StructureProcessor {
-    private final HolderSet<Block> cannotReplace;
+public record ProtectedBlockProcessor(HolderSet<Block> cannotReplace) implements StructureProcessor {
     public static final MapCodec<ProtectedBlockProcessor> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("value").forGetter((v0) -> {
             return v0.cannotReplace();
@@ -153,10 +152,6 @@ public final class ProtectedBlockProcessor extends Record implements StructurePr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.ProtectedBlockProcessor.equals(java.lang.Object):boolean");
-    }
-
-    public ProtectedBlockProcessor(HolderSet<Block> cannotReplace) {
-        this.cannotReplace = cannotReplace;
     }
 
     public HolderSet<Block> cannotReplace() {

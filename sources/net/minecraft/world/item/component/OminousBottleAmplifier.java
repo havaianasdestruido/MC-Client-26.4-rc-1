@@ -19,8 +19,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/OminousBottleAmplifier.class */
-public final class OminousBottleAmplifier extends Record implements ConsumableListener, TooltipProvider {
-    private final int value;
+public record OminousBottleAmplifier(int value) implements ConsumableListener, TooltipProvider {
     public static final int EFFECT_DURATION = 120000;
     public static final int MIN_AMPLIFIER = 0;
     public static final int MAX_AMPLIFIER = 4;
@@ -169,10 +168,6 @@ public final class OminousBottleAmplifier extends Record implements ConsumableLi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.OminousBottleAmplifier.equals(java.lang.Object):boolean");
-    }
-
-    public OminousBottleAmplifier(int value) {
-        this.value = value;
     }
 
     public int value() {

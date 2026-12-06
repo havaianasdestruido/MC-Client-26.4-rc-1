@@ -108,12 +108,7 @@ public class DynamicGpuData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/DynamicGpuData$Transform.class */
-    public static final class Transform extends Record implements DynamicGpuDataStorage.DynamicGpuData {
-        private final Matrix4fc modelView;
-        private final Vector4fc colorModulator;
-        private final Vector3fc modelOffset;
-        private final Matrix4fc textureMatrix;
-
+    public record Transform(Matrix4fc modelView, Vector4fc colorModulator, Vector3fc modelOffset, Matrix4fc textureMatrix) implements DynamicGpuDataStorage.DynamicGpuData {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -253,13 +248,6 @@ public class DynamicGpuData implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.DynamicGpuData.Transform.equals(java.lang.Object):boolean");
         }
 
-        public Transform(Matrix4fc modelView, Vector4fc colorModulator, Vector3fc modelOffset, Matrix4fc textureMatrix) {
-            this.modelView = modelView;
-            this.colorModulator = colorModulator;
-            this.modelOffset = modelOffset;
-            this.textureMatrix = textureMatrix;
-        }
-
         public Matrix4fc modelView() {
             return this.modelView;
         }
@@ -283,11 +271,7 @@ public class DynamicGpuData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/DynamicGpuData$TerrainTransform.class */
-    public static final class TerrainTransform extends Record implements DynamicGpuDataStorage.DynamicGpuData {
-        private final Matrix4fc modelView;
-        private final int textureAtlasWidth;
-        private final int textureAtlasHeight;
-
+    public record TerrainTransform(Matrix4fc modelView, int textureAtlasWidth, int textureAtlasHeight) implements DynamicGpuDataStorage.DynamicGpuData {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -427,12 +411,6 @@ public class DynamicGpuData implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.DynamicGpuData.TerrainTransform.equals(java.lang.Object):boolean");
         }
 
-        public TerrainTransform(Matrix4fc modelView, int textureAtlasWidth, int textureAtlasHeight) {
-            this.modelView = modelView;
-            this.textureAtlasWidth = textureAtlasWidth;
-            this.textureAtlasHeight = textureAtlasHeight;
-        }
-
         public Matrix4fc modelView() {
             return this.modelView;
         }
@@ -452,14 +430,7 @@ public class DynamicGpuData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/DynamicGpuData$ChunkSectionInfo.class */
-    public static final class ChunkSectionInfo extends Record implements DynamicGpuDataStorage.DynamicGpuData {
-        private final int x;
-        private final int y;
-        private final int z;
-        private final float visibility;
-        private final int bufferStartOffset;
-        private final int bakedBufferOffset;
-
+    public record ChunkSectionInfo(int x, int y, int z, float visibility, int bufferStartOffset, int bakedBufferOffset) implements DynamicGpuDataStorage.DynamicGpuData {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -599,15 +570,6 @@ public class DynamicGpuData implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.DynamicGpuData.ChunkSectionInfo.equals(java.lang.Object):boolean");
         }
 
-        public ChunkSectionInfo(int x, int y, int z, float visibility, int bufferStartOffset, int bakedBufferOffset) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
-            this.visibility = visibility;
-            this.bufferStartOffset = bufferStartOffset;
-            this.bakedBufferOffset = bakedBufferOffset;
-        }
-
         public int x() {
             return this.x;
         }
@@ -639,13 +601,7 @@ public class DynamicGpuData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/DynamicGpuData$IndexedDraw.class */
-    public static final class IndexedDraw extends Record implements DynamicGpuDataStorage.DynamicGpuData {
-        private final int indexCount;
-        private final int instanceCount;
-        private final int firstIndex;
-        private final int baseVertex;
-        private final int baseInstance;
-
+    public record IndexedDraw(int indexCount, int instanceCount, int firstIndex, int baseVertex, int baseInstance) implements DynamicGpuDataStorage.DynamicGpuData {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -783,14 +739,6 @@ public class DynamicGpuData implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.DynamicGpuData.IndexedDraw.equals(java.lang.Object):boolean");
-        }
-
-        public IndexedDraw(int indexCount, int instanceCount, int firstIndex, int baseVertex, int baseInstance) {
-            this.indexCount = indexCount;
-            this.instanceCount = instanceCount;
-            this.firstIndex = firstIndex;
-            this.baseVertex = baseVertex;
-            this.baseInstance = baseInstance;
         }
 
         public int indexCount() {

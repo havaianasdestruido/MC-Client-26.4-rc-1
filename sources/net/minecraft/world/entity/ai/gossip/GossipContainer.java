@@ -33,7 +33,7 @@ public class GossipContainer {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/ai/gossip/GossipContainer$GossipEntry.class */
-    public static final class GossipEntry extends Record {
+    public static final class GossipEntry {
         private final UUID target;
         private final GossipType type;
         private final int value;

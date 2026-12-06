@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.timeline.Timeline;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/dimension/DimensionType.class */
-public final class DimensionType extends Record {
+public final class DimensionType {
     private final boolean hasFixedTime;
     private final boolean hasSkyLight;
     private final boolean hasCeiling;
@@ -260,9 +260,7 @@ public final class DimensionType extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/dimension/DimensionType$MonsterSettings.class */
-    public static final class MonsterSettings extends Record {
-        private final IntProvider monsterSpawnLightTest;
-        private final int monsterSpawnBlockLightLimit;
+    public record MonsterSettings(IntProvider monsterSpawnLightTest, int monsterSpawnBlockLightLimit) {
         public static final MapCodec<MonsterSettings> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(IntProviders.codec(0, 15).fieldOf("monster_spawn_light_level").forGetter((v0) -> {
                 return v0.monsterSpawnLightTest();
@@ -410,11 +408,6 @@ public final class DimensionType extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.dimension.DimensionType.MonsterSettings.equals(java.lang.Object):boolean");
-        }
-
-        public MonsterSettings(IntProvider monsterSpawnLightTest, int monsterSpawnBlockLightLimit) {
-            this.monsterSpawnLightTest = monsterSpawnLightTest;
-            this.monsterSpawnBlockLightLimit = monsterSpawnBlockLightLimit;
         }
 
         public IntProvider monsterSpawnLightTest() {

@@ -8,11 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugHiveInfo.class */
-public final class DebugHiveInfo extends Record {
-    private final Block type;
-    private final int occupantCount;
-    private final int honeyLevel;
-    private final boolean sedated;
+public record DebugHiveInfo(Block type, int occupantCount, int honeyLevel, boolean sedated) {
     public static final StreamCodec<RegistryFriendlyByteBuf, DebugHiveInfo> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.registry(Registries.BLOCK), (v0) -> {
         return v0.type();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -159,13 +155,6 @@ public final class DebugHiveInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugHiveInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugHiveInfo(Block type, int occupantCount, int honeyLevel, boolean sedated) {
-        this.type = type;
-        this.occupantCount = occupantCount;
-        this.honeyLevel = honeyLevel;
-        this.sedated = sedated;
     }
 
     public Block type() {

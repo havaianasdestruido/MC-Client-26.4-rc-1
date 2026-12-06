@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.server.dialog.Dialog;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ClientboundShowDialogPacket.class */
-public final class ClientboundShowDialogPacket extends Record implements Packet<ClientCommonPacketListener> {
-    private final Holder<Dialog> dialog;
+public record ClientboundShowDialogPacket(Holder<Dialog> dialog) implements Packet<ClientCommonPacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundShowDialogPacket> STREAM_CODEC = StreamCodec.composite(Dialog.STREAM_CODEC, (v0) -> {
         return v0.dialog();
     }, ClientboundShowDialogPacket::new);
@@ -156,10 +155,6 @@ public final class ClientboundShowDialogPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ClientboundShowDialogPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundShowDialogPacket(Holder<Dialog> dialog) {
-        this.dialog = dialog;
     }
 
     public Holder<Dialog> dialog() {

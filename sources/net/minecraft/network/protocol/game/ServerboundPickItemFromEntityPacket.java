@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPickItemFromEntityPacket.class */
-public final class ServerboundPickItemFromEntityPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int id;
-    private final boolean includeData;
+public record ServerboundPickItemFromEntityPacket(int id, boolean includeData) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundPickItemFromEntityPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -152,11 +150,6 @@ public final class ServerboundPickItemFromEntityPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundPickItemFromEntityPacket(int id, boolean includeData) {
-        this.id = id;
-        this.includeData = includeData;
     }
 
     public int id() {

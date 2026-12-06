@@ -7,10 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/UseEffects.class */
-public final class UseEffects extends Record {
-    private final boolean canSprint;
-    private final boolean interactVibrations;
-    private final float speedMultiplier;
+public record UseEffects(boolean canSprint, boolean interactVibrations, float speedMultiplier) {
     public static final UseEffects DEFAULT = new UseEffects(false, true, 0.2f);
     public static final Codec<UseEffects> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("can_sprint", Boolean.valueOf(DEFAULT.canSprint)).forGetter((v0) -> {
@@ -167,12 +164,6 @@ public final class UseEffects extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.UseEffects.equals(java.lang.Object):boolean");
-    }
-
-    public UseEffects(boolean canSprint, boolean interactVibrations, float speedMultiplier) {
-        this.canSprint = canSprint;
-        this.interactVibrations = interactVibrations;
-        this.speedMultiplier = speedMultiplier;
     }
 
     public boolean canSprint() {

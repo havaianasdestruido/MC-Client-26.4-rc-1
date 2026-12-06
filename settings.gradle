@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        mavenCentral()
+        // Minecraft's own libraries: brigadier, datafixerupper, authlib, jtracy, ...
+        maven {
+            name = 'minecraftLibraries'
+            url = 'https://libraries.minecraft.net'
+            content {
+                includeGroupByRegex 'com\\.mojang.*'
+                // Minecraft libraries that live in Mojang's repository
+                includeGroup 'org.jcraft'
+                includeGroup 'at.yawk.lz4'
+                includeGroup 'ca.weblite'
+                // LWJGL builds Mojang patches for itself (lwjgl-freetype:*-mojang-*)
+                includeGroup 'org.lwjgl'
+            }
+        }
+    }
+}
+
+rootProject.name = 'minecraft-client'

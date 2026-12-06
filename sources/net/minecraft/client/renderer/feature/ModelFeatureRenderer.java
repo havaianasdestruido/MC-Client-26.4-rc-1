@@ -40,10 +40,7 @@ public class ModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit<?>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay.class */
-    public static final class CrumblingOverlay extends Record {
-        private final int progress;
-        private final PoseStack.Pose cameraPose;
-
+    public record CrumblingOverlay(int progress, PoseStack.Pose cameraPose) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -183,11 +180,6 @@ public class ModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit<?>> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay.equals(java.lang.Object):boolean");
         }
 
-        public CrumblingOverlay(int progress, PoseStack.Pose cameraPose) {
-            this.progress = progress;
-            this.cameraPose = cameraPose;
-        }
-
         public int progress() {
             return this.progress;
         }
@@ -198,17 +190,7 @@ public class ModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit<?>> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit.class */
-    public static final class Submit<S> extends Record implements BatchableSubmit, TranslucentSubmit {
-        private final RenderType renderType;
-        private final PoseStack.Pose pose;
-        private final Model<? super S> model;
-        private final S state;
-        private final int lightCoords;
-        private final int overlayCoords;
-        private final int tintedColor;
-        private final UvMapping uvMapping;
-        private final PoseStack.Pose sheetedDecalPose;
-
+    public record Submit<S>(RenderType renderType, PoseStack.Pose pose, Model<? super S> model, S state, int lightCoords, int overlayCoords, int tintedColor, UvMapping uvMapping, PoseStack.Pose sheetedDecalPose) implements BatchableSubmit, TranslucentSubmit {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -346,18 +328,6 @@ public class ModelFeatureRenderer extends RenderTypeFeatureRenderer<Submit<?>> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.ModelFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(RenderType renderType, PoseStack.Pose pose, Model<? super S> model, S state, int lightCoords, int overlayCoords, int tintedColor, UvMapping uvMapping, PoseStack.Pose sheetedDecalPose) {
-            this.renderType = renderType;
-            this.pose = pose;
-            this.model = model;
-            this.state = state;
-            this.lightCoords = lightCoords;
-            this.overlayCoords = overlayCoords;
-            this.tintedColor = tintedColor;
-            this.uvMapping = uvMapping;
-            this.sheetedDecalPose = sheetedDecalPose;
         }
 
         public RenderType renderType() {

@@ -14,10 +14,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/ItemTransform.class */
-public final class ItemTransform extends Record {
-    private final Vector3fc rotation;
-    private final Vector3fc translation;
-    private final Vector3fc scale;
+public record ItemTransform(Vector3fc rotation, Vector3fc translation, Vector3fc scale) {
     public static final ItemTransform NO_TRANSFORM = new ItemTransform(new Vector3f(), new Vector3f(), new Vector3f(1.0f, 1.0f, 1.0f));
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -154,12 +151,6 @@ public final class ItemTransform extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.ItemTransform.equals(java.lang.Object):boolean");
-    }
-
-    public ItemTransform(Vector3fc rotation, Vector3fc translation, Vector3fc scale) {
-        this.rotation = rotation;
-        this.translation = translation;
-        this.scale = scale;
     }
 
     public Vector3fc rotation() {

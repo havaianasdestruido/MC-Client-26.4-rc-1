@@ -1,10 +1,7 @@
 package com.mojang.realmsclient.gui.screens;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/gui/screens/UploadResult.class */
-public final class UploadResult extends Record {
-    private final int statusCode;
-    private final String errorMessage;
-
+public record UploadResult(int statusCode, String errorMessage) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class UploadResult extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.gui.screens.UploadResult.equals(java.lang.Object):boolean");
-    }
-
-    public UploadResult(int statusCode, String errorMessage) {
-        this.statusCode = statusCode;
-        this.errorMessage = errorMessage;
     }
 
     public int statusCode() {

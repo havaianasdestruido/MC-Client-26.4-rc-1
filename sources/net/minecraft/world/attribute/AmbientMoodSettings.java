@@ -7,11 +7,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/AmbientMoodSettings.class */
-public final class AmbientMoodSettings extends Record {
-    private final Holder<SoundEvent> soundEvent;
-    private final int tickDelay;
-    private final int blockSearchExtent;
-    private final double soundPositionOffset;
+public record AmbientMoodSettings(Holder<SoundEvent> soundEvent, int tickDelay, int blockSearchExtent, double soundPositionOffset) {
     public static final Codec<AmbientMoodSettings> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound").forGetter(s -> {
             return s.soundEvent;
@@ -161,13 +157,6 @@ public final class AmbientMoodSettings extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.AmbientMoodSettings.equals(java.lang.Object):boolean");
-    }
-
-    public AmbientMoodSettings(Holder<SoundEvent> soundEvent, int tickDelay, int blockSearchExtent, double soundPositionOffset) {
-        this.soundEvent = soundEvent;
-        this.tickDelay = tickDelay;
-        this.blockSearchExtent = blockSearchExtent;
-        this.soundPositionOffset = soundPositionOffset;
     }
 
     public Holder<SoundEvent> soundEvent() {

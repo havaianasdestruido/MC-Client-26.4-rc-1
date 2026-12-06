@@ -68,10 +68,7 @@ public class SpecialModelWrapper<T> implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/SpecialModelWrapper$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final Identifier base;
-        private final Optional<Transformation> transformation;
-        private final SpecialModelRenderer.Unbaked<?> specialModel;
+    public record Unbaked(Identifier base, Optional<Transformation> transformation, SpecialModelRenderer.Unbaked<?> specialModel) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("base").forGetter((v0) -> {
                 return v0.base();
@@ -219,12 +216,6 @@ public class SpecialModelWrapper<T> implements ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.SpecialModelWrapper.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Identifier base, Optional<Transformation> transformation, SpecialModelRenderer.Unbaked<?> specialModel) {
-            this.base = base;
-            this.transformation = transformation;
-            this.specialModel = specialModel;
         }
 
         public Identifier base() {

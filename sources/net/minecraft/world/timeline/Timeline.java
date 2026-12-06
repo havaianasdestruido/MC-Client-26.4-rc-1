@@ -214,7 +214,7 @@ public class Timeline {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/timeline/Timeline$TimeMarkerInfo.class */
-    public static final class TimeMarkerInfo extends Record {
+    public static final class TimeMarkerInfo {
         private final int ticks;
         private final boolean showInCommands;
         private static final Codec<TimeMarkerInfo> FULL_CODEC = RecordCodecBuilder.create(i -> {

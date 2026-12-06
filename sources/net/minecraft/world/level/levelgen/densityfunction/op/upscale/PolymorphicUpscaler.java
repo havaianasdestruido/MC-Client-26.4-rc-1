@@ -7,25 +7,7 @@ import net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunc
 import net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/PolymorphicUpscaler.class */
-public final class PolymorphicUpscaler extends Record implements Upscaler {
-    private final UpscaleFunction.Mode modeX;
-    private final UpscaleFunction.Mode modeY;
-    private final UpscaleFunction.Mode modeZ;
-    private final int sampleCountX;
-    private final int sampleCountY;
-    private final int sampleCountZ;
-    private final int sampleStrideY;
-    private final int sampleStrideZ;
-    private final int sampleStrideX;
-    private final int cellSizeX;
-    private final int cellSizeY;
-    private final int cellSizeZ;
-    private final float cellSizeYInv;
-    private final float cellSizeZInv;
-    private final Upscaler.Coefficients[] coefficientsX;
-    private final Upscaler.Coefficients[] coefficientsY;
-    private final Upscaler.Coefficients[] coefficientsZ;
-
+public record PolymorphicUpscaler(UpscaleFunction.Mode modeX, UpscaleFunction.Mode modeY, UpscaleFunction.Mode modeZ, int sampleCountX, int sampleCountY, int sampleCountZ, int sampleStrideY, int sampleStrideZ, int sampleStrideX, int cellSizeX, int cellSizeY, int cellSizeZ, float cellSizeYInv, float cellSizeZInv, Upscaler.Coefficients[] coefficientsX, Upscaler.Coefficients[] coefficientsY, Upscaler.Coefficients[] coefficientsZ) implements Upscaler {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -114,26 +96,6 @@ public final class PolymorphicUpscaler extends Record implements Upscaler {
             r1 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.PolymorphicUpscaler.hashCode():int");
-    }
-
-    public PolymorphicUpscaler(UpscaleFunction.Mode modeX, UpscaleFunction.Mode modeY, UpscaleFunction.Mode modeZ, int sampleCountX, int sampleCountY, int sampleCountZ, int sampleStrideY, int sampleStrideZ, int sampleStrideX, int cellSizeX, int cellSizeY, int cellSizeZ, float cellSizeYInv, float cellSizeZInv, Upscaler.Coefficients[] coefficientsX, Upscaler.Coefficients[] coefficientsY, Upscaler.Coefficients[] coefficientsZ) {
-        this.modeX = modeX;
-        this.modeY = modeY;
-        this.modeZ = modeZ;
-        this.sampleCountX = sampleCountX;
-        this.sampleCountY = sampleCountY;
-        this.sampleCountZ = sampleCountZ;
-        this.sampleStrideY = sampleStrideY;
-        this.sampleStrideZ = sampleStrideZ;
-        this.sampleStrideX = sampleStrideX;
-        this.cellSizeX = cellSizeX;
-        this.cellSizeY = cellSizeY;
-        this.cellSizeZ = cellSizeZ;
-        this.cellSizeYInv = cellSizeYInv;
-        this.cellSizeZInv = cellSizeZInv;
-        this.coefficientsX = coefficientsX;
-        this.coefficientsY = coefficientsY;
-        this.coefficientsZ = coefficientsZ;
     }
 
     public UpscaleFunction.Mode modeX() {

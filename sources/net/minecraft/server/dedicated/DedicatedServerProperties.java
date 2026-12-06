@@ -309,7 +309,7 @@ public class DedicatedServerProperties extends Settings<DedicatedServerPropertie
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/dedicated/DedicatedServerProperties$WorldDimensionData.class */
-    private static final class WorldDimensionData extends Record {
+    private static final class WorldDimensionData {
         private final JsonObject generatorSettings;
         private final String levelType;
         private static final Map<String, ResourceKey<WorldPreset>> LEGACY_PRESET_NAMES = Map.of("default", WorldPresets.NORMAL, "largebiomes", WorldPresets.LARGE_BIOMES);

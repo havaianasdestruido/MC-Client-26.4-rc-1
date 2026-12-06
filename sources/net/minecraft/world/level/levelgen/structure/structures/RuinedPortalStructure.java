@@ -43,15 +43,7 @@ public class RuinedPortalStructure extends Structure {
     });
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/RuinedPortalStructure$Setup.class */
-    public static final class Setup extends Record {
-        private final RuinedPortalPiece.VerticalPlacement placement;
-        private final float airPocketProbability;
-        private final float mossiness;
-        private final boolean overgrown;
-        private final boolean vines;
-        private final boolean canBeCold;
-        private final boolean replaceWithBlackstone;
-        private final float weight;
+    public record Setup(RuinedPortalPiece.VerticalPlacement placement, float airPocketProbability, float mossiness, boolean overgrown, boolean vines, boolean canBeCold, boolean replaceWithBlackstone, float weight) {
         public static final Codec<Setup> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(RuinedPortalPiece.VerticalPlacement.CODEC.fieldOf("placement").forGetter((v0) -> {
                 return v0.placement();
@@ -211,17 +203,6 @@ public class RuinedPortalStructure extends Structure {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalStructure.Setup.equals(java.lang.Object):boolean");
-        }
-
-        public Setup(RuinedPortalPiece.VerticalPlacement placement, float airPocketProbability, float mossiness, boolean overgrown, boolean vines, boolean canBeCold, boolean replaceWithBlackstone, float weight) {
-            this.placement = placement;
-            this.airPocketProbability = airPocketProbability;
-            this.mossiness = mossiness;
-            this.overgrown = overgrown;
-            this.vines = vines;
-            this.canBeCold = canBeCold;
-            this.replaceWithBlackstone = replaceWithBlackstone;
-            this.weight = weight;
         }
 
         public RuinedPortalPiece.VerticalPlacement placement() {

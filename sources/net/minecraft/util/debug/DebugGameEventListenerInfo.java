@@ -5,8 +5,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugGameEventListenerInfo.class */
-public final class DebugGameEventListenerInfo extends Record {
-    private final int listenerRadius;
+public record DebugGameEventListenerInfo(int listenerRadius) {
     public static final StreamCodec<RegistryFriendlyByteBuf, DebugGameEventListenerInfo> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.listenerRadius();
     }, (v1) -> {
@@ -147,10 +146,6 @@ public final class DebugGameEventListenerInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugGameEventListenerInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugGameEventListenerInfo(int listenerRadius) {
-        this.listenerRadius = listenerRadius;
     }
 
     public int listenerRadius() {

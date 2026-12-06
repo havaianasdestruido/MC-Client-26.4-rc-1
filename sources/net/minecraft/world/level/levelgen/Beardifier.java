@@ -45,11 +45,7 @@ public class Beardifier implements DensitySampler {
 
     @VisibleForTesting
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/Beardifier$Rigid.class */
-    public static final class Rigid extends Record {
-        private final BoundingBox box;
-        private final TerrainAdjustment terrainAdjustment;
-        private final int groundLevelDelta;
-
+    public record Rigid(BoundingBox box, TerrainAdjustment terrainAdjustment, int groundLevelDelta) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -201,11 +197,6 @@ public class Beardifier implements DensitySampler {
             return this.groundLevelDelta;
         }
 
-        public Rigid(BoundingBox box, TerrainAdjustment terrainAdjustment, int groundLevelDelta) {
-            this.box = box;
-            this.terrainAdjustment = terrainAdjustment;
-            this.groundLevelDelta = groundLevelDelta;
-        }
     }
 
     public static Beardifier forStructuresInChunk(final StructureManager structureManager, final ChunkPos chunkPos) {

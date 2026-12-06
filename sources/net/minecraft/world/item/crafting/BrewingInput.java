@@ -3,10 +3,7 @@ package net.minecraft.world.item.crafting;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/BrewingInput.class */
-public final class BrewingInput extends Record implements RecipeInput {
-    private final ItemStack input;
-    private final ItemStack reagent;
-
+public record BrewingInput(ItemStack input, ItemStack reagent) implements RecipeInput {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,11 +138,6 @@ public final class BrewingInput extends Record implements RecipeInput {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.BrewingInput.equals(java.lang.Object):boolean");
-    }
-
-    public BrewingInput(ItemStack input, ItemStack reagent) {
-        this.input = input;
-        this.reagent = reagent;
     }
 
     public ItemStack input() {

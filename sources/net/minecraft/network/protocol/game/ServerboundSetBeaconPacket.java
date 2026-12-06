@@ -10,9 +10,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.effect.MobEffect;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSetBeaconPacket.class */
-public final class ServerboundSetBeaconPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final Optional<Holder<MobEffect>> primary;
-    private final Optional<Holder<MobEffect>> secondary;
+public record ServerboundSetBeaconPacket(Optional<Holder<MobEffect>> primary, Optional<Holder<MobEffect>> secondary) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundSetBeaconPacket> STREAM_CODEC = StreamCodec.composite(MobEffect.STREAM_CODEC.apply(ByteBufCodecs::optional), (v0) -> {
         return v0.primary();
     }, MobEffect.STREAM_CODEC.apply(ByteBufCodecs::optional), (v0) -> {
@@ -153,11 +151,6 @@ public final class ServerboundSetBeaconPacket extends Record implements Packet<S
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSetBeaconPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSetBeaconPacket(Optional<Holder<MobEffect>> primary, Optional<Holder<MobEffect>> secondary) {
-        this.primary = primary;
-        this.secondary = secondary;
     }
 
     public Optional<Holder<MobEffect>> primary() {

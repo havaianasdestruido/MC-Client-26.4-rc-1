@@ -10,13 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/rootplacers/MangroveRootPlacement.class */
-public final class MangroveRootPlacement extends Record {
-    private final HolderSet<Block> canGrowThrough;
-    private final HolderSet<Block> muddyRootsIn;
-    private final Holder<BlockStateProvider> muddyRootsProvider;
-    private final int maxRootWidth;
-    private final int maxRootLength;
-    private final float randomSkewChance;
+public record MangroveRootPlacement(HolderSet<Block> canGrowThrough, HolderSet<Block> muddyRootsIn, Holder<BlockStateProvider> muddyRootsProvider, int maxRootWidth, int maxRootLength, float randomSkewChance) {
     public static final Codec<MangroveRootPlacement> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("can_grow_through").forGetter(c -> {
             return c.canGrowThrough;
@@ -169,15 +163,6 @@ public final class MangroveRootPlacement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.rootplacers.MangroveRootPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public MangroveRootPlacement(HolderSet<Block> canGrowThrough, HolderSet<Block> muddyRootsIn, Holder<BlockStateProvider> muddyRootsProvider, int maxRootWidth, int maxRootLength, float randomSkewChance) {
-        this.canGrowThrough = canGrowThrough;
-        this.muddyRootsIn = muddyRootsIn;
-        this.muddyRootsProvider = muddyRootsProvider;
-        this.maxRootWidth = maxRootWidth;
-        this.maxRootLength = maxRootLength;
-        this.randomSkewChance = randomSkewChance;
     }
 
     public HolderSet<Block> canGrowThrough() {

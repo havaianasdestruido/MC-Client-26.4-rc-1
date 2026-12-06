@@ -10,8 +10,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.stats.Stat;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundAwardStatsPacket.class */
-public final class ClientboundAwardStatsPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Object2IntMap<Stat<?>> stats;
+public record ClientboundAwardStatsPacket(Object2IntMap<Stat<?>> stats) implements Packet<ClientGamePacketListener> {
     private static final StreamCodec<RegistryFriendlyByteBuf, Object2IntMap<Stat<?>>> STAT_VALUES_STREAM_CODEC = ByteBufCodecs.map(Object2IntOpenHashMap::new, Stat.STREAM_CODEC, ByteBufCodecs.VAR_INT);
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundAwardStatsPacket> STREAM_CODEC = STAT_VALUES_STREAM_CODEC.map(ClientboundAwardStatsPacket::new, (v0) -> {
         return v0.stats();
@@ -151,10 +150,6 @@ public final class ClientboundAwardStatsPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundAwardStatsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundAwardStatsPacket(Object2IntMap<Stat<?>> stats) {
-        this.stats = stats;
     }
 
     public Object2IntMap<Stat<?>> stats() {

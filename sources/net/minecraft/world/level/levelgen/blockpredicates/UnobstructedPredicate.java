@@ -8,8 +8,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.shapes.Shapes;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blockpredicates/UnobstructedPredicate.class */
-public final class UnobstructedPredicate extends Record implements BlockPredicate {
-    private final Vec3i offset;
+public record UnobstructedPredicate(Vec3i offset) implements BlockPredicate {
     public static final MapCodec<UnobstructedPredicate> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3i.CODEC.optionalFieldOf("offset", Vec3i.ZERO).forGetter((v0) -> {
             return v0.offset();
@@ -150,10 +149,6 @@ public final class UnobstructedPredicate extends Record implements BlockPredicat
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blockpredicates.UnobstructedPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public UnobstructedPredicate(Vec3i offset) {
-        this.offset = offset;
     }
 
     public Vec3i offset() {

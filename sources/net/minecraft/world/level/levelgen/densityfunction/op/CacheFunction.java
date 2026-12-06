@@ -8,8 +8,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
 import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/CacheFunction.class */
-public final class CacheFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
+public record CacheFunction(DensityFunction input) implements DensityFunction {
     public static final MapCodec<CacheFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -150,10 +149,6 @@ public final class CacheFunction extends Record implements DensityFunction {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.CacheFunction.equals(java.lang.Object):boolean");
-    }
-
-    public CacheFunction(DensityFunction input) {
-        this.input = input;
     }
 
     public DensityFunction input() {

@@ -11,12 +11,7 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.util.crypto.SigningCryptoUtils;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/PackLocationInfo.class */
-public final class PackLocationInfo extends Record {
-    private final String id;
-    private final Component title;
-    private final PackSource source;
-    private final Optional<KnownPack> knownPackInfo;
-
+public record PackLocationInfo(String id, Component title, PackSource source, Optional<KnownPack> knownPackInfo) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,13 +146,6 @@ public final class PackLocationInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.PackLocationInfo.equals(java.lang.Object):boolean");
-    }
-
-    public PackLocationInfo(String id, Component title, PackSource source, Optional<KnownPack> knownPackInfo) {
-        this.id = id;
-        this.title = title;
-        this.source = source;
-        this.knownPackInfo = knownPackInfo;
     }
 
     public String id() {

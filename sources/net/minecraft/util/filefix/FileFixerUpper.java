@@ -362,9 +362,7 @@ public class FileFixerUpper {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/filefix/FileFixerUpper$UpgradeInProgress.class */
-    public static final class UpgradeInProgress extends Record {
-        private final List<FileMove> moves;
-
+    public record UpgradeInProgress(List<FileMove> moves) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -502,10 +500,6 @@ public class FileFixerUpper {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.FileFixerUpper.UpgradeInProgress.equals(java.lang.Object):boolean");
-        }
-
-        public UpgradeInProgress(List<FileMove> moves) {
-            this.moves = moves;
         }
 
         public List<FileMove> moves() {

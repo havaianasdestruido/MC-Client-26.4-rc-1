@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetHeldSlotPacket.class */
-public final class ClientboundSetHeldSlotPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int slot;
+public record ClientboundSetHeldSlotPacket(int slot) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundSetHeldSlotPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.slot();
     }, (v1) -> {
@@ -149,10 +148,6 @@ public final class ClientboundSetHeldSlotPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetHeldSlotPacket(int slot) {
-        this.slot = slot;
     }
 
     public int slot() {

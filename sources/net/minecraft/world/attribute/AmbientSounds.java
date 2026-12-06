@@ -9,10 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/AmbientSounds.class */
-public final class AmbientSounds extends Record {
-    private final Optional<Holder<SoundEvent>> loop;
-    private final Optional<AmbientMoodSettings> mood;
-    private final List<AmbientAdditionsSettings> additions;
+public record AmbientSounds(Optional<Holder<SoundEvent>> loop, Optional<AmbientMoodSettings> mood, List<AmbientAdditionsSettings> additions) {
     public static final AmbientSounds EMPTY = new AmbientSounds(Optional.empty(), Optional.empty(), List.of());
     public static final AmbientSounds LEGACY_CAVE_SETTINGS = new AmbientSounds(Optional.empty(), Optional.of(AmbientMoodSettings.LEGACY_CAVE_SETTINGS), List.of());
     public static final Codec<AmbientSounds> CODEC = RecordCodecBuilder.create(i -> {
@@ -159,12 +156,6 @@ public final class AmbientSounds extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.AmbientSounds.equals(java.lang.Object):boolean");
-    }
-
-    public AmbientSounds(Optional<Holder<SoundEvent>> loop, Optional<AmbientMoodSettings> mood, List<AmbientAdditionsSettings> additions) {
-        this.loop = loop;
-        this.mood = mood;
-        this.additions = additions;
     }
 
     public Optional<Holder<SoundEvent>> loop() {

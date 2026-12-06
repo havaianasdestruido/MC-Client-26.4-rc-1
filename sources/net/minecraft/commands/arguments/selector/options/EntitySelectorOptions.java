@@ -584,7 +584,7 @@ public class EntitySelectorOptions {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/selector/options/EntitySelectorOptions$Option.class */
-    public static final class Option extends Record {
+    public static final class Option {
         private final Modifier modifier;
         private final Predicate<EntitySelectorParser> canUse;
         private final Component description;

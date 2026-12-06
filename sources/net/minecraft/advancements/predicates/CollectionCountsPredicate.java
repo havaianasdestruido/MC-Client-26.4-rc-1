@@ -51,9 +51,7 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionCountsPredicate$Single.class */
-    public static final class Single<T, P extends Predicate<T>> extends Record implements CollectionCountsPredicate<T, P> {
-        private final Entry<T, P> entry;
-
+    public record Single<T, P extends Predicate<T>>(Entry<T, P> entry) implements CollectionCountsPredicate<T, P> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -193,10 +191,6 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionCountsPredicate.Single.equals(java.lang.Object):boolean");
         }
 
-        public Single(Entry<T, P> entry) {
-            this.entry = entry;
-        }
-
         public Entry<T, P> entry() {
             return this.entry;
         }
@@ -217,9 +211,7 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionCountsPredicate$Multiple.class */
-    public static final class Multiple<T, P extends Predicate<T>> extends Record implements CollectionCountsPredicate<T, P> {
-        private final List<Entry<T, P>> entries;
-
+    public record Multiple<T, P extends Predicate<T>>(List<Entry<T, P>> entries) implements CollectionCountsPredicate<T, P> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -359,10 +351,6 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionCountsPredicate.Multiple.equals(java.lang.Object):boolean");
         }
 
-        public Multiple(List<Entry<T, P>> entries) {
-            this.entries = entries;
-        }
-
         public List<Entry<T, P>> entries() {
             return this.entries;
         }
@@ -388,10 +376,7 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/predicates/CollectionCountsPredicate$Entry.class */
-    public static final class Entry<T, P extends Predicate<T>> extends Record {
-        private final P test;
-        private final MinMaxBounds.Ints count;
-
+    public record Entry<T, P extends Predicate<T>>(P test, MinMaxBounds.Ints count) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -529,11 +514,6 @@ public interface CollectionCountsPredicate<T, P extends Predicate<T>> extends Pr
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.CollectionCountsPredicate.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(P test, MinMaxBounds.Ints count) {
-            this.test = test;
-            this.count = count;
         }
 
         public P test() {

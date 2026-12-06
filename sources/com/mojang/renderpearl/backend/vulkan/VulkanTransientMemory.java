@@ -53,7 +53,7 @@ public class VulkanTransientMemory implements TransientMemory, Destroyable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanTransientMemory$VulkanAllocation.class */
-    public static final class VulkanAllocation extends Record implements TransientBlockAllocator.Allocator.Block {
+    public static final class VulkanAllocation implements TransientBlockAllocator.Allocator.Block {
         private final long vkBuffer;
         private final long vmaAllocation;
         private final long hostPtr;
@@ -231,7 +231,7 @@ public class VulkanTransientMemory implements TransientMemory, Destroyable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/VulkanTransientMemory$TransferPair.class */
-    public static final class TransferPair extends Record implements TransientBlockAllocator.Allocator.Block {
+    public static final class TransferPair implements TransientBlockAllocator.Allocator.Block {
         private final VulkanAllocation cpu;
         private final VulkanAllocation gpu;
 

@@ -7,8 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.DistributionProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/WeightedListValue.class */
-public final class WeightedListValue extends Record implements ContextFloatProvider, DistributionProvider<ContextFloatProvider> {
-    private final WeightedList<Holder<ContextFloatProvider>> distribution;
+public record WeightedListValue(WeightedList<Holder<ContextFloatProvider>> distribution) implements ContextFloatProvider, DistributionProvider<ContextFloatProvider> {
     public static final MapCodec<WeightedListValue> MAP_CODEC = DistributionProvider.mapCodec(ContextFloatProviders.CODEC, WeightedListValue::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,10 +144,6 @@ public final class WeightedListValue extends Record implements ContextFloatProvi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.WeightedListValue.equals(java.lang.Object):boolean");
-    }
-
-    public WeightedListValue(WeightedList<Holder<ContextFloatProvider>> distribution) {
-        this.distribution = distribution;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.DistributionProvider

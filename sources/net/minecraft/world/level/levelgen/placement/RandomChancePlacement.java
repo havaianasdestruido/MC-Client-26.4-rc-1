@@ -7,8 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/RandomChancePlacement.class */
-public final class RandomChancePlacement extends Record implements PlacementFilter {
-    private final float chance;
+public record RandomChancePlacement(float chance) implements PlacementFilter {
     public static final MapCodec<RandomChancePlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.floatRange(0.0f, 1.0f).fieldOf("chance").forGetter((v0) -> {
             return v0.chance();
@@ -151,10 +150,6 @@ public final class RandomChancePlacement extends Record implements PlacementFilt
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.RandomChancePlacement.equals(java.lang.Object):boolean");
-    }
-
-    public RandomChancePlacement(float chance) {
-        this.chance = chance;
     }
 
     public float chance() {

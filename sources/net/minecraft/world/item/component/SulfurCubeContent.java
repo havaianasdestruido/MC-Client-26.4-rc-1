@@ -13,8 +13,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.TooltipFlag;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/SulfurCubeContent.class */
-public final class SulfurCubeContent extends Record implements TooltipProvider {
-    private final ItemStackTemplate absorbedBlockItemStack;
+public record SulfurCubeContent(ItemStackTemplate absorbedBlockItemStack) implements TooltipProvider {
     public static final Codec<SulfurCubeContent> CODEC = ItemStackTemplate.CODEC.xmap(SulfurCubeContent::new, (v0) -> {
         return v0.absorbedBlockItemStack();
     });
@@ -156,10 +155,6 @@ public final class SulfurCubeContent extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.SulfurCubeContent.equals(java.lang.Object):boolean");
-    }
-
-    public SulfurCubeContent(ItemStackTemplate absorbedBlockItemStack) {
-        this.absorbedBlockItemStack = absorbedBlockItemStack;
     }
 
     public ItemStackTemplate absorbedBlockItemStack() {

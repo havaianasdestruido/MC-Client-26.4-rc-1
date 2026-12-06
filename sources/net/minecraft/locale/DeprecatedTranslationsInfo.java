@@ -14,9 +14,7 @@ import net.minecraft.util.StrictJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/locale/DeprecatedTranslationsInfo.class */
-public final class DeprecatedTranslationsInfo extends Record {
-    private final List<String> removed;
-    private final Map<String, String> renamed;
+public record DeprecatedTranslationsInfo(List<String> removed, Map<String, String> renamed) {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final DeprecatedTranslationsInfo EMPTY = new DeprecatedTranslationsInfo(List.of(), Map.of());
     public static final Codec<DeprecatedTranslationsInfo> CODEC = RecordCodecBuilder.create(i -> {
@@ -161,11 +159,6 @@ public final class DeprecatedTranslationsInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.locale.DeprecatedTranslationsInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DeprecatedTranslationsInfo(List<String> removed, Map<String, String> renamed) {
-        this.removed = removed;
-        this.renamed = renamed;
     }
 
     public List<String> removed() {

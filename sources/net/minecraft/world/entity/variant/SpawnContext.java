@@ -7,12 +7,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/SpawnContext.class */
-public final class SpawnContext extends Record {
-    private final BlockPos pos;
-    private final ServerLevelAccessor level;
-    private final EnvironmentAttributeReader environmentAttributes;
-    private final Holder<Biome> biome;
-
+public record SpawnContext(BlockPos pos, ServerLevelAccessor level, EnvironmentAttributeReader environmentAttributes, Holder<Biome> biome) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,13 +142,6 @@ public final class SpawnContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.SpawnContext.equals(java.lang.Object):boolean");
-    }
-
-    public SpawnContext(BlockPos pos, ServerLevelAccessor level, EnvironmentAttributeReader environmentAttributes, Holder<Biome> biome) {
-        this.pos = pos;
-        this.level = level;
-        this.environmentAttributes = environmentAttributes;
-        this.biome = biome;
     }
 
     public BlockPos pos() {

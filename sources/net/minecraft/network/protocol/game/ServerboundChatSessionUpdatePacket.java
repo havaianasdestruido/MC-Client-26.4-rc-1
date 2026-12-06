@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChatSessionUpdatePacket.class */
-public final class ServerboundChatSessionUpdatePacket extends Record implements Packet<ServerGamePacketListener> {
-    private final RemoteChatSession.Data chatSession;
+public record ServerboundChatSessionUpdatePacket(RemoteChatSession.Data chatSession) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundChatSessionUpdatePacket> STREAM_CODEC = RemoteChatSession.Data.STREAM_CODEC.map(ServerboundChatSessionUpdatePacket::new, (v0) -> {
         return v0.chatSession();
     });
@@ -147,10 +146,6 @@ public final class ServerboundChatSessionUpdatePacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChatSessionUpdatePacket(RemoteChatSession.Data chatSession) {
-        this.chatSession = chatSession;
     }
 
     public RemoteChatSession.Data chatSession() {

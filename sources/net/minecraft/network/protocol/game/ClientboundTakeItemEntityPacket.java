@@ -7,10 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTakeItemEntityPacket.class */
-public final class ClientboundTakeItemEntityPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int itemId;
-    private final int playerId;
-    private final int amount;
+public record ClientboundTakeItemEntityPacket(int itemId, int playerId, int amount) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundTakeItemEntityPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.itemId();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -155,12 +152,6 @@ public final class ClientboundTakeItemEntityPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTakeItemEntityPacket(int itemId, int playerId, int amount) {
-        this.itemId = itemId;
-        this.playerId = playerId;
-        this.amount = amount;
     }
 
     public int itemId() {

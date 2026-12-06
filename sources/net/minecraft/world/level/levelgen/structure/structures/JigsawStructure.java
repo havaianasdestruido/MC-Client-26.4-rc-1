@@ -141,9 +141,7 @@ public final class JigsawStructure extends Structure {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/structures/JigsawStructure$MaxDistance.class */
-    public static final class MaxDistance extends Record {
-        private final int horizontal;
-        private final int vertical;
+    public record MaxDistance(int horizontal, int vertical) {
         private static final Codec<Integer> HORIZONTAL_VALUE_CODEC = Codec.intRange(1, 128);
         private static final Codec<MaxDistance> FULL_CODEC = RecordCodecBuilder.create(i -> {
             return i.group(HORIZONTAL_VALUE_CODEC.fieldOf("horizontal").forGetter((v0) -> {
@@ -299,11 +297,6 @@ public final class JigsawStructure extends Structure {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.MaxDistance.equals(java.lang.Object):boolean");
-        }
-
-        public MaxDistance(int horizontal, int vertical) {
-            this.horizontal = horizontal;
-            this.vertical = vertical;
         }
 
         public int horizontal() {

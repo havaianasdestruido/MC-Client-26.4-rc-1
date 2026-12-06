@@ -64,10 +64,7 @@ public class LegacyStructureFileFix extends FileFix {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/filefix/fixes/LegacyStructureFileFix$LegacyStructureData.class */
-    public static final class LegacyStructureData extends Record {
-        private final Map<String, Dynamic<?>> starts;
-        private final Map<String, LongSet> indexes;
-
+    public record LegacyStructureData(Map<String, Dynamic<?>> starts, Map<String, LongSet> indexes) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -207,11 +204,6 @@ public class LegacyStructureFileFix extends FileFix {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.fixes.LegacyStructureFileFix.LegacyStructureData.equals(java.lang.Object):boolean");
         }
 
-        public LegacyStructureData(Map<String, Dynamic<?>> starts, Map<String, LongSet> indexes) {
-            this.starts = starts;
-            this.indexes = indexes;
-        }
-
         public Map<String, Dynamic<?>> starts() {
             return this.starts;
         }
@@ -237,7 +229,7 @@ public class LegacyStructureFileFix extends FileFix {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/filefix/fixes/LegacyStructureFileFix$DimensionFixEntry.class */
-    public static final class DimensionFixEntry extends Record {
+    public static final class DimensionFixEntry {
         private final ResourceKey<Level> dimensionKey;
         private final List<FileAccess<SavedDataNbt>> structureFileAccess;
         private final FileAccess<ChunkNbt> chunkFileAccess;

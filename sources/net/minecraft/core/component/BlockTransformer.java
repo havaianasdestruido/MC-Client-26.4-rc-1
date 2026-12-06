@@ -42,8 +42,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateP
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/BlockTransformer.class */
-public final class BlockTransformer extends Record {
-    private final List<BlockTransformData> transforms;
+public record BlockTransformer(List<BlockTransformData> transforms) {
     public static final Codec<BlockTransformer> DIRECT_CODEC = BlockTransformData.CODEC.listOf(1, 200).xmap(BlockTransformer::new, (v0) -> {
         return v0.transforms();
     });
@@ -186,10 +185,6 @@ public final class BlockTransformer extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.BlockTransformer.equals(java.lang.Object):boolean");
     }
 
-    public BlockTransformer(List<BlockTransformData> transforms) {
-        this.transforms = transforms;
-    }
-
     public List<BlockTransformData> transforms() {
         return this.transforms;
     }
@@ -266,17 +261,7 @@ public final class BlockTransformer extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/BlockTransformer$BlockTransformData.class */
-    public static final class BlockTransformData extends Record {
-        private final Holder<BlockStateProvider> blockStateProvider;
-        private final Optional<Holder<SoundEvent>> sound;
-        private final TransformParticle particle;
-        private final List<Direction> disallowedFaces;
-        private final Optional<ResourceKey<LootTable>> loot;
-        private final DropStrategy dropStrategy;
-        private final boolean updateFromNeighbors;
-        private final TransformType transformType;
-        private final boolean consumeOnUse;
-        private final int itemDamagePerUse;
+    public record BlockTransformData(Holder<BlockStateProvider> blockStateProvider, Optional<Holder<SoundEvent>> sound, TransformParticle particle, List<Direction> disallowedFaces, Optional<ResourceKey<LootTable>> loot, DropStrategy dropStrategy, boolean updateFromNeighbors, TransformType transformType, boolean consumeOnUse, int itemDamagePerUse) {
         public static final Codec<BlockTransformData> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BlockStateProvider.CODEC.fieldOf("block_state_provider").forGetter((v0) -> {
                 return v0.blockStateProvider();
@@ -463,19 +448,6 @@ public final class BlockTransformer extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.BlockTransformer.BlockTransformData.equals(java.lang.Object):boolean");
-        }
-
-        public BlockTransformData(Holder<BlockStateProvider> blockStateProvider, Optional<Holder<SoundEvent>> sound, TransformParticle particle, List<Direction> disallowedFaces, Optional<ResourceKey<LootTable>> loot, DropStrategy dropStrategy, boolean updateFromNeighbors, TransformType transformType, boolean consumeOnUse, int itemDamagePerUse) {
-            this.blockStateProvider = blockStateProvider;
-            this.sound = sound;
-            this.particle = particle;
-            this.disallowedFaces = disallowedFaces;
-            this.loot = loot;
-            this.dropStrategy = dropStrategy;
-            this.updateFromNeighbors = updateFromNeighbors;
-            this.transformType = transformType;
-            this.consumeOnUse = consumeOnUse;
-            this.itemDamagePerUse = itemDamagePerUse;
         }
 
         public Holder<BlockStateProvider> blockStateProvider() {

@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/IsSelected.class */
-public final class IsSelected extends Record implements ConditionalItemModelProperty {
+public final class IsSelected implements ConditionalItemModelProperty {
     public static final MapCodec<IsSelected> MAP_CODEC = MapCodec.unit(new IsSelected());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

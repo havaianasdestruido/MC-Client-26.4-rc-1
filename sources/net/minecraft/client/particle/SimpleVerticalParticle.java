@@ -25,9 +25,7 @@ public class SimpleVerticalParticle extends SingleQuadParticle {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/SimpleVerticalParticle$PauseMobGrowthProvider.class */
-    public static final class PauseMobGrowthProvider extends Record implements ParticleProvider<SimpleParticleType> {
-        private final SpriteSet sprite;
-
+    public record PauseMobGrowthProvider(SpriteSet sprite) implements ParticleProvider<SimpleParticleType> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -167,10 +165,6 @@ public class SimpleVerticalParticle extends SingleQuadParticle {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.SimpleVerticalParticle.PauseMobGrowthProvider.equals(java.lang.Object):boolean");
         }
 
-        public PauseMobGrowthProvider(SpriteSet sprite) {
-            this.sprite = sprite;
-        }
-
         public SpriteSet sprite() {
             return this.sprite;
         }
@@ -182,9 +176,7 @@ public class SimpleVerticalParticle extends SingleQuadParticle {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/SimpleVerticalParticle$ResetMobGrowthProvider.class */
-    public static final class ResetMobGrowthProvider extends Record implements ParticleProvider<SimpleParticleType> {
-        private final SpriteSet sprite;
-
+    public record ResetMobGrowthProvider(SpriteSet sprite) implements ParticleProvider<SimpleParticleType> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -322,10 +314,6 @@ public class SimpleVerticalParticle extends SingleQuadParticle {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.particle.SimpleVerticalParticle.ResetMobGrowthProvider.equals(java.lang.Object):boolean");
-        }
-
-        public ResetMobGrowthProvider(SpriteSet sprite) {
-            this.sprite = sprite;
         }
 
         public SpriteSet sprite() {

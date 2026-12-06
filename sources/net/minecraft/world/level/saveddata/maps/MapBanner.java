@@ -14,10 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapBanner.class */
-public final class MapBanner extends Record {
-    private final BlockPos pos;
-    private final DyeColor color;
-    private final Optional<Component> name;
+public record MapBanner(BlockPos pos, DyeColor color, Optional<Component> name) {
     public static final Codec<MapBanner> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(BlockPos.CODEC.fieldOf("pos").forGetter((v0) -> {
             return v0.pos();
@@ -162,12 +159,6 @@ public final class MapBanner extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.saveddata.maps.MapBanner.equals(java.lang.Object):boolean");
-    }
-
-    public MapBanner(BlockPos pos, DyeColor color, Optional<Component> name) {
-        this.pos = pos;
-        this.color = color;
-        this.name = name;
     }
 
     public BlockPos pos() {

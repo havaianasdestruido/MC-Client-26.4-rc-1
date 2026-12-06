@@ -8,11 +8,7 @@ import java.util.stream.Collectors;
 import jdk.jfr.consumer.RecordedEvent;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/GcHeapStat.class */
-public final class GcHeapStat extends Record {
-    private final Instant timestamp;
-    private final long heapUsed;
-    private final Timing timing;
-
+public record GcHeapStat(Instant timestamp, long heapUsed, Timing timing) {
     /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/GcHeapStat$Timing.class */
     public enum Timing {
         BEFORE_GC,
@@ -155,12 +151,6 @@ public final class GcHeapStat extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.GcHeapStat.equals(java.lang.Object):boolean");
     }
 
-    public GcHeapStat(Instant timestamp, long heapUsed, Timing timing) {
-        this.timestamp = timestamp;
-        this.heapUsed = heapUsed;
-        this.timing = timing;
-    }
-
     public Instant timestamp() {
         return this.timestamp;
     }
@@ -206,12 +196,7 @@ public final class GcHeapStat extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/GcHeapStat$Summary.class */
-    public static final class Summary extends Record {
-        private final Duration duration;
-        private final Duration gcTotalDuration;
-        private final int totalGCs;
-        private final double allocationRateBytesPerSecond;
-
+    public record Summary(Duration duration, Duration gcTotalDuration, int totalGCs, double allocationRateBytesPerSecond) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -349,13 +334,6 @@ public final class GcHeapStat extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.GcHeapStat.Summary.equals(java.lang.Object):boolean");
-        }
-
-        public Summary(Duration duration, Duration gcTotalDuration, int totalGCs, double allocationRateBytesPerSecond) {
-            this.duration = duration;
-            this.gcTotalDuration = gcTotalDuration;
-            this.totalGCs = totalGCs;
-            this.allocationRateBytesPerSecond = allocationRateBytesPerSecond;
         }
 
         public Duration duration() {

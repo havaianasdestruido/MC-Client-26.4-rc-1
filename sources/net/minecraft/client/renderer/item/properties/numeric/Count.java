@@ -8,8 +8,7 @@ import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/Count.class */
-public final class Count extends Record implements RangeSelectItemModelProperty {
-    private final boolean normalize;
+public record Count(boolean normalize) implements RangeSelectItemModelProperty {
     public static final MapCodec<Count> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("normalize", true).forGetter((v0) -> {
             return v0.normalize();
@@ -152,10 +151,6 @@ public final class Count extends Record implements RangeSelectItemModelProperty 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.numeric.Count.equals(java.lang.Object):boolean");
-    }
-
-    public Count(boolean normalize) {
-        this.normalize = normalize;
     }
 
     public boolean normalize() {

@@ -7,13 +7,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/state/properties/WoodType.class */
-public final class WoodType extends Record {
-    private final String name;
-    private final BlockSetType setType;
-    private final ResourceKey<BlockSoundSet> blockSoundSet;
-    private final ResourceKey<BlockSoundSet> hangingSignSoundSet;
-    private final SoundEvent fenceGateClose;
-    private final SoundEvent fenceGateOpen;
+public record WoodType(String name, BlockSetType setType, ResourceKey<BlockSoundSet> blockSoundSet, ResourceKey<BlockSoundSet> hangingSignSoundSet, SoundEvent fenceGateClose, SoundEvent fenceGateOpen) {
     public static final WoodType OAK = new WoodType("oak", BlockSetType.DEFAULT_WOOD);
     public static final WoodType SPRUCE = new WoodType("spruce", BlockSetType.DEFAULT_WOOD);
     public static final WoodType BIRCH = new WoodType("birch", BlockSetType.DEFAULT_WOOD);
@@ -162,15 +156,6 @@ public final class WoodType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.state.properties.WoodType.equals(java.lang.Object):boolean");
-    }
-
-    public WoodType(String name, BlockSetType setType, ResourceKey<BlockSoundSet> blockSoundSet, ResourceKey<BlockSoundSet> hangingSignSoundSet, SoundEvent fenceGateClose, SoundEvent fenceGateOpen) {
-        this.name = name;
-        this.setType = setType;
-        this.blockSoundSet = blockSoundSet;
-        this.hangingSignSoundSet = hangingSignSoundSet;
-        this.fenceGateClose = fenceGateClose;
-        this.fenceGateOpen = fenceGateOpen;
     }
 
     public String name() {

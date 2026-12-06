@@ -8,8 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/food/VillagerFood.class */
-public final class VillagerFood extends Record {
-    private final int nutrition;
+public record VillagerFood(int nutrition) {
     public static final Codec<VillagerFood> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.POSITIVE_INT.fieldOf("nutrition").forGetter((v0) -> {
             return v0.nutrition();
@@ -157,10 +156,6 @@ public final class VillagerFood extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.food.VillagerFood.equals(java.lang.Object):boolean");
-    }
-
-    public VillagerFood(int nutrition) {
-        this.nutrition = nutrition;
     }
 
     public int nutrition() {

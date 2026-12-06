@@ -14,8 +14,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/CoralClawFeature.class */
-public final class CoralClawFeature extends Record implements Feature {
-    private final Holder<PlacedFeature> feature;
+public record CoralClawFeature(Holder<PlacedFeature> feature) implements Feature {
     public static final MapCodec<CoralClawFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(PlacedFeature.CODEC.fieldOf("feature").forGetter((v0) -> {
             return v0.feature();
@@ -156,10 +155,6 @@ public final class CoralClawFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.CoralClawFeature.equals(java.lang.Object):boolean");
-    }
-
-    public CoralClawFeature(Holder<PlacedFeature> feature) {
-        this.feature = feature;
     }
 
     public Holder<PlacedFeature> feature() {

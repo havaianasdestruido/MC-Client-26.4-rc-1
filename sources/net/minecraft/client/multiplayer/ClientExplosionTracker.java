@@ -18,7 +18,7 @@ public class ClientExplosionTracker {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/ClientExplosionTracker$ExplosionInfo.class */
-    public static final class ExplosionInfo extends Record {
+    public static final class ExplosionInfo {
         private final Vec3 center;
         private final float radius;
         private final int blockCount;

@@ -3,10 +3,7 @@ package net.minecraft.world.item.enchantment;
 import net.minecraft.core.Holder;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/EnchantmentInstance.class */
-public final class EnchantmentInstance extends Record {
-    private final Holder<Enchantment> enchantment;
-    private final int level;
-
+public record EnchantmentInstance(Holder<Enchantment> enchantment, int level) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,11 +138,6 @@ public final class EnchantmentInstance extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.EnchantmentInstance.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentInstance(Holder<Enchantment> enchantment, int level) {
-        this.enchantment = enchantment;
-        this.level = level;
     }
 
     public Holder<Enchantment> enchantment() {

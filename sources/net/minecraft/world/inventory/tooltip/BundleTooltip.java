@@ -3,9 +3,7 @@ package net.minecraft.world.inventory.tooltip;
 import net.minecraft.world.item.component.BundleContents;
 
 /* loaded from: client (1).jar:net/minecraft/world/inventory/tooltip/BundleTooltip.class */
-public final class BundleTooltip extends Record implements TooltipComponent {
-    private final BundleContents contents;
-
+public record BundleTooltip(BundleContents contents) implements TooltipComponent {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -140,10 +138,6 @@ public final class BundleTooltip extends Record implements TooltipComponent {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.inventory.tooltip.BundleTooltip.equals(java.lang.Object):boolean");
-    }
-
-    public BundleTooltip(BundleContents contents) {
-        this.contents = contents;
     }
 
     public BundleContents contents() {

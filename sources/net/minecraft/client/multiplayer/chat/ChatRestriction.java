@@ -69,9 +69,7 @@ public enum ChatRestriction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/ChatRestriction$Action.class */
-    public static final class Action extends Record {
-        private final Component title;
-        private final BiConsumer<Minecraft, Screen> runnable;
+    public record Action(Component title, BiConsumer<Minecraft, Screen> runnable) {
         public static final Action GO_TO_ACCOUNT = new Action(Component.translatable("chat_restriction.disabled_by_profile.action"), minecraft, screen -> {
             ConfirmLinkScreen.confirmLinkNow(screen, CommonLinks.ACCOUNT_SETTINGS, true);
         });
@@ -216,11 +214,6 @@ public enum ChatRestriction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.ChatRestriction.Action.equals(java.lang.Object):boolean");
-        }
-
-        public Action(Component title, BiConsumer<Minecraft, Screen> runnable) {
-            this.title = title;
-            this.runnable = runnable;
         }
 
         public Component title() {

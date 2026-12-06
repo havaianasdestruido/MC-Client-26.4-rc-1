@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSystemChatPacket.class */
-public final class ClientboundSystemChatPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component content;
-    private final boolean overlay;
+public record ClientboundSystemChatPacket(Component content, boolean overlay) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSystemChatPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
         return v0.content();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -154,11 +152,6 @@ public final class ClientboundSystemChatPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSystemChatPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSystemChatPacket(Component content, boolean overlay) {
-        this.content = content;
-        this.overlay = overlay;
     }
 
     public Component content() {

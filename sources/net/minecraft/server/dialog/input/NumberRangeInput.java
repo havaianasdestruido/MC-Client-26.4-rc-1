@@ -15,11 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/input/NumberRangeInput.class */
-public final class NumberRangeInput extends Record implements InputControl {
-    private final int width;
-    private final Component label;
-    private final String labelFormat;
-    private final RangeInfo rangeInfo;
+public record NumberRangeInput(int width, Component label, String labelFormat, RangeInfo rangeInfo) implements InputControl {
     public static final MapCodec<NumberRangeInput> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Dialog.WIDTH_CODEC.optionalFieldOf(Display.TAG_WIDTH, 200).forGetter((v0) -> {
             return v0.width();
@@ -170,13 +166,6 @@ public final class NumberRangeInput extends Record implements InputControl {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.NumberRangeInput.equals(java.lang.Object):boolean");
     }
 
-    public NumberRangeInput(int width, Component label, String labelFormat, RangeInfo rangeInfo) {
-        this.width = width;
-        this.label = label;
-        this.labelFormat = labelFormat;
-        this.rangeInfo = rangeInfo;
-    }
-
     public int width() {
         return this.width;
     }
@@ -203,11 +192,7 @@ public final class NumberRangeInput extends Record implements InputControl {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/dialog/input/NumberRangeInput$RangeInfo.class */
-    public static final class RangeInfo extends Record {
-        private final float start;
-        private final float end;
-        private final Optional<Float> initial;
-        private final Optional<Float> step;
+    public record RangeInfo(float start, float end, Optional<Float> initial, Optional<Float> step) {
         public static final MapCodec<RangeInfo> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.FLOAT.fieldOf("start").forGetter((v0) -> {
                 return v0.start();
@@ -371,13 +356,6 @@ public final class NumberRangeInput extends Record implements InputControl {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.NumberRangeInput.RangeInfo.equals(java.lang.Object):boolean");
-        }
-
-        public RangeInfo(float start, float end, Optional<Float> initial, Optional<Float> step) {
-            this.start = start;
-            this.end = end;
-            this.initial = initial;
-            this.step = step;
         }
 
         public float start() {

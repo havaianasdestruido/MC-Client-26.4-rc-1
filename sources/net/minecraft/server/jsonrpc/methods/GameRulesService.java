@@ -16,9 +16,7 @@ import net.minecraft.world.level.gamerules.GameRuleType;
 public class GameRulesService {
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/GameRulesService$GameRuleUpdate.class */
-    public static final class GameRuleUpdate<T> extends Record {
-        private final GameRule<T> gameRule;
-        private final T value;
+    public record GameRuleUpdate<T>(GameRule<T> gameRule, T value) {
         public static final Codec<GameRuleUpdate<?>> TYPED_CODEC = BuiltInRegistries.GAME_RULE.byNameCodec().dispatch("key", (v0) -> {
             return v0.gameRule();
         }, GameRuleUpdate::getValueAndTypeCodec);
@@ -163,11 +161,6 @@ public class GameRulesService {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.GameRulesService.GameRuleUpdate.equals(java.lang.Object):boolean");
-        }
-
-        public GameRuleUpdate(GameRule<T> gameRule, T value) {
-            this.gameRule = gameRule;
-            this.value = value;
         }
 
         public GameRule<T> gameRule() {

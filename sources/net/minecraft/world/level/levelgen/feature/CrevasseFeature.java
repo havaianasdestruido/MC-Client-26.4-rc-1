@@ -27,21 +27,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/CrevasseFeature.class */
-public final class CrevasseFeature extends Record implements Feature {
-    private final int maxWidth;
-    private final int maxLength;
-    private final int minFootprint;
-    private final int cursorSurfaceSearchRange;
-    private final int columnSurfaceSearchRange;
-    private final float twistiness;
-    private final float tapering;
-    private final float turnFactor;
-    private final IntProvider carveDepth;
-    private final IntProvider fillDepth;
-    private final Holder<BlockStateProvider> surfaceBlock;
-    private final Holder<BlockStateProvider> fillBlock;
-    private final BlockPredicate carvableBlocks;
-    private final BlockPredicate acceptableBarrier;
+public record CrevasseFeature(int maxWidth, int maxLength, int minFootprint, int cursorSurfaceSearchRange, int columnSurfaceSearchRange, float twistiness, float tapering, float turnFactor, IntProvider carveDepth, IntProvider fillDepth, Holder<BlockStateProvider> surfaceBlock, Holder<BlockStateProvider> fillBlock, BlockPredicate carvableBlocks, BlockPredicate acceptableBarrier) implements Feature {
     public static final MapCodec<CrevasseFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.intRange(2, 8).fieldOf("max_width").forGetter((v0) -> {
             return v0.maxWidth();
@@ -213,23 +199,6 @@ public final class CrevasseFeature extends Record implements Feature {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.CrevasseFeature.equals(java.lang.Object):boolean");
     }
 
-    public CrevasseFeature(int maxWidth, int maxLength, int minFootprint, int cursorSurfaceSearchRange, int columnSurfaceSearchRange, float twistiness, float tapering, float turnFactor, IntProvider carveDepth, IntProvider fillDepth, Holder<BlockStateProvider> surfaceBlock, Holder<BlockStateProvider> fillBlock, BlockPredicate carvableBlocks, BlockPredicate acceptableBarrier) {
-        this.maxWidth = maxWidth;
-        this.maxLength = maxLength;
-        this.minFootprint = minFootprint;
-        this.cursorSurfaceSearchRange = cursorSurfaceSearchRange;
-        this.columnSurfaceSearchRange = columnSurfaceSearchRange;
-        this.twistiness = twistiness;
-        this.tapering = tapering;
-        this.turnFactor = turnFactor;
-        this.carveDepth = carveDepth;
-        this.fillDepth = fillDepth;
-        this.surfaceBlock = surfaceBlock;
-        this.fillBlock = fillBlock;
-        this.carvableBlocks = carvableBlocks;
-        this.acceptableBarrier = acceptableBarrier;
-    }
-
     public int maxWidth() {
         return this.maxWidth;
     }
@@ -293,7 +262,7 @@ public final class CrevasseFeature extends Record implements Feature {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/CrevasseFeature$Surface.class */
-    public static final class Surface extends Record {
+    public static final class Surface {
         private final BlockPos pos;
         private final BlockState block;
 
@@ -452,7 +421,7 @@ public final class CrevasseFeature extends Record implements Feature {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/CrevasseFeature$CarveColumn.class */
-    public static final class CarveColumn extends Record implements Comparable<CarveColumn> {
+    public static final class CarveColumn implements Comparable<CarveColumn> {
         private final BlockPos surfacePos;
         private final BlockState originalSurfaceBlock;
         private final int depth;

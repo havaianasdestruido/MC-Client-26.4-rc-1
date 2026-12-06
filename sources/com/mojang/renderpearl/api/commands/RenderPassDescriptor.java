@@ -12,7 +12,7 @@ import org.joml.Vector4f;
 import org.joml.Vector4fc;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/commands/RenderPassDescriptor.class */
-public final class RenderPassDescriptor extends Record {
+public final class RenderPassDescriptor {
     private final Supplier<String> label;
     private final RenderPassLayout layout;
     private final List<Attachment> attachments;
@@ -188,12 +188,7 @@ public final class RenderPassDescriptor extends Record {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/commands/RenderPassDescriptor$Attachment.class */
-    public static final class Attachment extends Record {
-        private final GpuTextureView textureView;
-        private final boolean load;
-        private final boolean store;
-        private final ClearValue clearValue;
-
+    public record Attachment(GpuTextureView textureView, boolean load, boolean store, ClearValue clearValue) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -334,7 +329,7 @@ public final class RenderPassDescriptor extends Record {
         }
 
         /* loaded from: client (1).jar:com/mojang/renderpearl/api/commands/RenderPassDescriptor$Attachment$ClearValue.class */
-        public static final class ClearValue extends Record {
+        public static final class ClearValue {
             private final Vector4fc color;
             private final float depth;
             private final byte stencil;
@@ -483,13 +478,6 @@ public final class RenderPassDescriptor extends Record {
                 this.depth = depth;
                 this.stencil = stencil;
             }
-        }
-
-        public Attachment(GpuTextureView textureView, boolean load, boolean store, ClearValue clearValue) {
-            this.textureView = textureView;
-            this.load = load;
-            this.store = store;
-            this.clearValue = clearValue;
         }
 
         public GpuTextureView textureView() {

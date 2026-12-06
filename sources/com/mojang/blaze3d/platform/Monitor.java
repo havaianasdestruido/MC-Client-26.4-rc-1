@@ -17,15 +17,7 @@ import org.lwjgl.system.MemoryStack;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/platform/Monitor.class */
-public final class Monitor extends Record {
-    private final String name;
-    private final int id;
-    private final List<VideoMode> videoModes;
-    private final VideoMode currentMode;
-    private final int x;
-    private final int y;
-    private final int w;
-    private final int h;
+public record Monitor(String name, int id, List<VideoMode> videoModes, VideoMode currentMode, int x, int y, int w, int h) {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final HexFormat HEX_FORMAT = HexFormat.of().withUpperCase();
 
@@ -118,17 +110,6 @@ public final class Monitor extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.platform.Monitor.equals(java.lang.Object):boolean");
-    }
-
-    public Monitor(String name, int id, List<VideoMode> videoModes, VideoMode currentMode, int x, int y, int w, int h) {
-        this.name = name;
-        this.id = id;
-        this.videoModes = videoModes;
-        this.currentMode = currentMode;
-        this.x = x;
-        this.y = y;
-        this.w = w;
-        this.h = h;
     }
 
     public String name() {

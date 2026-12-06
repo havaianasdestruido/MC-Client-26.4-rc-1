@@ -13,10 +13,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction.class */
-public final class UnaryFunction extends Record implements DensityFunction {
-    private final Type type;
-    private final DensityFunction input;
-
+public record UnaryFunction(Type type, DensityFunction input) implements DensityFunction {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,11 +150,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.equals(java.lang.Object):boolean");
     }
 
-    public UnaryFunction(Type type, DensityFunction input) {
-        this.type = type;
-        this.input = input;
-    }
-
     public Type type() {
         return this.type;
     }
@@ -280,9 +272,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$AbsSampler.class */
-    public static final class AbsSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record AbsSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -422,10 +412,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.AbsSampler.equals(java.lang.Object):boolean");
         }
 
-        public AbsSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -445,9 +431,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$SquareSampler.class */
-    public static final class SquareSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record SquareSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -587,10 +571,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.SquareSampler.equals(java.lang.Object):boolean");
         }
 
-        public SquareSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -610,9 +590,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$SqrtSampler.class */
-    public static final class SqrtSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record SqrtSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -752,10 +730,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.SqrtSampler.equals(java.lang.Object):boolean");
         }
 
-        public SqrtSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -775,9 +749,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$ReciprocalSampler.class */
-    public static final class ReciprocalSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record ReciprocalSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -917,10 +889,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.ReciprocalSampler.equals(java.lang.Object):boolean");
         }
 
-        public ReciprocalSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -940,9 +908,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$NegateSampler.class */
-    public static final class NegateSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record NegateSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1082,10 +1048,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.NegateSampler.equals(java.lang.Object):boolean");
         }
 
-        public NegateSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -1105,9 +1067,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$CubeSampler.class */
-    public static final class CubeSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record CubeSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1247,10 +1207,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.CubeSampler.equals(java.lang.Object):boolean");
         }
 
-        public CubeSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -1270,10 +1226,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$LeakyReLUSampler.class */
-    public static final class LeakyReLUSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final float negativeFactor;
-
+    public record LeakyReLUSampler(DensitySampler input, float negativeFactor) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1413,11 +1366,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.LeakyReLUSampler.equals(java.lang.Object):boolean");
         }
 
-        public LeakyReLUSampler(DensitySampler input, float negativeFactor) {
-            this.input = input;
-            this.negativeFactor = negativeFactor;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -1446,9 +1394,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$SqueezeSampler.class */
-    public static final class SqueezeSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record SqueezeSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1588,10 +1534,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.SqueezeSampler.equals(java.lang.Object):boolean");
         }
 
-        public SqueezeSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -1616,9 +1558,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$LogSampler.class */
-    public static final class LogSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record LogSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1758,10 +1698,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.LogSampler.equals(java.lang.Object):boolean");
         }
 
-        public LogSampler(DensitySampler input) {
-            this.input = input;
-        }
-
         public DensitySampler input() {
             return this.input;
         }
@@ -1781,9 +1717,7 @@ public final class UnaryFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/UnaryFunction$SignSampler.class */
-    public static final class SignSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-
+    public record SignSampler(DensitySampler input) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1921,10 +1855,6 @@ public final class UnaryFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction.SignSampler.equals(java.lang.Object):boolean");
-        }
-
-        public SignSampler(DensitySampler input) {
-            this.input = input;
         }
 
         public DensitySampler input() {

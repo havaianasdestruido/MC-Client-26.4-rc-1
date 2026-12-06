@@ -3,19 +3,7 @@ package com.mojang.renderpearl.api.device;
 import java.util.Set;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/device/DeviceInfo.class */
-public final class DeviceInfo extends Record {
-    private final String name;
-    private final String vendorName;
-    private final String driverInfo;
-    private final boolean isZZeroToOne;
-    private final String backendName;
-    private final float timestampPeriod;
-    private final DeviceLimits limits;
-    private final DeviceFeatures features;
-    private final Set<String> underlyingExtensions;
-    private final HintsAndWorkarounds hintsAndWorkarounds;
-    private final DeviceType type;
-
+public record DeviceInfo(String name, String vendorName, String driverInfo, boolean isZZeroToOne, String backendName, float timestampPeriod, DeviceLimits limits, DeviceFeatures features, Set<String> underlyingExtensions, HintsAndWorkarounds hintsAndWorkarounds, DeviceType type) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,20 +138,6 @@ public final class DeviceInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.device.DeviceInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DeviceInfo(String name, String vendorName, String driverInfo, boolean isZZeroToOne, String backendName, float timestampPeriod, DeviceLimits limits, DeviceFeatures features, Set<String> underlyingExtensions, HintsAndWorkarounds hintsAndWorkarounds, DeviceType type) {
-        this.name = name;
-        this.vendorName = vendorName;
-        this.driverInfo = driverInfo;
-        this.isZZeroToOne = isZZeroToOne;
-        this.backendName = backendName;
-        this.timestampPeriod = timestampPeriod;
-        this.limits = limits;
-        this.features = features;
-        this.underlyingExtensions = underlyingExtensions;
-        this.hintsAndWorkarounds = hintsAndWorkarounds;
-        this.type = type;
     }
 
     public String name() {

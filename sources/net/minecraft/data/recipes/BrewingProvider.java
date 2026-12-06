@@ -24,7 +24,7 @@ public abstract class BrewingProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/recipes/BrewingProvider$ContainerTransformation.class */
-    public static final class ContainerTransformation extends Record {
+    public static final class ContainerTransformation {
         private final Item container;
         private final Item reagent;
         private final Item output;

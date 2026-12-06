@@ -16,10 +16,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.level.ItemLike;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/ItemPredicate.class */
-public final class ItemPredicate extends Record implements Predicate<ItemInstance> {
-    private final Optional<HolderSet<Item>> items;
-    private final MinMaxBounds.Ints count;
-    private final DataComponentMatchers components;
+public record ItemPredicate(Optional<HolderSet<Item>> items, MinMaxBounds.Ints count, DataComponentMatchers components) implements Predicate<ItemInstance> {
     public static final Codec<ItemPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ITEM).optionalFieldOf("items").forGetter((v0) -> {
             return v0.items();
@@ -164,12 +161,6 @@ public final class ItemPredicate extends Record implements Predicate<ItemInstanc
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.ItemPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public ItemPredicate(Optional<HolderSet<Item>> items, MinMaxBounds.Ints count, DataComponentMatchers components) {
-        this.items = items;
-        this.count = count;
-        this.components = components;
     }
 
     public Optional<HolderSet<Item>> items() {

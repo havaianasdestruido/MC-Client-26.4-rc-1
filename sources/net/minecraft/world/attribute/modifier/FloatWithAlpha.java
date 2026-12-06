@@ -5,9 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/modifier/FloatWithAlpha.class */
-public final class FloatWithAlpha extends Record {
-    private final float value;
-    private final float alpha;
+public record FloatWithAlpha(float value, float alpha) {
     private static final Codec<FloatWithAlpha> FULL_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.FLOAT.fieldOf("value").forGetter((v0) -> {
             return v0.value();
@@ -161,11 +159,6 @@ public final class FloatWithAlpha extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.modifier.FloatWithAlpha.equals(java.lang.Object):boolean");
-    }
-
-    public FloatWithAlpha(float value, float alpha) {
-        this.value = value;
-        this.alpha = alpha;
     }
 
     public float value() {

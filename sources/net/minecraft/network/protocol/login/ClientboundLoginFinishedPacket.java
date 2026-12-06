@@ -10,10 +10,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ClientboundLoginFinishedPacket.class */
-public final class ClientboundLoginFinishedPacket extends Record implements Packet<ClientLoginPacketListener>, ConnectionOptionsPacket {
-    private final GameProfile gameProfile;
-    private final UUID sessionId;
-    private final byte options;
+public record ClientboundLoginFinishedPacket(GameProfile gameProfile, UUID sessionId, byte options) implements Packet<ClientLoginPacketListener>, ConnectionOptionsPacket {
     public static final StreamCodec<ByteBuf, ClientboundLoginFinishedPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.GAME_PROFILE, (v0) -> {
         return v0.gameProfile();
     }, UUIDUtil.STREAM_CODEC, (v0) -> {
@@ -158,12 +155,6 @@ public final class ClientboundLoginFinishedPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLoginFinishedPacket(GameProfile gameProfile, UUID sessionId, byte options) {
-        this.gameProfile = gameProfile;
-        this.sessionId = sessionId;
-        this.options = options;
     }
 
     public GameProfile gameProfile() {

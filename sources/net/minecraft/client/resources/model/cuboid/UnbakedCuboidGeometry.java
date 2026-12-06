@@ -14,9 +14,7 @@ import net.minecraft.core.Direction;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/UnbakedCuboidGeometry.class */
-public final class UnbakedCuboidGeometry extends Record implements UnbakedGeometry {
-    private final List<CuboidModelElement> elements;
-
+public record UnbakedCuboidGeometry(List<CuboidModelElement> elements) implements UnbakedGeometry {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,10 +149,6 @@ public final class UnbakedCuboidGeometry extends Record implements UnbakedGeomet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.UnbakedCuboidGeometry.equals(java.lang.Object):boolean");
-    }
-
-    public UnbakedCuboidGeometry(List<CuboidModelElement> elements) {
-        this.elements = elements;
     }
 
     public List<CuboidModelElement> elements() {

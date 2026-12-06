@@ -14,10 +14,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/trading/TradeCost.class */
-public final class TradeCost extends Record implements Validatable {
-    private final Holder<Item> item;
-    private final Holder<ContextIntProvider> count;
-    private final DataComponentExactPredicate components;
+public record TradeCost(Holder<Item> item, Holder<ContextIntProvider> count, DataComponentExactPredicate components) implements Validatable {
     public static final Codec<TradeCost> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Item.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.item();
@@ -162,12 +159,6 @@ public final class TradeCost extends Record implements Validatable {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.trading.TradeCost.equals(java.lang.Object):boolean");
-    }
-
-    public TradeCost(Holder<Item> item, Holder<ContextIntProvider> count, DataComponentExactPredicate components) {
-        this.item = item;
-        this.count = count;
-        this.components = components;
     }
 
     public Holder<Item> item() {

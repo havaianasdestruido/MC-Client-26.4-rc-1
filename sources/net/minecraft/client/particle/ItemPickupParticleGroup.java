@@ -27,7 +27,7 @@ public class ItemPickupParticleGroup extends ParticleGroup<ItemPickupParticle> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/particle/ItemPickupParticleGroup$State.class */
-    private static final class State extends Record implements ParticleGroupRenderState {
+    private static final class State implements ParticleGroupRenderState {
         private final List<ParticleInstance> instances;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -189,7 +189,7 @@ public class ItemPickupParticleGroup extends ParticleGroup<ItemPickupParticle> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/particle/ItemPickupParticleGroup$ParticleInstance.class */
-    public static final class ParticleInstance extends Record {
+    public static final class ParticleInstance {
         private final EntityRenderState itemRenderState;
         private final double xOffset;
         private final double yOffset;

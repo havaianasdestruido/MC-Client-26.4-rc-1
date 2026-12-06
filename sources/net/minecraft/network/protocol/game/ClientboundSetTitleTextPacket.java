@@ -8,8 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetTitleTextPacket.class */
-public final class ClientboundSetTitleTextPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component text;
+public record ClientboundSetTitleTextPacket(Component text) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetTitleTextPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
         return v0.text();
     }, ClientboundSetTitleTextPacket::new);
@@ -148,10 +147,6 @@ public final class ClientboundSetTitleTextPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetTitleTextPacket(Component text) {
-        this.text = text;
     }
 
     public Component text() {

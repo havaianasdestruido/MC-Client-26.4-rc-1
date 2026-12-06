@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.InteractionHand;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundOpenBookPacket.class */
-public final class ClientboundOpenBookPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final InteractionHand hand;
+public record ClientboundOpenBookPacket(InteractionHand hand) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundOpenBookPacket> STREAM_CODEC = StreamCodec.composite(InteractionHand.STREAM_CODEC, (v0) -> {
         return v0.hand();
     }, ClientboundOpenBookPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundOpenBookPacket extends Record implements Packet<Cl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundOpenBookPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundOpenBookPacket(InteractionHand hand) {
-        this.hand = hand;
     }
 
     public InteractionHand hand() {

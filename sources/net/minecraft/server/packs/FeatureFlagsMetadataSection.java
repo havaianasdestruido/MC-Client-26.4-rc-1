@@ -7,8 +7,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/FeatureFlagsMetadataSection.class */
-public final class FeatureFlagsMetadataSection extends Record {
-    private final FeatureFlagSet flags;
+public record FeatureFlagsMetadataSection(FeatureFlagSet flags) {
     private static final Codec<FeatureFlagsMetadataSection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(FeatureFlags.CODEC.fieldOf("enabled").forGetter((v0) -> {
             return v0.flags();
@@ -150,10 +149,6 @@ public final class FeatureFlagsMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.FeatureFlagsMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public FeatureFlagsMetadataSection(FeatureFlagSet flags) {
-        this.flags = flags;
     }
 
     public FeatureFlagSet flags() {

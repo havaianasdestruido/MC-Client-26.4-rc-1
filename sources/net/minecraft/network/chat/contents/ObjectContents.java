@@ -16,9 +16,7 @@ import net.minecraft.network.chat.contents.objects.ObjectInfo;
 import net.minecraft.network.chat.contents.objects.ObjectInfos;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/ObjectContents.class */
-public final class ObjectContents extends Record implements ComponentContents {
-    private final ObjectInfo contents;
-    private final Optional<Component> fallback;
+public record ObjectContents(ObjectInfo contents, Optional<Component> fallback) implements ComponentContents {
     private static final String PLACEHOLDER = Character.toString(65532);
     public static final MapCodec<ObjectContents> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ObjectInfos.CODEC.forGetter((v0) -> {
@@ -162,11 +160,6 @@ public final class ObjectContents extends Record implements ComponentContents {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.ObjectContents.equals(java.lang.Object):boolean");
-    }
-
-    public ObjectContents(ObjectInfo contents, Optional<Component> fallback) {
-        this.contents = contents;
-        this.fallback = fallback;
     }
 
     public ObjectInfo contents() {

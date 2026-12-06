@@ -57,7 +57,7 @@ public class SuppressedExceptionCollector {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/SuppressedExceptionCollector$LongEntry.class */
-    private static final class LongEntry extends Record {
+    private static final class LongEntry {
         private final long timestampMs;
         private final String location;
         private final Class<? extends Throwable> cls;
@@ -227,7 +227,7 @@ public class SuppressedExceptionCollector {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/SuppressedExceptionCollector$ShortEntry.class */
-    private static final class ShortEntry extends Record {
+    private static final class ShortEntry {
         private final String location;
         private final Class<? extends Throwable> cls;
 

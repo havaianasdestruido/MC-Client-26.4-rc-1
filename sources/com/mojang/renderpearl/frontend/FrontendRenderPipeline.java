@@ -9,17 +9,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.List;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/frontend/FrontendRenderPipeline.class */
-public final class FrontendRenderPipeline extends Record implements CompiledRenderPipeline {
-    private final String name;
-    private final BackendRenderPipeline backendRenderPipeline;
-    private final IntList usedVertexBufferSlots;
-    private final Object2IntMap<String> uniformIndices;
-    private final List<CompiledRenderPipeline.CreateInfo.Uniform> uniforms;
-    private final List<ColorTargetState> colorTargetStates;
-    private final boolean wantsDepthTexture;
-    private final int pushConstantSize;
-    private final RenderPassLayout.Subpass subpass;
-
+public record FrontendRenderPipeline(String name, BackendRenderPipeline backendRenderPipeline, IntList usedVertexBufferSlots, Object2IntMap<String> uniformIndices, List<CompiledRenderPipeline.CreateInfo.Uniform> uniforms, List<ColorTargetState> colorTargetStates, boolean wantsDepthTexture, int pushConstantSize, RenderPassLayout.Subpass subpass) implements CompiledRenderPipeline {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -154,18 +144,6 @@ public final class FrontendRenderPipeline extends Record implements CompiledRend
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.frontend.FrontendRenderPipeline.equals(java.lang.Object):boolean");
-    }
-
-    public FrontendRenderPipeline(String name, BackendRenderPipeline backendRenderPipeline, IntList usedVertexBufferSlots, Object2IntMap<String> uniformIndices, List<CompiledRenderPipeline.CreateInfo.Uniform> uniforms, List<ColorTargetState> colorTargetStates, boolean wantsDepthTexture, int pushConstantSize, RenderPassLayout.Subpass subpass) {
-        this.name = name;
-        this.backendRenderPipeline = backendRenderPipeline;
-        this.usedVertexBufferSlots = usedVertexBufferSlots;
-        this.uniformIndices = uniformIndices;
-        this.uniforms = uniforms;
-        this.colorTargetStates = colorTargetStates;
-        this.wantsDepthTexture = wantsDepthTexture;
-        this.pushConstantSize = pushConstantSize;
-        this.subpass = subpass;
     }
 
     public String name() {

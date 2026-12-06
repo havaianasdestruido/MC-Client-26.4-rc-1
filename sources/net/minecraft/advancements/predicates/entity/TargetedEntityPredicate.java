@@ -8,8 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/TargetedEntityPredicate.class */
-public final class TargetedEntityPredicate extends Record implements EntitySubPredicate {
-    private final EntityPredicate targetedEntity;
+public record TargetedEntityPredicate(EntityPredicate targetedEntity) implements EntitySubPredicate {
     public static final Codec<TargetedEntityPredicate> CODEC = EntityPredicate.CODEC.xmap(TargetedEntityPredicate::new, (v0) -> {
         return v0.targetedEntity();
     });
@@ -148,10 +147,6 @@ public final class TargetedEntityPredicate extends Record implements EntitySubPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.TargetedEntityPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public TargetedEntityPredicate(EntityPredicate targetedEntity) {
-        this.targetedEntity = targetedEntity;
     }
 
     public EntityPredicate targetedEntity() {

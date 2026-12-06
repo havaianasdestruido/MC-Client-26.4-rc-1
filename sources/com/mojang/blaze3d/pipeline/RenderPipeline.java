@@ -337,19 +337,7 @@ public class RenderPipeline {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/pipeline/RenderPipeline$Snippet.class */
-    public static final class Snippet extends Record {
-        private final Map<ShaderType, Identifier> shaders;
-        private final Optional<ShaderDefines> shaderDefines;
-        private final Optional<List<BindGroupLayout>> bindGroupLayouts;
-        private final ColorTargetState[] colorTargetStates;
-        private final int activeColorTargetStateCount;
-        private final Optional<DepthStencilState> depthStencilState;
-        private final Optional<PolygonMode> polygonMode;
-        private final Optional<Boolean> cull;
-        private final VertexFormat[] vertexFormatPerBuffer;
-        private final Optional<PrimitiveTopology> vertexFormatMode;
-        private final int pushConstantSize;
-
+    public record Snippet(Map<ShaderType, Identifier> shaders, Optional<ShaderDefines> shaderDefines, Optional<List<BindGroupLayout>> bindGroupLayouts, ColorTargetState[] colorTargetStates, int activeColorTargetStateCount, Optional<DepthStencilState> depthStencilState, Optional<PolygonMode> polygonMode, Optional<Boolean> cull, VertexFormat[] vertexFormatPerBuffer, Optional<PrimitiveTopology> vertexFormatMode, int pushConstantSize) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -487,20 +475,6 @@ public class RenderPipeline {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.pipeline.RenderPipeline.Snippet.equals(java.lang.Object):boolean");
-        }
-
-        public Snippet(Map<ShaderType, Identifier> shaders, Optional<ShaderDefines> shaderDefines, Optional<List<BindGroupLayout>> bindGroupLayouts, ColorTargetState[] colorTargetStates, int activeColorTargetStateCount, Optional<DepthStencilState> depthStencilState, Optional<PolygonMode> polygonMode, Optional<Boolean> cull, VertexFormat[] vertexFormatPerBuffer, Optional<PrimitiveTopology> vertexFormatMode, int pushConstantSize) {
-            this.shaders = shaders;
-            this.shaderDefines = shaderDefines;
-            this.bindGroupLayouts = bindGroupLayouts;
-            this.colorTargetStates = colorTargetStates;
-            this.activeColorTargetStateCount = activeColorTargetStateCount;
-            this.depthStencilState = depthStencilState;
-            this.polygonMode = polygonMode;
-            this.cull = cull;
-            this.vertexFormatPerBuffer = vertexFormatPerBuffer;
-            this.vertexFormatMode = vertexFormatMode;
-            this.pushConstantSize = pushConstantSize;
         }
 
         public Map<ShaderType, Identifier> shaders() {

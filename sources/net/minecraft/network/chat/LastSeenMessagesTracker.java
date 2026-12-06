@@ -71,10 +71,7 @@ public class LastSeenMessagesTracker {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/LastSeenMessagesTracker$Update.class */
-    public static final class Update extends Record {
-        private final LastSeenMessages lastSeen;
-        private final LastSeenMessages.Update update;
-
+    public record Update(LastSeenMessages lastSeen, LastSeenMessages.Update update) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -212,11 +209,6 @@ public class LastSeenMessagesTracker {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LastSeenMessagesTracker.Update.equals(java.lang.Object):boolean");
-        }
-
-        public Update(LastSeenMessages lastSeen, LastSeenMessages.Update update) {
-            this.lastSeen = lastSeen;
-            this.update = update;
         }
 
         public LastSeenMessages lastSeen() {

@@ -9,10 +9,7 @@ import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/BackgroundMusic.class */
-public final class BackgroundMusic extends Record {
-    private final Optional<Music> defaultMusic;
-    private final Optional<Music> creativeMusic;
-    private final Optional<Music> underwaterMusic;
+public record BackgroundMusic(Optional<Music> defaultMusic, Optional<Music> creativeMusic, Optional<Music> underwaterMusic) {
     public static final BackgroundMusic EMPTY = new BackgroundMusic(Optional.empty(), Optional.empty(), Optional.empty());
     public static final BackgroundMusic OVERWORLD = new BackgroundMusic(Optional.of(Musics.GAME), Optional.of(Musics.CREATIVE), Optional.empty());
     public static final Codec<BackgroundMusic> CODEC = RecordCodecBuilder.create(i -> {
@@ -159,12 +156,6 @@ public final class BackgroundMusic extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.BackgroundMusic.equals(java.lang.Object):boolean");
-    }
-
-    public BackgroundMusic(Optional<Music> defaultMusic, Optional<Music> creativeMusic, Optional<Music> underwaterMusic) {
-        this.defaultMusic = defaultMusic;
-        this.creativeMusic = creativeMusic;
-        this.underwaterMusic = underwaterMusic;
     }
 
     public Optional<Music> defaultMusic() {

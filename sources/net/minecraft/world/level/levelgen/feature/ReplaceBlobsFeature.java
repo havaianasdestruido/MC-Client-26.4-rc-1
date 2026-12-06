@@ -16,10 +16,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/ReplaceBlobsFeature.class */
-public final class ReplaceBlobsFeature extends Record implements Feature {
-    private final BlockState targetState;
-    private final BlockState replaceState;
-    private final IntProvider radius;
+public record ReplaceBlobsFeature(BlockState targetState, BlockState replaceState, IntProvider radius) implements Feature {
     public static final MapCodec<ReplaceBlobsFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockState.CODEC.fieldOf(JigsawBlockEntity.TARGET).forGetter((v0) -> {
             return v0.targetState();
@@ -164,12 +161,6 @@ public final class ReplaceBlobsFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.ReplaceBlobsFeature.equals(java.lang.Object):boolean");
-    }
-
-    public ReplaceBlobsFeature(BlockState targetState, BlockState replaceState, IntProvider radius) {
-        this.targetState = targetState;
-        this.replaceState = replaceState;
-        this.radius = radius;
     }
 
     public BlockState targetState() {

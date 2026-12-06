@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/PeriodicEntityTickPredicate.class */
-public final class PeriodicEntityTickPredicate extends Record implements EntitySubPredicate {
-    private final int periodicTick;
+public record PeriodicEntityTickPredicate(int periodicTick) implements EntitySubPredicate {
     public static final Codec<PeriodicEntityTickPredicate> CODEC = ExtraCodecs.POSITIVE_INT.xmap((v1) -> {
         return new PeriodicEntityTickPredicate(v1);
     }, (v0) -> {
@@ -149,10 +148,6 @@ public final class PeriodicEntityTickPredicate extends Record implements EntityS
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.PeriodicEntityTickPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public PeriodicEntityTickPredicate(int periodicTick) {
-        this.periodicTick = periodicTick;
     }
 
     public int periodicTick() {

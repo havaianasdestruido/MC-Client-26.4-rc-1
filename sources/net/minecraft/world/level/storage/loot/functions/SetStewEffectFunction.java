@@ -112,7 +112,7 @@ public class SetStewEffectFunction extends LootItemConditionalFunction {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/SetStewEffectFunction$EffectEntry.class */
-    public static final class EffectEntry extends Record implements Validatable {
+    public static final class EffectEntry implements Validatable {
         private final Holder<MobEffect> effect;
         private final Holder<ContextIntProvider> duration;
         public static final Codec<EffectEntry> CODEC = RecordCodecBuilder.create(i -> {

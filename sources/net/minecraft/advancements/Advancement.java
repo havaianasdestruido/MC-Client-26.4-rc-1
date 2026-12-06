@@ -27,14 +27,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.storage.loot.ValidationContextSource;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/Advancement.class */
-public final class Advancement extends Record {
-    private final Optional<Identifier> parent;
-    private final Optional<DisplayInfo> display;
-    private final AdvancementRewards rewards;
-    private final Map<String, Criterion<?>> criteria;
-    private final AdvancementRequirements requirements;
-    private final boolean sendsTelemetryEvent;
-    private final Optional<Component> name;
+public record Advancement(Optional<Identifier> parent, Optional<DisplayInfo> display, AdvancementRewards rewards, Map<String, Criterion<?>> criteria, AdvancementRequirements requirements, boolean sendsTelemetryEvent, Optional<Component> name) {
     private static final Codec<Map<String, Criterion<?>>> CRITERIA_CODEC = Codec.unboundedMap(Codec.STRING, Criterion.CODEC).validate(criteria -> {
         return criteria.isEmpty() ? DataResult.error(() -> {
             return "Advancement criteria cannot be empty";
@@ -206,16 +199,6 @@ public final class Advancement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.Advancement.equals(java.lang.Object):boolean");
-    }
-
-    public Advancement(Optional<Identifier> parent, Optional<DisplayInfo> display, AdvancementRewards rewards, Map<String, Criterion<?>> criteria, AdvancementRequirements requirements, boolean sendsTelemetryEvent, Optional<Component> name) {
-        this.parent = parent;
-        this.display = display;
-        this.rewards = rewards;
-        this.criteria = criteria;
-        this.requirements = requirements;
-        this.sendsTelemetryEvent = sendsTelemetryEvent;
-        this.name = name;
     }
 
     public Optional<Identifier> parent() {

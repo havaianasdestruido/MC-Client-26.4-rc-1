@@ -13,7 +13,7 @@ public class ImpossibleTrigger implements CriterionTrigger<TriggerInstance> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/ImpossibleTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements CriterionTriggerInstance {
+    public static final class TriggerInstance implements CriterionTriggerInstance {
         public static final Codec<TriggerInstance> CODEC = MapCodec.unitCodec(new TriggerInstance());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

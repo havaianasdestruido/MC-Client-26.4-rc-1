@@ -402,9 +402,7 @@ public interface Leashable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/Leashable$Wrench.class */
-    public static final class Wrench extends Record {
-        private final Vec3 force;
-        private final double torque;
+    public record Wrench(Vec3 force, double torque) {
         public static final Wrench ZERO = new Wrench(Vec3.ZERO, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -544,11 +542,6 @@ public interface Leashable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.Leashable.Wrench.equals(java.lang.Object):boolean");
-        }
-
-        public Wrench(Vec3 force, double torque) {
-            this.force = force;
-            this.torque = torque;
         }
 
         public Vec3 force() {

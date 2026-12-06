@@ -269,7 +269,7 @@ public class EnvironmentAttributeSystem implements EnvironmentAttributeReader {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/attribute/EnvironmentAttributeSystem$ConstantLayer.class */
-    public static final class ConstantLayer<Value> extends Record implements EnvironmentAttributeLayer.Constant<Value> {
+    public static final class ConstantLayer<Value> implements EnvironmentAttributeLayer.Constant<Value> {
         private final EnvironmentAttributeMap.Entry<Value, ?> entry;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -427,7 +427,7 @@ public class EnvironmentAttributeSystem implements EnvironmentAttributeReader {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/attribute/EnvironmentAttributeSystem$BiomeLayer.class */
-    public static final class BiomeLayer<Value> extends Record implements EnvironmentAttributeLayer.Positional<Value> {
+    public static final class BiomeLayer<Value> implements EnvironmentAttributeLayer.Positional<Value> {
         private final EnvironmentAttribute<Value> attribute;
         private final BiomeResolver biomeResolver;
 

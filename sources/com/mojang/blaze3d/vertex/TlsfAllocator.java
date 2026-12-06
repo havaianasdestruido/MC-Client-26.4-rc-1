@@ -109,7 +109,7 @@ public class TlsfAllocator {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/blaze3d/vertex/TlsfAllocator$IndexPair.class */
-    public static final class IndexPair extends Record {
+    public static final class IndexPair {
         private final int firstLevelIndex;
         private final int secondLevelIndex;
 

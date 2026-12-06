@@ -13,8 +13,7 @@ import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
 import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/HeightRangePlacement.class */
-public final class HeightRangePlacement extends Record implements PlacementModifier {
-    private final HeightProvider height;
+public record HeightRangePlacement(HeightProvider height) implements PlacementModifier {
     public static final MapCodec<HeightRangePlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(HeightProvider.CODEC.fieldOf(Display.TAG_HEIGHT).forGetter((v0) -> {
             return v0.height();
@@ -155,10 +154,6 @@ public final class HeightRangePlacement extends Record implements PlacementModif
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.HeightRangePlacement.equals(java.lang.Object):boolean");
-    }
-
-    public HeightRangePlacement(HeightProvider height) {
-        this.height = height;
     }
 
     public HeightProvider height() {

@@ -14,9 +14,7 @@ public class SignRenderState extends BlockEntityRenderState {
     public SignTransformations transformations = SignTransformations.IDENTITY;
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/blockentity/state/SignRenderState$SignTransformations.class */
-    public static final class SignTransformations extends Record {
-        private final Transformation frontText;
-        private final Transformation backText;
+    public record SignTransformations(Transformation frontText, Transformation backText) {
         public static final SignTransformations IDENTITY = new SignTransformations(Transformation.IDENTITY, Transformation.IDENTITY);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -156,11 +154,6 @@ public class SignRenderState extends BlockEntityRenderState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.blockentity.state.SignRenderState.SignTransformations.equals(java.lang.Object):boolean");
-        }
-
-        public SignTransformations(Transformation frontText, Transformation backText) {
-            this.frontText = frontText;
-            this.backText = backText;
         }
 
         public Transformation frontText() {

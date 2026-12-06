@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBufUtil;
 import io.netty.util.ReferenceCounted;
 
 /* loaded from: client (1).jar:net/minecraft/network/HiddenByteBuf.class */
-public final class HiddenByteBuf extends Record implements ReferenceCounted {
+public final class HiddenByteBuf implements ReferenceCounted {
     private final ByteBuf contents;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

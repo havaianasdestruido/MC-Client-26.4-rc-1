@@ -13,11 +13,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/trading/TradeSet.class */
-public final class TradeSet extends Record {
-    private final HolderSet<VillagerTrade> trades;
-    private final Holder<ContextIntProvider> amount;
-    private final boolean allowDuplicates;
-    private final Optional<Identifier> randomSequence;
+public record TradeSet(HolderSet<VillagerTrade> trades, Holder<ContextIntProvider> amount, boolean allowDuplicates, Optional<Identifier> randomSequence) {
     public static final Codec<TradeSet> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.VILLAGER_TRADE).fieldOf("trades").forGetter((v0) -> {
             return v0.trades();
@@ -166,13 +162,6 @@ public final class TradeSet extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.trading.TradeSet.equals(java.lang.Object):boolean");
-    }
-
-    public TradeSet(HolderSet<VillagerTrade> trades, Holder<ContextIntProvider> amount, boolean allowDuplicates, Optional<Identifier> randomSequence) {
-        this.trades = trades;
-        this.amount = amount;
-        this.allowDuplicates = allowDuplicates;
-        this.randomSequence = randomSequence;
     }
 
     public HolderSet<VillagerTrade> trades() {

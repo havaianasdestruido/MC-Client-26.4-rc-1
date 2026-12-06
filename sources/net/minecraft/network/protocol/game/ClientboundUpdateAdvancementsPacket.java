@@ -16,12 +16,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundUpdateAdvancementsPacket.class */
-public final class ClientboundUpdateAdvancementsPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final boolean shouldReset;
-    private final List<PositionedAdvancement> added;
-    private final Set<Identifier> removed;
-    private final Map<Identifier, AdvancementProgress> progress;
-    private final boolean showAdvancements;
+public record ClientboundUpdateAdvancementsPacket(boolean shouldReset, List<PositionedAdvancement> added, Set<Identifier> removed, Map<Identifier, AdvancementProgress> progress, boolean showAdvancements) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundUpdateAdvancementsPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, (v0) -> {
         return v0.shouldReset();
     }, PositionedAdvancement.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
@@ -172,14 +167,6 @@ public final class ClientboundUpdateAdvancementsPacket extends Record implements
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket.equals(java.lang.Object):boolean");
     }
 
-    public ClientboundUpdateAdvancementsPacket(boolean shouldReset, List<PositionedAdvancement> added, Set<Identifier> removed, Map<Identifier, AdvancementProgress> progress, boolean showAdvancements) {
-        this.shouldReset = shouldReset;
-        this.added = added;
-        this.removed = removed;
-        this.progress = progress;
-        this.showAdvancements = showAdvancements;
-    }
-
     public boolean shouldReset() {
         return this.shouldReset;
     }
@@ -211,10 +198,7 @@ public final class ClientboundUpdateAdvancementsPacket extends Record implements
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundUpdateAdvancementsPacket$PositionedAdvancement.class */
-    public static final class PositionedAdvancement extends Record {
-        private final AdvancementHolder advancement;
-        private final float x;
-        private final float y;
+    public record PositionedAdvancement(AdvancementHolder advancement, float x, float y) {
         public static final StreamCodec<RegistryFriendlyByteBuf, PositionedAdvancement> STREAM_CODEC = StreamCodec.composite(AdvancementHolder.STREAM_CODEC, (v0) -> {
             return v0.advancement();
         }, ByteBufCodecs.FLOAT, (v0) -> {
@@ -362,12 +346,6 @@ public final class ClientboundUpdateAdvancementsPacket extends Record implements
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket.PositionedAdvancement.equals(java.lang.Object):boolean");
-        }
-
-        public PositionedAdvancement(AdvancementHolder advancement, float x, float y) {
-            this.advancement = advancement;
-            this.x = x;
-            this.y = y;
         }
 
         public AdvancementHolder advancement() {

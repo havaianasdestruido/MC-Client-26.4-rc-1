@@ -8,8 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/gamerules/GameRuleCategory.class */
-public final class GameRuleCategory extends Record {
-    private final Identifier id;
+public record GameRuleCategory(Identifier id) {
     private static final List<GameRuleCategory> SORT_ORDER = new ArrayList();
     public static final GameRuleCategory PLAYER = register("player");
     public static final GameRuleCategory MOBS = register("mobs");
@@ -153,10 +152,6 @@ public final class GameRuleCategory extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.gamerules.GameRuleCategory.equals(java.lang.Object):boolean");
-    }
-
-    public GameRuleCategory(Identifier id) {
-        this.id = id;
     }
 
     public Identifier id() {

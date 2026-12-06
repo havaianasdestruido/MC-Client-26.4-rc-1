@@ -177,7 +177,7 @@ public class Raids extends SavedData {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/entity/raid/Raids$RaidWithId.class */
-    public static final class RaidWithId extends Record {
+    public static final class RaidWithId {
         private final int id;
         private final Raid raid;
         public static final Codec<RaidWithId> CODEC = RecordCodecBuilder.create(i -> {

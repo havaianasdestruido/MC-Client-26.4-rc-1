@@ -27,12 +27,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.class */
-public final class ShootProjectileDispenseBehavior extends Record implements DispenseBehavior {
-    private final Vec3 offset;
-    private final double scale;
-    private final float uncertainty;
-    private final float power;
-    private final Optional<DispenseSound> sound;
+public record ShootProjectileDispenseBehavior(Vec3 offset, double scale, float uncertainty, float power, Optional<DispenseSound> sound) implements DispenseBehavior {
     public static final float DEFAULT_UNCERTAINTY = 6.0f;
     public static final float DEFAULT_POWER = 1.1f;
     public static final ShootProjectileDispenseBehavior DEFAULT = builder().build();
@@ -189,14 +184,6 @@ public final class ShootProjectileDispenseBehavior extends Record implements Dis
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.equals(java.lang.Object):boolean");
     }
 
-    public ShootProjectileDispenseBehavior(Vec3 offset, double scale, float uncertainty, float power, Optional<DispenseSound> sound) {
-        this.offset = offset;
-        this.scale = scale;
-        this.uncertainty = uncertainty;
-        this.power = power;
-        this.sound = sound;
-    }
-
     public Vec3 offset() {
         return this.offset;
     }
@@ -218,10 +205,7 @@ public final class ShootProjectileDispenseBehavior extends Record implements Dis
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/dispenser/ShootProjectileDispenseBehavior$DispenseSound.class */
-    public static final class DispenseSound extends Record {
-        private final Holder<SoundEvent> sound;
-        private final FloatProvider volume;
-        private final FloatProvider pitch;
+    public record DispenseSound(Holder<SoundEvent> sound, FloatProvider volume, FloatProvider pitch) {
         public static final Codec<DispenseSound> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.fieldOf("sound").forGetter((v0) -> {
                 return v0.sound();
@@ -369,12 +353,6 @@ public final class ShootProjectileDispenseBehavior extends Record implements Dis
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.DispenseSound.equals(java.lang.Object):boolean");
-        }
-
-        public DispenseSound(Holder<SoundEvent> sound, FloatProvider volume, FloatProvider pitch) {
-            this.sound = sound;
-            this.volume = volume;
-            this.pitch = pitch;
         }
 
         public Holder<SoundEvent> sound() {

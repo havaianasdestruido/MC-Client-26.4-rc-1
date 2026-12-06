@@ -11,14 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.storage.SerializableChunkData;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/ChunkStructureScanner.class */
-public final class ChunkStructureScanner extends Record {
-    private final ChunkScanAccess storageAccess;
-    private final HolderGetter.Provider registryAccess;
-    private final long levelSeed;
-    private final DataFixer fixerUpper;
-    private final ResourceKey<Level> dimension;
-    private final Optional<Identifier> typeNameForDataFixer;
-
+public record ChunkStructureScanner(ChunkScanAccess storageAccess, HolderGetter.Provider registryAccess, long levelSeed, DataFixer fixerUpper, ResourceKey<Level> dimension, Optional<Identifier> typeNameForDataFixer) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,15 +146,6 @@ public final class ChunkStructureScanner extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.storage.ChunkStructureScanner.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkStructureScanner(ChunkScanAccess storageAccess, HolderGetter.Provider registryAccess, long levelSeed, DataFixer fixerUpper, ResourceKey<Level> dimension, Optional<Identifier> typeNameForDataFixer) {
-        this.storageAccess = storageAccess;
-        this.registryAccess = registryAccess;
-        this.levelSeed = levelSeed;
-        this.fixerUpper = fixerUpper;
-        this.dimension = dimension;
-        this.typeNameForDataFixer = typeNameForDataFixer;
     }
 
     public ChunkScanAccess storageAccess() {

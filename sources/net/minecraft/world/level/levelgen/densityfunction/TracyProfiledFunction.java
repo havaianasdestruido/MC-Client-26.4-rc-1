@@ -7,10 +7,7 @@ import net.minecraft.util.Interval;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/TracyProfiledFunction.class */
-public final class TracyProfiledFunction extends Record implements DensityFunction {
-    private final String name;
-    private final DensityFunction function;
-
+public record TracyProfiledFunction(String name, DensityFunction function) implements DensityFunction {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,11 +144,6 @@ public final class TracyProfiledFunction extends Record implements DensityFuncti
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.TracyProfiledFunction.equals(java.lang.Object):boolean");
     }
 
-    public TracyProfiledFunction(String name, DensityFunction function) {
-        this.name = name;
-        this.function = function;
-    }
-
     public String name() {
         return this.name;
     }
@@ -190,10 +182,7 @@ public final class TracyProfiledFunction extends Record implements DensityFuncti
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/TracyProfiledFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final String name;
-        private final DensitySampler sampler;
-
+    public record Sampler(String name, DensitySampler sampler) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -331,11 +320,6 @@ public final class TracyProfiledFunction extends Record implements DensityFuncti
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.TracyProfiledFunction.Sampler.equals(java.lang.Object):boolean");
-        }
-
-        public Sampler(String name, DensitySampler sampler) {
-            this.name = name;
-            this.sampler = sampler;
         }
 
         public String name() {

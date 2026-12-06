@@ -31,12 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/Consumable.class */
-public final class Consumable extends Record {
-    private final float consumeSeconds;
-    private final ItemUseAnimation animation;
-    private final Optional<Holder<SoundEvent>> sound;
-    private final boolean hasConsumeParticles;
-    private final List<ConsumeEffect> onConsumeEffects;
+public record Consumable(float consumeSeconds, ItemUseAnimation animation, Optional<Holder<SoundEvent>> sound, boolean hasConsumeParticles, List<ConsumeEffect> onConsumeEffects) {
     public static final float DEFAULT_CONSUME_SECONDS = 1.6f;
     private static final int CONSUME_EFFECTS_INTERVAL = 4;
     private static final float CONSUME_EFFECTS_START_FRACTION = 0.21875f;
@@ -203,14 +198,6 @@ public final class Consumable extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.Consumable.equals(java.lang.Object):boolean");
-    }
-
-    public Consumable(float consumeSeconds, ItemUseAnimation animation, Optional<Holder<SoundEvent>> sound, boolean hasConsumeParticles, List<ConsumeEffect> onConsumeEffects) {
-        this.consumeSeconds = consumeSeconds;
-        this.animation = animation;
-        this.sound = sound;
-        this.hasConsumeParticles = hasConsumeParticles;
-        this.onConsumeEffects = onConsumeEffects;
     }
 
     public float consumeSeconds() {

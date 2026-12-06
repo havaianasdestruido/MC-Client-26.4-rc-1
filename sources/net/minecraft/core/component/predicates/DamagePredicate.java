@@ -7,9 +7,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/DamagePredicate.class */
-public final class DamagePredicate extends Record implements DataComponentPredicate {
-    private final MinMaxBounds.Ints durability;
-    private final MinMaxBounds.Ints damage;
+public record DamagePredicate(MinMaxBounds.Ints durability, MinMaxBounds.Ints damage) implements DataComponentPredicate {
     public static final Codec<DamagePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("durability", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
             return v0.durability();
@@ -152,11 +150,6 @@ public final class DamagePredicate extends Record implements DataComponentPredic
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.DamagePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public DamagePredicate(MinMaxBounds.Ints durability, MinMaxBounds.Ints damage) {
-        this.durability = durability;
-        this.damage = damage;
     }
 
     public MinMaxBounds.Ints durability() {

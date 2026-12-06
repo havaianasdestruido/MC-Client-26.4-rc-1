@@ -6,9 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.BinaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/FloorModulus.class */
-public final class FloorModulus extends Record implements ContextIntProvider, BinaryProvider<ContextIntProvider> {
-    private final Holder<ContextIntProvider> left;
-    private final Holder<ContextIntProvider> right;
+public record FloorModulus(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) implements ContextIntProvider, BinaryProvider<ContextIntProvider> {
     public static final MapCodec<FloorModulus> MAP_CODEC = BinaryProvider.mapCodec(ContextIntProviders.CODEC, FloorModulus::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,11 +143,6 @@ public final class FloorModulus extends Record implements ContextIntProvider, Bi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.FloorModulus.equals(java.lang.Object):boolean");
-    }
-
-    public FloorModulus(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) {
-        this.left = left;
-        this.right = right;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.BinaryProvider

@@ -7,10 +7,7 @@ import java.util.Optional;
 import net.minecraft.network.chat.Component;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/Message.class */
-public final class Message extends Record {
-    private final Optional<String> literal;
-    private final Optional<String> translatable;
-    private final Optional<List<String>> translatableParams;
+public record Message(Optional<String> literal, Optional<String> translatable, Optional<List<String>> translatableParams) {
     public static final Codec<Message> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.STRING.optionalFieldOf("literal").forGetter((v0) -> {
             return v0.literal();
@@ -155,12 +152,6 @@ public final class Message extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.Message.equals(java.lang.Object):boolean");
-    }
-
-    public Message(Optional<String> literal, Optional<String> translatable, Optional<List<String>> translatableParams) {
-        this.literal = literal;
-        this.translatable = translatable;
-        this.translatableParams = translatableParams;
     }
 
     public Optional<String> literal() {

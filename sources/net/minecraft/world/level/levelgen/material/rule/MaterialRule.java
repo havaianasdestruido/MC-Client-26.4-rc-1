@@ -22,9 +22,7 @@ public interface MaterialRule {
     MapCodec<? extends MaterialRule> codec();
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/rule/MaterialRule$HolderHolder.class */
-    public static final class HolderHolder extends Record implements MaterialRule {
-        private final Holder<MaterialRule> holder;
-
+    public record HolderHolder(Holder<MaterialRule> holder) implements MaterialRule {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -162,10 +160,6 @@ public interface MaterialRule {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.rule.MaterialRule.HolderHolder.equals(java.lang.Object):boolean");
-        }
-
-        public HolderHolder(Holder<MaterialRule> holder) {
-            this.holder = holder;
         }
 
         public Holder<MaterialRule> holder() {

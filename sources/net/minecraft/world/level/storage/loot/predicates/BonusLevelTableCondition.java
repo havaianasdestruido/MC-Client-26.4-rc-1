@@ -16,9 +16,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/BonusLevelTableCondition.class */
-public final class BonusLevelTableCondition extends Record implements LootItemCondition {
-    private final Holder<Enchantment> enchantment;
-    private final List<Float> values;
+public record BonusLevelTableCondition(Holder<Enchantment> enchantment, List<Float> values) implements LootItemCondition {
     public static final MapCodec<BonusLevelTableCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Enchantment.CODEC.fieldOf("enchantment").forGetter((v0) -> {
             return v0.enchantment();
@@ -161,11 +159,6 @@ public final class BonusLevelTableCondition extends Record implements LootItemCo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition.equals(java.lang.Object):boolean");
-    }
-
-    public BonusLevelTableCondition(Holder<Enchantment> enchantment, List<Float> values) {
-        this.enchantment = enchantment;
-        this.values = values;
     }
 
     public Holder<Enchantment> enchantment() {

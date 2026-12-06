@@ -15,12 +15,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/SingleBlockPillarFeature.class */
-public final class SingleBlockPillarFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> block;
-    private final BlockPredicate canReplace;
-    private final Direction direction;
-    private final float chanceToContinue;
-    private final Optional<Holder<PlacedFeature>> capFeature;
+public record SingleBlockPillarFeature(Holder<BlockStateProvider> block, BlockPredicate canReplace, Direction direction, float chanceToContinue, Optional<Holder<PlacedFeature>> capFeature) implements Feature {
     public static final MapCodec<SingleBlockPillarFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("block").forGetter((v0) -> {
             return v0.block();
@@ -171,14 +166,6 @@ public final class SingleBlockPillarFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.SingleBlockPillarFeature.equals(java.lang.Object):boolean");
-    }
-
-    public SingleBlockPillarFeature(Holder<BlockStateProvider> block, BlockPredicate canReplace, Direction direction, float chanceToContinue, Optional<Holder<PlacedFeature>> capFeature) {
-        this.block = block;
-        this.canReplace = canReplace;
-        this.direction = direction;
-        this.chanceToContinue = chanceToContinue;
-        this.capFeature = capFeature;
     }
 
     public Holder<BlockStateProvider> block() {

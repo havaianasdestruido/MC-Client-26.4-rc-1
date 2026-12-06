@@ -17,12 +17,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/RecipeDisplayEntry.class */
-public final class RecipeDisplayEntry extends Record {
-    private final RecipeDisplayId id;
-    private final RecipeDisplay display;
-    private final OptionalInt group;
-    private final RecipeBookCategory category;
-    private final Optional<List<Ingredient>> craftingRequirements;
+public record RecipeDisplayEntry(RecipeDisplayId id, RecipeDisplay display, OptionalInt group, RecipeBookCategory category, Optional<List<Ingredient>> craftingRequirements) {
     public static final StreamCodec<RegistryFriendlyByteBuf, RecipeDisplayEntry> STREAM_CODEC = StreamCodec.composite(RecipeDisplayId.STREAM_CODEC, (v0) -> {
         return v0.id();
     }, RecipeDisplay.STREAM_CODEC, (v0) -> {
@@ -169,14 +164,6 @@ public final class RecipeDisplayEntry extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.RecipeDisplayEntry.equals(java.lang.Object):boolean");
-    }
-
-    public RecipeDisplayEntry(RecipeDisplayId id, RecipeDisplay display, OptionalInt group, RecipeBookCategory category, Optional<List<Ingredient>> craftingRequirements) {
-        this.id = id;
-        this.display = display;
-        this.group = group;
-        this.category = category;
-        this.craftingRequirements = craftingRequirements;
     }
 
     public RecipeDisplayId id() {

@@ -7,8 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/damagesource/FellFromLocation.class */
-public final class FellFromLocation extends Record {
-    private final String id;
+public record FellFromLocation(String id) {
     public static final FellFromLocation GENERIC = new FellFromLocation("generic");
     public static final FellFromLocation LADDER = new FellFromLocation("ladder");
     public static final FellFromLocation VINES = new FellFromLocation("vines");
@@ -152,10 +151,6 @@ public final class FellFromLocation extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.damagesource.FellFromLocation.equals(java.lang.Object):boolean");
-    }
-
-    public FellFromLocation(String id) {
-        this.id = id;
     }
 
     public String id() {

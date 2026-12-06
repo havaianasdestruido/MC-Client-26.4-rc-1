@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDeleteChatPacket.class */
-public final class ClientboundDeleteChatPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final MessageSignature.Packed messageSignature;
+public record ClientboundDeleteChatPacket(MessageSignature.Packed messageSignature) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundDeleteChatPacket> STREAM_CODEC = StreamCodec.composite(MessageSignature.Packed.STREAM_CODEC, (v0) -> {
         return v0.messageSignature();
     }, ClientboundDeleteChatPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundDeleteChatPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDeleteChatPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDeleteChatPacket(MessageSignature.Packed messageSignature) {
-        this.messageSignature = messageSignature;
     }
 
     public MessageSignature.Packed messageSignature() {

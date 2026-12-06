@@ -9,7 +9,7 @@ import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/ClearAllStatusEffectsConsumeEffect.class */
-public final class ClearAllStatusEffectsConsumeEffect extends Record implements ConsumeEffect {
+public final class ClearAllStatusEffectsConsumeEffect implements ConsumeEffect {
     public static final ClearAllStatusEffectsConsumeEffect INSTANCE = new ClearAllStatusEffectsConsumeEffect();
     public static final MapCodec<ClearAllStatusEffectsConsumeEffect> CODEC = MapCodec.unit(INSTANCE);
     public static final StreamCodec<RegistryFriendlyByteBuf, ClearAllStatusEffectsConsumeEffect> STREAM_CODEC = StreamCodec.unit(INSTANCE);

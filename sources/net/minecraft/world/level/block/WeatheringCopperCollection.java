@@ -15,9 +15,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.apache.commons.lang3.function.TriFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/WeatheringCopperCollection.class */
-public final class WeatheringCopperCollection<T> extends Record implements Group<T> {
-    private final ByState<T> weathering;
-    private final ByState<T> waxed;
+public record WeatheringCopperCollection<T>(ByState<T> weathering, ByState<T> waxed) implements Group<T> {
     public static final ByState<WeatheringCopper.WeatherState> STATES = new ByState<>(WeatheringCopper.WeatherState.UNAFFECTED, WeatheringCopper.WeatherState.EXPOSED, WeatheringCopper.WeatherState.WEATHERED, WeatheringCopper.WeatherState.OXIDIZED);
     public static final WeatheringCopperCollection<String> PREFIXES = new WeatheringCopperCollection<>(new ByState(LocalTime.ROOT_LOCALE, "exposed_", "weathered_", "oxidized_"), new ByState("waxed_", "waxed_exposed_", "waxed_weathered_", "waxed_oxidized_"));
 
@@ -157,11 +155,6 @@ public final class WeatheringCopperCollection<T> extends Record implements Group
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.WeatheringCopperCollection.equals(java.lang.Object):boolean");
     }
 
-    public WeatheringCopperCollection(ByState<T> weathering, ByState<T> waxed) {
-        this.weathering = weathering;
-        this.waxed = waxed;
-    }
-
     public ByState<T> weathering() {
         return this.weathering;
     }
@@ -264,12 +257,7 @@ public final class WeatheringCopperCollection<T> extends Record implements Group
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/WeatheringCopperCollection$ByState.class */
-    public static final class ByState<T> extends Record {
-        private final T unaffected;
-        private final T exposed;
-        private final T weathered;
-        private final T oxidized;
-
+    public record ByState<T>(T unaffected, T exposed, T weathered, T oxidized) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -407,13 +395,6 @@ public final class WeatheringCopperCollection<T> extends Record implements Group
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.WeatheringCopperCollection.ByState.equals(java.lang.Object):boolean");
-        }
-
-        public ByState(T unaffected, T exposed, T weathered, T oxidized) {
-            this.unaffected = unaffected;
-            this.exposed = exposed;
-            this.weathered = weathered;
-            this.oxidized = oxidized;
         }
 
         public T unaffected() {

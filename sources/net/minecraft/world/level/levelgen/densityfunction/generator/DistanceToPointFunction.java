@@ -13,9 +13,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DistanceMetric;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/DistanceToPointFunction.class */
-public final class DistanceToPointFunction extends Record implements DensityFunction {
-    private final Vec3i point;
-    private final DistanceMetric metric;
+public record DistanceToPointFunction(Vec3i point, DistanceMetric metric) implements DensityFunction {
     public static final MapCodec<DistanceToPointFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3i.CODEC.fieldOf("point").forGetter((v0) -> {
             return v0.point();
@@ -160,11 +158,6 @@ public final class DistanceToPointFunction extends Record implements DensityFunc
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.DistanceToPointFunction.equals(java.lang.Object):boolean");
     }
 
-    public DistanceToPointFunction(Vec3i point, DistanceMetric metric) {
-        this.point = point;
-        this.metric = metric;
-    }
-
     public Vec3i point() {
         return this.point;
     }
@@ -199,7 +192,7 @@ public final class DistanceToPointFunction extends Record implements DensityFunc
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/DistanceToPointFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final int x;
         private final int y;
         private final int z;

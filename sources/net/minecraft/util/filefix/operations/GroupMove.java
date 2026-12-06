@@ -7,10 +7,7 @@ import java.util.Map;
 import net.minecraft.util.worldupdate.UpgradeProgress;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/operations/GroupMove.class */
-public final class GroupMove extends Record implements FileFixOperation {
-    private final Map<String, String> fromTo;
-    private final List<Move> fixers;
-
+public record GroupMove(Map<String, String> fromTo, List<Move> fixers) implements FileFixOperation {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class GroupMove extends Record implements FileFixOperation {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.operations.GroupMove.equals(java.lang.Object):boolean");
-    }
-
-    public GroupMove(Map<String, String> fromTo, List<Move> fixers) {
-        this.fromTo = fromTo;
-        this.fixers = fixers;
     }
 
     public Map<String, String> fromTo() {

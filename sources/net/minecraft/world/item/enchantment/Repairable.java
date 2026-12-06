@@ -12,8 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/Repairable.class */
-public final class Repairable extends Record {
-    private final HolderSet<Item> items;
+public record Repairable(HolderSet<Item> items) {
     public static final Codec<Repairable> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ITEM).fieldOf("items").forGetter((v0) -> {
             return v0.items();
@@ -157,10 +156,6 @@ public final class Repairable extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.Repairable.equals(java.lang.Object):boolean");
-    }
-
-    public Repairable(HolderSet<Item> items) {
-        this.items = items;
     }
 
     public HolderSet<Item> items() {

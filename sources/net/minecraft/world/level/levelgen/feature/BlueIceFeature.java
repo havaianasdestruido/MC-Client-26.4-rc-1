@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlueIceFeature.class */
-public final class BlueIceFeature extends Record implements Feature {
+public final class BlueIceFeature implements Feature {
     public static final MapCodec<BlueIceFeature> CODEC = MapCodec.unit(BlueIceFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

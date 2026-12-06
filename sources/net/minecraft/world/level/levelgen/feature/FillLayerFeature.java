@@ -13,9 +13,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/FillLayerFeature.class */
-public final class FillLayerFeature extends Record implements Feature {
-    private final int height;
-    private final BlockState state;
+public record FillLayerFeature(int height, BlockState state) implements Feature {
     public static final MapCodec<FillLayerFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.intRange(0, DimensionType.Y_SIZE).fieldOf(Display.TAG_HEIGHT).forGetter((v0) -> {
             return v0.height();
@@ -160,11 +158,6 @@ public final class FillLayerFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.FillLayerFeature.equals(java.lang.Object):boolean");
-    }
-
-    public FillLayerFeature(int height, BlockState state) {
-        this.height = height;
-        this.state = state;
     }
 
     public int height() {

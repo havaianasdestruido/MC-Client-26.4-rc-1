@@ -6,14 +6,7 @@ import java.util.Optional;
 import net.minecraft.world.entity.player.Input;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/InputPredicate.class */
-public final class InputPredicate extends Record {
-    private final Optional<Boolean> forward;
-    private final Optional<Boolean> backward;
-    private final Optional<Boolean> left;
-    private final Optional<Boolean> right;
-    private final Optional<Boolean> jump;
-    private final Optional<Boolean> sneak;
-    private final Optional<Boolean> sprint;
+public record InputPredicate(Optional<Boolean> forward, Optional<Boolean> backward, Optional<Boolean> left, Optional<Boolean> right, Optional<Boolean> jump, Optional<Boolean> sneak, Optional<Boolean> sprint) {
     public static final Codec<InputPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("forward").forGetter((v0) -> {
             return v0.forward();
@@ -166,16 +159,6 @@ public final class InputPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.InputPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public InputPredicate(Optional<Boolean> forward, Optional<Boolean> backward, Optional<Boolean> left, Optional<Boolean> right, Optional<Boolean> jump, Optional<Boolean> sneak, Optional<Boolean> sprint) {
-        this.forward = forward;
-        this.backward = backward;
-        this.left = left;
-        this.right = right;
-        this.jump = jump;
-        this.sneak = sneak;
-        this.sprint = sprint;
     }
 
     public Optional<Boolean> forward() {

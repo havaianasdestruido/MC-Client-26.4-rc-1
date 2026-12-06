@@ -8,16 +8,7 @@ import net.minecraft.world.entity.player.ChatVisiblity;
 import net.minecraft.world.entity.player.Player;
 
 /* loaded from: client (1).jar:net/minecraft/server/level/ClientInformation.class */
-public final class ClientInformation extends Record {
-    private final String language;
-    private final int viewDistance;
-    private final ChatVisiblity chatVisibility;
-    private final boolean chatColors;
-    private final int modelCustomisation;
-    private final HumanoidArm mainHand;
-    private final boolean textFilteringEnabled;
-    private final boolean allowsListing;
-    private final ParticleStatus particleStatus;
+public record ClientInformation(String language, int viewDistance, ChatVisiblity chatVisibility, boolean chatColors, int modelCustomisation, HumanoidArm mainHand, boolean textFilteringEnabled, boolean allowsListing, ParticleStatus particleStatus) {
     public static final int MAX_LANGUAGE_LENGTH = 16;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -154,18 +145,6 @@ public final class ClientInformation extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ClientInformation.equals(java.lang.Object):boolean");
-    }
-
-    public ClientInformation(String language, int viewDistance, ChatVisiblity chatVisibility, boolean chatColors, int modelCustomisation, HumanoidArm mainHand, boolean textFilteringEnabled, boolean allowsListing, ParticleStatus particleStatus) {
-        this.language = language;
-        this.viewDistance = viewDistance;
-        this.chatVisibility = chatVisibility;
-        this.chatColors = chatColors;
-        this.modelCustomisation = modelCustomisation;
-        this.mainHand = mainHand;
-        this.textFilteringEnabled = textFilteringEnabled;
-        this.allowsListing = allowsListing;
-        this.particleStatus = particleStatus;
     }
 
     public String language() {

@@ -13,14 +13,7 @@ import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.material.MaterialRules;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/rule/OreVeinRule.class */
-public final class OreVeinRule extends Record implements MaterialRule {
-    private final BlockState oreBlock;
-    private final BlockState rawOreBlock;
-    private final BlockState fillerBlock;
-    private final float rawOreChance;
-    private final DensityFunction density;
-    private final DensityFunction richness;
-    private final DensityFunction fillerGap;
+public record OreVeinRule(BlockState oreBlock, BlockState rawOreBlock, BlockState fillerBlock, float rawOreChance, DensityFunction density, DensityFunction richness, DensityFunction fillerGap) implements MaterialRule {
     public static final float VEININESS_THRESHOLD = 0.4f;
     public static final int EDGE_ROUNDOFF_BEGIN = 20;
     public static final float MAX_EDGE_ROUNDOFF = 0.2f;
@@ -184,16 +177,6 @@ public final class OreVeinRule extends Record implements MaterialRule {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.rule.OreVeinRule.equals(java.lang.Object):boolean");
-    }
-
-    public OreVeinRule(BlockState oreBlock, BlockState rawOreBlock, BlockState fillerBlock, float rawOreChance, DensityFunction density, DensityFunction richness, DensityFunction fillerGap) {
-        this.oreBlock = oreBlock;
-        this.rawOreBlock = rawOreBlock;
-        this.fillerBlock = fillerBlock;
-        this.rawOreChance = rawOreChance;
-        this.density = density;
-        this.richness = richness;
-        this.fillerGap = fillerGap;
     }
 
     public BlockState oreBlock() {

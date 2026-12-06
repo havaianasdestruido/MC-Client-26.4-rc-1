@@ -9,9 +9,7 @@ import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.util.InclusiveRange;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/metadata/pack/PackMetadataSection.class */
-public final class PackMetadataSection extends Record {
-    private final Component description;
-    private final InclusiveRange<PackFormat> supportedFormats;
+public record PackMetadataSection(Component description, InclusiveRange<PackFormat> supportedFormats) {
     private static final Codec<PackMetadataSection> FALLBACK_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("description").forGetter((v0) -> {
             return v0.description();
@@ -157,11 +155,6 @@ public final class PackMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.metadata.pack.PackMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public PackMetadataSection(Component description, InclusiveRange<PackFormat> supportedFormats) {
-        this.description = description;
-        this.supportedFormats = supportedFormats;
     }
 
     public Component description() {

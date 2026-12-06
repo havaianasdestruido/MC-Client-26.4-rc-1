@@ -60,10 +60,7 @@ public class RealmsSettingsTab extends GridLayoutTab implements RealmsConfigurat
     private RegionSelection preferredRegionSelection;
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/gui/screens/configuration/RealmsSettingsTab$RegionSelection.class */
-    public static final class RegionSelection extends Record {
-        private final RegionSelectionPreference preference;
-        private final RealmsRegion region;
-
+    public record RegionSelection(RegionSelectionPreference preference, RealmsRegion region) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -201,11 +198,6 @@ public class RealmsSettingsTab extends GridLayoutTab implements RealmsConfigurat
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.gui.screens.configuration.RealmsSettingsTab.RegionSelection.equals(java.lang.Object):boolean");
-        }
-
-        public RegionSelection(RegionSelectionPreference preference, RealmsRegion region) {
-            this.preference = preference;
-            this.region = region;
         }
 
         public RegionSelectionPreference preference() {

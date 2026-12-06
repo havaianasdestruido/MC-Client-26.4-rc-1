@@ -6,8 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/NotRuleTest.class */
-public final class NotRuleTest extends Record implements RuleTest {
-    private final RuleTest rule;
+public record NotRuleTest(RuleTest rule) implements RuleTest {
     public static final MapCodec<NotRuleTest> CODEC = RuleTest.CODEC.fieldOf("rule").xmap(NotRuleTest::new, t -> {
         return t.rule;
     });
@@ -146,10 +145,6 @@ public final class NotRuleTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.NotRuleTest.equals(java.lang.Object):boolean");
-    }
-
-    public NotRuleTest(RuleTest rule) {
-        this.rule = rule;
     }
 
     public RuleTest rule() {

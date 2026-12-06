@@ -9,11 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundInteractPacket.class */
-public final class ServerboundInteractPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int entityId;
-    private final InteractionHand hand;
-    private final Vec3 location;
-    private final boolean usingSecondaryAction;
+public record ServerboundInteractPacket(int entityId, InteractionHand hand, Vec3 location, boolean usingSecondaryAction) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundInteractPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, InteractionHand.STREAM_CODEC, (v0) -> {
@@ -160,13 +156,6 @@ public final class ServerboundInteractPacket extends Record implements Packet<Se
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundInteractPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundInteractPacket(int entityId, InteractionHand hand, Vec3 location, boolean usingSecondaryAction) {
-        this.entityId = entityId;
-        this.hand = hand;
-        this.location = location;
-        this.usingSecondaryAction = usingSecondaryAction;
     }
 
     public int entityId() {

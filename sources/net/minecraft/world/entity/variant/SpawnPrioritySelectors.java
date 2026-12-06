@@ -5,8 +5,7 @@ import java.util.List;
 import net.minecraft.world.entity.variant.PriorityProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/SpawnPrioritySelectors.class */
-public final class SpawnPrioritySelectors extends Record {
-    private final List<PriorityProvider.Selector<SpawnContext, SpawnCondition>> selectors;
+public record SpawnPrioritySelectors(List<PriorityProvider.Selector<SpawnContext, SpawnCondition>> selectors) {
     public static final SpawnPrioritySelectors EMPTY = new SpawnPrioritySelectors(List.of());
     public static final Codec<SpawnPrioritySelectors> CODEC = PriorityProvider.Selector.codec(SpawnCondition.CODEC).listOf().xmap(SpawnPrioritySelectors::new, (v0) -> {
         return v0.selectors();
@@ -146,10 +145,6 @@ public final class SpawnPrioritySelectors extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.SpawnPrioritySelectors.equals(java.lang.Object):boolean");
-    }
-
-    public SpawnPrioritySelectors(List<PriorityProvider.Selector<SpawnContext, SpawnCondition>> selectors) {
-        this.selectors = selectors;
     }
 
     public List<PriorityProvider.Selector<SpawnContext, SpawnCondition>> selectors() {

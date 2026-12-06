@@ -8,9 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/UniformInt.class */
-public final class UniformInt extends Record implements IntProvider {
-    private final int minInclusive;
-    private final int maxInclusive;
+public record UniformInt(int minInclusive, int maxInclusive) implements IntProvider {
     public static final MapCodec<UniformInt> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("min_inclusive").forGetter((v0) -> {
             return v0.minInclusive();
@@ -117,11 +115,6 @@ public final class UniformInt extends Record implements IntProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.UniformInt.equals(java.lang.Object):boolean");
-    }
-
-    public UniformInt(int minInclusive, int maxInclusive) {
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     @Override // net.minecraft.util.valueproviders.IntProvider

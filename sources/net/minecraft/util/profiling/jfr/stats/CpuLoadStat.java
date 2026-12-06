@@ -3,11 +3,7 @@ package net.minecraft.util.profiling.jfr.stats;
 import jdk.jfr.consumer.RecordedEvent;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/CpuLoadStat.class */
-public final class CpuLoadStat extends Record {
-    private final double jvm;
-    private final double userJvm;
-    private final double system;
-
+public record CpuLoadStat(double jvm, double userJvm, double system) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,12 +138,6 @@ public final class CpuLoadStat extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.CpuLoadStat.equals(java.lang.Object):boolean");
-    }
-
-    public CpuLoadStat(double jvm, double userJvm, double system) {
-        this.jvm = jvm;
-        this.userJvm = userJvm;
-        this.system = system;
     }
 
     public double jvm() {

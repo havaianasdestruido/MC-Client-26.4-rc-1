@@ -11,12 +11,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundChatPacket.class */
-public final class ServerboundChatPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final String message;
-    private final Instant timeStamp;
-    private final long salt;
-    private final Optional<MessageSignature> signature;
-    private final LastSeenMessages.Update lastSeenMessages;
+public record ServerboundChatPacket(String message, Instant timeStamp, long salt, Optional<MessageSignature> signature, LastSeenMessages.Update lastSeenMessages) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundChatPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(256), (v0) -> {
         return v0.message();
     }, ByteBufCodecs.INSTANT, (v0) -> {
@@ -165,14 +160,6 @@ public final class ServerboundChatPacket extends Record implements Packet<Server
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundChatPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundChatPacket(String message, Instant timeStamp, long salt, Optional<MessageSignature> signature, LastSeenMessages.Update lastSeenMessages) {
-        this.message = message;
-        this.timeStamp = timeStamp;
-        this.salt = salt;
-        this.signature = signature;
-        this.lastSeenMessages = lastSeenMessages;
     }
 
     public String message() {

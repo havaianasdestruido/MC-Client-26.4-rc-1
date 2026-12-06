@@ -10,7 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapDecoration.class */
-public final class MapDecoration extends Record {
+public final class MapDecoration {
     private final Holder<MapDecorationType> type;
     private final byte x;
     private final byte y;

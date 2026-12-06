@@ -14,11 +14,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/DamageSourcePredicate.class */
-public final class DamageSourcePredicate extends Record {
-    private final List<TagPredicate<DamageType>> tags;
-    private final Optional<EntityPredicate> directEntity;
-    private final Optional<EntityPredicate> sourceEntity;
-    private final Optional<Boolean> isDirect;
+public record DamageSourcePredicate(List<TagPredicate<DamageType>> tags, Optional<EntityPredicate> directEntity, Optional<EntityPredicate> sourceEntity, Optional<Boolean> isDirect) {
     public static final Codec<DamageSourcePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(TagPredicate.codec(Registries.DAMAGE_TYPE).listOf().optionalFieldOf("tags", List.of()).forGetter((v0) -> {
             return v0.tags();
@@ -165,13 +161,6 @@ public final class DamageSourcePredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.DamageSourcePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public DamageSourcePredicate(List<TagPredicate<DamageType>> tags, Optional<EntityPredicate> directEntity, Optional<EntityPredicate> sourceEntity, Optional<Boolean> isDirect) {
-        this.tags = tags;
-        this.directEntity = directEntity;
-        this.sourceEntity = sourceEntity;
-        this.isDirect = isDirect;
     }
 
     public List<TagPredicate<DamageType>> tags() {

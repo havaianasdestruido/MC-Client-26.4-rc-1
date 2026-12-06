@@ -13,13 +13,7 @@ import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData.class */
-public final class ClientboundLightUpdatePacketData extends Record {
-    private final BitSet skyYMask;
-    private final BitSet blockYMask;
-    private final BitSet emptySkyYMask;
-    private final BitSet emptyBlockYMask;
-    private final List<byte[]> skyUpdates;
-    private final List<byte[]> blockUpdates;
+public record ClientboundLightUpdatePacketData(BitSet skyYMask, BitSet blockYMask, BitSet emptySkyYMask, BitSet emptyBlockYMask, List<byte[]> skyUpdates, List<byte[]> blockUpdates) {
     private static final StreamCodec<ByteBuf, byte[]> DATA_LAYER_STREAM_CODEC = ByteBufCodecs.byteArray(2048);
     public static final StreamCodec<ByteBuf, ClientboundLightUpdatePacketData> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BIT_SET, (v0) -> {
         return v0.skyYMask();
@@ -169,15 +163,6 @@ public final class ClientboundLightUpdatePacketData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLightUpdatePacketData(BitSet skyYMask, BitSet blockYMask, BitSet emptySkyYMask, BitSet emptyBlockYMask, List<byte[]> skyUpdates, List<byte[]> blockUpdates) {
-        this.skyYMask = skyYMask;
-        this.blockYMask = blockYMask;
-        this.emptySkyYMask = emptySkyYMask;
-        this.emptyBlockYMask = emptyBlockYMask;
-        this.skyUpdates = skyUpdates;
-        this.blockUpdates = blockUpdates;
     }
 
     public BitSet skyYMask() {

@@ -13,15 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.class */
-public final class CommonPlayerSpawnInfo extends Record {
-    private final Holder<DimensionType> dimensionType;
-    private final ResourceKey<Level> dimension;
-    private final GameType gameType;
-    private final Optional<GameType> previousGameType;
-    private final boolean isFlat;
-    private final Optional<GlobalPos> lastDeathLocation;
-    private final int portalCooldown;
-    private final int seaLevel;
+public record CommonPlayerSpawnInfo(Holder<DimensionType> dimensionType, ResourceKey<Level> dimension, GameType gameType, Optional<GameType> previousGameType, boolean isFlat, Optional<GlobalPos> lastDeathLocation, int portalCooldown, int seaLevel) {
     public static final StreamCodec<RegistryFriendlyByteBuf, CommonPlayerSpawnInfo> STREAM_CODEC = StreamCodec.composite(DimensionType.STREAM_CODEC, (v0) -> {
         return v0.dimensionType();
     }, ResourceKey.streamCodec(Registries.DIMENSION), (v0) -> {
@@ -176,17 +168,6 @@ public final class CommonPlayerSpawnInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.CommonPlayerSpawnInfo.equals(java.lang.Object):boolean");
-    }
-
-    public CommonPlayerSpawnInfo(Holder<DimensionType> dimensionType, ResourceKey<Level> dimension, GameType gameType, Optional<GameType> previousGameType, boolean isFlat, Optional<GlobalPos> lastDeathLocation, int portalCooldown, int seaLevel) {
-        this.dimensionType = dimensionType;
-        this.dimension = dimension;
-        this.gameType = gameType;
-        this.previousGameType = previousGameType;
-        this.isFlat = isFlat;
-        this.lastDeathLocation = lastDeathLocation;
-        this.portalCooldown = portalCooldown;
-        this.seaLevel = seaLevel;
     }
 
     public Holder<DimensionType> dimensionType() {

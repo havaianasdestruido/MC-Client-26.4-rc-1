@@ -8,8 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/SculkChargeParticleOptions.class */
-public final class SculkChargeParticleOptions extends Record implements ParticleOptions {
-    private final float roll;
+public record SculkChargeParticleOptions(float roll) implements ParticleOptions {
     public static final MapCodec<SculkChargeParticleOptions> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("roll").forGetter(o -> {
             return Float.valueOf(o.roll);
@@ -157,10 +156,6 @@ public final class SculkChargeParticleOptions extends Record implements Particle
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.SculkChargeParticleOptions.equals(java.lang.Object):boolean");
-    }
-
-    public SculkChargeParticleOptions(float roll) {
-        this.roll = roll;
     }
 
     public float roll() {

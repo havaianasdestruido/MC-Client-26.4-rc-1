@@ -13,9 +13,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.animal.AgeableSoundVariant;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/pig/PigSoundVariant.class */
-public final class PigSoundVariant extends Record implements AgeableSoundVariant<PigSoundSet> {
-    private final PigSoundSet adultSounds;
-    private final PigSoundSet babySounds;
+public record PigSoundVariant(PigSoundSet adultSounds, PigSoundSet babySounds) implements AgeableSoundVariant<PigSoundSet> {
     public static final Codec<PigSoundVariant> DIRECT_CODEC = AgeableSoundVariant.codec(PigSoundSet.CODEC, PigSoundVariant::new);
     public static final Codec<Holder<PigSoundVariant>> CODEC = RegistryCodecs.holder(Registries.PIG_SOUND_VARIANT);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<PigSoundVariant>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.PIG_SOUND_VARIANT);
@@ -156,11 +154,6 @@ public final class PigSoundVariant extends Record implements AgeableSoundVariant
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.pig.PigSoundVariant.equals(java.lang.Object):boolean");
     }
 
-    public PigSoundVariant(PigSoundSet adultSounds, PigSoundSet babySounds) {
-        this.adultSounds = adultSounds;
-        this.babySounds = babySounds;
-    }
-
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // net.minecraft.world.entity.animal.AgeableSoundVariant
     public PigSoundSet adultSounds() {
@@ -174,12 +167,7 @@ public final class PigSoundVariant extends Record implements AgeableSoundVariant
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/pig/PigSoundVariant$PigSoundSet.class */
-    public static final class PigSoundSet extends Record {
-        private final Optional<Holder<SoundEvent>> ambientSound;
-        private final Optional<Holder<SoundEvent>> hurtSound;
-        private final Optional<Holder<SoundEvent>> deathSound;
-        private final Optional<Holder<SoundEvent>> stepSound;
-        private final Optional<Holder<SoundEvent>> eatSound;
+    public record PigSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound, Optional<Holder<SoundEvent>> eatSound) {
         public static final Codec<PigSoundSet> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("ambient_sound").forGetter((v0) -> {
                 return v0.ambientSound();
@@ -331,14 +319,6 @@ public final class PigSoundVariant extends Record implements AgeableSoundVariant
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.pig.PigSoundVariant.PigSoundSet.equals(java.lang.Object):boolean");
-        }
-
-        public PigSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> stepSound, Optional<Holder<SoundEvent>> eatSound) {
-            this.ambientSound = ambientSound;
-            this.hurtSound = hurtSound;
-            this.deathSound = deathSound;
-            this.stepSound = stepSound;
-            this.eatSound = eatSound;
         }
 
         public Optional<Holder<SoundEvent>> ambientSound() {

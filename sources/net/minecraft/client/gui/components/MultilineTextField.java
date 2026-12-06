@@ -397,9 +397,7 @@ public class MultilineTextField {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/MultilineTextField$StringView.class */
-    public static final class StringView extends Record {
-        private final int beginIndex;
-        private final int endIndex;
+    public record StringView(int beginIndex, int endIndex) {
         private static final StringView EMPTY = new StringView(0, 0);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -539,11 +537,6 @@ public class MultilineTextField {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.MultilineTextField.StringView.equals(java.lang.Object):boolean");
-        }
-
-        protected StringView(int beginIndex, int endIndex) {
-            this.beginIndex = beginIndex;
-            this.endIndex = endIndex;
         }
 
         public int beginIndex() {

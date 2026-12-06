@@ -5,11 +5,7 @@ import com.google.common.primitives.Longs;
 import javax.crypto.Mac;
 
 /* loaded from: client (1).jar:net/minecraft/util/crypto/SessionCommonInfo.class */
-public final class SessionCommonInfo extends Record {
-    private final int protocolVersion;
-    private final long salt;
-    private final boolean authenticationRequested;
-
+public record SessionCommonInfo(int protocolVersion, long salt, boolean authenticationRequested) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,12 +140,6 @@ public final class SessionCommonInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.crypto.SessionCommonInfo.equals(java.lang.Object):boolean");
-    }
-
-    public SessionCommonInfo(int protocolVersion, long salt, boolean authenticationRequested) {
-        this.protocolVersion = protocolVersion;
-        this.salt = salt;
-        this.authenticationRequested = authenticationRequested;
     }
 
     public int protocolVersion() {

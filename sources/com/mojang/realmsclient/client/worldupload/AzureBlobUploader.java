@@ -316,7 +316,7 @@ final class AzureBlobUploader {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/realmsclient/client/worldupload/AzureBlobUploader$Block.class */
-    public static final class Block extends Record {
+    public static final class Block {
         private final String id;
         private final long offset;
         private final long length;

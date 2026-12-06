@@ -9,12 +9,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidRotation.class */
-public final class CuboidRotation extends Record {
-    private final Vector3fc origin;
-    private final RotationValue value;
-    private final boolean rescale;
-    private final Matrix4fc transform;
-
+public record CuboidRotation(Vector3fc origin, RotationValue value, boolean rescale, Matrix4fc transform) {
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidRotation$RotationValue.class */
     public interface RotationValue {
         Matrix4f transformation();
@@ -156,13 +151,6 @@ public final class CuboidRotation extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidRotation.equals(java.lang.Object):boolean");
     }
 
-    public CuboidRotation(Vector3fc origin, RotationValue value, boolean rescale, Matrix4fc transform) {
-        this.origin = origin;
-        this.value = value;
-        this.rescale = rescale;
-        this.transform = transform;
-    }
-
     public Vector3fc origin() {
         return this.origin;
     }
@@ -211,10 +199,7 @@ public final class CuboidRotation extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidRotation$SingleAxisRotation.class */
-    public static final class SingleAxisRotation extends Record implements RotationValue {
-        private final Direction.Axis axis;
-        private final float angle;
-
+    public record SingleAxisRotation(Direction.Axis axis, float angle) implements RotationValue {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -354,11 +339,6 @@ public final class CuboidRotation extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidRotation.SingleAxisRotation.equals(java.lang.Object):boolean");
         }
 
-        public SingleAxisRotation(Direction.Axis axis, float angle) {
-            this.axis = axis;
-            this.angle = angle;
-        }
-
         public Direction.Axis axis() {
             return this.axis;
         }
@@ -380,11 +360,7 @@ public final class CuboidRotation extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/CuboidRotation$EulerXYZRotation.class */
-    public static final class EulerXYZRotation extends Record implements RotationValue {
-        private final float x;
-        private final float y;
-        private final float z;
-
+    public record EulerXYZRotation(float x, float y, float z) implements RotationValue {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -522,12 +498,6 @@ public final class CuboidRotation extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.CuboidRotation.EulerXYZRotation.equals(java.lang.Object):boolean");
-        }
-
-        public EulerXYZRotation(float x, float y, float z) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
         }
 
         public float x() {

@@ -13,8 +13,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.RegistryOps;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ClientboundLoginDisconnectPacket.class */
-public final class ClientboundLoginDisconnectPacket extends Record implements Packet<ClientLoginPacketListener> {
-    private final Component reason;
+public record ClientboundLoginDisconnectPacket(Component reason) implements Packet<ClientLoginPacketListener> {
     private static final RegistryOps<JsonElement> OPS = RegistryAccess.EMPTY.createSerializationContext(JsonOps.INSTANCE);
     public static final StreamCodec<ByteBuf, ClientboundLoginDisconnectPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.lenientJson(262144).apply(ByteBufCodecs.fromCodec(OPS, ComponentSerialization.CODEC)), (v0) -> {
         return v0.reason();
@@ -154,10 +153,6 @@ public final class ClientboundLoginDisconnectPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLoginDisconnectPacket(Component reason) {
-        this.reason = reason;
     }
 
     public Component reason() {

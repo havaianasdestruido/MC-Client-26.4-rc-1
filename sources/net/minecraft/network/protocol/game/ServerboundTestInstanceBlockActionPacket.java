@@ -15,10 +15,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.TestInstanceBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundTestInstanceBlockActionPacket.class */
-public final class ServerboundTestInstanceBlockActionPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final BlockPos pos;
-    private final Action action;
-    private final TestInstanceBlockEntity.Data data;
+public record ServerboundTestInstanceBlockActionPacket(BlockPos pos, Action action, TestInstanceBlockEntity.Data data) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundTestInstanceBlockActionPacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.pos();
     }, Action.STREAM_CODEC, (v0) -> {
@@ -161,12 +158,6 @@ public final class ServerboundTestInstanceBlockActionPacket extends Record imple
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundTestInstanceBlockActionPacket(BlockPos pos, Action action, TestInstanceBlockEntity.Data data) {
-        this.pos = pos;
-        this.action = action;
-        this.data = data;
     }
 
     public BlockPos pos() {

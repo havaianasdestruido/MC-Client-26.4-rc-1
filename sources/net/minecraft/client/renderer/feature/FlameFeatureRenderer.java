@@ -66,11 +66,7 @@ public class FlameFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/FlameFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final PoseStack.Pose pose;
-        private final EntityRenderState entityRenderState;
-        private final Quaternionf rotation;
-
+    public record Submit(PoseStack.Pose pose, EntityRenderState entityRenderState, Quaternionf rotation) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -208,12 +204,6 @@ public class FlameFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.FlameFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(PoseStack.Pose pose, EntityRenderState entityRenderState, Quaternionf rotation) {
-            this.pose = pose;
-            this.entityRenderState = entityRenderState;
-            this.rotation = rotation;
         }
 
         public PoseStack.Pose pose() {

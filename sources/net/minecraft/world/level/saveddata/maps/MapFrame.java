@@ -5,10 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapFrame.class */
-public final class MapFrame extends Record {
-    private final BlockPos pos;
-    private final int rotation;
-    private final int entityId;
+public record MapFrame(BlockPos pos, int rotation, int entityId) {
     public static final Codec<MapFrame> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(BlockPos.CODEC.fieldOf("pos").forGetter((v0) -> {
             return v0.pos();
@@ -155,12 +152,6 @@ public final class MapFrame extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.saveddata.maps.MapFrame.equals(java.lang.Object):boolean");
-    }
-
-    public MapFrame(BlockPos pos, int rotation, int entityId) {
-        this.pos = pos;
-        this.rotation = rotation;
-        this.entityId = entityId;
     }
 
     public BlockPos pos() {

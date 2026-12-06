@@ -207,7 +207,7 @@ public class PointedDripstoneBlock extends SpeleothemBlock {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/PointedDripstoneBlock$FluidInfo.class */
-    public static final class FluidInfo extends Record {
+    public static final class FluidInfo {
         private final BlockPos pos;
         private final Fluid fluid;
         private final boolean source;

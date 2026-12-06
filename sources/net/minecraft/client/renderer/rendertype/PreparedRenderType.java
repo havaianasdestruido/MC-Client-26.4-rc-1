@@ -13,12 +13,7 @@ import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.oit.OitStage;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/rendertype/PreparedRenderType.class */
-public final class PreparedRenderType extends Record {
-    private final String name;
-    private final Function<OitStage, RenderPipeline> pipelineProvider;
-    private final GpuBufferSlice dynamicTransforms;
-    private final List<Texture> textures;
-
+public record PreparedRenderType(String name, Function<OitStage, RenderPipeline> pipelineProvider, GpuBufferSlice dynamicTransforms, List<Texture> textures) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,13 +150,6 @@ public final class PreparedRenderType extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.rendertype.PreparedRenderType.equals(java.lang.Object):boolean");
     }
 
-    public PreparedRenderType(String name, Function<OitStage, RenderPipeline> pipelineProvider, GpuBufferSlice dynamicTransforms, List<Texture> textures) {
-        this.name = name;
-        this.pipelineProvider = pipelineProvider;
-        this.dynamicTransforms = dynamicTransforms;
-        this.textures = textures;
-    }
-
     public String name() {
         return this.name;
     }
@@ -212,11 +200,7 @@ public final class PreparedRenderType extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/rendertype/PreparedRenderType$Texture.class */
-    public static final class Texture extends Record {
-        private final String name;
-        private final GpuTextureView textureView;
-        private final GpuSampler sampler;
-
+    public record Texture(String name, GpuTextureView textureView, GpuSampler sampler) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -354,12 +338,6 @@ public final class PreparedRenderType extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.rendertype.PreparedRenderType.Texture.equals(java.lang.Object):boolean");
-        }
-
-        public Texture(String name, GpuTextureView textureView, GpuSampler sampler) {
-            this.name = name;
-            this.textureView = textureView;
-            this.sampler = sampler;
         }
 
         public String name() {

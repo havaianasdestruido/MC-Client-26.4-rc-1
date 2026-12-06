@@ -32,9 +32,7 @@ public class CompositeModel implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/CompositeModel$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final List<ItemModel.Unbaked> models;
-        private final Optional<Transformation> transformation;
+    public record Unbaked(List<ItemModel.Unbaked> models, Optional<Transformation> transformation) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ItemModels.CODEC.listOf().fieldOf("models").forGetter((v0) -> {
                 return v0.models();
@@ -180,11 +178,6 @@ public class CompositeModel implements ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.CompositeModel.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(List<ItemModel.Unbaked> models, Optional<Transformation> transformation) {
-            this.models = models;
-            this.transformation = transformation;
         }
 
         public List<ItemModel.Unbaked> models() {

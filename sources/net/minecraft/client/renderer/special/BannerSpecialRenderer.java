@@ -28,9 +28,7 @@ public class BannerSpecialRenderer implements SpecialModelRenderer<BannerPattern
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/BannerSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements SpecialModelRenderer.Unbaked<BannerPatternLayers> {
-        private final DyeColor baseColor;
-        private final BannerBlock.AttachmentType attachment;
+    public record Unbaked(DyeColor baseColor, BannerBlock.AttachmentType attachment) implements SpecialModelRenderer.Unbaked<BannerPatternLayers> {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(DyeColor.CODEC.fieldOf("color").forGetter((v0) -> {
                 return v0.baseColor();
@@ -176,11 +174,6 @@ public class BannerSpecialRenderer implements SpecialModelRenderer<BannerPattern
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.BannerSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(DyeColor baseColor, BannerBlock.AttachmentType attachment) {
-            this.baseColor = baseColor;
-            this.attachment = attachment;
         }
 
         public DyeColor baseColor() {

@@ -16,11 +16,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/DiskFeature.class */
-public final class DiskFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> stateProvider;
-    private final BlockPredicate target;
-    private final IntProvider radius;
-    private final int halfHeight;
+public record DiskFeature(Holder<BlockStateProvider> stateProvider, BlockPredicate target, IntProvider radius, int halfHeight) implements Feature {
     public static final MapCodec<DiskFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("state_provider").forGetter((v0) -> {
             return v0.stateProvider();
@@ -169,13 +165,6 @@ public final class DiskFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.DiskFeature.equals(java.lang.Object):boolean");
-    }
-
-    public DiskFeature(Holder<BlockStateProvider> stateProvider, BlockPredicate target, IntProvider radius, int halfHeight) {
-        this.stateProvider = stateProvider;
-        this.target = target;
-        this.radius = radius;
-        this.halfHeight = halfHeight;
     }
 
     public Holder<BlockStateProvider> stateProvider() {

@@ -254,10 +254,7 @@ public class RecipeManager implements RecipeAccess {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/RecipeManager$ServerDisplayInfo.class */
-    public static final class ServerDisplayInfo extends Record {
-        private final RecipeDisplayEntry display;
-        private final RecipeHolder<?> parent;
-
+    public record ServerDisplayInfo(RecipeDisplayEntry display, RecipeHolder<?> parent) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -395,11 +392,6 @@ public class RecipeManager implements RecipeAccess {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.RecipeManager.ServerDisplayInfo.equals(java.lang.Object):boolean");
-        }
-
-        public ServerDisplayInfo(RecipeDisplayEntry display, RecipeHolder<?> parent) {
-            this.display = display;
-            this.parent = parent;
         }
 
         public RecipeDisplayEntry display() {

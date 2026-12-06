@@ -6,9 +6,7 @@ import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/triggers/Criterion.class */
-public final class Criterion<T extends CriterionTriggerInstance> extends Record {
-    private final CriterionTrigger<T> trigger;
-    private final T triggerInstance;
+public record Criterion<T extends CriterionTriggerInstance>(CriterionTrigger<T> trigger, T triggerInstance) {
     private static final MapCodec<Criterion<?>> MAP_CODEC = ExtraCodecs.dispatchOptionalValue("trigger", "conditions", CriteriaTriggers.CODEC, (v0) -> {
         return v0.trigger();
     }, Criterion::criterionCodec);
@@ -148,11 +146,6 @@ public final class Criterion<T extends CriterionTriggerInstance> extends Record 
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.Criterion.equals(java.lang.Object):boolean");
-    }
-
-    public Criterion(CriterionTrigger<T> trigger, T triggerInstance) {
-        this.trigger = trigger;
-        this.triggerInstance = triggerInstance;
     }
 
     public CriterionTrigger<T> trigger() {

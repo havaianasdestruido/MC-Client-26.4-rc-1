@@ -388,7 +388,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/PalettedContainer$Data.class */
-    public static final class Data<T> extends Record {
+    public static final class Data<T> {
         private final Configuration configuration;
         private final BitStorage storage;
         private final Palette<T> palette;

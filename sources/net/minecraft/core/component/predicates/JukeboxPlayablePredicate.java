@@ -16,8 +16,7 @@ import net.minecraft.world.item.JukeboxPlayable;
 import net.minecraft.world.item.JukeboxSong;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/JukeboxPlayablePredicate.class */
-public final class JukeboxPlayablePredicate extends Record implements SingleComponentItemPredicate<JukeboxPlayable> {
-    private final Optional<HolderSet<JukeboxSong>> song;
+public record JukeboxPlayablePredicate(Optional<HolderSet<JukeboxSong>> song) implements SingleComponentItemPredicate<JukeboxPlayable> {
     public static final Codec<JukeboxPlayablePredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.JUKEBOX_SONG).optionalFieldOf("song").forGetter((v0) -> {
             return v0.song();
@@ -158,10 +157,6 @@ public final class JukeboxPlayablePredicate extends Record implements SingleComp
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.JukeboxPlayablePredicate.equals(java.lang.Object):boolean");
-    }
-
-    public JukeboxPlayablePredicate(Optional<HolderSet<JukeboxSong>> song) {
-        this.song = song;
     }
 
     public Optional<HolderSet<JukeboxSong>> song() {

@@ -17,9 +17,7 @@ public interface ClientAsset {
     Identifier id();
 
     /* loaded from: client (1).jar:net/minecraft/core/ClientAsset$ResourceTexture.class */
-    public static final class ResourceTexture extends Record implements Texture {
-        private final Identifier id;
-        private final Identifier texturePath;
+    public record ResourceTexture(Identifier id, Identifier texturePath) implements Texture {
         public static final Codec<ResourceTexture> CODEC = Identifier.CODEC.xmap(ResourceTexture::new, (v0) -> {
             return v0.id();
         });
@@ -167,11 +165,6 @@ public interface ClientAsset {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.ClientAsset.ResourceTexture.equals(java.lang.Object):boolean");
         }
 
-        public ResourceTexture(Identifier id, Identifier texturePath) {
-            this.id = id;
-            this.texturePath = texturePath;
-        }
-
         @Override // net.minecraft.core.ClientAsset
         public Identifier id() {
             return this.id;
@@ -190,10 +183,7 @@ public interface ClientAsset {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/ClientAsset$DownloadedTexture.class */
-    public static final class DownloadedTexture extends Record implements Texture {
-        private final Identifier texturePath;
-        private final String url;
-
+    public record DownloadedTexture(Identifier texturePath, String url) implements Texture {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -331,11 +321,6 @@ public interface ClientAsset {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.ClientAsset.DownloadedTexture.equals(java.lang.Object):boolean");
-        }
-
-        public DownloadedTexture(Identifier texturePath, String url) {
-            this.texturePath = texturePath;
-            this.url = url;
         }
 
         @Override // net.minecraft.core.ClientAsset.Texture

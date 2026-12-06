@@ -10,8 +10,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.FireworkExplosion;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/FireworkExplosionPredicate.class */
-public final class FireworkExplosionPredicate extends Record implements SingleComponentItemPredicate<FireworkExplosion> {
-    private final FireworkPredicate predicate;
+public record FireworkExplosionPredicate(FireworkPredicate predicate) implements SingleComponentItemPredicate<FireworkExplosion> {
     public static final Codec<FireworkExplosionPredicate> CODEC = FireworkPredicate.CODEC.xmap(FireworkExplosionPredicate::new, (v0) -> {
         return v0.predicate();
     });
@@ -153,10 +152,7 @@ public final class FireworkExplosionPredicate extends Record implements SingleCo
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/predicates/FireworkExplosionPredicate$FireworkPredicate.class */
-    public static final class FireworkPredicate extends Record implements Predicate<FireworkExplosion> {
-        private final Optional<FireworkExplosion.Shape> shape;
-        private final Optional<Boolean> twinkle;
-        private final Optional<Boolean> trail;
+    public record FireworkPredicate(Optional<FireworkExplosion.Shape> shape, Optional<Boolean> twinkle, Optional<Boolean> trail) implements Predicate<FireworkExplosion> {
         public static final Codec<FireworkPredicate> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(FireworkExplosion.Shape.CODEC.optionalFieldOf("shape").forGetter((v0) -> {
                 return v0.shape();
@@ -306,12 +302,6 @@ public final class FireworkExplosionPredicate extends Record implements SingleCo
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.FireworkExplosionPredicate.FireworkPredicate.equals(java.lang.Object):boolean");
         }
 
-        public FireworkPredicate(Optional<FireworkExplosion.Shape> shape, Optional<Boolean> twinkle, Optional<Boolean> trail) {
-            this.shape = shape;
-            this.twinkle = twinkle;
-            this.trail = trail;
-        }
-
         public Optional<FireworkExplosion.Shape> shape() {
             return this.shape;
         }
@@ -337,10 +327,6 @@ public final class FireworkExplosionPredicate extends Record implements SingleCo
             }
             return true;
         }
-    }
-
-    public FireworkExplosionPredicate(FireworkPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public FireworkPredicate predicate() {

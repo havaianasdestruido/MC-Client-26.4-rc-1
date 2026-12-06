@@ -17,8 +17,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BambooFeature.class */
-public final class BambooFeature extends Record implements Feature {
-    private final float probability;
+public record BambooFeature(float probability) implements Feature {
     private static final BlockState BAMBOO_TRUNK = Blocks.BAMBOO.defaultBlockState().setValue(BambooStalkBlock.AGE, 1).setValue(BambooStalkBlock.LEAVES, BambooLeaves.NONE).setValue(BambooStalkBlock.STAGE, 0);
     private static final BlockState BAMBOO_FINAL_LARGE = BAMBOO_TRUNK.setValue(BambooStalkBlock.LEAVES, BambooLeaves.LARGE).setValue(BambooStalkBlock.STAGE, 1);
     private static final BlockState BAMBOO_TOP_LARGE = BAMBOO_TRUNK.setValue(BambooStalkBlock.LEAVES, BambooLeaves.LARGE);
@@ -165,10 +164,6 @@ public final class BambooFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BambooFeature.equals(java.lang.Object):boolean");
-    }
-
-    public BambooFeature(float probability) {
-        this.probability = probability;
     }
 
     public float probability() {

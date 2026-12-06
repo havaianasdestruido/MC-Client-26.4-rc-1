@@ -4,9 +4,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
 
 /* loaded from: client (1).jar:net/minecraft/server/level/ColumnPos.class */
-public final class ColumnPos extends Record {
-    private final int x;
-    private final int z;
+public record ColumnPos(int x, int z) {
     private static final long COORD_BITS = 32;
     private static final long COORD_MASK = 4294967295L;
 
@@ -54,11 +52,6 @@ public final class ColumnPos extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ColumnPos.equals(java.lang.Object):boolean");
-    }
-
-    public ColumnPos(int x, int z) {
-        this.x = x;
-        this.z = z;
     }
 
     public int x() {

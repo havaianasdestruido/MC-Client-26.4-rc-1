@@ -51,10 +51,7 @@ public class InventoryChangeTrigger extends SimpleCriterionTrigger<TriggerInstan
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/InventoryChangeTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Slots slots;
-        private final List<ItemPredicate> items;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Slots slots, List<ItemPredicate> items) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -204,12 +201,6 @@ public class InventoryChangeTrigger extends SimpleCriterionTrigger<TriggerInstan
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance.equals(java.lang.Object):boolean");
         }
 
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Slots slots, List<ItemPredicate> items) {
-            this.player = player;
-            this.slots = slots;
-            this.items = items;
-        }
-
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance
         public Optional<Holder<LootItemCondition>> player() {
             return this.player;
@@ -270,10 +261,7 @@ public class InventoryChangeTrigger extends SimpleCriterionTrigger<TriggerInstan
         }
 
         /* loaded from: client (1).jar:net/minecraft/advancements/triggers/InventoryChangeTrigger$TriggerInstance$Slots.class */
-        public static final class Slots extends Record {
-            private final MinMaxBounds.Ints occupied;
-            private final MinMaxBounds.Ints full;
-            private final MinMaxBounds.Ints empty;
+        public record Slots(MinMaxBounds.Ints occupied, MinMaxBounds.Ints full, MinMaxBounds.Ints empty) {
             public static final Codec<Slots> CODEC = RecordCodecBuilder.create(i -> {
                 return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("occupied", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
                     return v0.occupied();
@@ -410,12 +398,6 @@ public class InventoryChangeTrigger extends SimpleCriterionTrigger<TriggerInstan
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance.Slots.equals(java.lang.Object):boolean");
-            }
-
-            public Slots(MinMaxBounds.Ints occupied, MinMaxBounds.Ints full, MinMaxBounds.Ints empty) {
-                this.occupied = occupied;
-                this.full = full;
-                this.empty = empty;
             }
 
             public MinMaxBounds.Ints occupied() {

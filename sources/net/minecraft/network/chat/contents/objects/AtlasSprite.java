@@ -7,9 +7,7 @@ import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/objects/AtlasSprite.class */
-public final class AtlasSprite extends Record implements ObjectInfo {
-    private final Identifier atlas;
-    private final Identifier sprite;
+public record AtlasSprite(Identifier atlas, Identifier sprite) implements ObjectInfo {
     public static final Identifier DEFAULT_ATLAS = AtlasIds.BLOCKS;
     public static final MapCodec<AtlasSprite> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.optionalFieldOf("atlas", DEFAULT_ATLAS).forGetter((v0) -> {
@@ -153,11 +151,6 @@ public final class AtlasSprite extends Record implements ObjectInfo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.objects.AtlasSprite.equals(java.lang.Object):boolean");
-    }
-
-    public AtlasSprite(Identifier atlas, Identifier sprite) {
-        this.atlas = atlas;
-        this.sprite = sprite;
     }
 
     public Identifier atlas() {

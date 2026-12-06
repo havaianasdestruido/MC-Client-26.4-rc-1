@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundEditBookPacket.class */
-public final class ServerboundEditBookPacket extends Record implements Packet<ServerGamePacketListener> {
+public final class ServerboundEditBookPacket implements Packet<ServerGamePacketListener> {
     private final int slot;
     private final List<String> pages;
     private final Optional<String> title;

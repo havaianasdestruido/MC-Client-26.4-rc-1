@@ -25,19 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ExplodeEffect.class */
-public final class ExplodeEffect extends Record implements EnchantmentEntityEffect {
-    private final boolean attributeToUser;
-    private final Optional<Holder<DamageType>> damageType;
-    private final Optional<LevelBasedValue> knockbackMultiplier;
-    private final Optional<HolderSet<Block>> immuneBlocks;
-    private final Vec3 offset;
-    private final LevelBasedValue radius;
-    private final boolean createFire;
-    private final Level.ExplosionInteraction blockInteraction;
-    private final Optional<ParticleOptions> smallParticle;
-    private final Optional<ParticleOptions> largeParticle;
-    private final WeightedList<ExplosionParticleInfo> blockParticles;
-    private final Optional<Holder<SoundEvent>> sound;
+public record ExplodeEffect(boolean attributeToUser, Optional<Holder<DamageType>> damageType, Optional<LevelBasedValue> knockbackMultiplier, Optional<HolderSet<Block>> immuneBlocks, Vec3 offset, LevelBasedValue radius, boolean createFire, Level.ExplosionInteraction blockInteraction, Optional<ParticleOptions> smallParticle, Optional<ParticleOptions> largeParticle, WeightedList<ExplosionParticleInfo> blockParticles, Optional<Holder<SoundEvent>> sound) implements EnchantmentEntityEffect {
     public static final MapCodec<ExplodeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("attribute_to_user", false).forGetter((v0) -> {
             return v0.attributeToUser();
@@ -202,21 +190,6 @@ public final class ExplodeEffect extends Record implements EnchantmentEntityEffe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ExplodeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public ExplodeEffect(boolean attributeToUser, Optional<Holder<DamageType>> damageType, Optional<LevelBasedValue> knockbackMultiplier, Optional<HolderSet<Block>> immuneBlocks, Vec3 offset, LevelBasedValue radius, boolean createFire, Level.ExplosionInteraction blockInteraction, Optional<ParticleOptions> smallParticle, Optional<ParticleOptions> largeParticle, WeightedList<ExplosionParticleInfo> blockParticles, Optional<Holder<SoundEvent>> sound) {
-        this.attributeToUser = attributeToUser;
-        this.damageType = damageType;
-        this.knockbackMultiplier = knockbackMultiplier;
-        this.immuneBlocks = immuneBlocks;
-        this.offset = offset;
-        this.radius = radius;
-        this.createFire = createFire;
-        this.blockInteraction = blockInteraction;
-        this.smallParticle = smallParticle;
-        this.largeParticle = largeParticle;
-        this.blockParticles = blockParticles;
-        this.sound = sound;
     }
 
     public boolean attributeToUser() {

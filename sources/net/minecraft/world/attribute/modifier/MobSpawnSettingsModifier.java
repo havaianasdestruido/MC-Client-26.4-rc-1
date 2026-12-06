@@ -27,7 +27,7 @@ public interface MobSpawnSettingsModifier extends AttributeModifier<MobSpawnSett
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/attribute/modifier/MobSpawnSettingsModifier$Overlay.class */
-    public static final class Overlay extends Record implements MobSpawnSettingsModifier {
+    public static final class Overlay implements MobSpawnSettingsModifier {
         private static final Overlay INSTANCE = new Overlay();
         private static final MobCategory[] ALL_CATEGORIES = MobCategory.values();
 

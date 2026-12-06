@@ -417,11 +417,7 @@ public final class TrialSpawner {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/trialspawner/TrialSpawner$FullConfig.class */
-    public static final class FullConfig extends Record {
-        private final Holder<TrialSpawnerConfig> normal;
-        private final Holder<TrialSpawnerConfig> ominous;
-        private final int targetCooldownLength;
-        private final int requiredPlayerRange;
+    public record FullConfig(Holder<TrialSpawnerConfig> normal, Holder<TrialSpawnerConfig> ominous, int targetCooldownLength, int requiredPlayerRange) {
         public static final MapCodec<FullConfig> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(TrialSpawnerConfig.CODEC.optionalFieldOf("normal_config", Holder.direct(TrialSpawnerConfig.DEFAULT)).forGetter((v0) -> {
                 return v0.normal();
@@ -574,13 +570,6 @@ public final class TrialSpawner {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.FullConfig.equals(java.lang.Object):boolean");
-        }
-
-        public FullConfig(Holder<TrialSpawnerConfig> normal, Holder<TrialSpawnerConfig> ominous, int targetCooldownLength, int requiredPlayerRange) {
-            this.normal = normal;
-            this.ominous = ominous;
-            this.targetCooldownLength = targetCooldownLength;
-            this.requiredPlayerRange = requiredPlayerRange;
         }
 
         public Holder<TrialSpawnerConfig> normal() {

@@ -80,7 +80,7 @@ public class RecipeToast implements Toast {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/toasts/RecipeToast$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final ItemStack categoryItem;
         private final ItemStack unlockedItem;
 

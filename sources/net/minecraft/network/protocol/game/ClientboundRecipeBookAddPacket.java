@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket.class */
-public final class ClientboundRecipeBookAddPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final List<Entry> entries;
-    private final boolean replace;
+public record ClientboundRecipeBookAddPacket(List<Entry> entries, boolean replace) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundRecipeBookAddPacket> STREAM_CODEC = StreamCodec.composite(Entry.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.entries();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -156,11 +154,6 @@ public final class ClientboundRecipeBookAddPacket extends Record implements Pack
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket.equals(java.lang.Object):boolean");
     }
 
-    public ClientboundRecipeBookAddPacket(List<Entry> entries, boolean replace) {
-        this.entries = entries;
-        this.replace = replace;
-    }
-
     public List<Entry> entries() {
         return this.entries;
     }
@@ -180,9 +173,7 @@ public final class ClientboundRecipeBookAddPacket extends Record implements Pack
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket$Entry.class */
-    public static final class Entry extends Record {
-        private final RecipeDisplayEntry contents;
-        private final byte flags;
+    public record Entry(RecipeDisplayEntry contents, byte flags) {
         public static final byte FLAG_NOTIFICATION = 1;
         public static final byte FLAG_HIGHLIGHT = 2;
         public static final StreamCodec<RegistryFriendlyByteBuf, Entry> STREAM_CODEC = StreamCodec.composite(RecipeDisplayEntry.STREAM_CODEC, (v0) -> {
@@ -330,11 +321,6 @@ public final class ClientboundRecipeBookAddPacket extends Record implements Pack
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(RecipeDisplayEntry contents, byte flags) {
-            this.contents = contents;
-            this.flags = flags;
         }
 
         public RecipeDisplayEntry contents() {

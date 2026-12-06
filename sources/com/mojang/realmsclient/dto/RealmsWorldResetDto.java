@@ -4,18 +4,12 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Set;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RealmsWorldResetDto.class */
-public final class RealmsWorldResetDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("seed")
-    private final String seed;
-    @SerializedName("worldTemplateId")
-    private final long worldTemplateId;
-    @SerializedName("levelType")
-    private final int levelType;
-    @SerializedName("generateStructures")
-    private final boolean generateStructures;
-    @SerializedName("experiments")
-    private final Set<String> experiments;
-
+public record RealmsWorldResetDto(@SerializedName(      )
+    private final String seed, @SerializedName(                 )
+    private final long worldTemplateId, @SerializedName(           )
+    private final int levelType, @SerializedName(                    )
+    private final boolean generateStructures, @SerializedName(             )
+    private final Set<String> experiments) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,14 +144,6 @@ public final class RealmsWorldResetDto extends Record implements ReflectionBased
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RealmsWorldResetDto.equals(java.lang.Object):boolean");
-    }
-
-    public RealmsWorldResetDto(String seed, long worldTemplateId, int levelType, boolean generateStructures, Set<String> experiments) {
-        this.seed = seed;
-        this.worldTemplateId = worldTemplateId;
-        this.levelType = levelType;
-        this.generateStructures = generateStructures;
-        this.experiments = experiments;
     }
 
     @SerializedName("seed")

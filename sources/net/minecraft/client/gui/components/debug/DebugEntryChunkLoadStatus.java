@@ -27,7 +27,7 @@ public class DebugEntryChunkLoadStatus implements DebugScreenEntry {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/debug/DebugEntryChunkLoadStatus$Renderer.class */
-    private static final class Renderer extends Record implements DebugCustomRenderer {
+    private static final class Renderer implements DebugCustomRenderer {
         private final ChunkLoadStatusView statusView;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

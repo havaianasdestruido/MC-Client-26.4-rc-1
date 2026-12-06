@@ -18,11 +18,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/ProjectedRandomPatchySquare.class */
-public final class ProjectedRandomPatchySquare extends Record implements Feature {
-    private final Holder<BlockStateProvider> block;
-    private final BlockPredicate projectThrough;
-    private final IntProvider size;
-    private final int maxProjectionHeight;
+public record ProjectedRandomPatchySquare(Holder<BlockStateProvider> block, BlockPredicate projectThrough, IntProvider size, int maxProjectionHeight) implements Feature {
     public static final MapCodec<ProjectedRandomPatchySquare> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("block").forGetter((v0) -> {
             return v0.block();
@@ -171,13 +167,6 @@ public final class ProjectedRandomPatchySquare extends Record implements Feature
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.ProjectedRandomPatchySquare.equals(java.lang.Object):boolean");
-    }
-
-    public ProjectedRandomPatchySquare(Holder<BlockStateProvider> block, BlockPredicate projectThrough, IntProvider size, int maxProjectionHeight) {
-        this.block = block;
-        this.projectThrough = projectThrough;
-        this.size = size;
-        this.maxProjectionHeight = maxProjectionHeight;
     }
 
     public Holder<BlockStateProvider> block() {

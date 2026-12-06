@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.common.ClientboundStoreCookiePacket;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/cookie/ServerboundCookieResponsePacket.class */
-public final class ServerboundCookieResponsePacket extends Record implements Packet<ServerCookiePacketListener> {
-    private final Identifier key;
-    private final byte[] payload;
+public record ServerboundCookieResponsePacket(Identifier key, byte[] payload) implements Packet<ServerCookiePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundCookieResponsePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundCookieResponsePacket::new);
@@ -149,11 +147,6 @@ public final class ServerboundCookieResponsePacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundCookieResponsePacket(Identifier key, byte[] payload) {
-        this.key = key;
-        this.payload = payload;
     }
 
     public Identifier key() {

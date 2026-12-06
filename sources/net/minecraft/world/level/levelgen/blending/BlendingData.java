@@ -399,10 +399,7 @@ public class BlendingData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blending/BlendingData$Packed.class */
-    public static final class Packed extends Record {
-        private final int minSection;
-        private final int maxSection;
-        private final Optional<float[]> heights;
+    public record Packed(int minSection, int maxSection, Optional<float[]> heights) {
         private static final Codec<float[]> FLOAT_ARRAY_CODEC = Codec.FLOAT.listOf().xmap((v0) -> {
             return Floats.toArray(v0);
         }, Floats::asList);
@@ -555,12 +552,6 @@ public class BlendingData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blending.BlendingData.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(int minSection, int maxSection, Optional<float[]> heights) {
-            this.minSection = minSection;
-            this.maxSection = maxSection;
-            this.heights = heights;
         }
 
         public int minSection() {

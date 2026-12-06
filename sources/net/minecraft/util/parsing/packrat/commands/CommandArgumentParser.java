@@ -80,10 +80,7 @@ public interface CommandArgumentParser<S extends CommandParserState, T> {
         HolderGetter.Provider registries();
 
         /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/commands/CommandArgumentParser$RegistryAwareState$Simple.class */
-        public static final class Simple extends Record implements RegistryAwareState {
-            private final StringReader reader;
-            private final HolderGetter.Provider registries;
-
+        public record Simple(StringReader reader, HolderGetter.Provider registries) implements RegistryAwareState {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -209,11 +206,6 @@ public interface CommandArgumentParser<S extends CommandParserState, T> {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.commands.CommandArgumentParser.RegistryAwareState.Simple.equals(java.lang.Object):boolean");
-            }
-
-            public Simple(StringReader reader, HolderGetter.Provider registries) {
-                this.reader = reader;
-                this.registries = registries;
             }
 
             @Override // net.minecraft.util.parsing.packrat.commands.CommandParserState

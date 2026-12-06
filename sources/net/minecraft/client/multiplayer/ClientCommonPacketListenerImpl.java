@@ -456,7 +456,7 @@ public abstract class ClientCommonPacketListenerImpl implements ClientCommonPack
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl$DeferredPacket.class */
-    public static final class DeferredPacket extends Record {
+    public static final class DeferredPacket {
         private final Packet<? extends ServerboundPacketListener> packet;
         private final BooleanSupplier sendCondition;
         private final long expirationTime;
@@ -637,7 +637,7 @@ public abstract class ClientCommonPacketListenerImpl implements ClientCommonPack
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl$PackConfirmScreen$PendingRequest.class */
-        public static final class PendingRequest extends Record {
+        public static final class PendingRequest {
             private final UUID id;
             private final URL url;
             private final String hash;

@@ -4,7 +4,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/DensityVolume.class */
-public final class DensityVolume extends Record {
+public final class DensityVolume {
     private final int sizeX;
     private final int sizeY;
     private final int sizeZ;

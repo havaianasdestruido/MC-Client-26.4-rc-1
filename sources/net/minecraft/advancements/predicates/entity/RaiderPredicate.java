@@ -8,9 +8,7 @@ import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/RaiderPredicate.class */
-public final class RaiderPredicate extends Record implements EntitySubPredicate {
-    private final boolean hasRaid;
-    private final boolean isCaptain;
+public record RaiderPredicate(boolean hasRaid, boolean isCaptain) implements EntitySubPredicate {
     public static final Codec<RaiderPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("has_raid", false).forGetter((v0) -> {
             return v0.hasRaid();
@@ -156,11 +154,6 @@ public final class RaiderPredicate extends Record implements EntitySubPredicate 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.RaiderPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public RaiderPredicate(boolean hasRaid, boolean isCaptain) {
-        this.hasRaid = hasRaid;
-        this.isCaptain = isCaptain;
     }
 
     public boolean hasRaid() {

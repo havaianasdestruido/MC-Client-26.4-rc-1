@@ -10,12 +10,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.world.entity.EquipmentSlot;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/ArmorModelSet.class */
-public final class ArmorModelSet<T> extends Record {
-    private final T head;
-    private final T chest;
-    private final T legs;
-    private final T feet;
-
+public record ArmorModelSet<T>(T head, T chest, T legs, T feet) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,13 +145,6 @@ public final class ArmorModelSet<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.entity.ArmorModelSet.equals(java.lang.Object):boolean");
-    }
-
-    public ArmorModelSet(T head, T chest, T legs, T feet) {
-        this.head = head;
-        this.chest = chest;
-        this.legs = legs;
-        this.feet = feet;
     }
 
     public T head() {

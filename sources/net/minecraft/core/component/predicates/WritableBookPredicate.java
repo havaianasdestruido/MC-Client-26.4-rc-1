@@ -12,8 +12,7 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.component.WritableBookContent;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/WritableBookPredicate.class */
-public final class WritableBookPredicate extends Record implements SingleComponentItemPredicate<WritableBookContent> {
-    private final Optional<CollectionPredicate<Filterable<String>, PagePredicate>> pages;
+public record WritableBookPredicate(Optional<CollectionPredicate<Filterable<String>, PagePredicate>> pages) implements SingleComponentItemPredicate<WritableBookContent> {
     public static final Codec<WritableBookPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CollectionPredicate.codec(PagePredicate.CODEC).optionalFieldOf("pages").forGetter((v0) -> {
             return v0.pages();
@@ -157,8 +156,7 @@ public final class WritableBookPredicate extends Record implements SingleCompone
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/predicates/WritableBookPredicate$PagePredicate.class */
-    public static final class PagePredicate extends Record implements Predicate<Filterable<String>> {
-        private final String contents;
+    public record PagePredicate(String contents) implements Predicate<Filterable<String>> {
         public static final Codec<PagePredicate> CODEC = Codec.STRING.xmap(PagePredicate::new, (v0) -> {
             return v0.contents();
         });
@@ -302,10 +300,6 @@ public final class WritableBookPredicate extends Record implements SingleCompone
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.WritableBookPredicate.PagePredicate.equals(java.lang.Object):boolean");
         }
 
-        public PagePredicate(String contents) {
-            this.contents = contents;
-        }
-
         public String contents() {
             return this.contents;
         }
@@ -314,10 +308,6 @@ public final class WritableBookPredicate extends Record implements SingleCompone
         public boolean test(final Filterable<String> value) {
             return value.raw().equals(this.contents);
         }
-    }
-
-    public WritableBookPredicate(Optional<CollectionPredicate<Filterable<String>, PagePredicate>> pages) {
-        this.pages = pages;
     }
 
     public Optional<CollectionPredicate<Filterable<String>, PagePredicate>> pages() {

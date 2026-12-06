@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundCustomChatCompletionsPacket.class */
-public final class ClientboundCustomChatCompletionsPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Action action;
-    private final List<String> entries;
+public record ClientboundCustomChatCompletionsPacket(Action action, List<String> entries) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundCustomChatCompletionsPacket> STREAM_CODEC = StreamCodec.composite(Action.STREAM_CODEC, (v0) -> {
         return v0.action();
     }, ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), (v0) -> {
@@ -151,11 +149,6 @@ public final class ClientboundCustomChatCompletionsPacket extends Record impleme
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundCustomChatCompletionsPacket(Action action, List<String> entries) {
-        this.action = action;
-        this.entries = entries;
     }
 
     public Action action() {

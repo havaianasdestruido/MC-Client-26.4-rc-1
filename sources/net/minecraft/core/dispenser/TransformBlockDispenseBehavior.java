@@ -16,8 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/core/dispenser/TransformBlockDispenseBehavior.class */
-public final class TransformBlockDispenseBehavior extends Record implements DispenseBehavior {
-    private final Holder<BlockTransformer> transformer;
+public record TransformBlockDispenseBehavior(Holder<BlockTransformer> transformer) implements DispenseBehavior {
     public static final MapCodec<TransformBlockDispenseBehavior> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockTransformer.CODEC.fieldOf("transformer").forGetter((v0) -> {
             return v0.transformer();
@@ -158,10 +157,6 @@ public final class TransformBlockDispenseBehavior extends Record implements Disp
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.dispenser.TransformBlockDispenseBehavior.equals(java.lang.Object):boolean");
-    }
-
-    public TransformBlockDispenseBehavior(Holder<BlockTransformer> transformer) {
-        this.transformer = transformer;
     }
 
     public Holder<BlockTransformer> transformer() {

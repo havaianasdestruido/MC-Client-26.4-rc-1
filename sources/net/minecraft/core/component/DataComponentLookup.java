@@ -63,7 +63,7 @@ public class DataComponentLookup<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentLookup$ComponentStorage.class */
-    public static final class ComponentStorage<C, T> extends Record {
+    public static final class ComponentStorage<C, T> {
         private final Multimap<C, Holder<T>> valueToComponent;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

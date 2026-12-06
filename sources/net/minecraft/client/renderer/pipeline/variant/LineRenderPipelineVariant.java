@@ -7,11 +7,7 @@ import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/LineRenderPipelineVariant.class */
-public final class LineRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final ColorTargetState nonOitColorTargetState;
-    private final DepthStencilState nonOitDepthStencilState;
-    private final boolean supportsOit;
+public record LineRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, boolean supportsOit) implements RenderPipelineVariant {
     private static final VariantValuesList<LineRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final LineRenderPipelineVariant SOLID = VALUES.add(new LineRenderPipelineVariant("solid", ColorTargetState.DEFAULT, DepthStencilState.DEFAULT, false));
     public static final LineRenderPipelineVariant SOLID_WITH_DEPTH_BIAS = VALUES.add(new LineRenderPipelineVariant("solid_with_depth_bias", ColorTargetState.DEFAULT, new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true, 1.0f, 1.0f), true));
@@ -152,13 +148,6 @@ public final class LineRenderPipelineVariant extends Record implements RenderPip
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public LineRenderPipelineVariant(String name, ColorTargetState nonOitColorTargetState, DepthStencilState nonOitDepthStencilState, boolean supportsOit) {
-        this.name = name;
-        this.nonOitColorTargetState = nonOitColorTargetState;
-        this.nonOitDepthStencilState = nonOitDepthStencilState;
-        this.supportsOit = supportsOit;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

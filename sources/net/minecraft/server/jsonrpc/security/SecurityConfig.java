@@ -3,8 +3,7 @@ package net.minecraft.server.jsonrpc.security;
 import java.security.SecureRandom;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/security/SecurityConfig.class */
-public final class SecurityConfig extends Record {
-    private final String secretKey;
+public record SecurityConfig(String secretKey) {
     private static final String SECRET_KEY_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -141,10 +140,6 @@ public final class SecurityConfig extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.security.SecurityConfig.equals(java.lang.Object):boolean");
-    }
-
-    public SecurityConfig(String secretKey) {
-        this.secretKey = secretKey;
     }
 
     public String secretKey() {

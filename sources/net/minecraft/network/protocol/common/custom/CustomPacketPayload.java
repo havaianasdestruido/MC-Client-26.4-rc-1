@@ -25,9 +25,7 @@ public interface CustomPacketPayload {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type.class */
-    public static final class Type<T extends CustomPacketPayload> extends Record {
-        private final Identifier id;
-
+    public record Type<T extends CustomPacketPayload>(Identifier id) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -167,10 +165,6 @@ public interface CustomPacketPayload {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type.equals(java.lang.Object):boolean");
         }
 
-        public Type(Identifier id) {
-            this.id = id;
-        }
-
         public Identifier id() {
             return this.id;
         }
@@ -181,10 +175,7 @@ public interface CustomPacketPayload {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/common/custom/CustomPacketPayload$TypeAndCodec.class */
-    public static final class TypeAndCodec<B extends FriendlyByteBuf, T extends CustomPacketPayload> extends Record {
-        private final Type<T> type;
-        private final StreamCodec<? super B, T> codec;
-
+    public record TypeAndCodec<B extends FriendlyByteBuf, T extends CustomPacketPayload>(Type<T> type, StreamCodec<? super B, T> codec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -322,11 +313,6 @@ public interface CustomPacketPayload {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.custom.CustomPacketPayload.TypeAndCodec.equals(java.lang.Object):boolean");
-        }
-
-        public TypeAndCodec(Type<T> type, StreamCodec<? super B, T> codec) {
-            this.type = type;
-            this.codec = codec;
         }
 
         public Type<T> type() {

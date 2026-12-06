@@ -14,7 +14,7 @@ import net.minecraft.util.SignatureUpdater;
 import net.minecraft.util.SignatureValidator;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/MessageSignature.class */
-public final class MessageSignature extends Record {
+public final class MessageSignature {
     private final byte[] bytes;
     public static final Codec<MessageSignature> CODEC = ExtraCodecs.BASE64_STRING.xmap(MessageSignature::new, (v0) -> {
         return v0.bytes();
@@ -86,9 +86,7 @@ public final class MessageSignature extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/MessageSignature$Packed.class */
-    public static final class Packed extends Record {
-        private final int id;
-        private final MessageSignature fullSignature;
+    public record Packed(int id, MessageSignature fullSignature) {
         public static final int FULL_SIGNATURE = -1;
         public static final StreamCodec<ByteBuf, Packed> STREAM_CODEC = StreamCodec.of(Packed::write, Packed::read);
 
@@ -229,11 +227,6 @@ public final class MessageSignature extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.MessageSignature.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(int id, MessageSignature fullSignature) {
-            this.id = id;
-            this.fullSignature = fullSignature;
         }
 
         public int id() {

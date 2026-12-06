@@ -11,9 +11,7 @@ import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.commands.arguments.SignedArgument;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/SignableCommand.class */
-public final class SignableCommand<S> extends Record {
-    private final List<Argument<S>> arguments;
-
+public record SignableCommand<S>(List<Argument<S>> arguments) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,10 +148,6 @@ public final class SignableCommand<S> extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.SignableCommand.equals(java.lang.Object):boolean");
     }
 
-    public SignableCommand(List<Argument<S>> arguments) {
-        this.arguments = arguments;
-    }
-
     public List<Argument<S>> arguments() {
         return this.arguments;
     }
@@ -191,10 +185,7 @@ public final class SignableCommand<S> extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/chat/SignableCommand$Argument.class */
-    public static final class Argument<S> extends Record {
-        private final ArgumentCommandNode<S, ?> node;
-        private final String value;
-
+    public record Argument<S>(ArgumentCommandNode<S, ?> node, String value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -332,11 +323,6 @@ public final class SignableCommand<S> extends Record {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.SignableCommand.Argument.equals(java.lang.Object):boolean");
-        }
-
-        public Argument(ArgumentCommandNode<S, ?> node, String value) {
-            this.node = node;
-            this.value = value;
         }
 
         public ArgumentCommandNode<S, ?> node() {

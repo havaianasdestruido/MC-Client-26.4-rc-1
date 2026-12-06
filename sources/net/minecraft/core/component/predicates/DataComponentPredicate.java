@@ -133,10 +133,7 @@ public interface DataComponentPredicate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/predicates/DataComponentPredicate$Single.class */
-    public static final class Single<T extends DataComponentPredicate> extends Record {
-        private final Type<T> type;
-        private final T predicate;
-
+    public record Single<T extends DataComponentPredicate>(Type<T> type, T predicate) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -274,11 +271,6 @@ public interface DataComponentPredicate {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.DataComponentPredicate.Single.equals(java.lang.Object):boolean");
-        }
-
-        public Single(Type<T> type, T predicate) {
-            this.type = type;
-            this.predicate = predicate;
         }
 
         public Type<T> type() {

@@ -8,9 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/UniformFloat.class */
-public final class UniformFloat extends Record implements FloatProvider {
-    private final float min;
-    private final float max;
+public record UniformFloat(float min, float max) implements FloatProvider {
     public static final MapCodec<UniformFloat> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("min_inclusive").forGetter((v0) -> {
             return v0.min();
@@ -117,11 +115,6 @@ public final class UniformFloat extends Record implements FloatProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.UniformFloat.equals(java.lang.Object):boolean");
-    }
-
-    public UniformFloat(float min, float max) {
-        this.min = min;
-        this.max = max;
     }
 
     @Override // net.minecraft.util.valueproviders.FloatProvider

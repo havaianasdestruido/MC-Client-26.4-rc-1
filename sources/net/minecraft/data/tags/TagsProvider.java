@@ -60,10 +60,7 @@ public abstract class TagsProvider<T> implements DataProvider {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.data.tags.TagsProvider$1CombinedData  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/data/tags/TagsProvider$1CombinedData.class */
-    public static final class C1CombinedData<T> extends Record {
-        private final HolderLookup.Provider contents;
-        private final TagLookup<T> parent;
-
+    public record C1CombinedData<T>(HolderLookup.Provider contents, TagLookup<T> parent) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -201,11 +198,6 @@ public abstract class TagsProvider<T> implements DataProvider {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.data.tags.TagsProvider.C1CombinedData.equals(java.lang.Object):boolean");
-        }
-
-        C1CombinedData(HolderLookup.Provider contents, TagLookup<T> parent) {
-            this.contents = contents;
-            this.parent = parent;
         }
 
         public HolderLookup.Provider contents() {

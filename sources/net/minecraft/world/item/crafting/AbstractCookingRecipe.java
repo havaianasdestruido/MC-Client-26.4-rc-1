@@ -121,9 +121,7 @@ public abstract class AbstractCookingRecipe extends SingleItemRecipe {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/AbstractCookingRecipe$CookingBookInfo.class */
-    public static final class CookingBookInfo extends Record implements Recipe.BookInfo<CookingBookCategory> {
-        private final CookingBookCategory category;
-        private final String group;
+    public record CookingBookInfo(CookingBookCategory category, String group) implements Recipe.BookInfo<CookingBookCategory> {
         public static final MapCodec<CookingBookInfo> MAP_CODEC = Recipe.BookInfo.mapCodec(CookingBookCategory.CODEC, CookingBookCategory.MISC, CookingBookInfo::new);
         public static final StreamCodec<RegistryFriendlyByteBuf, CookingBookInfo> STREAM_CODEC = Recipe.BookInfo.streamCodec(CookingBookCategory.STREAM_CODEC, CookingBookInfo::new);
 
@@ -264,11 +262,6 @@ public abstract class AbstractCookingRecipe extends SingleItemRecipe {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.AbstractCookingRecipe.CookingBookInfo.equals(java.lang.Object):boolean");
-        }
-
-        public CookingBookInfo(CookingBookCategory category, String group) {
-            this.category = category;
-            this.group = group;
         }
 
         /* JADX WARN: Can't rename method to resolve collision */

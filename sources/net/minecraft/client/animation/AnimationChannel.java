@@ -6,10 +6,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/animation/AnimationChannel.class */
-public final class AnimationChannel extends Record {
-    private final Target target;
-    private final Keyframe[] keyframes;
-
+public record AnimationChannel(Target target, Keyframe[] keyframes) {
     /* loaded from: client (1).jar:net/minecraft/client/animation/AnimationChannel$Interpolation.class */
     public interface Interpolation {
         Vector3f apply(final Vector3f vector, final float alpha, final Keyframe[] keyframes, final int prev, final int next, final float targetScale);
@@ -184,11 +181,6 @@ public final class AnimationChannel extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.animation.AnimationChannel.equals(java.lang.Object):boolean");
-    }
-
-    public AnimationChannel(Target target, Keyframe... keyframes) {
-        this.target = target;
-        this.keyframes = keyframes;
     }
 
     public Target target() {

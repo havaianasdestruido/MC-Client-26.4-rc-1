@@ -7,8 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/ProvidesTrimMaterial.class */
-public final class ProvidesTrimMaterial extends Record {
-    private final Holder<TrimMaterial> material;
+public record ProvidesTrimMaterial(Holder<TrimMaterial> material) {
     public static final Codec<ProvidesTrimMaterial> CODEC = TrimMaterial.CODEC.xmap(ProvidesTrimMaterial::new, (v0) -> {
         return v0.material();
     });
@@ -150,10 +149,6 @@ public final class ProvidesTrimMaterial extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.ProvidesTrimMaterial.equals(java.lang.Object):boolean");
-    }
-
-    public ProvidesTrimMaterial(Holder<TrimMaterial> material) {
-        this.material = material;
     }
 
     public Holder<TrimMaterial> material() {

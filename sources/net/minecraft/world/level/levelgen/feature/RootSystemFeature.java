@@ -22,22 +22,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/RootSystemFeature.class */
-public final class RootSystemFeature extends Record implements Feature {
-    private final Holder<PlacedFeature> treeFeature;
-    private final int requiredVerticalSpaceForTree;
-    private final int levelTestDistance;
-    private final int maxLevelDeviation;
-    private final int rootRadius;
-    private final HolderSet<Block> rootReplaceable;
-    private final Holder<BlockStateProvider> rootStateProvider;
-    private final int rootPlacementAttempts;
-    private final int rootColumnMaxHeight;
-    private final int hangingRootRadius;
-    private final int hangingRootsVerticalSpan;
-    private final Holder<BlockStateProvider> hangingRootStateProvider;
-    private final int hangingRootPlacementAttempts;
-    private final int allowedVerticalWaterForTree;
-    private final BlockPredicate allowedTreePosition;
+public record RootSystemFeature(Holder<PlacedFeature> treeFeature, int requiredVerticalSpaceForTree, int levelTestDistance, int maxLevelDeviation, int rootRadius, HolderSet<Block> rootReplaceable, Holder<BlockStateProvider> rootStateProvider, int rootPlacementAttempts, int rootColumnMaxHeight, int hangingRootRadius, int hangingRootsVerticalSpan, Holder<BlockStateProvider> hangingRootStateProvider, int hangingRootPlacementAttempts, int allowedVerticalWaterForTree, BlockPredicate allowedTreePosition) implements Feature {
     public static final MapCodec<RootSystemFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(PlacedFeature.CODEC.fieldOf("feature").forGetter((v0) -> {
             return v0.treeFeature();
@@ -208,24 +193,6 @@ public final class RootSystemFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.RootSystemFeature.equals(java.lang.Object):boolean");
-    }
-
-    public RootSystemFeature(Holder<PlacedFeature> treeFeature, int requiredVerticalSpaceForTree, int levelTestDistance, int maxLevelDeviation, int rootRadius, HolderSet<Block> rootReplaceable, Holder<BlockStateProvider> rootStateProvider, int rootPlacementAttempts, int rootColumnMaxHeight, int hangingRootRadius, int hangingRootsVerticalSpan, Holder<BlockStateProvider> hangingRootStateProvider, int hangingRootPlacementAttempts, int allowedVerticalWaterForTree, BlockPredicate allowedTreePosition) {
-        this.treeFeature = treeFeature;
-        this.requiredVerticalSpaceForTree = requiredVerticalSpaceForTree;
-        this.levelTestDistance = levelTestDistance;
-        this.maxLevelDeviation = maxLevelDeviation;
-        this.rootRadius = rootRadius;
-        this.rootReplaceable = rootReplaceable;
-        this.rootStateProvider = rootStateProvider;
-        this.rootPlacementAttempts = rootPlacementAttempts;
-        this.rootColumnMaxHeight = rootColumnMaxHeight;
-        this.hangingRootRadius = hangingRootRadius;
-        this.hangingRootsVerticalSpan = hangingRootsVerticalSpan;
-        this.hangingRootStateProvider = hangingRootStateProvider;
-        this.hangingRootPlacementAttempts = hangingRootPlacementAttempts;
-        this.allowedVerticalWaterForTree = allowedVerticalWaterForTree;
-        this.allowedTreePosition = allowedTreePosition;
     }
 
     public Holder<PlacedFeature> treeFeature() {

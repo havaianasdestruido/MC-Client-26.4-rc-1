@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/EndIslandFeature.class */
-public final class EndIslandFeature extends Record implements Feature {
+public final class EndIslandFeature implements Feature {
     public static final MapCodec<EndIslandFeature> CODEC = MapCodec.unit(EndIslandFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

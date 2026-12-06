@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPickItemFromBlockPacket.class */
-public final class ServerboundPickItemFromBlockPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final BlockPos pos;
-    private final boolean includeData;
+public record ServerboundPickItemFromBlockPacket(BlockPos pos, boolean includeData) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<ByteBuf, ServerboundPickItemFromBlockPacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.pos();
     }, ByteBufCodecs.BOOL, (v0) -> {
@@ -153,11 +151,6 @@ public final class ServerboundPickItemFromBlockPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundPickItemFromBlockPacket(BlockPos pos, boolean includeData) {
-        this.pos = pos;
-        this.includeData = includeData;
     }
 
     public BlockPos pos() {

@@ -27,11 +27,7 @@ public interface GpuSurface extends UncheckedAutoCloseable {
     void present();
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/device/GpuSurface$Configuration.class */
-    public static final class Configuration extends Record {
-        private final int width;
-        private final int height;
-        private final PresentMode presentMode;
-
+    public record Configuration(int width, int height, PresentMode presentMode) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -169,12 +165,6 @@ public interface GpuSurface extends UncheckedAutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.device.GpuSurface.Configuration.equals(java.lang.Object):boolean");
-        }
-
-        public Configuration(int width, int height, PresentMode presentMode) {
-            this.width = width;
-            this.height = height;
-            this.presentMode = presentMode;
         }
 
         public int width() {

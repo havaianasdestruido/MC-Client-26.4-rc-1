@@ -46,10 +46,7 @@ public class SelectItemModel<T> implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/SelectItemModel$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final Optional<Transformation> transformation;
-        private final UnbakedSwitch<?, ?> unbakedSwitch;
-        private final Optional<ItemModel.Unbaked> fallback;
+    public record Unbaked(Optional<Transformation> transformation, UnbakedSwitch<?, ?> unbakedSwitch, Optional<ItemModel.Unbaked> fallback) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Transformation.EXTENDED_CODEC.optionalFieldOf(Display.TAG_TRANSFORMATION).forGetter((v0) -> {
                 return v0.transformation();
@@ -199,12 +196,6 @@ public class SelectItemModel<T> implements ItemModel {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.SelectItemModel.Unbaked.equals(java.lang.Object):boolean");
         }
 
-        public Unbaked(Optional<Transformation> transformation, UnbakedSwitch<?, ?> unbakedSwitch, Optional<ItemModel.Unbaked> fallback) {
-            this.transformation = transformation;
-            this.unbakedSwitch = unbakedSwitch;
-            this.fallback = fallback;
-        }
-
         public Optional<Transformation> transformation() {
             return this.transformation;
         }
@@ -243,9 +234,7 @@ public class SelectItemModel<T> implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/SelectItemModel$UnbakedSwitch.class */
-    public static final class UnbakedSwitch<P extends SelectItemModelProperty<T>, T> extends Record {
-        private final P property;
-        private final List<SwitchCase<T>> cases;
+    public record UnbakedSwitch<P extends SelectItemModelProperty<T>, T>(P property, List<SwitchCase<T>> cases) {
         public static final MapCodec<UnbakedSwitch<?, ?>> MAP_CODEC = SelectItemModelProperties.CODEC.dispatchMap("property", unbaked -> {
             return unbaked.property().type();
         }, (v0) -> {
@@ -391,11 +380,6 @@ public class SelectItemModel<T> implements ItemModel {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.SelectItemModel.UnbakedSwitch.equals(java.lang.Object):boolean");
         }
 
-        public UnbakedSwitch(P property, List<SwitchCase<T>> cases) {
-            this.property = property;
-            this.cases = cases;
-        }
-
         public P property() {
             return this.property;
         }
@@ -453,10 +437,7 @@ public class SelectItemModel<T> implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/SelectItemModel$SwitchCase.class */
-    public static final class SwitchCase<T> extends Record {
-        private final List<T> values;
-        private final ItemModel.Unbaked model;
-
+    public record SwitchCase<T>(List<T> values, ItemModel.Unbaked model) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -594,11 +575,6 @@ public class SelectItemModel<T> implements ItemModel {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.SelectItemModel.SwitchCase.equals(java.lang.Object):boolean");
-        }
-
-        public SwitchCase(List<T> values, ItemModel.Unbaked model) {
-            this.values = values;
-            this.model = model;
         }
 
         public List<T> values() {

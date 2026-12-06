@@ -15,10 +15,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStackTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/TransmuteResult.class */
-public final class TransmuteResult extends Record {
-    private final Optional<Holder<Item>> item;
-    private final int count;
-    private final DataComponentPatch components;
+public record TransmuteResult(Optional<Holder<Item>> item, int count, DataComponentPatch components) {
     public static final MapCodec<TransmuteResult> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Item.CODEC.optionalFieldOf("id").forGetter((v0) -> {
             return v0.item();
@@ -176,12 +173,6 @@ public final class TransmuteResult extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.TransmuteResult.equals(java.lang.Object):boolean");
-    }
-
-    public TransmuteResult(Optional<Holder<Item>> item, int count, DataComponentPatch components) {
-        this.item = item;
-        this.count = count;
-        this.components = components;
     }
 
     public Optional<Holder<Item>> item() {

@@ -8,11 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/input/BooleanInput.class */
-public final class BooleanInput extends Record implements InputControl {
-    private final Component label;
-    private final boolean initial;
-    private final String onTrue;
-    private final String onFalse;
+public record BooleanInput(Component label, boolean initial, String onTrue, String onFalse) implements InputControl {
     public static final MapCodec<BooleanInput> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ComponentSerialization.CODEC.fieldOf("label").forGetter((v0) -> {
             return v0.label();
@@ -161,13 +157,6 @@ public final class BooleanInput extends Record implements InputControl {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.input.BooleanInput.equals(java.lang.Object):boolean");
-    }
-
-    public BooleanInput(Component label, boolean initial, String onTrue, String onFalse) {
-        this.label = label;
-        this.initial = initial;
-        this.onTrue = onTrue;
-        this.onFalse = onFalse;
     }
 
     public Component label() {

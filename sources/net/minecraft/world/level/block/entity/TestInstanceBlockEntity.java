@@ -95,13 +95,7 @@ public class TestInstanceBlockEntity extends BlockEntity implements BoundingBoxR
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/TestInstanceBlockEntity$Data.class */
-    public static final class Data extends Record {
-        private final Optional<ResourceKey<GameTestInstance>> test;
-        private final Vec3i size;
-        private final Rotation rotation;
-        private final boolean ignoreEntities;
-        private final Status status;
-        private final Optional<Component> errorMessage;
+    public record Data(Optional<ResourceKey<GameTestInstance>> test, Vec3i size, Rotation rotation, boolean ignoreEntities, Status status, Optional<Component> errorMessage) {
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ResourceKey.codec(Registries.TEST_INSTANCE).optionalFieldOf("test").forGetter((v0) -> {
                 return v0.test();
@@ -272,15 +266,6 @@ public class TestInstanceBlockEntity extends BlockEntity implements BoundingBoxR
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.TestInstanceBlockEntity.Data.equals(java.lang.Object):boolean");
-        }
-
-        public Data(Optional<ResourceKey<GameTestInstance>> test, Vec3i size, Rotation rotation, boolean ignoreEntities, Status status, Optional<Component> errorMessage) {
-            this.test = test;
-            this.size = size;
-            this.rotation = rotation;
-            this.ignoreEntities = ignoreEntities;
-            this.status = status;
-            this.errorMessage = errorMessage;
         }
 
         public Optional<ResourceKey<GameTestInstance>> test() {
@@ -713,9 +698,7 @@ public class TestInstanceBlockEntity extends BlockEntity implements BoundingBoxR
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/TestInstanceBlockEntity$ErrorMarker.class */
-    public static final class ErrorMarker extends Record {
-        private final BlockPos pos;
-        private final Component text;
+    public record ErrorMarker(BlockPos pos, Component text) {
         public static final Codec<ErrorMarker> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BlockPos.CODEC.fieldOf("pos").forGetter((v0) -> {
                 return v0.pos();
@@ -862,11 +845,6 @@ public class TestInstanceBlockEntity extends BlockEntity implements BoundingBoxR
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.TestInstanceBlockEntity.ErrorMarker.equals(java.lang.Object):boolean");
-        }
-
-        public ErrorMarker(BlockPos pos, Component text) {
-            this.pos = pos;
-            this.text = text;
         }
 
         public BlockPos pos() {

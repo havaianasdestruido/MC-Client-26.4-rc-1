@@ -42,16 +42,7 @@ import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape;
 import net.minecraft.world.phys.shapes.DiscreteVoxelShape;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/TreeFeature.class */
-public final class TreeFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> trunkProvider;
-    private final TrunkPlacer trunkPlacer;
-    private final Holder<BlockStateProvider> foliageProvider;
-    private final FoliagePlacer foliagePlacer;
-    private final Optional<RootPlacer> rootPlacer;
-    private final FeatureSize minimumSize;
-    private final List<TreeDecorator> decorators;
-    private final boolean ignoreVines;
-    private final Holder<BlockStateProvider> belowTrunkProvider;
+public record TreeFeature(Holder<BlockStateProvider> trunkProvider, TrunkPlacer trunkPlacer, Holder<BlockStateProvider> foliageProvider, FoliagePlacer foliagePlacer, Optional<RootPlacer> rootPlacer, FeatureSize minimumSize, List<TreeDecorator> decorators, boolean ignoreVines, Holder<BlockStateProvider> belowTrunkProvider) implements Feature {
     private static final int BLOCK_UPDATE_FLAGS = 19;
     public static final MapCodec<TreeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("trunk_provider").forGetter((v0) -> {
@@ -212,18 +203,6 @@ public final class TreeFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.TreeFeature.equals(java.lang.Object):boolean");
-    }
-
-    public TreeFeature(Holder<BlockStateProvider> trunkProvider, TrunkPlacer trunkPlacer, Holder<BlockStateProvider> foliageProvider, FoliagePlacer foliagePlacer, Optional<RootPlacer> rootPlacer, FeatureSize minimumSize, List<TreeDecorator> decorators, boolean ignoreVines, Holder<BlockStateProvider> belowTrunkProvider) {
-        this.trunkProvider = trunkProvider;
-        this.trunkPlacer = trunkPlacer;
-        this.foliageProvider = foliageProvider;
-        this.foliagePlacer = foliagePlacer;
-        this.rootPlacer = rootPlacer;
-        this.minimumSize = minimumSize;
-        this.decorators = decorators;
-        this.ignoreVines = ignoreVines;
-        this.belowTrunkProvider = belowTrunkProvider;
     }
 
     public Holder<BlockStateProvider> trunkProvider() {

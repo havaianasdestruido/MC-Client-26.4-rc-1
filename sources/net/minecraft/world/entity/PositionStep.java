@@ -6,9 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/PositionStep.class */
-public final class PositionStep extends Record {
-    private final Vec3 position;
-    private final int tickOffset;
+public record PositionStep(Vec3 position, int tickOffset) {
     public static final StreamCodec<ByteBuf, PositionStep> STREAM_CODEC = StreamCodec.composite(Vec3.STREAM_CODEC, (v0) -> {
         return v0.position();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -151,11 +149,6 @@ public final class PositionStep extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.PositionStep.equals(java.lang.Object):boolean");
-    }
-
-    public PositionStep(Vec3 position, int tickOffset) {
-        this.position = position;
-        this.tickOffset = tickOffset;
     }
 
     public Vec3 position() {

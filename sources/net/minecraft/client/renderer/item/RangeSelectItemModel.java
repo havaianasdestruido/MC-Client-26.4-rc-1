@@ -69,12 +69,7 @@ public class RangeSelectItemModel implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/RangeSelectItemModel$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
-        private final Optional<Transformation> transformation;
-        private final RangeSelectItemModelProperty property;
-        private final float scale;
-        private final List<Entry> entries;
-        private final Optional<ItemModel.Unbaked> fallback;
+    public record Unbaked(Optional<Transformation> transformation, RangeSelectItemModelProperty property, float scale, List<Entry> entries, Optional<ItemModel.Unbaked> fallback) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Transformation.EXTENDED_CODEC.optionalFieldOf(Display.TAG_TRANSFORMATION).forGetter((v0) -> {
                 return v0.transformation();
@@ -230,14 +225,6 @@ public class RangeSelectItemModel implements ItemModel {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked.equals(java.lang.Object):boolean");
         }
 
-        public Unbaked(Optional<Transformation> transformation, RangeSelectItemModelProperty property, float scale, List<Entry> entries, Optional<ItemModel.Unbaked> fallback) {
-            this.transformation = transformation;
-            this.property = property;
-            this.scale = scale;
-            this.entries = entries;
-            this.fallback = fallback;
-        }
-
         public Optional<Transformation> transformation() {
             return this.transformation;
         }
@@ -295,9 +282,7 @@ public class RangeSelectItemModel implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/RangeSelectItemModel$Entry.class */
-    public static final class Entry extends Record {
-        private final float threshold;
-        private final ItemModel.Unbaked model;
+    public record Entry(float threshold, ItemModel.Unbaked model) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.FLOAT.fieldOf("threshold").forGetter((v0) -> {
                 return v0.threshold();
@@ -448,11 +433,6 @@ public class RangeSelectItemModel implements ItemModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.RangeSelectItemModel.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(float threshold, ItemModel.Unbaked model) {
-            this.threshold = threshold;
-            this.model = model;
         }
 
         public float threshold() {

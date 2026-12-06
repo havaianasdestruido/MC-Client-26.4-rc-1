@@ -9,7 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/stateproviders/WeightedStateProvider.class */
-public final class WeightedStateProvider extends Record implements BlockStateProvider {
+public final class WeightedStateProvider implements BlockStateProvider {
     private final WeightedList<BlockState> weightedList;
     public static final MapCodec<WeightedStateProvider> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WeightedList.nonEmptyCodec(BlockState.CODEC).fieldOf("entries").forGetter(o -> {

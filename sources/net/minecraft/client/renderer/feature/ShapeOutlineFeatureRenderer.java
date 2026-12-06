@@ -29,13 +29,7 @@ public class ShapeOutlineFeatureRenderer extends RenderTypeFeatureRenderer<Submi
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/ShapeOutlineFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final PoseStack.Pose pose;
-        private final VoxelShape shape;
-        private final RenderType renderType;
-        private final int color;
-        private final float width;
-
+    public record Submit(PoseStack.Pose pose, VoxelShape shape, RenderType renderType, int color, float width) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -173,14 +167,6 @@ public class ShapeOutlineFeatureRenderer extends RenderTypeFeatureRenderer<Submi
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.ShapeOutlineFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(PoseStack.Pose pose, VoxelShape shape, RenderType renderType, int color, float width) {
-            this.pose = pose;
-            this.shape = shape;
-            this.renderType = renderType;
-            this.color = color;
-            this.width = width;
         }
 
         public PoseStack.Pose pose() {

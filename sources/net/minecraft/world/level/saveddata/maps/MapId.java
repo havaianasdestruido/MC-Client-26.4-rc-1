@@ -15,8 +15,7 @@ import net.minecraft.world.item.component.MapPostProcessing;
 import net.minecraft.world.item.component.TooltipProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/saveddata/maps/MapId.class */
-public final class MapId extends Record implements TooltipProvider {
-    private final int id;
+public record MapId(int id) implements TooltipProvider {
     public static final Codec<MapId> CODEC = Codec.INT.xmap((v1) -> {
         return new MapId(v1);
     }, (v0) -> {
@@ -163,10 +162,6 @@ public final class MapId extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.saveddata.maps.MapId.equals(java.lang.Object):boolean");
-    }
-
-    public MapId(int id) {
-        this.id = id;
     }
 
     public int id() {

@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pieces/PiecesContainer.class */
-public final class PiecesContainer extends Record {
+public final class PiecesContainer {
     private final List<StructurePiece> pieces;
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Identifier JIGSAW_RENAME = Identifier.withDefaultNamespace("jigsaw");

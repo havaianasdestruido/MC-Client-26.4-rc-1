@@ -139,7 +139,7 @@ public class ModelDiscovery {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelDiscovery$Slot.class */
-    public static final class Slot<T> extends Record {
+    public static final class Slot<T> {
         private final int index;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

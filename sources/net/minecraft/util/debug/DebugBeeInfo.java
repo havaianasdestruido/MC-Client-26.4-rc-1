@@ -8,11 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugBeeInfo.class */
-public final class DebugBeeInfo extends Record {
-    private final Optional<BlockPos> hivePos;
-    private final Optional<BlockPos> flowerPos;
-    private final int travelTicks;
-    private final List<BlockPos> blacklistedHives;
+public record DebugBeeInfo(Optional<BlockPos> hivePos, Optional<BlockPos> flowerPos, int travelTicks, List<BlockPos> blacklistedHives) {
     public static final StreamCodec<ByteBuf, DebugBeeInfo> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC.apply(ByteBufCodecs::optional), (v0) -> {
         return v0.hivePos();
     }, BlockPos.STREAM_CODEC.apply(ByteBufCodecs::optional), (v0) -> {
@@ -159,13 +155,6 @@ public final class DebugBeeInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugBeeInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugBeeInfo(Optional<BlockPos> hivePos, Optional<BlockPos> flowerPos, int travelTicks, List<BlockPos> blacklistedHives) {
-        this.hivePos = hivePos;
-        this.flowerPos = flowerPos;
-        this.travelTicks = travelTicks;
-        this.blacklistedHives = blacklistedHives;
     }
 
     public Optional<BlockPos> hivePos() {

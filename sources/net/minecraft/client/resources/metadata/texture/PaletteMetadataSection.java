@@ -7,8 +7,7 @@ import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/texture/PaletteMetadataSection.class */
-public final class PaletteMetadataSection extends Record {
-    private final Identifier basePalette;
+public record PaletteMetadataSection(Identifier basePalette) {
     public static final Codec<PaletteMetadataSection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("base_palette").forGetter((v0) -> {
             return v0.basePalette();
@@ -150,10 +149,6 @@ public final class PaletteMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.texture.PaletteMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public PaletteMetadataSection(Identifier basePalette) {
-        this.basePalette = basePalette;
     }
 
     public Identifier basePalette() {

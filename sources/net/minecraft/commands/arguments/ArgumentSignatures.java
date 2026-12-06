@@ -9,8 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/commands/arguments/ArgumentSignatures.class */
-public final class ArgumentSignatures extends Record {
-    private final List<Entry> entries;
+public record ArgumentSignatures(List<Entry> entries) {
     private static final int MAX_ARGUMENT_COUNT = 8;
     private static final int MAX_ARGUMENT_NAME_LENGTH = 16;
     public static final ArgumentSignatures EMPTY = new ArgumentSignatures(List.of());
@@ -160,10 +159,6 @@ public final class ArgumentSignatures extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.ArgumentSignatures.equals(java.lang.Object):boolean");
     }
 
-    public ArgumentSignatures(List<Entry> entries) {
-        this.entries = entries;
-    }
-
     public List<Entry> entries() {
         return this.entries;
     }
@@ -182,9 +177,7 @@ public final class ArgumentSignatures extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/ArgumentSignatures$Entry.class */
-    public static final class Entry extends Record {
-        private final String name;
-        private final MessageSignature signature;
+    public record Entry(String name, MessageSignature signature) {
         public static final StreamCodec<ByteBuf, Entry> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(16), (v0) -> {
             return v0.name();
         }, MessageSignature.STREAM_CODEC, (v0) -> {
@@ -328,11 +321,6 @@ public final class ArgumentSignatures extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.ArgumentSignatures.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(String name, MessageSignature signature) {
-            this.name = name;
-            this.signature = signature;
         }
 
         public String name() {

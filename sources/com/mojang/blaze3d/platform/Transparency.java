@@ -1,9 +1,7 @@
 package com.mojang.blaze3d.platform;
 
 /* loaded from: client (1).jar:com/mojang/blaze3d/platform/Transparency.class */
-public final class Transparency extends Record {
-    private final boolean hasTransparent;
-    private final boolean hasTranslucent;
+public record Transparency(boolean hasTransparent, boolean hasTranslucent) {
     public static final Transparency NONE = new Transparency(false, false);
     public static final Transparency TRANSPARENT = new Transparency(true, false);
     public static final Transparency TRANSLUCENT = new Transparency(false, true);
@@ -143,11 +141,6 @@ public final class Transparency extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.platform.Transparency.equals(java.lang.Object):boolean");
-    }
-
-    public Transparency(boolean hasTransparent, boolean hasTranslucent) {
-        this.hasTransparent = hasTransparent;
-        this.hasTranslucent = hasTranslucent;
     }
 
     public boolean hasTransparent() {

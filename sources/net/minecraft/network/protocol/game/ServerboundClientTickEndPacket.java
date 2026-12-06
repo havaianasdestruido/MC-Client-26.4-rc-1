@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundClientTickEndPacket.class */
-public final class ServerboundClientTickEndPacket extends Record implements Packet<ServerGamePacketListener> {
+public final class ServerboundClientTickEndPacket implements Packet<ServerGamePacketListener> {
     public static final ServerboundClientTickEndPacket INSTANCE = new ServerboundClientTickEndPacket();
     public static final StreamCodec<ByteBuf, ServerboundClientTickEndPacket> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 

@@ -5,20 +5,7 @@ import net.minecraft.client.model.Model;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/GuiSkinRenderState.class */
-public final class GuiSkinRenderState extends Record implements PictureInPictureRenderState {
-    private final Model.Simple playerModel;
-    private final Identifier texture;
-    private final float rotationX;
-    private final float rotationY;
-    private final float pivotY;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final float scale;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record GuiSkinRenderState(Model.Simple playerModel, Identifier texture, float rotationX, float rotationY, float pivotY, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,21 +140,6 @@ public final class GuiSkinRenderState extends Record implements PictureInPicture
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.GuiSkinRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GuiSkinRenderState(Model.Simple playerModel, Identifier texture, float rotationX, float rotationY, float pivotY, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.playerModel = playerModel;
-        this.texture = texture;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.pivotY = pivotY;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.scale = scale;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     public Model.Simple playerModel() {

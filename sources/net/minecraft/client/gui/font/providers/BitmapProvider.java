@@ -59,11 +59,7 @@ public class BitmapProvider implements GlyphProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/BitmapProvider$Definition.class */
-    public static final class Definition extends Record implements GlyphProviderDefinition {
-        private final Identifier file;
-        private final int height;
-        private final int ascent;
-        private final int[][] codepointGrid;
+    public record Definition(Identifier file, int height, int ascent, int[][] codepointGrid) implements GlyphProviderDefinition {
         private static final Codec<int[][]> CODEPOINT_GRID_CODEC = Codec.STRING.listOf().xmap(input -> {
             int lineCount = input.size();
             ?? r0 = new int[lineCount];
@@ -229,13 +225,6 @@ public class BitmapProvider implements GlyphProvider {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.BitmapProvider.Definition.equals(java.lang.Object):boolean");
-        }
-
-        public Definition(Identifier file, int height, int ascent, int[][] codepointGrid) {
-            this.file = file;
-            this.height = height;
-            this.ascent = ascent;
-            this.codepointGrid = codepointGrid;
         }
 
         public Identifier file() {
@@ -410,7 +399,7 @@ public class BitmapProvider implements GlyphProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/BitmapProvider$Glyph.class */
-    public static final class Glyph extends Record implements UnbakedGlyph {
+    public static final class Glyph implements UnbakedGlyph {
         private final float scale;
         private final ImageDataHolder imageData;
         private final int offsetX;

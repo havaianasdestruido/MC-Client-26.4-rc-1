@@ -9,10 +9,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/SurfaceRelativeThresholdFilter.class */
-public final class SurfaceRelativeThresholdFilter extends Record implements PlacementFilter {
-    private final Heightmap.Types heightmap;
-    private final int minInclusive;
-    private final int maxInclusive;
+public record SurfaceRelativeThresholdFilter(Heightmap.Types heightmap, int minInclusive, int maxInclusive) implements PlacementFilter {
     public static final MapCodec<SurfaceRelativeThresholdFilter> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Heightmap.Types.CODEC.fieldOf("heightmap").forGetter((v0) -> {
             return v0.heightmap();
@@ -159,12 +156,6 @@ public final class SurfaceRelativeThresholdFilter extends Record implements Plac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.SurfaceRelativeThresholdFilter.equals(java.lang.Object):boolean");
-    }
-
-    public SurfaceRelativeThresholdFilter(Heightmap.Types heightmap, int minInclusive, int maxInclusive) {
-        this.heightmap = heightmap;
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     public Heightmap.Types heightmap() {

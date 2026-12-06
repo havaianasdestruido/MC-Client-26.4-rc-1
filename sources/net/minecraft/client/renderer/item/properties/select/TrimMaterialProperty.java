@@ -14,7 +14,7 @@ import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/select/TrimMaterialProperty.class */
-public final class TrimMaterialProperty extends Record implements SelectItemModelProperty<ResourceKey<TrimMaterial>> {
+public final class TrimMaterialProperty implements SelectItemModelProperty<ResourceKey<TrimMaterial>> {
     public static final Codec<ResourceKey<TrimMaterial>> VALUE_CODEC = ResourceKey.codec(Registries.TRIM_MATERIAL);
     public static final SelectItemModelProperty.Type<TrimMaterialProperty, ResourceKey<TrimMaterial>> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new TrimMaterialProperty()), VALUE_CODEC);
 

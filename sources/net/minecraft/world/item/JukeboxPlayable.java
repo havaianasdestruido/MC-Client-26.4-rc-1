@@ -26,8 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/JukeboxPlayable.class */
-public final class JukeboxPlayable extends Record implements TooltipProvider {
-    private final Holder<JukeboxSong> song;
+public record JukeboxPlayable(Holder<JukeboxSong> song) implements TooltipProvider {
     public static final Codec<JukeboxPlayable> CODEC = JukeboxSong.CODEC.xmap(JukeboxPlayable::new, (v0) -> {
         return v0.song();
     });
@@ -169,10 +168,6 @@ public final class JukeboxPlayable extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.JukeboxPlayable.equals(java.lang.Object):boolean");
-    }
-
-    public JukeboxPlayable(Holder<JukeboxSong> song) {
-        this.song = song;
     }
 
     public Holder<JukeboxSong> song() {

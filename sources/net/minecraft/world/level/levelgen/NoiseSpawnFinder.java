@@ -13,7 +13,7 @@ public class NoiseSpawnFinder {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseSpawnFinder$Result.class */
-    public static final class Result extends Record {
+    public static final class Result {
         private final BlockPos location;
         private final long fitness;
 

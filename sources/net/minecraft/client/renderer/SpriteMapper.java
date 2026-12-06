@@ -4,10 +4,7 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/SpriteMapper.class */
-public final class SpriteMapper extends Record {
-    private final Identifier sheet;
-    private final String prefix;
-
+public record SpriteMapper(Identifier sheet, String prefix) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class SpriteMapper extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.SpriteMapper.equals(java.lang.Object):boolean");
-    }
-
-    public SpriteMapper(Identifier sheet, String prefix) {
-        this.sheet = sheet;
-        this.prefix = prefix;
     }
 
     public Identifier sheet() {

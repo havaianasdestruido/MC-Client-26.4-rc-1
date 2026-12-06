@@ -28,9 +28,7 @@ public interface GlyphProviderDefinition {
     Either<Loader, Reference> unpack();
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/GlyphProviderDefinition$Reference.class */
-    public static final class Reference extends Record {
-        private final Identifier id;
-
+    public record Reference(Identifier id) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -170,19 +168,13 @@ public interface GlyphProviderDefinition {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Reference.equals(java.lang.Object):boolean");
         }
 
-        public Reference(Identifier id) {
-            this.id = id;
-        }
-
         public Identifier id() {
             return this.id;
         }
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/GlyphProviderDefinition$Conditional.class */
-    public static final class Conditional extends Record {
-        private final GlyphProviderDefinition definition;
-        private final FontOption.Filter filter;
+    public record Conditional(GlyphProviderDefinition definition, FontOption.Filter filter) {
         public static final Codec<Conditional> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(GlyphProviderDefinition.MAP_CODEC.forGetter((v0) -> {
                 return v0.definition();
@@ -328,11 +320,6 @@ public interface GlyphProviderDefinition {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Conditional.equals(java.lang.Object):boolean");
-        }
-
-        public Conditional(GlyphProviderDefinition definition, FontOption.Filter filter) {
-            this.definition = definition;
-            this.filter = filter;
         }
 
         public GlyphProviderDefinition definition() {

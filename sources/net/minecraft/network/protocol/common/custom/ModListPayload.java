@@ -9,8 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/custom/ModListPayload.class */
-public final class ModListPayload extends Record implements CustomPacketPayload {
-    private final Map<Identifier, PropertyMap> entries;
+public record ModListPayload(Map<Identifier, PropertyMap> entries) implements CustomPacketPayload {
     public static final int MAX_MOD_ENTRY_COUNT = 8192;
     public static final StreamCodec<ByteBuf, ModListPayload> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, Identifier.STREAM_CODEC, PropertyMap.STREAM_CODEC, 8192), (v0) -> {
         return v0.entries();
@@ -151,10 +150,6 @@ public final class ModListPayload extends Record implements CustomPacketPayload 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.custom.ModListPayload.equals(java.lang.Object):boolean");
-    }
-
-    public ModListPayload(Map<Identifier, PropertyMap> entries) {
-        this.entries = entries;
     }
 
     public Map<Identifier, PropertyMap> entries() {

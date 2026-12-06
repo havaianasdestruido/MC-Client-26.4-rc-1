@@ -247,7 +247,7 @@ public class RealmsPdpScreen extends RealmsScreen {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:com/mojang/realmsclient/gui/screens/RealmsPdpScreen$PdpHeaderEntry$Subtitle.class */
-        public static final class Subtitle extends Record {
+        public static final class Subtitle {
             private final Component subTitle;
             private final Identifier icon;
 

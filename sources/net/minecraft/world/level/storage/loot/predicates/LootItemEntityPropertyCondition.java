@@ -15,9 +15,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LootItemEntityPropertyCondition.class */
-public final class LootItemEntityPropertyCondition extends Record implements LootItemCondition.ContextUser {
-    private final Optional<EntityPredicate> predicate;
-    private final LootContext.EntityTarget entityTarget;
+public record LootItemEntityPropertyCondition(Optional<EntityPredicate> predicate, LootContext.EntityTarget entityTarget) implements LootItemCondition.ContextUser {
     public static final MapCodec<LootItemEntityPropertyCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(EntityPredicate.CODEC.optionalFieldOf("predicate").forGetter((v0) -> {
             return v0.predicate();
@@ -160,11 +158,6 @@ public final class LootItemEntityPropertyCondition extends Record implements Loo
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition.equals(java.lang.Object):boolean");
-    }
-
-    public LootItemEntityPropertyCondition(Optional<EntityPredicate> predicate, LootContext.EntityTarget entityTarget) {
-        this.predicate = predicate;
-        this.entityTarget = entityTarget;
     }
 
     public Optional<EntityPredicate> predicate() {

@@ -277,7 +277,7 @@ public class RenderPipelines {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$DynamicPipelineKey.class */
-    public static final class DynamicPipelineKey<P> extends Record {
+    public static final class DynamicPipelineKey<P> {
         private final P parameters;
         private final String id;
 
@@ -435,15 +435,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$TerrainParameters.class */
-    public static final class TerrainParameters extends Record {
-        private final TerrainRenderPipelineVariant variant;
-        private final boolean improvedFog;
-        private final boolean cloudsInFog;
-        private final boolean multiDraw;
-        private final boolean wireframe;
-        private final OitStage oitStage;
-        private final boolean checkWaterMask;
-
+    public record TerrainParameters(TerrainRenderPipelineVariant variant, boolean improvedFog, boolean cloudsInFog, boolean multiDraw, boolean wireframe, OitStage oitStage, boolean checkWaterMask) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -583,16 +575,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.TerrainParameters.equals(java.lang.Object):boolean");
         }
 
-        public TerrainParameters(TerrainRenderPipelineVariant variant, boolean improvedFog, boolean cloudsInFog, boolean multiDraw, boolean wireframe, OitStage oitStage, boolean checkWaterMask) {
-            this.variant = variant;
-            this.improvedFog = improvedFog;
-            this.cloudsInFog = cloudsInFog;
-            this.multiDraw = multiDraw;
-            this.wireframe = wireframe;
-            this.oitStage = oitStage;
-            this.checkWaterMask = checkWaterMask;
-        }
-
         public TerrainRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -668,10 +650,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$BlockParameters.class */
-    public static final class BlockParameters extends Record {
-        private final BlockRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record BlockParameters(BlockRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -811,11 +790,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.BlockParameters.equals(java.lang.Object):boolean");
         }
 
-        public BlockParameters(BlockRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public BlockRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -840,10 +814,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$EntityParameters.class */
-    public static final class EntityParameters extends Record {
-        private final EntityRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record EntityParameters(EntityRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -983,11 +954,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.EntityParameters.equals(java.lang.Object):boolean");
         }
 
-        public EntityParameters(EntityRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public EntityRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -1057,10 +1023,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$ItemParameters.class */
-    public static final class ItemParameters extends Record {
-        private final ItemRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record ItemParameters(ItemRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1200,11 +1163,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.ItemParameters.equals(java.lang.Object):boolean");
         }
 
-        public ItemParameters(ItemRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public ItemRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -1234,10 +1192,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$BeaconBeamParameters.class */
-    public static final class BeaconBeamParameters extends Record {
-        private final boolean translucent;
-        private final OitStage oitStage;
-
+    public record BeaconBeamParameters(boolean translucent, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1377,11 +1332,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.BeaconBeamParameters.equals(java.lang.Object):boolean");
         }
 
-        public BeaconBeamParameters(boolean translucent, OitStage oitStage) {
-            this.translucent = translucent;
-            this.oitStage = oitStage;
-        }
-
         public boolean translucent() {
             return this.translucent;
         }
@@ -1414,10 +1364,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$TextParameters.class */
-    public static final class TextParameters extends Record {
-        private final TextRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record TextParameters(TextRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1557,11 +1504,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.TextParameters.equals(java.lang.Object):boolean");
         }
 
-        public TextParameters(TextRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public TextRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -1596,10 +1538,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$AdditiveVisualEffectParameters.class */
-    public static final class AdditiveVisualEffectParameters extends Record {
-        private final PrimitiveTopology primitiveTopology;
-        private final OitStage oitStage;
-
+    public record AdditiveVisualEffectParameters(PrimitiveTopology primitiveTopology, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1739,11 +1678,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.AdditiveVisualEffectParameters.equals(java.lang.Object):boolean");
         }
 
-        public AdditiveVisualEffectParameters(PrimitiveTopology primitiveTopology, OitStage oitStage) {
-            this.primitiveTopology = primitiveTopology;
-            this.oitStage = oitStage;
-        }
-
         public PrimitiveTopology primitiveTopology() {
             return this.primitiveTopology;
         }
@@ -1765,10 +1699,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$EndPortalParameters.class */
-    public static final class EndPortalParameters extends Record {
-        private final boolean isGateway;
-        private final boolean isInGui;
-
+    public record EndPortalParameters(boolean isGateway, boolean isInGui) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1908,11 +1839,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.EndPortalParameters.equals(java.lang.Object):boolean");
         }
 
-        public EndPortalParameters(boolean isGateway, boolean isInGui) {
-            this.isGateway = isGateway;
-            this.isInGui = isInGui;
-        }
-
         public boolean isGateway() {
             return this.isGateway;
         }
@@ -1933,9 +1859,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$CloudParameters.class */
-    public static final class CloudParameters extends Record {
-        private final boolean hasBackFaceCulling;
-
+    public record CloudParameters(boolean hasBackFaceCulling) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2075,10 +1999,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.CloudParameters.equals(java.lang.Object):boolean");
         }
 
-        public CloudParameters(boolean hasBackFaceCulling) {
-            this.hasBackFaceCulling = hasBackFaceCulling;
-        }
-
         public boolean hasBackFaceCulling() {
             return this.hasBackFaceCulling;
         }
@@ -2091,10 +2011,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$LinesParameters.class */
-    public static final class LinesParameters extends Record {
-        private final LineRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record LinesParameters(LineRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2234,11 +2151,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.LinesParameters.equals(java.lang.Object):boolean");
         }
 
-        public LinesParameters(LineRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public LineRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -2258,10 +2170,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$DebugPrimitiveParameters.class */
-    public static final class DebugPrimitiveParameters extends Record {
-        private final DebugPrimitiveRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record DebugPrimitiveParameters(DebugPrimitiveRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2401,11 +2310,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.DebugPrimitiveParameters.equals(java.lang.Object):boolean");
         }
 
-        public DebugPrimitiveParameters(DebugPrimitiveRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public DebugPrimitiveRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -2442,10 +2346,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$ParticleParameters.class */
-    public static final class ParticleParameters extends Record {
-        private final ParticleRenderPipelineVariant variant;
-        private final OitStage oitStage;
-
+    public record ParticleParameters(ParticleRenderPipelineVariant variant, OitStage oitStage) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2585,11 +2486,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.ParticleParameters.equals(java.lang.Object):boolean");
         }
 
-        public ParticleParameters(ParticleRenderPipelineVariant variant, OitStage oitStage) {
-            this.variant = variant;
-            this.oitStage = oitStage;
-        }
-
         public ParticleRenderPipelineVariant variant() {
             return this.variant;
         }
@@ -2611,9 +2507,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$SkyParameters.class */
-    public static final class SkyParameters extends Record {
-        private final SkyRenderer.SkyElement element;
-
+    public record SkyParameters(SkyRenderer.SkyElement element) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2753,10 +2647,6 @@ public class RenderPipelines {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.SkyParameters.equals(java.lang.Object):boolean");
         }
 
-        public SkyParameters(SkyRenderer.SkyElement element) {
-            this.element = element;
-        }
-
         public SkyRenderer.SkyElement element() {
             return this.element;
         }
@@ -2800,9 +2690,7 @@ public class RenderPipelines {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/RenderPipelines$GuiParameters.class */
-    public static final class GuiParameters extends Record {
-        private final GuiRenderPipelineVariant variant;
-
+    public record GuiParameters(GuiRenderPipelineVariant variant) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -2940,10 +2828,6 @@ public class RenderPipelines {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.RenderPipelines.GuiParameters.equals(java.lang.Object):boolean");
-        }
-
-        public GuiParameters(GuiRenderPipelineVariant variant) {
-            this.variant = variant;
         }
 
         public GuiRenderPipelineVariant variant() {

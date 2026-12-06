@@ -84,7 +84,7 @@ public class HoneycombItem extends Item implements SignApplicator {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/item/HoneycombItem$WaxedRecipeGroup.class */
-    public static final class WaxedRecipeGroup extends Record {
+    public static final class WaxedRecipeGroup {
         private final WeatheringCopperCollection<Block> block;
         private final Function<Block, Pair<RecipeCategory, String>> recipeIdProvider;
 

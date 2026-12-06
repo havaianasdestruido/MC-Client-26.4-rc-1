@@ -8,10 +8,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/Subscription.class */
-public final class Subscription extends Record {
-    private final Instant startDate;
-    private final int daysLeft;
-    private final SubscriptionType type;
+public record Subscription(Instant startDate, int daysLeft, SubscriptionType type) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/dto/Subscription$SubscriptionType.class */
@@ -154,12 +151,6 @@ public final class Subscription extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.Subscription.equals(java.lang.Object):boolean");
-    }
-
-    public Subscription(Instant startDate, int daysLeft, SubscriptionType type) {
-        this.startDate = startDate;
-        this.daysLeft = daysLeft;
-        this.type = type;
     }
 
     public Instant startDate() {

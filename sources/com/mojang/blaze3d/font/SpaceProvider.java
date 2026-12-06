@@ -36,8 +36,7 @@ public class SpaceProvider implements GlyphProvider {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/font/SpaceProvider$Definition.class */
-    public static final class Definition extends Record implements GlyphProviderDefinition {
-        private final Map<Integer, Float> advances;
+    public record Definition(Map<Integer, Float> advances) implements GlyphProviderDefinition {
         public static final MapCodec<Definition> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Codec.unboundedMap(ExtraCodecs.CODEPOINT, Codec.FLOAT).fieldOf("advances").forGetter((v0) -> {
                 return v0.advances();
@@ -181,10 +180,6 @@ public class SpaceProvider implements GlyphProvider {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.font.SpaceProvider.Definition.equals(java.lang.Object):boolean");
-        }
-
-        public Definition(Map<Integer, Float> advances) {
-            this.advances = advances;
         }
 
         public Map<Integer, Float> advances() {

@@ -45,9 +45,7 @@ public interface FloatRangePredicate extends Validatable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/FloatRangePredicate$Point.class */
-    public static final class Point extends Record implements FloatRangePredicate {
-        private final Holder<ContextFloatProvider> value;
-
+    public record Point(Holder<ContextFloatProvider> value) implements FloatRangePredicate {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -185,10 +183,6 @@ public interface FloatRangePredicate extends Validatable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.FloatRangePredicate.Point.equals(java.lang.Object):boolean");
-        }
-
-        public Point(Holder<ContextFloatProvider> value) {
-            this.value = value;
         }
 
         public Holder<ContextFloatProvider> value() {

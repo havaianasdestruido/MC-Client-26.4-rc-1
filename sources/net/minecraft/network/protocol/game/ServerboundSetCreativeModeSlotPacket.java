@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSetCreativeModeSlotPacket.class */
-public final class ServerboundSetCreativeModeSlotPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final short slotNum;
-    private final ItemStack itemStack;
+public record ServerboundSetCreativeModeSlotPacket(short slotNum, ItemStack itemStack) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundSetCreativeModeSlotPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.SHORT, (v0) -> {
         return v0.slotNum();
     }, ItemStack.validatedStreamCodec(ItemStack.OPTIONAL_UNTRUSTED_STREAM_CODEC), (v0) -> {
@@ -153,11 +151,6 @@ public final class ServerboundSetCreativeModeSlotPacket extends Record implement
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSetCreativeModeSlotPacket(short slotNum, ItemStack itemStack) {
-        this.slotNum = slotNum;
-        this.itemStack = itemStack;
     }
 
     public short slotNum() {

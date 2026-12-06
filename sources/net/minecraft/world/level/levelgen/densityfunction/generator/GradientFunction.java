@@ -18,13 +18,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.TilingMode;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction.class */
-public final class GradientFunction extends Record implements DensityFunction {
-    private final Direction.Axis axis;
-    private final TilingMode tiling;
-    private final Coordinate fromCoordinate;
-    private final Coordinate toCoordinate;
-    private final float fromValue;
-    private final float toValue;
+public record GradientFunction(Direction.Axis axis, TilingMode tiling, Coordinate fromCoordinate, Coordinate toCoordinate, float fromValue, float toValue) implements DensityFunction {
     public static final MapCodec<GradientFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Direction.Axis.CODEC.fieldOf("axis").forGetter((v0) -> {
             return v0.axis();
@@ -179,15 +173,6 @@ public final class GradientFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.GradientFunction.equals(java.lang.Object):boolean");
     }
 
-    public GradientFunction(Direction.Axis axis, TilingMode tiling, Coordinate fromCoordinate, Coordinate toCoordinate, float fromValue, float toValue) {
-        this.axis = axis;
-        this.tiling = tiling;
-        this.fromCoordinate = fromCoordinate;
-        this.toCoordinate = toCoordinate;
-        this.fromValue = fromValue;
-        this.toValue = toValue;
-    }
-
     public Direction.Axis axis() {
         return this.axis;
     }
@@ -276,8 +261,7 @@ public final class GradientFunction extends Record implements DensityFunction {
         int resolve(DensityFunction.CompileContext context);
 
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction$Coordinate$Absolute.class */
-        public static final class Absolute extends Record implements Coordinate {
-            private final int coordinate;
+        public record Absolute(int coordinate) implements Coordinate {
             public static final Codec<Absolute> CODEC = Codec.INT.xmap((v1) -> {
                 return new Absolute(v1);
             }, (v0) -> {
@@ -411,10 +395,6 @@ public final class GradientFunction extends Record implements DensityFunction {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.GradientFunction.Coordinate.Absolute.equals(java.lang.Object):boolean");
             }
 
-            public Absolute(int coordinate) {
-                this.coordinate = coordinate;
-            }
-
             public int coordinate() {
                 return this.coordinate;
             }
@@ -426,8 +406,7 @@ public final class GradientFunction extends Record implements DensityFunction {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction$Coordinate$YAnchor.class */
-        public static final class YAnchor extends Record implements Coordinate {
-            private final VerticalAnchor anchor;
+        public record YAnchor(VerticalAnchor anchor) implements Coordinate {
             public static final Codec<YAnchor> CODEC = VerticalAnchor.CODEC.xmap(YAnchor::new, (v0) -> {
                 return v0.anchor();
             });
@@ -559,10 +538,6 @@ public final class GradientFunction extends Record implements DensityFunction {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.generator.GradientFunction.Coordinate.YAnchor.equals(java.lang.Object):boolean");
             }
 
-            public YAnchor(VerticalAnchor anchor) {
-                this.anchor = anchor;
-            }
-
             public VerticalAnchor anchor() {
                 return this.anchor;
             }
@@ -614,7 +589,7 @@ public final class GradientFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction$ClampedSampler.class */
-    private static final class ClampedSampler extends Record implements GradientSampler {
+    private static final class ClampedSampler implements GradientSampler {
         private final Direction.Axis axis;
         private final int fromCoordinate;
         private final int minCoordinate;
@@ -813,7 +788,7 @@ public final class GradientFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction$RepeatSampler.class */
-    private static final class RepeatSampler extends Record implements GradientSampler {
+    private static final class RepeatSampler implements GradientSampler {
         private final Direction.Axis axis;
         private final int fromCoordinate;
         private final int coordinateRange;
@@ -1006,7 +981,7 @@ public final class GradientFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/generator/GradientFunction$MirroredRepeatSampler.class */
-    private static final class MirroredRepeatSampler extends Record implements GradientSampler {
+    private static final class MirroredRepeatSampler implements GradientSampler {
         private final Direction.Axis axis;
         private final int fromCoordinate;
         private final int coordinateRange;

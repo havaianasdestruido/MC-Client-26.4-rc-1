@@ -6,8 +6,7 @@ import net.minecraft.client.resources.language.LanguageInfo;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/language/LanguageMetadataSection.class */
-public final class LanguageMetadataSection extends Record {
-    private final Map<String, LanguageInfo> languages;
+public record LanguageMetadataSection(Map<String, LanguageInfo> languages) {
     public static final Codec<String> LANGUAGE_CODE_CODEC = Codec.string(1, 16);
     public static final Codec<LanguageMetadataSection> CODEC = Codec.unboundedMap(LANGUAGE_CODE_CODEC, LanguageInfo.CODEC).xmap(LanguageMetadataSection::new, (v0) -> {
         return v0.languages();
@@ -148,10 +147,6 @@ public final class LanguageMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.language.LanguageMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public LanguageMetadataSection(Map<String, LanguageInfo> languages) {
-        this.languages = languages;
     }
 
     public Map<String, LanguageInfo> languages() {

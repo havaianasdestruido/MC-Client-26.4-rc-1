@@ -1,17 +1,7 @@
 package com.mojang.renderpearl.api.device;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/device/DeviceFeatures.class */
-public final class DeviceFeatures extends Record {
-    private final boolean dxgiSurface;
-    private final boolean wireframeFillMode;
-    private final boolean shaderDrawParameters;
-    private final boolean multiDrawDirectInterleaved;
-    private final boolean multiDrawDirectSeparate;
-    private final boolean multiDrawIndirect;
-    private final boolean drawIndirect;
-    private final boolean nonZeroFirstInstance;
-    private final boolean persistentMapping;
-
+public record DeviceFeatures(boolean dxgiSurface, boolean wireframeFillMode, boolean shaderDrawParameters, boolean multiDrawDirectInterleaved, boolean multiDrawDirectSeparate, boolean multiDrawIndirect, boolean drawIndirect, boolean nonZeroFirstInstance, boolean persistentMapping) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -146,18 +136,6 @@ public final class DeviceFeatures extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.device.DeviceFeatures.equals(java.lang.Object):boolean");
-    }
-
-    public DeviceFeatures(boolean dxgiSurface, boolean wireframeFillMode, boolean shaderDrawParameters, boolean multiDrawDirectInterleaved, boolean multiDrawDirectSeparate, boolean multiDrawIndirect, boolean drawIndirect, boolean nonZeroFirstInstance, boolean persistentMapping) {
-        this.dxgiSurface = dxgiSurface;
-        this.wireframeFillMode = wireframeFillMode;
-        this.shaderDrawParameters = shaderDrawParameters;
-        this.multiDrawDirectInterleaved = multiDrawDirectInterleaved;
-        this.multiDrawDirectSeparate = multiDrawDirectSeparate;
-        this.multiDrawIndirect = multiDrawIndirect;
-        this.drawIndirect = drawIndirect;
-        this.nonZeroFirstInstance = nonZeroFirstInstance;
-        this.persistentMapping = persistentMapping;
     }
 
     public boolean dxgiSurface() {

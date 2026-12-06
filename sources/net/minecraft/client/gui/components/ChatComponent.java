@@ -454,7 +454,7 @@ public class ChatComponent {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/ChatComponent$DelayedMessageDeletion.class */
-    public static final class DelayedMessageDeletion extends Record {
+    public static final class DelayedMessageDeletion {
         private final MessageSignature signature;
         private final int deletableAfter;
 
@@ -639,10 +639,7 @@ public class ChatComponent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/ChatComponent$Draft.class */
-    public static final class Draft extends Record {
-        private final String text;
-        private final ChatMethod chatMethod;
-
+    public record Draft(String text, ChatMethod chatMethod) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -780,11 +777,6 @@ public class ChatComponent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.ChatComponent.Draft.equals(java.lang.Object):boolean");
-        }
-
-        public Draft(String text, ChatMethod chatMethod) {
-            this.text = text;
-            this.chatMethod = chatMethod;
         }
 
         public String text() {
@@ -1024,11 +1016,7 @@ public class ChatComponent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/ChatComponent$RestrictedPrompt.class */
-    public static final class RestrictedPrompt extends Record {
-        private final Component message;
-        private final Component messageWithHover;
-        private final Component narration;
-
+    public record RestrictedPrompt(Component message, Component messageWithHover, Component narration) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1166,12 +1154,6 @@ public class ChatComponent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.ChatComponent.RestrictedPrompt.equals(java.lang.Object):boolean");
-        }
-
-        public RestrictedPrompt(Component message, Component messageWithHover, Component narration) {
-            this.message = message;
-            this.messageWithHover = messageWithHover;
-            this.narration = narration;
         }
 
         public Component message() {

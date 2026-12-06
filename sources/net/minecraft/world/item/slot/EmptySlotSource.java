@@ -5,7 +5,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/slot/EmptySlotSource.class */
-public final class EmptySlotSource extends Record implements SlotSource {
+public final class EmptySlotSource implements SlotSource {
     public static final MapCodec<EmptySlotSource> MAP_CODEC = MapCodec.unit(new EmptySlotSource());
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

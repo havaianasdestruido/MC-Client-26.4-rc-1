@@ -7,8 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/BlockPredicateFilter.class */
-public final class BlockPredicateFilter extends Record implements PlacementFilter {
-    private final BlockPredicate predicate;
+public record BlockPredicateFilter(BlockPredicate predicate) implements PlacementFilter {
     public static final MapCodec<BlockPredicateFilter> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockPredicate.CODEC.fieldOf("predicate").forGetter((v0) -> {
             return v0.predicate();
@@ -149,10 +148,6 @@ public final class BlockPredicateFilter extends Record implements PlacementFilte
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.BlockPredicateFilter.equals(java.lang.Object):boolean");
-    }
-
-    public BlockPredicateFilter(BlockPredicate predicate) {
-        this.predicate = predicate;
     }
 
     public BlockPredicate predicate() {

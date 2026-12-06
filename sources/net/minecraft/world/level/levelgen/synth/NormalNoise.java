@@ -281,7 +281,7 @@ public final class NormalNoise {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/NormalNoise$OctaveInfo.class */
-    public static final class OctaveInfo extends Record {
+    public static final class OctaveInfo {
         private final int octaveIndex;
         private final double frequency;
         private final double amplitude;
@@ -514,7 +514,7 @@ public final class NormalNoise {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/NormalNoise$Parameters.class */
-    public static final class Parameters extends Record {
+    public static final class Parameters {
         private final double baseAmplitude;
         private final int baseOctave;
         private final int octaveCount;

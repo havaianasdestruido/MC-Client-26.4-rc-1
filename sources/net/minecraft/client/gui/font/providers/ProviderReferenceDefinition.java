@@ -7,8 +7,7 @@ import net.minecraft.client.gui.font.providers.GlyphProviderDefinition;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/font/providers/ProviderReferenceDefinition.class */
-public final class ProviderReferenceDefinition extends Record implements GlyphProviderDefinition {
-    private final Identifier id;
+public record ProviderReferenceDefinition(Identifier id) implements GlyphProviderDefinition {
     public static final MapCodec<ProviderReferenceDefinition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -149,10 +148,6 @@ public final class ProviderReferenceDefinition extends Record implements GlyphPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.providers.ProviderReferenceDefinition.equals(java.lang.Object):boolean");
-    }
-
-    public ProviderReferenceDefinition(Identifier id) {
-        this.id = id;
     }
 
     public Identifier id() {

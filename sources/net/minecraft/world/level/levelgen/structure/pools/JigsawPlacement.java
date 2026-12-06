@@ -53,7 +53,7 @@ public class JigsawPlacement {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/pools/JigsawPlacement$PieceState.class */
-    public static final class PieceState extends Record {
+    public static final class PieceState {
         private final PoolElementStructurePiece piece;
         private final MutableObject<VoxelShape> free;
         private final int depth;

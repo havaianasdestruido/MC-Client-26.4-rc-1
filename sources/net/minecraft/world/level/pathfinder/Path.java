@@ -172,10 +172,7 @@ public final class Path {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/pathfinder/Path$DebugData.class */
-    public static final class DebugData extends Record {
-        private final List<Node> openSet;
-        private final List<Node> closedSet;
-        private final Set<Target> targetNodes;
+    public record DebugData(List<Node> openSet, List<Node> closedSet, Set<Target> targetNodes) {
         public static final StreamCodec<ByteBuf, DebugData> STREAM_CODEC = StreamCodec.composite(Node.DEBUG_STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
             return v0.openSet();
         }, Node.DEBUG_STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
@@ -321,12 +318,6 @@ public final class Path {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.pathfinder.Path.DebugData.equals(java.lang.Object):boolean");
-        }
-
-        public DebugData(List<Node> openSet, List<Node> closedSet, Set<Target> targetNodes) {
-            this.openSet = openSet;
-            this.closedSet = closedSet;
-            this.targetNodes = targetNodes;
         }
 
         public List<Node> openSet() {

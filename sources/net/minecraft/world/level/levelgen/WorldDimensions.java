@@ -36,7 +36,7 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.storage.PrimaryLevelData;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/WorldDimensions.class */
-public final class WorldDimensions extends Record {
+public final class WorldDimensions {
     private final Map<ResourceKey<LevelStem>, LevelStem> dimensions;
     public static final MapCodec<WorldDimensions> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.unboundedMap(ResourceKey.codec(Registries.LEVEL_STEM), LevelStem.CODEC).fieldOf("dimensions").forGetter((v0) -> {
@@ -332,10 +332,7 @@ public final class WorldDimensions extends Record {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: net.minecraft.world.level.levelgen.WorldDimensions$1Entry  reason: invalid class name */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/WorldDimensions$1Entry.class */
-    public static final class C1Entry extends Record {
-        private final ResourceKey<LevelStem> key;
-        private final LevelStem value;
-
+    public record C1Entry(ResourceKey<LevelStem> key, LevelStem value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -475,11 +472,6 @@ public final class WorldDimensions extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.WorldDimensions.C1Entry.equals(java.lang.Object):boolean");
         }
 
-        C1Entry(ResourceKey<LevelStem> key, LevelStem value) {
-            this.key = key;
-            this.value = value;
-        }
-
         public ResourceKey<LevelStem> key() {
             return this.key;
         }
@@ -514,10 +506,7 @@ public final class WorldDimensions extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/WorldDimensions$Complete.class */
-    public static final class Complete extends Record {
-        private final Registry<LevelStem> dimensions;
-        private final PrimaryLevelData.SpecialWorldProperty specialWorldProperty;
-
+    public record Complete(Registry<LevelStem> dimensions, PrimaryLevelData.SpecialWorldProperty specialWorldProperty) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -655,11 +644,6 @@ public final class WorldDimensions extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.WorldDimensions.Complete.equals(java.lang.Object):boolean");
-        }
-
-        public Complete(Registry<LevelStem> dimensions, PrimaryLevelData.SpecialWorldProperty specialWorldProperty) {
-            this.dimensions = dimensions;
-            this.specialWorldProperty = specialWorldProperty;
         }
 
         public Registry<LevelStem> dimensions() {

@@ -127,7 +127,7 @@ public class PeriodicNotificationManager extends SimplePreparableReloadListener<
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/PeriodicNotificationManager$Notification.class */
-    public static final class Notification extends Record {
+    public static final class Notification {
         private final long delay;
         private final long period;
         private final String title;

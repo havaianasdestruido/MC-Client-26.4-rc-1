@@ -16,8 +16,7 @@ public interface CommandParserState {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/commands/CommandParserState$Simple.class */
-    public static final class Simple extends Record implements CommandParserState {
-        private final StringReader reader;
+    public record Simple(StringReader reader) implements CommandParserState {
         public static final Factory<Simple> FACTORY = parseContext, reader -> {
             return new Simple(reader);
         };
@@ -159,10 +158,6 @@ public interface CommandParserState {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.parsing.packrat.commands.CommandParserState.Simple.equals(java.lang.Object):boolean");
-        }
-
-        public Simple(StringReader reader) {
-            this.reader = reader;
         }
 
         @Override // net.minecraft.util.parsing.packrat.commands.CommandParserState

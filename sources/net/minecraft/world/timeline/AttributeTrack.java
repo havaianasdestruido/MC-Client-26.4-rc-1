@@ -13,10 +13,7 @@ import net.minecraft.world.clock.ClockManager;
 import net.minecraft.world.clock.WorldClock;
 
 /* loaded from: client (1).jar:net/minecraft/world/timeline/AttributeTrack.class */
-public final class AttributeTrack<Value, Argument> extends Record {
-    private final AttributeModifier<Value, Argument> modifier;
-    private final KeyframeTrack<Argument> argumentTrack;
-
+public record AttributeTrack<Value, Argument>(AttributeModifier<Value, Argument> modifier, KeyframeTrack<Argument> argumentTrack) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,11 +148,6 @@ public final class AttributeTrack<Value, Argument> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.timeline.AttributeTrack.equals(java.lang.Object):boolean");
-    }
-
-    public AttributeTrack(AttributeModifier<Value, Argument> modifier, KeyframeTrack<Argument> argumentTrack) {
-        this.modifier = modifier;
-        this.argumentTrack = argumentTrack;
     }
 
     public AttributeModifier<Value, Argument> modifier() {

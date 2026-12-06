@@ -64,7 +64,7 @@ public class RecipeCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/RecipeCache$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final NonNullList<ItemStack> key;
         private final int width;
         private final int height;

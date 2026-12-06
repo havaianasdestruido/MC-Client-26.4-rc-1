@@ -23,14 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/MultifaceGrowthFeature.class */
-public final class MultifaceGrowthFeature extends Record implements Feature {
-    private final Block placeBlock;
-    private final int searchRange;
-    private final boolean canPlaceOnFloor;
-    private final boolean canPlaceOnCeiling;
-    private final boolean canPlaceOnWall;
-    private final float chanceOfSpreading;
-    private final HolderSet<Block> canBePlacedOn;
+public record MultifaceGrowthFeature(Block placeBlock, int searchRange, boolean canPlaceOnFloor, boolean canPlaceOnCeiling, boolean canPlaceOnWall, float chanceOfSpreading, HolderSet<Block> canBePlacedOn) implements Feature {
     public static final MapCodec<MultifaceGrowthFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BuiltInRegistries.BLOCK.byNameCodec().validate(MultifaceGrowthFeature::validateBlock).fieldOf("block").forGetter((v0) -> {
             return v0.placeBlock();
@@ -185,16 +178,6 @@ public final class MultifaceGrowthFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.MultifaceGrowthFeature.equals(java.lang.Object):boolean");
-    }
-
-    public MultifaceGrowthFeature(Block placeBlock, int searchRange, boolean canPlaceOnFloor, boolean canPlaceOnCeiling, boolean canPlaceOnWall, float chanceOfSpreading, HolderSet<Block> canBePlacedOn) {
-        this.placeBlock = placeBlock;
-        this.searchRange = searchRange;
-        this.canPlaceOnFloor = canPlaceOnFloor;
-        this.canPlaceOnCeiling = canPlaceOnCeiling;
-        this.canPlaceOnWall = canPlaceOnWall;
-        this.chanceOfSpreading = chanceOfSpreading;
-        this.canBePlacedOn = canBePlacedOn;
     }
 
     public Block placeBlock() {

@@ -7,8 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/AllOfRuleTest.class */
-public final class AllOfRuleTest extends Record implements RuleTest {
-    private final List<RuleTest> rules;
+public record AllOfRuleTest(List<RuleTest> rules) implements RuleTest {
     public static final MapCodec<AllOfRuleTest> CODEC = RuleTest.CODEC.listOf().fieldOf("rules").xmap(AllOfRuleTest::new, t -> {
         return t.rules;
     });
@@ -147,10 +146,6 @@ public final class AllOfRuleTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.AllOfRuleTest.equals(java.lang.Object):boolean");
-    }
-
-    public AllOfRuleTest(List<RuleTest> rules) {
-        this.rules = rules;
     }
 
     public List<RuleTest> rules() {

@@ -4,12 +4,9 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Locale;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/RegionPingResult.class */
-public final class RegionPingResult extends Record implements ReflectionBasedSerialization {
-    @SerializedName("regionName")
-    private final String regionName;
-    @SerializedName("ping")
-    private final int ping;
-
+public record RegionPingResult(@SerializedName(            )
+    private final String regionName, @SerializedName(      )
+    private final int ping) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -99,11 +96,6 @@ public final class RegionPingResult extends Record implements ReflectionBasedSer
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.RegionPingResult.equals(java.lang.Object):boolean");
-    }
-
-    public RegionPingResult(String regionName, int ping) {
-        this.regionName = regionName;
-        this.ping = ping;
     }
 
     @SerializedName("regionName")

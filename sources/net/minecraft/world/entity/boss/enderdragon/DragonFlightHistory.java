@@ -44,10 +44,7 @@ public class DragonFlightHistory {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/boss/enderdragon/DragonFlightHistory$Sample.class */
-    public static final class Sample extends Record {
-        private final double y;
-        private final float yRot;
-
+    public record Sample(double y, float yRot) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -185,11 +182,6 @@ public class DragonFlightHistory {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.boss.enderdragon.DragonFlightHistory.Sample.equals(java.lang.Object):boolean");
-        }
-
-        public Sample(double y, float yRot) {
-            this.y = y;
-            this.yRot = yRot;
         }
 
         public double y() {

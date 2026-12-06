@@ -8,8 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/numbers/FixedFormat.class */
-public final class FixedFormat extends Record implements NumberFormat {
-    private final Component value;
+public record FixedFormat(Component value) implements NumberFormat {
     public static final NumberFormatType<FixedFormat> TYPE = new NumberFormatType<FixedFormat>() { // from class: net.minecraft.network.chat.numbers.FixedFormat.1
         private static final MapCodec<FixedFormat> CODEC = ComponentSerialization.CODEC.fieldOf("value").xmap(FixedFormat::new, (v0) -> {
             return v0.value();
@@ -163,10 +162,6 @@ public final class FixedFormat extends Record implements NumberFormat {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.numbers.FixedFormat.equals(java.lang.Object):boolean");
-    }
-
-    public FixedFormat(Component value) {
-        this.value = value;
     }
 
     public Component value() {

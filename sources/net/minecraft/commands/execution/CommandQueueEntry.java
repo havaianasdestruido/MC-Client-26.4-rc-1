@@ -1,10 +1,7 @@
 package net.minecraft.commands.execution;
 
 /* loaded from: client (1).jar:net/minecraft/commands/execution/CommandQueueEntry.class */
-public final class CommandQueueEntry<T> extends Record {
-    private final Frame frame;
-    private final EntryAction<T> action;
-
+public record CommandQueueEntry<T>(Frame frame, EntryAction<T> action) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class CommandQueueEntry<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.execution.CommandQueueEntry.equals(java.lang.Object):boolean");
-    }
-
-    public CommandQueueEntry(Frame frame, EntryAction<T> action) {
-        this.frame = frame;
-        this.action = action;
     }
 
     public Frame frame() {

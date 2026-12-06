@@ -14,12 +14,7 @@ import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.class */
-public final class ClientboundMapItemDataPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final MapId mapId;
-    private final byte scale;
-    private final boolean locked;
-    private final Optional<List<MapDecoration>> decorations;
-    private final Optional<MapItemSavedData.MapPatch> colorPatch;
+public record ClientboundMapItemDataPacket(MapId mapId, byte scale, boolean locked, Optional<List<MapDecoration>> decorations, Optional<MapItemSavedData.MapPatch> colorPatch) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundMapItemDataPacket> STREAM_CODEC = StreamCodec.composite(MapId.STREAM_CODEC, (v0) -> {
         return v0.mapId();
     }, ByteBufCodecs.BYTE, (v0) -> {
@@ -168,14 +163,6 @@ public final class ClientboundMapItemDataPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundMapItemDataPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundMapItemDataPacket(MapId mapId, byte scale, boolean locked, Optional<List<MapDecoration>> decorations, Optional<MapItemSavedData.MapPatch> colorPatch) {
-        this.mapId = mapId;
-        this.scale = scale;
-        this.locked = locked;
-        this.decorations = decorations;
-        this.colorPatch = colorPatch;
     }
 
     public MapId mapId() {

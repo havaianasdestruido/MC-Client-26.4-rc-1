@@ -7,8 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerFunctionManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/timers/FunctionCallback.class */
-public final class FunctionCallback extends Record implements TimerCallback<MinecraftServer> {
-    private final Identifier functionId;
+public record FunctionCallback(Identifier functionId) implements TimerCallback<MinecraftServer> {
     public static final MapCodec<FunctionCallback> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.functionId();
@@ -149,10 +148,6 @@ public final class FunctionCallback extends Record implements TimerCallback<Mine
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.timers.FunctionCallback.equals(java.lang.Object):boolean");
-    }
-
-    public FunctionCallback(Identifier functionId) {
-        this.functionId = functionId;
     }
 
     public Identifier functionId() {

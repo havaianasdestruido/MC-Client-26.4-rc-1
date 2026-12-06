@@ -56,11 +56,7 @@ abstract class AbstractCheckpointStorage implements CheckpointExtension.Checkpoi
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/checkpoints/AbstractCheckpointStorage$Checkpoint.class */
-    protected static final class Checkpoint extends Record {
-        private final int id;
-        private final String label;
-        private final CheckpointExtension.CheckpointType type;
-
+    protected record Checkpoint(int id, String label, CheckpointExtension.CheckpointType type) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -200,12 +196,6 @@ abstract class AbstractCheckpointStorage implements CheckpointExtension.Checkpoi
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.checkpoints.AbstractCheckpointStorage.Checkpoint.equals(java.lang.Object):boolean");
         }
 
-        protected Checkpoint(int id, String label, CheckpointExtension.CheckpointType type) {
-            this.id = id;
-            this.label = label;
-            this.type = type;
-        }
-
         public int id() {
             return this.id;
         }
@@ -220,7 +210,7 @@ abstract class AbstractCheckpointStorage implements CheckpointExtension.Checkpoi
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/checkpoints/AbstractCheckpointStorage$Frame.class */
-    private static final class Frame extends Record {
+    private static final class Frame {
         private final List<Checkpoint> checkpoints;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

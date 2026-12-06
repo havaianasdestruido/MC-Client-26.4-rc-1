@@ -4,10 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.texture.UvMapping;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/SpriteCoordinateExpander.class */
-public final class SpriteCoordinateExpander extends Record implements VertexConsumer {
-    private final VertexConsumer delegate;
-    private final UvMapping mapping;
-
+public record SpriteCoordinateExpander(VertexConsumer delegate, UvMapping mapping) implements VertexConsumer {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class SpriteCoordinateExpander extends Record implements VertexCons
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.SpriteCoordinateExpander.equals(java.lang.Object):boolean");
-    }
-
-    public SpriteCoordinateExpander(VertexConsumer delegate, UvMapping mapping) {
-        this.delegate = delegate;
-        this.mapping = mapping;
     }
 
     public VertexConsumer delegate() {

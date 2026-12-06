@@ -25,9 +25,7 @@ import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/contents/ScoreContents.class */
-public final class ScoreContents extends Record implements ComponentContents {
-    private final Either<CompilableString<EntitySelector>, String> name;
-    private final String objective;
+public record ScoreContents(Either<CompilableString<EntitySelector>, String> name, String objective) implements ComponentContents {
     public static final MapCodec<ScoreContents> INNER_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.either(EntitySelector.COMPILABLE_CODEC, Codec.STRING).fieldOf(JigsawBlockEntity.NAME).forGetter((v0) -> {
             return v0.name();
@@ -126,11 +124,6 @@ public final class ScoreContents extends Record implements ComponentContents {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.contents.ScoreContents.equals(java.lang.Object):boolean");
-    }
-
-    public ScoreContents(Either<CompilableString<EntitySelector>, String> name, String objective) {
-        this.name = name;
-        this.objective = objective;
     }
 
     public Either<CompilableString<EntitySelector>, String> name() {

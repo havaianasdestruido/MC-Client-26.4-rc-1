@@ -7,8 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Cosine.class */
-public final class Cosine extends Record implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> input;
+public record Cosine(Holder<ContextFloatProvider> input) implements ContextFloatProvider, UnaryProvider<ContextFloatProvider> {
     public static final MapCodec<Cosine> MAP_CODEC = UnaryProvider.codec(ContextFloatProviders.CODEC, Cosine::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,10 +144,6 @@ public final class Cosine extends Record implements ContextFloatProvider, UnaryP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Cosine.equals(java.lang.Object):boolean");
-    }
-
-    public Cosine(Holder<ContextFloatProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

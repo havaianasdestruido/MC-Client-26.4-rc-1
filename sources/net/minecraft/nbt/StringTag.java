@@ -10,8 +10,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/StringTag.class */
-public final class StringTag extends Record implements PrimitiveTag {
-    private final String value;
+public record StringTag(String value) implements PrimitiveTag {
     private static final int SELF_SIZE_IN_BYTES = 36;
     public static final TagType<StringTag> TYPE = new TagType.VariableSize<StringTag>() { // from class: net.minecraft.nbt.StringTag.1
         @Override // net.minecraft.nbt.TagType
@@ -153,9 +152,6 @@ public final class StringTag extends Record implements PrimitiveTag {
     }
 
     @Deprecated(forRemoval = true)
-    public StringTag(String value) {
-        this.value = value;
-    }
 
     public static StringTag valueOf(final String data) {
         if (data.isEmpty()) {

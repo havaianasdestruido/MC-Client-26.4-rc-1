@@ -13,9 +13,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.animal.AgeableSoundVariant;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/animal/wolf/WolfSoundVariant.class */
-public final class WolfSoundVariant extends Record implements AgeableSoundVariant<WolfSoundSet> {
-    private final WolfSoundSet adultSounds;
-    private final WolfSoundSet babySounds;
+public record WolfSoundVariant(WolfSoundSet adultSounds, WolfSoundSet babySounds) implements AgeableSoundVariant<WolfSoundSet> {
     public static final Codec<WolfSoundVariant> DIRECT_CODEC = AgeableSoundVariant.codec(WolfSoundSet.CODEC, WolfSoundVariant::new);
     public static final Codec<Holder<WolfSoundVariant>> CODEC = RegistryCodecs.holder(Registries.WOLF_SOUND_VARIANT);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<WolfSoundVariant>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.WOLF_SOUND_VARIANT);
@@ -156,11 +154,6 @@ public final class WolfSoundVariant extends Record implements AgeableSoundVarian
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.wolf.WolfSoundVariant.equals(java.lang.Object):boolean");
     }
 
-    public WolfSoundVariant(WolfSoundSet adultSounds, WolfSoundSet babySounds) {
-        this.adultSounds = adultSounds;
-        this.babySounds = babySounds;
-    }
-
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // net.minecraft.world.entity.animal.AgeableSoundVariant
     public WolfSoundSet adultSounds() {
@@ -174,14 +167,7 @@ public final class WolfSoundVariant extends Record implements AgeableSoundVarian
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/animal/wolf/WolfSoundVariant$WolfSoundSet.class */
-    public static final class WolfSoundSet extends Record {
-        private final Optional<Holder<SoundEvent>> ambientSound;
-        private final Optional<Holder<SoundEvent>> deathSound;
-        private final Optional<Holder<SoundEvent>> growlSound;
-        private final Optional<Holder<SoundEvent>> hurtSound;
-        private final Optional<Holder<SoundEvent>> pantSound;
-        private final Optional<Holder<SoundEvent>> whineSound;
-        private final Optional<Holder<SoundEvent>> stepSound;
+    public record WolfSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> growlSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> pantSound, Optional<Holder<SoundEvent>> whineSound, Optional<Holder<SoundEvent>> stepSound) {
         public static final Codec<WolfSoundSet> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("ambient_sound").forGetter((v0) -> {
                 return v0.ambientSound();
@@ -337,16 +323,6 @@ public final class WolfSoundVariant extends Record implements AgeableSoundVarian
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.animal.wolf.WolfSoundVariant.WolfSoundSet.equals(java.lang.Object):boolean");
-        }
-
-        public WolfSoundSet(Optional<Holder<SoundEvent>> ambientSound, Optional<Holder<SoundEvent>> deathSound, Optional<Holder<SoundEvent>> growlSound, Optional<Holder<SoundEvent>> hurtSound, Optional<Holder<SoundEvent>> pantSound, Optional<Holder<SoundEvent>> whineSound, Optional<Holder<SoundEvent>> stepSound) {
-            this.ambientSound = ambientSound;
-            this.deathSound = deathSound;
-            this.growlSound = growlSound;
-            this.hurtSound = hurtSound;
-            this.pantSound = pantSound;
-            this.whineSound = whineSound;
-            this.stepSound = stepSound;
         }
 
         public Optional<Holder<SoundEvent>> ambientSound() {

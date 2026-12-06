@@ -7,10 +7,7 @@ import net.minecraft.client.gui.components.debug.DebugColumn;
 import net.minecraft.network.chat.Component;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/components/debug/DebugLineWithColorSwatchRenderer.class */
-public final class DebugLineWithColorSwatchRenderer extends Record implements DebugCustomRenderer {
-    private final Font font;
-    private final Component text;
-    private final Integer color;
+public record DebugLineWithColorSwatchRenderer(Font font, Component text, Integer color) implements DebugCustomRenderer {
     private static final int SWATCH_GAP = 3;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,12 +144,6 @@ public final class DebugLineWithColorSwatchRenderer extends Record implements De
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.debug.DebugLineWithColorSwatchRenderer.equals(java.lang.Object):boolean");
-    }
-
-    public DebugLineWithColorSwatchRenderer(Font font, Component text, Integer color) {
-        this.font = font;
-        this.text = text;
-        this.color = color;
     }
 
     public Font font() {

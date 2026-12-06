@@ -6,9 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundSelectBundleItemPacket.class */
-public final class ServerboundSelectBundleItemPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final int slotId;
-    private final int selectedItemIndex;
+public record ServerboundSelectBundleItemPacket(int slotId, int selectedItemIndex) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundSelectBundleItemPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundSelectBundleItemPacket::new);
@@ -147,11 +145,6 @@ public final class ServerboundSelectBundleItemPacket extends Record implements P
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundSelectBundleItemPacket(int slotId, int selectedItemIndex) {
-        this.slotId = slotId;
-        this.selectedItemIndex = selectedItemIndex;
     }
 
     public int slotId() {

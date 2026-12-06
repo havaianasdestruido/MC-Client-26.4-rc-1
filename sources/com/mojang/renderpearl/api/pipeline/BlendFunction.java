@@ -1,9 +1,7 @@
 package com.mojang.renderpearl.api.pipeline;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/BlendFunction.class */
-public final class BlendFunction extends Record {
-    private final BlendEquation color;
-    private final BlendEquation alpha;
+public record BlendFunction(BlendEquation color, BlendEquation alpha) {
     public static final BlendFunction LIGHTNING = new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE);
     public static final BlendFunction GLINT = new BlendFunction(BlendFactor.SRC_COLOR, BlendFactor.ONE, BlendFactor.ZERO, BlendFactor.ONE);
     public static final BlendFunction OVERLAY = new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE, BlendFactor.ONE, BlendFactor.ZERO);
@@ -148,11 +146,6 @@ public final class BlendFunction extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.BlendFunction.equals(java.lang.Object):boolean");
-    }
-
-    public BlendFunction(BlendEquation color, BlendEquation alpha) {
-        this.color = color;
-        this.alpha = alpha;
     }
 
     public BlendEquation color() {

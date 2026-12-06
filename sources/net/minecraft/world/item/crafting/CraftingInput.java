@@ -129,10 +129,7 @@ public class CraftingInput implements RecipeInput {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/CraftingInput$Positioned.class */
-    public static final class Positioned extends Record {
-        private final CraftingInput input;
-        private final int left;
-        private final int top;
+    public record Positioned(CraftingInput input, int left, int top) {
         public static final Positioned EMPTY = new Positioned(CraftingInput.EMPTY, 0, 0);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -272,12 +269,6 @@ public class CraftingInput implements RecipeInput {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.CraftingInput.Positioned.equals(java.lang.Object):boolean");
-        }
-
-        public Positioned(CraftingInput input, int left, int top) {
-            this.input = input;
-            this.left = left;
-            this.top = top;
         }
 
         public CraftingInput input() {

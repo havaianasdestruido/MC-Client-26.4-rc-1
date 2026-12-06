@@ -79,8 +79,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$Weather.class */
-    public static final class Weather extends Record implements TestEnvironmentDefinition<Type> {
-        private final Type weather;
+    public record Weather(Type weather) implements TestEnvironmentDefinition<Type> {
         public static final MapCodec<Weather> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Type.CODEC.fieldOf("weather").forGetter((v0) -> {
                 return v0.weather();
@@ -226,10 +225,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.Weather.equals(java.lang.Object):boolean");
         }
 
-        public Weather(Type weather) {
-            this.weather = weather;
-        }
-
         public Type weather() {
             return this.weather;
         }
@@ -293,9 +288,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$ClockTime.class */
-    public static final class ClockTime extends Record implements TestEnvironmentDefinition<Long> {
-        private final Holder<WorldClock> clock;
-        private final int time;
+    public record ClockTime(Holder<WorldClock> clock, int time) implements TestEnvironmentDefinition<Long> {
         public static final MapCodec<ClockTime> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(WorldClock.CODEC.fieldOf("clock").forGetter((v0) -> {
                 return v0.clock();
@@ -445,11 +438,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.ClockTime.equals(java.lang.Object):boolean");
         }
 
-        public ClockTime(Holder<WorldClock> clock, int time) {
-            this.clock = clock;
-            this.time = time;
-        }
-
         public Holder<WorldClock> clock() {
             return this.clock;
         }
@@ -480,8 +468,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$SetGameRules.class */
-    public static final class SetGameRules extends Record implements TestEnvironmentDefinition<GameRuleMap> {
-        private final GameRuleMap gameRulesMap;
+    public record SetGameRules(GameRuleMap gameRulesMap) implements TestEnvironmentDefinition<GameRuleMap> {
         public static final MapCodec<SetGameRules> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(GameRuleMap.CODEC.fieldOf("rules").forGetter((v0) -> {
                 return v0.gameRulesMap();
@@ -627,10 +614,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.SetGameRules.equals(java.lang.Object):boolean");
         }
 
-        public SetGameRules(GameRuleMap gameRulesMap) {
-            this.gameRulesMap = gameRulesMap;
-        }
-
         public GameRuleMap gameRulesMap() {
             return this.gameRulesMap;
         }
@@ -665,9 +648,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$Functions.class */
-    public static final class Functions extends Record implements TestEnvironmentDefinition<Unit> {
-        private final Optional<Identifier> setupFunction;
-        private final Optional<Identifier> teardownFunction;
+    public record Functions(Optional<Identifier> setupFunction, Optional<Identifier> teardownFunction) implements TestEnvironmentDefinition<Unit> {
         private static final Logger LOGGER = LogUtils.getLogger();
         public static final MapCodec<Functions> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.optionalFieldOf("setup").forGetter((v0) -> {
@@ -816,11 +797,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.Functions.equals(java.lang.Object):boolean");
         }
 
-        public Functions(Optional<Identifier> setupFunction, Optional<Identifier> teardownFunction) {
-            this.setupFunction = setupFunction;
-            this.teardownFunction = teardownFunction;
-        }
-
         public Optional<Identifier> setupFunction() {
             return this.setupFunction;
         }
@@ -865,8 +841,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$AllOf.class */
-    public static final class AllOf extends Record implements TestEnvironmentDefinition<List<? extends Activation<?>>> {
-        private final List<Holder<TestEnvironmentDefinition<?>>> definitions;
+    public record AllOf(List<Holder<TestEnvironmentDefinition<?>>> definitions) implements TestEnvironmentDefinition<List<? extends Activation<?>>> {
         public static final MapCodec<AllOf> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(TestEnvironmentDefinition.CODEC.listOf().fieldOf("definitions").forGetter((v0) -> {
                 return v0.definitions();
@@ -1012,10 +987,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.AllOf.equals(java.lang.Object):boolean");
         }
 
-        public AllOf(List<Holder<TestEnvironmentDefinition<?>>> definitions) {
-            this.definitions = definitions;
-        }
-
         public List<Holder<TestEnvironmentDefinition<?>>> definitions() {
             return this.definitions;
         }
@@ -1050,8 +1021,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$Timelines.class */
-    public static final class Timelines extends Record implements TestEnvironmentDefinition<EnvironmentAttributeSystem> {
-        private final List<Holder<Timeline>> timelines;
+    public record Timelines(List<Holder<Timeline>> timelines) implements TestEnvironmentDefinition<EnvironmentAttributeSystem> {
         public static final MapCodec<Timelines> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Timeline.CODEC.listOf().fieldOf("timelines").forGetter((v0) -> {
                 return v0.timelines();
@@ -1197,10 +1167,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.Timelines.equals(java.lang.Object):boolean");
         }
 
-        public Timelines(List<Holder<Timeline>> timelines) {
-            this.timelines = timelines;
-        }
-
         public List<Holder<Timeline>> timelines() {
             return this.timelines;
         }
@@ -1227,8 +1193,7 @@ public interface TestEnvironmentDefinition<SavedDataType> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/gametest/framework/TestEnvironmentDefinition$SetDifficulty.class */
-    public static final class SetDifficulty extends Record implements TestEnvironmentDefinition<Difficulty> {
-        private final Difficulty difficulty;
+    public record SetDifficulty(Difficulty difficulty) implements TestEnvironmentDefinition<Difficulty> {
         public static final MapCodec<SetDifficulty> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Difficulty.CODEC.fieldOf("difficulty").forGetter((v0) -> {
                 return v0.difficulty();
@@ -1372,10 +1337,6 @@ public interface TestEnvironmentDefinition<SavedDataType> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.TestEnvironmentDefinition.SetDifficulty.equals(java.lang.Object):boolean");
-        }
-
-        public SetDifficulty(Difficulty difficulty) {
-            this.difficulty = difficulty;
         }
 
         public Difficulty difficulty() {

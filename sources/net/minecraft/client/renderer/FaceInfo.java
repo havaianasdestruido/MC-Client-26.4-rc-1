@@ -87,11 +87,7 @@ public enum FaceInfo {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/FaceInfo$VertexInfo.class */
-    public static final class VertexInfo extends Record {
-        private final Extent xFace;
-        private final Extent yFace;
-        private final Extent zFace;
-
+    public record VertexInfo(Extent xFace, Extent yFace, Extent zFace) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -229,12 +225,6 @@ public enum FaceInfo {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.FaceInfo.VertexInfo.equals(java.lang.Object):boolean");
-        }
-
-        public VertexInfo(Extent xFace, Extent yFace, Extent zFace) {
-            this.xFace = xFace;
-            this.yFace = yFace;
-            this.zFace = zFace;
         }
 
         public Extent xFace() {

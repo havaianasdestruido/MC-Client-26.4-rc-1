@@ -168,7 +168,7 @@ public final class TreeGrower {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/grower/TreeGrower$TwoByTwoSaplingPos.class */
-    public static final class TwoByTwoSaplingPos extends Record {
+    public static final class TwoByTwoSaplingPos {
         private final int offsetX;
         private final int offsetZ;
         private final List<Pair<BlockState, BlockPos>> groundLevelSurroundingBlocks;

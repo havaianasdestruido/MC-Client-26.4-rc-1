@@ -51,10 +51,7 @@ public class MultiPartModel implements BlockStateModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/multipart/MultiPartModel$Selector.class */
-    public static final class Selector<T> extends Record {
-        private final Predicate<BlockState> condition;
-        private final T model;
-
+    public record Selector<T>(Predicate<BlockState> condition, T model) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -192,11 +189,6 @@ public class MultiPartModel implements BlockStateModel {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel.Selector.equals(java.lang.Object):boolean");
-        }
-
-        public Selector(Predicate<BlockState> condition, T model) {
-            this.condition = condition;
-            this.model = model;
         }
 
         public Predicate<BlockState> condition() {

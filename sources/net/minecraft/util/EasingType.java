@@ -156,7 +156,7 @@ public interface EasingType {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/util/EasingType$CubicBezier$CubicCurve.class */
-        public static final class CubicCurve extends Record {
+        public static final class CubicCurve {
             private final float a;
             private final float b;
             private final float c;
@@ -317,11 +317,7 @@ public interface EasingType {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/EasingType$CubicBezierControls.class */
-    public static final class CubicBezierControls extends Record {
-        private final float x1;
-        private final float y1;
-        private final float x2;
-        private final float y2;
+    public record CubicBezierControls(float x1, float y1, float x2, float y2) {
         public static final Codec<CubicBezierControls> CODEC = Codec.FLOAT.listOf(4, 4).xmap(floats -> {
             return new CubicBezierControls(((Float) floats.get(0)).floatValue(), ((Float) floats.get(1)).floatValue(), ((Float) floats.get(2)).floatValue(), ((Float) floats.get(3)).floatValue());
         }, controls -> {
@@ -467,13 +463,6 @@ public interface EasingType {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.EasingType.CubicBezierControls.equals(java.lang.Object):boolean");
-        }
-
-        public CubicBezierControls(float x1, float y1, float x2, float y2) {
-            this.x1 = x1;
-            this.y1 = y1;
-            this.x2 = x2;
-            this.y2 = y2;
         }
 
         public float x1() {

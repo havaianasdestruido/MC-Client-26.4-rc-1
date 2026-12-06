@@ -14,9 +14,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/EnchantmentPredicate.class */
-public final class EnchantmentPredicate extends Record {
-    private final Optional<HolderSet<Enchantment>> enchantments;
-    private final MinMaxBounds.Ints level;
+public record EnchantmentPredicate(Optional<HolderSet<Enchantment>> enchantments, MinMaxBounds.Ints level) {
     public static final Codec<EnchantmentPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.ENCHANTMENT).optionalFieldOf("enchantments").forGetter((v0) -> {
             return v0.enchantments();
@@ -159,11 +157,6 @@ public final class EnchantmentPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.EnchantmentPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EnchantmentPredicate(Optional<HolderSet<Enchantment>> enchantments, MinMaxBounds.Ints level) {
-        this.enchantments = enchantments;
-        this.level = level;
     }
 
     public Optional<HolderSet<Enchantment>> enchantments() {

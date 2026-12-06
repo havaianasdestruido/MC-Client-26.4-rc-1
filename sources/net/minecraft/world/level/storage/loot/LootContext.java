@@ -213,10 +213,7 @@ public class LootContext {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/LootContext$VisitedEntry.class */
-    public static final class VisitedEntry<T extends Validatable> extends Record {
-        private final LootDataType<T> type;
-        private final T value;
-
+    public record VisitedEntry<T extends Validatable>(LootDataType<T> type, T value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -354,11 +351,6 @@ public class LootContext {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.LootContext.VisitedEntry.equals(java.lang.Object):boolean");
-        }
-
-        public VisitedEntry(LootDataType<T> type, T value) {
-            this.type = type;
-            this.value = value;
         }
 
         public LootDataType<T> type() {

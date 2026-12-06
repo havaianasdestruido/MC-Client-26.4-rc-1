@@ -14,12 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/Instrument.class */
-public final class Instrument extends Record {
-    private final Holder<SoundEvent> soundEvent;
-    private final float useDuration;
-    private final float range;
-    private final int durabilityDamage;
-    private final Component description;
+public record Instrument(Holder<SoundEvent> soundEvent, float useDuration, float range, int durabilityDamage, Component description) {
     public static final Codec<Instrument> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound_event").forGetter((v0) -> {
             return v0.soundEvent();
@@ -185,14 +180,6 @@ public final class Instrument extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.Instrument.equals(java.lang.Object):boolean");
-    }
-
-    public Instrument(Holder<SoundEvent> soundEvent, float useDuration, float range, int durabilityDamage, Component description) {
-        this.soundEvent = soundEvent;
-        this.useDuration = useDuration;
-        this.range = range;
-        this.durabilityDamage = durabilityDamage;
-        this.description = description;
     }
 
     public Holder<SoundEvent> soundEvent() {

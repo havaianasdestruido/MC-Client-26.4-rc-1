@@ -10,8 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/CustomModelDataProperty.class */
-public final class CustomModelDataProperty extends Record implements RangeSelectItemModelProperty {
-    private final int index;
+public record CustomModelDataProperty(int index) implements RangeSelectItemModelProperty {
     public static final MapCodec<CustomModelDataProperty> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("index", 0).forGetter((v0) -> {
             return v0.index();
@@ -154,10 +153,6 @@ public final class CustomModelDataProperty extends Record implements RangeSelect
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty.equals(java.lang.Object):boolean");
-    }
-
-    public CustomModelDataProperty(int index) {
-        this.index = index;
     }
 
     public int index() {

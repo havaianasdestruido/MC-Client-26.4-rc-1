@@ -44,10 +44,7 @@ public interface PalettedContainerRO<T> {
     PackedData<T> pack(Strategy<T> strategy);
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/PalettedContainerRO$PackedData.class */
-    public static final class PackedData<T> extends Record {
-        private final List<T> paletteEntries;
-        private final Optional<LongStream> storage;
-        private final int bitsPerEntry;
+    public record PackedData<T>(List<T> paletteEntries, Optional<LongStream> storage, int bitsPerEntry) {
         public static final int UNKNOWN_BITS_PER_ENTRY = -1;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -187,12 +184,6 @@ public interface PalettedContainerRO<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.PalettedContainerRO.PackedData.equals(java.lang.Object):boolean");
-        }
-
-        public PackedData(List<T> paletteEntries, Optional<LongStream> storage, int bitsPerEntry) {
-            this.paletteEntries = paletteEntries;
-            this.storage = storage;
-            this.bitsPerEntry = bitsPerEntry;
         }
 
         public List<T> paletteEntries() {

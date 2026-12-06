@@ -130,7 +130,7 @@ public class LevelLoadTracker implements LevelLoadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/LevelLoadTracker$WaitingForServer.class */
-    public static final class WaitingForServer extends Record implements ClientState {
+    public static final class WaitingForServer implements ClientState {
         private final LocalPlayer player;
         private final ClientLevel level;
         private final long timeoutAfter;
@@ -300,7 +300,7 @@ public class LevelLoadTracker implements LevelLoadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/LevelLoadTracker$WaitingForPlayerChunk.class */
-    public static final class WaitingForPlayerChunk extends Record implements ClientState {
+    public static final class WaitingForPlayerChunk implements ClientState {
         private final LocalPlayer player;
         private final ClientLevel level;
         private final AtomicBoolean playerSectionReady;
@@ -488,7 +488,7 @@ public class LevelLoadTracker implements LevelLoadListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/LevelLoadTracker$ClientLevelReady.class */
-    public static final class ClientLevelReady extends Record implements ClientState {
+    public static final class ClientLevelReady implements ClientState {
         private final long readyAt;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

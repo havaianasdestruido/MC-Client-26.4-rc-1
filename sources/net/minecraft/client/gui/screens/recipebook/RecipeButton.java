@@ -255,7 +255,7 @@ public class RecipeButton extends AbstractButton {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/recipebook/RecipeButton$ResolvedEntry.class */
-    public static final class ResolvedEntry extends Record {
+    public static final class ResolvedEntry {
         private final RecipeDisplayId id;
         private final List<ItemStack> displayItems;
 

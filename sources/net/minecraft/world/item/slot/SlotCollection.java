@@ -208,10 +208,7 @@ public interface SlotCollection {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/slot/SlotCollection$Filtered.class */
-    public static final class Filtered extends Record implements SlotCollection {
-        private final SlotCollection slots;
-        private final Predicate<? super ItemStack> filter;
-
+    public record Filtered(SlotCollection slots, Predicate<? super ItemStack> filter) implements SlotCollection {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -351,11 +348,6 @@ public interface SlotCollection {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.slot.SlotCollection.Filtered.equals(java.lang.Object):boolean");
         }
 
-        public Filtered(SlotCollection slots, Predicate<? super ItemStack> filter) {
-            this.slots = slots;
-            this.filter = filter;
-        }
-
         public SlotCollection slots() {
             return this.slots;
         }
@@ -394,10 +386,7 @@ public interface SlotCollection {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/slot/SlotCollection$FlatMapped.class */
-    public static final class FlatMapped extends Record implements SlotCollection {
-        private final SlotCollection slots;
-        private final Function<ItemStack, ? extends SlotCollection> mapper;
-
+    public record FlatMapped(SlotCollection slots, Function<ItemStack, ? extends SlotCollection> mapper) implements SlotCollection {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -537,11 +526,6 @@ public interface SlotCollection {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.slot.SlotCollection.FlatMapped.equals(java.lang.Object):boolean");
         }
 
-        public FlatMapped(SlotCollection slots, Function<ItemStack, ? extends SlotCollection> mapper) {
-            this.slots = slots;
-            this.mapper = mapper;
-        }
-
         public SlotCollection slots() {
             return this.slots;
         }
@@ -584,10 +568,7 @@ public interface SlotCollection {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/slot/SlotCollection$Limited.class */
-    public static final class Limited extends Record implements SlotCollection {
-        private final SlotCollection slots;
-        private final int limit;
-
+    public record Limited(SlotCollection slots, int limit) implements SlotCollection {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -725,11 +706,6 @@ public interface SlotCollection {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.slot.SlotCollection.Limited.equals(java.lang.Object):boolean");
-        }
-
-        public Limited(SlotCollection slots, int limit) {
-            this.slots = slots;
-            this.limit = limit;
         }
 
         public SlotCollection slots() {

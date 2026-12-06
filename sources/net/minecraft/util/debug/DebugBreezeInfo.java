@@ -7,9 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugBreezeInfo.class */
-public final class DebugBreezeInfo extends Record {
-    private final Optional<Integer> attackTarget;
-    private final Optional<BlockPos> jumpTarget;
+public record DebugBreezeInfo(Optional<Integer> attackTarget, Optional<BlockPos> jumpTarget) {
     public static final StreamCodec<ByteBuf, DebugBreezeInfo> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs::optional), (v0) -> {
         return v0.attackTarget();
     }, BlockPos.STREAM_CODEC.apply(ByteBufCodecs::optional), (v0) -> {
@@ -150,11 +148,6 @@ public final class DebugBreezeInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugBreezeInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugBreezeInfo(Optional<Integer> attackTarget, Optional<BlockPos> jumpTarget) {
-        this.attackTarget = attackTarget;
-        this.jumpTarget = jumpTarget;
     }
 
     public Optional<Integer> attackTarget() {

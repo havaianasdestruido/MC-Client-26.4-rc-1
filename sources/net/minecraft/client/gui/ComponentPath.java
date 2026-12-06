@@ -31,10 +31,7 @@ public interface ComponentPath {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/ComponentPath$Path.class */
-    public static final class Path extends Record implements ComponentPath {
-        private final ContainerEventHandler component;
-        private final ComponentPath childPath;
-
+    public record Path(ContainerEventHandler component, ComponentPath childPath) implements ComponentPath {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -174,11 +171,6 @@ public interface ComponentPath {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.ComponentPath.Path.equals(java.lang.Object):boolean");
         }
 
-        public Path(ContainerEventHandler component, ComponentPath childPath) {
-            this.component = component;
-            this.childPath = childPath;
-        }
-
         @Override // net.minecraft.client.gui.ComponentPath
         public ContainerEventHandler component() {
             return this.component;
@@ -205,9 +197,7 @@ public interface ComponentPath {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/ComponentPath$Leaf.class */
-    public static final class Leaf extends Record implements ComponentPath {
-        private final GuiEventListener component;
-
+    public record Leaf(GuiEventListener component) implements ComponentPath {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -345,10 +335,6 @@ public interface ComponentPath {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.ComponentPath.Leaf.equals(java.lang.Object):boolean");
-        }
-
-        public Leaf(GuiEventListener component) {
-            this.component = component;
         }
 
         @Override // net.minecraft.client.gui.ComponentPath

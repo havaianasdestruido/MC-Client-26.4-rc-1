@@ -47,11 +47,7 @@ public class AbandonedCampStructurePools {
     private static final List<String> DEFAULT_CAMP_TYPES = List.of("chest", "barrel", "special");
 
     /* loaded from: client (1).jar:net/minecraft/data/worldgen/AbandonedCampStructurePools$AbandonedCampStructure.class */
-    public static final class AbandonedCampStructure extends Record {
-        private final ResourceKey<StructureTemplatePool> campStructureDirectory;
-        private final ResourceKey<StructureTemplatePool> tentStructureDirectory;
-        private final String name;
-
+    public record AbandonedCampStructure(ResourceKey<StructureTemplatePool> campStructureDirectory, ResourceKey<StructureTemplatePool> tentStructureDirectory, String name) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -189,12 +185,6 @@ public class AbandonedCampStructurePools {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.data.worldgen.AbandonedCampStructurePools.AbandonedCampStructure.equals(java.lang.Object):boolean");
-        }
-
-        public AbandonedCampStructure(ResourceKey<StructureTemplatePool> campStructureDirectory, ResourceKey<StructureTemplatePool> tentStructureDirectory, String name) {
-            this.campStructureDirectory = campStructureDirectory;
-            this.tentStructureDirectory = tentStructureDirectory;
-            this.name = name;
         }
 
         public ResourceKey<StructureTemplatePool> campStructureDirectory() {

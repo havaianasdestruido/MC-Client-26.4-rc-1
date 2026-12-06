@@ -4,11 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/extract/TransientBlock.class */
-public final class TransientBlock extends Record {
-    private final BlockPos pos;
-    private final BlockState state;
-    private final double timeToLive;
-    private final long createTimeNs;
+public record TransientBlock(BlockPos pos, BlockState state, double timeToLive, long createTimeNs) {
     public static double DEFAULT_TIME_TO_LIVE = 1.0d;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,13 +141,6 @@ public final class TransientBlock extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.extract.TransientBlock.equals(java.lang.Object):boolean");
-    }
-
-    public TransientBlock(BlockPos pos, BlockState state, double timeToLive, long createTimeNs) {
-        this.pos = pos;
-        this.state = state;
-        this.timeToLive = timeToLive;
-        this.createTimeNs = createTimeNs;
     }
 
     public BlockPos pos() {

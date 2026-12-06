@@ -11,9 +11,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/BrewingFuel.class */
-public final class BrewingFuel extends Record {
-    private final ResolvableInt uses;
-    private final ResolvableFloat speedMultiplier;
+public record BrewingFuel(ResolvableInt uses, ResolvableFloat speedMultiplier) {
     public static final Codec<BrewingFuel> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ResolvableInt.CODEC.fieldOf("uses").forGetter((v0) -> {
             return v0.uses();
@@ -161,11 +159,6 @@ public final class BrewingFuel extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.BrewingFuel.equals(java.lang.Object):boolean");
-    }
-
-    public BrewingFuel(ResolvableInt uses, ResolvableFloat speedMultiplier) {
-        this.uses = uses;
-        this.speedMultiplier = speedMultiplier;
     }
 
     public ResolvableInt uses() {

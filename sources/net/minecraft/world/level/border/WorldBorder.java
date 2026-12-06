@@ -534,16 +534,7 @@ public class WorldBorder extends SavedData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/border/WorldBorder$Settings.class */
-    public static final class Settings extends Record {
-        private final double centerX;
-        private final double centerZ;
-        private final double damagePerBlock;
-        private final double safeZone;
-        private final int warningBlocks;
-        private final int warningTime;
-        private final double size;
-        private final long lerpTime;
-        private final double lerpTarget;
+    public record Settings(double centerX, double centerZ, double damagePerBlock, double safeZone, int warningBlocks, int warningTime, double size, long lerpTime, double lerpTarget) {
         public static final Settings DEFAULT = new Settings(RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 0.2d, 5.0d, 5, 300, 5.9999968E7d, 0, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
         public static final Codec<Settings> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.doubleRange(-2.9999984E7d, 2.9999984E7d).fieldOf("center_x").forGetter((v0) -> {
@@ -706,18 +697,6 @@ public class WorldBorder extends SavedData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.border.WorldBorder.Settings.equals(java.lang.Object):boolean");
-        }
-
-        public Settings(double centerX, double centerZ, double damagePerBlock, double safeZone, int warningBlocks, int warningTime, double size, long lerpTime, double lerpTarget) {
-            this.centerX = centerX;
-            this.centerZ = centerZ;
-            this.damagePerBlock = damagePerBlock;
-            this.safeZone = safeZone;
-            this.warningBlocks = warningBlocks;
-            this.warningTime = warningTime;
-            this.size = size;
-            this.lerpTime = lerpTime;
-            this.lerpTarget = lerpTarget;
         }
 
         public double centerX() {

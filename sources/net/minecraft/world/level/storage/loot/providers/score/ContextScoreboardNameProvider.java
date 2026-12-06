@@ -11,8 +11,7 @@ import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.scores.ScoreHolder;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/score/ContextScoreboardNameProvider.class */
-public final class ContextScoreboardNameProvider extends Record implements ScoreboardNameProvider, LootContextUser {
-    private final LootContext.EntityTarget target;
+public record ContextScoreboardNameProvider(LootContext.EntityTarget target) implements ScoreboardNameProvider, LootContextUser {
     public static final MapCodec<ContextScoreboardNameProvider> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LootContext.EntityTarget.CODEC.fieldOf(JigsawBlockEntity.TARGET).forGetter((v0) -> {
             return v0.target();
@@ -156,10 +155,6 @@ public final class ContextScoreboardNameProvider extends Record implements Score
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.score.ContextScoreboardNameProvider.equals(java.lang.Object):boolean");
-    }
-
-    public ContextScoreboardNameProvider(LootContext.EntityTarget target) {
-        this.target = target;
     }
 
     public LootContext.EntityTarget target() {

@@ -184,7 +184,7 @@ public interface CubicSpline<I> {
 
     @VisibleForDebug
     /* loaded from: client (1).jar:net/minecraft/util/CubicSpline$Multipoint.class */
-    public static final class Multipoint<I extends BoundedFloatFunction<?>> extends Record implements CubicSpline<I> {
+    public static final class Multipoint<I extends BoundedFloatFunction<?>> implements CubicSpline<I> {
         private final I coordinate;
         private final float[] locations;
         private final List<CubicSpline<I>> values;
@@ -448,7 +448,7 @@ public interface CubicSpline<I> {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/util/CubicSpline$Multipoint$Point.class */
-        public static final class Point<I extends BoundedFloatFunction<?>> extends Record {
+        public static final class Point<I extends BoundedFloatFunction<?>> {
             private final float location;
             private final CubicSpline<I> value;
             private final float derivative;
@@ -616,9 +616,7 @@ public interface CubicSpline<I> {
 
     @VisibleForDebug
     /* loaded from: client (1).jar:net/minecraft/util/CubicSpline$Constant.class */
-    public static final class Constant<I> extends Record implements CubicSpline<I> {
-        private final float value;
-
+    public record Constant<I>(float value) implements CubicSpline<I> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -760,10 +758,6 @@ public interface CubicSpline<I> {
 
         public float value() {
             return this.value;
-        }
-
-        public Constant(float value) {
-            this.value = value;
         }
 
         @Override // net.minecraft.util.CubicSpline

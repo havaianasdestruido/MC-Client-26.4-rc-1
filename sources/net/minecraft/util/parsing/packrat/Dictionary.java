@@ -67,7 +67,7 @@ public class Dictionary<S> {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/Dictionary$Reference.class */
-    public static final class Reference<S, T> extends Record implements Term<S> {
+    public static final class Reference<S, T> implements Term<S> {
         private final Entry<S, T> ruleToParse;
         private final Atom<T> nameToStore;
 

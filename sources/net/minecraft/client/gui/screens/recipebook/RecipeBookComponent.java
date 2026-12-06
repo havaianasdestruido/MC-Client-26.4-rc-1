@@ -641,12 +641,7 @@ public abstract class RecipeBookComponent<T extends RecipeBookMenu> extends Abst
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo.class */
-    public static final class TabInfo extends Record implements Tab {
-        private final ItemStack primaryIcon;
-        private final Optional<ItemStack> secondaryIcon;
-        private final ExtendedRecipeBookCategory category;
-        private final Component name;
-
+    public record TabInfo(ItemStack primaryIcon, Optional<ItemStack> secondaryIcon, ExtendedRecipeBookCategory category, Component name) implements Tab {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -784,13 +779,6 @@ public abstract class RecipeBookComponent<T extends RecipeBookMenu> extends Abst
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.TabInfo.equals(java.lang.Object):boolean");
-        }
-
-        public TabInfo(ItemStack primaryIcon, Optional<ItemStack> secondaryIcon, ExtendedRecipeBookCategory category, Component name) {
-            this.primaryIcon = primaryIcon;
-            this.secondaryIcon = secondaryIcon;
-            this.category = category;
-            this.name = name;
         }
 
         public ItemStack primaryIcon() {

@@ -10,10 +10,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/InviteCode.class */
-public final class InviteCode extends Record {
-    private final String code;
-    private final Instant expirationDate;
-    private final boolean enabled;
+public record InviteCode(String code, Instant expirationDate, boolean enabled) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -150,12 +147,6 @@ public final class InviteCode extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.InviteCode.equals(java.lang.Object):boolean");
-    }
-
-    public InviteCode(String code, Instant expirationDate, boolean enabled) {
-        this.code = code;
-        this.expirationDate = expirationDate;
-        this.enabled = enabled;
     }
 
     public String code() {

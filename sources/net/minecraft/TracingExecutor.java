@@ -8,9 +8,7 @@ import java.util.concurrent.TimeUnit;
 import net.minecraft.util.DevUtil;
 
 /* loaded from: client (1).jar:net/minecraft/TracingExecutor.class */
-public final class TracingExecutor extends Record implements Executor {
-    private final ExecutorService service;
-
+public record TracingExecutor(ExecutorService service) implements Executor {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,10 +143,6 @@ public final class TracingExecutor extends Record implements Executor {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.TracingExecutor.equals(java.lang.Object):boolean");
-    }
-
-    public TracingExecutor(ExecutorService service) {
-        this.service = service;
     }
 
     public ExecutorService service() {

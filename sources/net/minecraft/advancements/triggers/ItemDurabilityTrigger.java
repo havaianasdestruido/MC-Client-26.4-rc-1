@@ -27,11 +27,7 @@ public class ItemDurabilityTrigger extends SimpleCriterionTrigger<TriggerInstanc
     }
 
     /* loaded from: client (1).jar:net/minecraft/advancements/triggers/ItemDurabilityTrigger$TriggerInstance.class */
-    public static final class TriggerInstance extends Record implements SimpleCriterionTrigger.SimpleInstance {
-        private final Optional<Holder<LootItemCondition>> player;
-        private final Optional<ItemPredicate> item;
-        private final MinMaxBounds.Ints durability;
-        private final MinMaxBounds.Ints delta;
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, MinMaxBounds.Ints durability, MinMaxBounds.Ints delta) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -181,13 +177,6 @@ public class ItemDurabilityTrigger extends SimpleCriterionTrigger<TriggerInstanc
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.triggers.ItemDurabilityTrigger.TriggerInstance.equals(java.lang.Object):boolean");
-        }
-
-        public TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ItemPredicate> item, MinMaxBounds.Ints durability, MinMaxBounds.Ints delta) {
-            this.player = player;
-            this.item = item;
-            this.durability = durability;
-            this.delta = delta;
         }
 
         @Override // net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance

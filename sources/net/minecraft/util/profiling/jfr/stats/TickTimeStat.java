@@ -6,10 +6,7 @@ import jdk.jfr.consumer.RecordedEvent;
 import net.minecraft.util.profiling.jfr.event.ServerTickTimeEvent;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/TickTimeStat.class */
-public final class TickTimeStat extends Record {
-    private final Instant timestamp;
-    private final Duration currentAverage;
-
+public record TickTimeStat(Instant timestamp, Duration currentAverage) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,11 +141,6 @@ public final class TickTimeStat extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.TickTimeStat.equals(java.lang.Object):boolean");
-    }
-
-    public TickTimeStat(Instant timestamp, Duration currentAverage) {
-        this.timestamp = timestamp;
-        this.currentAverage = currentAverage;
     }
 
     public Instant timestamp() {

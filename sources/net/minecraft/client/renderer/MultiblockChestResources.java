@@ -4,11 +4,7 @@ import java.util.function.Function;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/MultiblockChestResources.class */
-public final class MultiblockChestResources<T> extends Record {
-    private final T single;
-    private final T left;
-    private final T right;
-
+public record MultiblockChestResources<T>(T single, T left, T right) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class MultiblockChestResources<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.MultiblockChestResources.equals(java.lang.Object):boolean");
-    }
-
-    public MultiblockChestResources(T single, T left, T right) {
-        this.single = single;
-        this.left = left;
-        this.right = right;
     }
 
     public T single() {

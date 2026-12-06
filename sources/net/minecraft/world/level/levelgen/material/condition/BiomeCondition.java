@@ -13,8 +13,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/BiomeCondition.class */
-public final class BiomeCondition extends Record implements MaterialCondition {
-    private final HolderSet<Biome> biomes;
+public record BiomeCondition(HolderSet<Biome> biomes) implements MaterialCondition {
     public static final MapCodec<BiomeCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.BIOME).fieldOf("biome_is").forGetter((v0) -> {
             return v0.biomes();
@@ -155,10 +154,6 @@ public final class BiomeCondition extends Record implements MaterialCondition {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.BiomeCondition.equals(java.lang.Object):boolean");
-    }
-
-    public BiomeCondition(HolderSet<Biome> biomes) {
-        this.biomes = biomes;
     }
 
     public HolderSet<Biome> biomes() {

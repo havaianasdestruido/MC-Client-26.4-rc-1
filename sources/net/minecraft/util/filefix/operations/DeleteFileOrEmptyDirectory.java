@@ -6,9 +6,7 @@ import net.minecraft.util.filefix.FileFixUtil;
 import net.minecraft.util.worldupdate.UpgradeProgress;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/operations/DeleteFileOrEmptyDirectory.class */
-public final class DeleteFileOrEmptyDirectory extends Record implements FileFixOperation {
-    private final String target;
-
+public record DeleteFileOrEmptyDirectory(String target) implements FileFixOperation {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,10 +141,6 @@ public final class DeleteFileOrEmptyDirectory extends Record implements FileFixO
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.operations.DeleteFileOrEmptyDirectory.equals(java.lang.Object):boolean");
-    }
-
-    public DeleteFileOrEmptyDirectory(String target) {
-        this.target = target;
     }
 
     public String target() {

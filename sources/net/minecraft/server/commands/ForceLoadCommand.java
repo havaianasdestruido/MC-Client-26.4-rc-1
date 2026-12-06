@@ -117,7 +117,7 @@ public class ForceLoadCommand {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/commands/ForceLoadCommand$ForceLoadParams.class */
-    public static final class ForceLoadParams extends Record {
+    public static final class ForceLoadParams {
         private final ResourceKey<Level> dimension;
         private final int minChunkX;
         private final int minChunkZ;

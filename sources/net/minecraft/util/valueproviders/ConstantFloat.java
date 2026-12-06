@@ -6,8 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/ConstantFloat.class */
-public final class ConstantFloat extends Record implements FloatProvider {
-    private final float value;
+public record ConstantFloat(float value) implements FloatProvider {
     public static final ConstantFloat ZERO = new ConstantFloat(0.0f);
     public static final MapCodec<ConstantFloat> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.FLOAT.fieldOf("value").forGetter((v0) -> {
@@ -106,10 +105,6 @@ public final class ConstantFloat extends Record implements FloatProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.ConstantFloat.equals(java.lang.Object):boolean");
-    }
-
-    public ConstantFloat(float value) {
-        this.value = value;
     }
 
     public float value() {

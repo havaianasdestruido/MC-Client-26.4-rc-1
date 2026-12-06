@@ -296,14 +296,7 @@ public class TrialSpawnerStateData {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/trialspawner/TrialSpawnerStateData$Packed.class */
-    public static final class Packed extends Record {
-        private final Set<UUID> detectedPlayers;
-        private final Set<UUID> currentMobs;
-        private final long cooldownEndsAt;
-        private final long nextMobSpawnsAt;
-        private final int totalMobsSpawned;
-        private final Optional<SpawnData> nextSpawnData;
-        private final Optional<ResourceKey<LootTable>> ejectingLootTable;
+    public record Packed(Set<UUID> detectedPlayers, Set<UUID> currentMobs, long cooldownEndsAt, long nextMobSpawnsAt, int totalMobsSpawned, Optional<SpawnData> nextSpawnData, Optional<ResourceKey<LootTable>> ejectingLootTable) {
         public static final MapCodec<Packed> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(UUIDUtil.CODEC_SET.lenientOptionalFieldOf("registered_players", Set.of()).forGetter((v0) -> {
                 return v0.detectedPlayers();
@@ -461,16 +454,6 @@ public class TrialSpawnerStateData {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(Set<UUID> detectedPlayers, Set<UUID> currentMobs, long cooldownEndsAt, long nextMobSpawnsAt, int totalMobsSpawned, Optional<SpawnData> nextSpawnData, Optional<ResourceKey<LootTable>> ejectingLootTable) {
-            this.detectedPlayers = detectedPlayers;
-            this.currentMobs = currentMobs;
-            this.cooldownEndsAt = cooldownEndsAt;
-            this.nextMobSpawnsAt = nextMobSpawnsAt;
-            this.totalMobsSpawned = totalMobsSpawned;
-            this.nextSpawnData = nextSpawnData;
-            this.ejectingLootTable = ejectingLootTable;
         }
 
         public Set<UUID> detectedPlayers() {

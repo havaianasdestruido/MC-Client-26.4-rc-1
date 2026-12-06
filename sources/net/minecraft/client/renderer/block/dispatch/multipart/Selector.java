@@ -9,9 +9,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.StateHolder;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/multipart/Selector.class */
-public final class Selector extends Record {
-    private final Optional<Condition> condition;
-    private final BlockStateModel.Unbaked variant;
+public record Selector(Optional<Condition> condition, BlockStateModel.Unbaked variant) {
     public static final Codec<Selector> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Condition.CODEC.optionalFieldOf("when").forGetter((v0) -> {
             return v0.condition();
@@ -154,11 +152,6 @@ public final class Selector extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.multipart.Selector.equals(java.lang.Object):boolean");
-    }
-
-    public Selector(Optional<Condition> condition, BlockStateModel.Unbaked variant) {
-        this.condition = condition;
-        this.variant = variant;
     }
 
     public Optional<Condition> condition() {

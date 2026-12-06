@@ -158,7 +158,7 @@ public class CopyComponentsFunction extends LootItemConditionalFunction.ContextU
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/CopyComponentsFunction$DirectSource.class */
-    public static final class DirectSource<T extends DataComponentGetter> extends Record implements LootContextArg.Getter<T, DataComponentGetter> {
+    public static final class DirectSource<T extends DataComponentGetter> implements LootContextArg.Getter<T, DataComponentGetter> {
         private final ContextKey<? extends T> contextParam;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -322,7 +322,7 @@ public class CopyComponentsFunction extends LootItemConditionalFunction.ContextU
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/functions/CopyComponentsFunction$BlockEntitySource.class */
-    public static final class BlockEntitySource extends Record implements LootContextArg.Getter<BlockEntity, DataComponentGetter> {
+    public static final class BlockEntitySource implements LootContextArg.Getter<BlockEntity, DataComponentGetter> {
         private final ContextKey<? extends BlockEntity> contextParam;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

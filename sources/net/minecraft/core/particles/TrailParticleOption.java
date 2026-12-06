@@ -10,10 +10,7 @@ import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/TrailParticleOption.class */
-public final class TrailParticleOption extends Record implements ParticleOptions {
-    private final Vec3 target;
-    private final int color;
-    private final int duration;
+public record TrailParticleOption(Vec3 target, int color, int duration) implements ParticleOptions {
     public static final MapCodec<TrailParticleOption> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3.CODEC.fieldOf(JigsawBlockEntity.TARGET).forGetter((v0) -> {
             return v0.target();
@@ -169,12 +166,6 @@ public final class TrailParticleOption extends Record implements ParticleOptions
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.TrailParticleOption.equals(java.lang.Object):boolean");
-    }
-
-    public TrailParticleOption(Vec3 target, int color, int duration) {
-        this.target = target;
-        this.color = color;
-        this.duration = duration;
     }
 
     public Vec3 target() {

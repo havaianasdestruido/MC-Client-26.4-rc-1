@@ -9,8 +9,7 @@ import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.ItemInstance;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/CountPlacement.class */
-public final class CountPlacement extends Record implements RepeatingPlacement {
-    private final IntProvider count;
+public record CountPlacement(IntProvider count) implements RepeatingPlacement {
     public static final MapCodec<CountPlacement> CODEC = IntProviders.codec(0, 4096).fieldOf(ItemInstance.FIELD_COUNT).xmap(CountPlacement::new, (v0) -> {
         return v0.count();
     });
@@ -149,10 +148,6 @@ public final class CountPlacement extends Record implements RepeatingPlacement {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.CountPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public CountPlacement(IntProvider count) {
-        this.count = count;
     }
 
     public IntProvider count() {

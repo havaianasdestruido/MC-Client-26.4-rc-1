@@ -8,8 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/custom/PropertyMap.class */
-public final class PropertyMap extends Record {
-    private final Map<Identifier, String> properties;
+public record PropertyMap(Map<Identifier, String> properties) {
     public static final int MAX_PROPERTY_COUNT = 32;
     public static final StreamCodec<ByteBuf, PropertyMap> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, Identifier.STREAM_CODEC, ByteBufCodecs.stringUtf8(128), 32), (v0) -> {
         return v0.properties();
@@ -149,10 +148,6 @@ public final class PropertyMap extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.custom.PropertyMap.equals(java.lang.Object):boolean");
-    }
-
-    public PropertyMap(Map<Identifier, String> properties) {
-        this.properties = properties;
     }
 
     public Map<Identifier, String> properties() {

@@ -13,14 +13,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/vault/VaultConfig.class */
-public final class VaultConfig extends Record {
-    private final ResourceKey<LootTable> lootTable;
-    private final double activationRange;
-    private final double deactivationRange;
-    private final ItemStack keyItem;
-    private final Optional<ResourceKey<LootTable>> overrideLootTableToDisplay;
-    private final PlayerDetector playerDetector;
-    private final PlayerDetector.EntitySelector entitySelector;
+public record VaultConfig(ResourceKey<LootTable> lootTable, double activationRange, double deactivationRange, ItemStack keyItem, Optional<ResourceKey<LootTable>> overrideLootTableToDisplay, PlayerDetector playerDetector, PlayerDetector.EntitySelector entitySelector) {
     public static final String TAG_NAME = "config";
     public static final VaultConfig DEFAULT = new VaultConfig();
     public static final Codec<VaultConfig> CODEC = RecordCodecBuilder.create(i -> {
@@ -175,16 +168,6 @@ public final class VaultConfig extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.vault.VaultConfig.equals(java.lang.Object):boolean");
-    }
-
-    public VaultConfig(ResourceKey<LootTable> lootTable, double activationRange, double deactivationRange, ItemStack keyItem, Optional<ResourceKey<LootTable>> overrideLootTableToDisplay, PlayerDetector playerDetector, PlayerDetector.EntitySelector entitySelector) {
-        this.lootTable = lootTable;
-        this.activationRange = activationRange;
-        this.deactivationRange = deactivationRange;
-        this.keyItem = keyItem;
-        this.overrideLootTableToDisplay = overrideLootTableToDisplay;
-        this.playerDetector = playerDetector;
-        this.entitySelector = entitySelector;
     }
 
     public ResourceKey<LootTable> lootTable() {

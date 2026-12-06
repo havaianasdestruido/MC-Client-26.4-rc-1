@@ -10,10 +10,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugPoiInfo.class */
-public final class DebugPoiInfo extends Record {
-    private final BlockPos pos;
-    private final Holder<PoiType> poiType;
-    private final int freeTicketCount;
+public record DebugPoiInfo(BlockPos pos, Holder<PoiType> poiType, int freeTicketCount) {
     public static final StreamCodec<RegistryFriendlyByteBuf, DebugPoiInfo> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.pos();
     }, ByteBufCodecs.holderRegistry(Registries.POINT_OF_INTEREST_TYPE), (v0) -> {
@@ -158,12 +155,6 @@ public final class DebugPoiInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugPoiInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugPoiInfo(BlockPos pos, Holder<PoiType> poiType, int freeTicketCount) {
-        this.pos = pos;
-        this.poiType = poiType;
-        this.freeTicketCount = freeTicketCount;
     }
 
     public BlockPos pos() {

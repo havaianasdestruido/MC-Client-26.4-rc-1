@@ -16,12 +16,7 @@ import net.minecraft.util.SignatureValidator;
 import net.minecraft.util.Util;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/PlayerChatMessage.class */
-public final class PlayerChatMessage extends Record {
-    private final SignedMessageLink link;
-    private final MessageSignature signature;
-    private final SignedMessageBody signedBody;
-    private final Component unsignedContent;
-    private final FilterMask filterMask;
+public record PlayerChatMessage(SignedMessageLink link, MessageSignature signature, SignedMessageBody signedBody, Component unsignedContent, FilterMask filterMask) {
     public static final MapCodec<PlayerChatMessage> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(SignedMessageLink.CODEC.fieldOf("link").forGetter((v0) -> {
             return v0.link();
@@ -175,14 +170,6 @@ public final class PlayerChatMessage extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.PlayerChatMessage.equals(java.lang.Object):boolean");
-    }
-
-    public PlayerChatMessage(SignedMessageLink link, MessageSignature signature, SignedMessageBody signedBody, Component unsignedContent, FilterMask filterMask) {
-        this.link = link;
-        this.signature = signature;
-        this.signedBody = signedBody;
-        this.unsignedContent = unsignedContent;
-        this.filterMask = filterMask;
     }
 
     public SignedMessageLink link() {

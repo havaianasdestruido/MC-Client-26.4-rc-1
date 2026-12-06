@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntitySlotsPredicate.class */
-public final class EntitySlotsPredicate extends Record implements EntitySubPredicate {
-    private final SlotsPredicate slots;
+public record EntitySlotsPredicate(SlotsPredicate slots) implements EntitySubPredicate {
     public static final Codec<EntitySlotsPredicate> CODEC = SlotsPredicate.CODEC.xmap(EntitySlotsPredicate::new, (v0) -> {
         return v0.slots();
     });
@@ -147,10 +146,6 @@ public final class EntitySlotsPredicate extends Record implements EntitySubPredi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntitySlotsPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntitySlotsPredicate(SlotsPredicate slots) {
-        this.slots = slots;
     }
 
     public SlotsPredicate slots() {

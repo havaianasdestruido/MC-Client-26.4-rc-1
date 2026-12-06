@@ -1,9 +1,7 @@
 package net.minecraft.server.jsonrpc.methods;
 
 /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/ClientInfo.class */
-public final class ClientInfo extends Record {
-    private final Integer connectionId;
-
+public record ClientInfo(Integer connectionId) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -138,10 +136,6 @@ public final class ClientInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.ClientInfo.equals(java.lang.Object):boolean");
-    }
-
-    public ClientInfo(Integer connectionId) {
-        this.connectionId = connectionId;
     }
 
     public Integer connectionId() {

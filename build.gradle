@@ -1,0 +1,374 @@
+/*
+ * Build for the Minecraft 26.4 Release Candidate 1 client.
+ *
+ * The repository contains a decompiled client jar:
+ *   sources/   - 6,958 .java files (net/minecraft/** and com/mojang/**)
+ *   resources/ - the original jar content (assets, data, META-INF, ...)
+ *
+ *   ./gradlew assemble   compile + package -> build/libs/minecraft-client-26.4-rc-1.jar
+ *   ./gradlew build      assemble + validation
+ *
+ * `build` runs `verifyDecompiledSources`, which fails as long as sources/ still
+ * contains the JADX artifacts that make a class uncompilable (DECOMPILATION.md).
+ */
+
+plugins {
+    id 'java'
+}
+
+group = 'net.minecraft'
+version = providers.gradleProperty('minecraftVersion').get()
+
+int javaVersion = providers.gradleProperty('javaVersion').get() as int
+String compileMemory = providers.gradleProperty('compileMemory').getOrElse('4g')
+
+String prop(String name) {
+    return providers.gradleProperty(name).get()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java {
+            // The decompiled tree is laid out as <root>/<package path>.java
+            srcDirs = ['sources']
+        }
+        resources {
+            srcDirs = ['resources']
+            // META-INF/MOJANGCS.{RSA,SF} sign the *original* Mojang jar. Shipping them
+            // next to recompiled classes makes the JVM throw
+            // "SecurityException: invalid signature file digest for Manifest".
+            exclude 'META-INF/MOJANGCS.RSA', 'META-INF/MOJANGCS.SF'
+            // The original manifest lists a digest per file; ours replaces it.
+            exclude 'META-INF/MANIFEST.MF'
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// LWJGL natives
+// ---------------------------------------------------------------------------
+// Only natives for the host platform are fetched by default. Pass
+// -PlwjglNatives=natives-linux,natives-windows,natives-macos,natives-macos-arm64
+// (or `all`) to assemble a cross-platform artifact.
+String osName = System.getProperty('os.name').toLowerCase()
+String osArch = System.getProperty('os.arch').toLowerCase()
+String hostNatives = osName.contains('win') ? 'natives-windows'
+        : osName.contains('mac') ? (osArch.contains('aarch64') ? 'natives-macos-arm64' : 'natives-macos')
+        : 'natives-linux'
+
+List<String> allNatives = ['natives-linux', 'natives-windows', 'natives-macos', 'natives-macos-arm64']
+List<String> lwjglNatives = [hostNatives]
+if (providers.gradleProperty('lwjglNatives').isPresent()) {
+    String raw = providers.gradleProperty('lwjglNatives').get()
+    if (raw == 'all') {
+        lwjglNatives = allNatives
+    } else {
+        lwjglNatives = raw.split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+    }
+}
+
+// Derived from the org.lwjgl.* imports in sources/ (SDL replaced GLFW in 26.x).
+List<String> lwjglModules = [
+        'lwjgl',
+        'lwjgl-sdl',       // windowing, input, clipboard, message boxes
+        'lwjgl-openal',    // sound engine
+        'lwjgl-opengl',    // GL renderer
+        'lwjgl-vulkan',    // Vulkan renderer
+        'lwjgl-stb',       // image / rectangle-pack helpers
+        'lwjgl-freetype',  // font rasterisation
+        'lwjgl-shaderc',   // runtime GLSL -> SPIR-V
+        'lwjgl-spvc',      // SPIR-V cross compiler
+        'lwjgl-vma',       // Vulkan memory allocator
+]
+
+dependencies {
+    lwjglModules.each { module ->
+        String lwjglVersion = module == 'lwjgl-freetype' ? prop('lwjglFreetypeVersion') : prop('lwjglVersion')
+        implementation "org.lwjgl:${module}:${lwjglVersion}"
+        lwjglNatives.each { platform ->
+            runtimeOnly "org.lwjgl:${module}:${lwjglVersion}:${platform}"
+        }
+    }
+
+    implementation "org.joml:joml:${prop('jomlVersion')}"
+
+    implementation "io.netty:netty-buffer:${prop('nettyVersion')}"
+    implementation "io.netty:netty-codec-base:${prop('nettyVersion')}"
+    implementation "io.netty:netty-codec-compression:${prop('nettyVersion')}"
+    implementation "io.netty:netty-common:${prop('nettyVersion')}"
+    implementation "io.netty:netty-handler:${prop('nettyVersion')}"
+    implementation "io.netty:netty-transport:${prop('nettyVersion')}"
+    implementation "io.netty:netty-transport-native-unix-common:${prop('nettyVersion')}"
+
+    implementation "it.unimi.dsi:fastutil:${prop('fastutilVersion')}"
+
+    implementation "com.google.guava:guava:${prop('guavaVersion')}"
+    implementation "com.google.code.gson:gson:${prop('gsonVersion')}"
+    implementation "org.slf4j:slf4j-api:${prop('slf4jVersion')}"
+    runtimeOnly "org.slf4j:slf4j-simple:${prop('slf4jVersion')}"
+
+    implementation "commons-codec:commons-codec:${prop('commonsCodecVersion')}"
+    implementation "org.apache.commons:commons-compress:${prop('commonsCompressVersion')}"
+    implementation "commons-io:commons-io:${prop('commonsIoVersion')}"
+    implementation "org.apache.commons:commons-lang3:${prop('commonsLangVersion')}"
+
+    implementation "com.ibm.icu:icu4j:${prop('icuVersion')}"
+    implementation "com.github.oshi:oshi-core:${prop('oshiVersion')}"
+    implementation "net.java.dev.jna:jna:${prop('jnaVersion')}"
+    implementation "net.java.dev.jna:jna-platform:${prop('jnaVersion')}"
+    implementation "net.sf.jopt-simple:jopt-simple:${prop('joptSimpleVersion')}"
+
+    // Microsoft device-code authentication used by the account screens.
+    implementation "com.microsoft.azure:msal4j:${prop('msal4jVersion')}"
+
+    // Ogg Vorbis decoding for the sound engine (jogg classes are bundled in jorbis).
+    implementation "org.jcraft:jorbis:${prop('jorbisVersion')}"
+
+    // LZ4 network compression + region file storage.
+    implementation "at.yawk.lz4:lz4-java:${prop('lz4Version')}"
+
+    // macOS Cocoa bridge (ca.weblite.objc), only reachable on macOS.
+    compileOnly "ca.weblite:java-objc-bridge:${prop('objcBridgeVersion')}"
+
+    // com.mojang:* libraries used by the client but not shipped inside the jar.
+    implementation "com.mojang:brigadier:${prop('brigadierVersion')}"
+    implementation "com.mojang:datafixerupper:${prop('datafixerupperVersion')}"
+    implementation "com.mojang:authlib:${prop('authlibVersion')}"
+    implementation "com.mojang:logging:${prop('mojangLoggingVersion')}"
+    implementation "com.mojang:jtracy:${prop('jtracyVersion')}"
+    implementation "com.mojang:text2speech:${prop('text2speechVersion')}"
+    implementation "com.mojang:blocklist:${prop('blocklistVersion')}"
+    implementation "com.mojang:patchy:${prop('patchyVersion')}"
+
+    compileOnly "org.jetbrains:annotations:${prop('jetbrainsAnnotationsVersion')}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:${prop('junitVersion')}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+    // Decompiled code triggers many benign warnings; only hard errors should fail.
+    options.compilerArgs += ['-Xlint:-options', '-nowarn', '-proc:none']
+    options.fork = true
+    // Gradle 9 moved the compiler heap setting onto the fork options.
+    options.forkOptions.memoryMaximumSize = compileMemory
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+                'Main-Class': 'net.minecraft.client.main.Main',
+                'Implementation-Title': 'Minecraft',
+                'Implementation-Version': project.version,
+                'Enable-Native-Access': 'ALL-UNNAMED'
+        )
+    }
+    archiveFileName = "minecraft-client-${project.version}.jar"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    testLogging {
+        exceptionFormat = 'full'
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Source-tree validation
+// ---------------------------------------------------------------------------
+
+/** JADX artifacts that make a decompiled class uncompilable. */
+// Each marker is [label, regex]; the regex is matched per line.
+List<List<String>> decompiledMarkers() {
+    return [
+            // JADX emitted a throwing stub instead of a body
+            ['Method not decompiled', 'Method not decompiled'],
+            // call-site decoding failed, class is half-translated
+            ['JADX ERROR', 'JADX ERROR'],
+            // records are emitted as `extends Record`, which javac rejects.
+            // Anchored on the supertype so `extends RecordBuilder.Foo` is not a hit.
+            ['extends Record', '\\bextends\\s+Record\\s*(?:\\{|implements\\b|$)'],
+    ]
+}
+
+Map scanDecompiledSources() {
+    File root = project.file('sources')
+    List<File> files = fileTree(root) { include '**/*.java' }.files.sort { it.path }
+    List<String> markers = decompiledMarkers()
+    List<Map> issues = []
+    for (File f : files) {
+        String relative = f.absolutePath.substring(root.absolutePath.length() + 1).replace('\\', '/')
+        List<String> lines = f.readLines('UTF-8')
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i)
+            for (List<String> marker : markers) {
+                if (line =~ marker[1]) {
+                    issues.add([file: relative, marker: marker[0], line: i + 1])
+                }
+            }
+        }
+    }
+    return [issues: issues, total: files.size()]
+}
+
+File writeSourceAudit(Map scan) {
+    List<String> affected = scan.issues.collect { it.file }.unique().sort()
+    Map<String, Integer> byMarker = new LinkedHashMap<>()
+    for (List<String> marker : decompiledMarkers()) {
+        int count = scan.issues.count { it.marker == marker[0] }
+        byMarker.put(marker[0], count)
+    }
+    File out = layout.buildDirectory.file('reports/decompilation-audit.txt').get().asFile
+    out.parentFile.mkdirs()
+
+    List<String> lines = []
+    lines.add('Decompiled Minecraft 26.4-rc-1 client - source audit')
+    lines.add('===================================================')
+    lines.add('')
+    lines.add("java files scanned : ${scan.total}")
+    lines.add("files with issues  : ${affected.size()}")
+    lines.add('')
+    for (Map.Entry<String, Integer> e : byMarker.entrySet()) {
+        lines.add("  ${e.key}: ${e.value} occurrence(s)")
+    }
+    lines.add('')
+    lines.add('These files cannot be compiled until the JADX artifacts are repaired')
+    lines.add('(see DECOMPILATION.md). Affected files:')
+    lines.add('')
+    for (String file : affected) {
+        lines.add("  ${file}")
+    }
+    out.text = lines.join('\n') + '\n'
+    logger.lifecycle("Source audit: ${affected.size()}/${scan.total} files affected -> ${out}")
+    return out
+}
+
+def decompilationReport = tasks.register('decompilationReport') {
+    group = 'verification'
+    description = 'Writes a report of the JADX artifacts left in sources/ (never fails).'
+    outputs.file(layout.buildDirectory.file('reports/decompilation-audit.txt'))
+    doLast {
+        writeSourceAudit(scanDecompiledSources())
+    }
+}
+
+def verifyDecompiledSources = tasks.register('verifyDecompiledSources') {
+    group = 'verification'
+    description = 'Fails when sources/ still contains uncompilable JADX artifacts.'
+    outputs.upToDateWhen { false }
+    doLast {
+        Map scan = scanDecompiledSources()
+        writeSourceAudit(scan)
+        List<String> affected = scan.issues.collect { it.file }.unique().sort()
+        if (!affected.isEmpty()) {
+            List<String> msg = []
+            msg.add("${affected.size()} of ${scan.total} decompiled source files contain JADX artifacts " +
+                    'and cannot be compiled:')
+            affected.take(20).each { msg.add("  - ${it}") }
+            if (affected.size() > 20) {
+                msg.add("  ... and ${affected.size() - 20} more")
+            }
+            msg.add('')
+            msg.add('Full list: build/reports/decompilation-audit.txt  |  See DECOMPILATION.md')
+            throw new GradleException(msg.join('\n'))
+        }
+    }
+}
+
+def verifyResources = tasks.register('verifyResources') {
+    group = 'verification'
+    description = 'Checks that the resource tree carries everything the client jar needs.'
+    outputs.upToDateWhen { false }
+    doLast {
+        File root = layout.projectDirectory.dir('resources').asFile
+        List<String> required = [
+                'version.json',
+                'pack.png',
+                'assets/minecraft',
+                'data/minecraft',
+                'net/minecraft/SharedConstants.class',
+                'net/minecraft/client/main/Main.class',
+        ]
+        List<String> missing = required.findAll { !new File(root, it).exists() }
+        if (!missing.isEmpty()) {
+            throw new GradleException("resources/ is incomplete, missing: ${missing.join(', ')}")
+        }
+        String json = new File(root, 'version.json').text
+        def matcher = json =~ /"id"\s*:\s*"([^"]+)"/
+        String id = matcher.find() ? matcher.group(1) : null
+        if (id != project.version.toString()) {
+            throw new GradleException(
+                    "resources/version.json reports id=${id} but the project version is ${project.version}")
+        }
+        logger.lifecycle("resources/ OK (Minecraft ${id})")
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Record repair regression check
+// ---------------------------------------------------------------------------
+// tools/jadx_repair.py rewrites `class X extends Record` (JADX's rendering of
+// records) into valid Java. This runs the transformer over a fixture and
+// compiles the result, so a regression in the tool fails the build.
+
+def recordRepairDir = layout.buildDirectory.dir('tmp/recordRepair')
+
+def copyRecordFixture = tasks.register('copyRecordFixture', Copy) {
+    description = 'Stages the record-repair fixture in the build directory.'
+    from 'tools/fixtures/RecordShapes.java'
+    into recordRepairDir.map { it.dir('sources/fixtures') }
+}
+
+def repairRecordFixture = tasks.register('repairRecordFixture', Exec) {
+    description = 'Runs tools/jadx_repair.py over the staged fixture.'
+    dependsOn copyRecordFixture
+    workingDir projectDir
+    commandLine 'python3', 'tools/jadx_repair.py', 'records', '--only',
+            recordRepairDir.get().file('sources/fixtures/RecordShapes.java').asFile.absolutePath
+}
+
+def compileRepairedFixture = tasks.register('compileRepairedFixture', JavaCompile) {
+    description = 'Compiles the repaired fixture with javac.'
+    dependsOn repairRecordFixture
+    source recordRepairDir.map { it.dir('sources') }
+    classpath = files()
+    destinationDirectory = recordRepairDir.map { it.dir('classes') }
+    options.release = javaVersion
+    options.encoding = 'UTF-8'
+}
+
+def verifyRecordRepair = tasks.register('verifyRecordRepair') {
+    group = 'verification'
+    description = 'Checks that the record repair produces valid, compilable Java.'
+    dependsOn compileRepairedFixture
+    outputs.upToDateWhen { false }
+    doLast {
+        File repaired = recordRepairDir.get().file('sources/fixtures/RecordShapes.java').asFile
+        if (repaired.text.contains('extends Record')) {
+            throw new GradleException('record repair left `extends Record` in the fixture')
+        }
+        def classes = fileTree(recordRepairDir.get().dir('classes')) { include '**/*.class' }
+        if (classes.isEmpty()) {
+            throw new GradleException('record repair produced no compilable classes')
+        }
+        logger.lifecycle("record repair OK (${classes.files.size()} classes compiled from the repaired fixture)")
+    }
+}
+
+tasks.named('check') {
+    dependsOn verifyDecompiledSources, verifyResources, verifyRecordRepair
+}

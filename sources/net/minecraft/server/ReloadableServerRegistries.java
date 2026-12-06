@@ -20,10 +20,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 public class ReloadableServerRegistries {
 
     /* loaded from: client (1).jar:net/minecraft/server/ReloadableServerRegistries$LoadResult.class */
-    public static final class LoadResult extends Record {
-        private final LayeredRegistryAccess<RegistryLayer> layers;
-        private final HolderLookup.Provider lookupWithUpdatedTags;
-
+    public record LoadResult(LayeredRegistryAccess<RegistryLayer> layers, HolderLookup.Provider lookupWithUpdatedTags) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -161,11 +158,6 @@ public class ReloadableServerRegistries {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.ReloadableServerRegistries.LoadResult.equals(java.lang.Object):boolean");
-        }
-
-        public LoadResult(LayeredRegistryAccess<RegistryLayer> layers, HolderLookup.Provider lookupWithUpdatedTags) {
-            this.layers = layers;
-            this.lookupWithUpdatedTags = lookupWithUpdatedTags;
         }
 
         public LayeredRegistryAccess<RegistryLayer> layers() {

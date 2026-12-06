@@ -24,7 +24,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/MonsterRoomFeature.class */
-public final class MonsterRoomFeature extends Record implements Feature {
+public final class MonsterRoomFeature implements Feature {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final EntityType<?>[] MOBS = {EntityTypes.SKELETON, EntityTypes.ZOMBIE, EntityTypes.ZOMBIE, EntityTypes.SPIDER};
     private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();

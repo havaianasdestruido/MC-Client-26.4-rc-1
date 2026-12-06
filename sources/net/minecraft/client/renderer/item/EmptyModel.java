@@ -19,7 +19,7 @@ public class EmptyModel implements ItemModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/item/EmptyModel$Unbaked.class */
-    public static final class Unbaked extends Record implements ItemModel.Unbaked {
+    public static final class Unbaked implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

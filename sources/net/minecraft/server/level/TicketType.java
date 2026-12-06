@@ -8,9 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 /* loaded from: client (1).jar:net/minecraft/server/level/TicketType.class */
-public final class TicketType extends Record {
-    private final long timeout;
-    private final int flags;
+public record TicketType(long timeout, int flags) {
     public static final long NO_TIMEOUT = 0;
     public static final int FLAG_PERSIST = 1;
     public static final int FLAG_LOADING = 2;
@@ -167,11 +165,6 @@ public final class TicketType extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.TicketType.equals(java.lang.Object):boolean");
-    }
-
-    public TicketType(long timeout, int flags) {
-        this.timeout = timeout;
-        this.flags = flags;
     }
 
     public long timeout() {

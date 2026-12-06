@@ -9,12 +9,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.Display;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/animation/AnimationMetadataSection.class */
-public final class AnimationMetadataSection extends Record {
-    private final Optional<List<AnimationFrame>> frames;
-    private final Optional<Integer> frameWidth;
-    private final Optional<Integer> frameHeight;
-    private final int defaultFrameTime;
-    private final boolean interpolatedFrames;
+public record AnimationMetadataSection(Optional<List<AnimationFrame>> frames, Optional<Integer> frameWidth, Optional<Integer> frameHeight, int defaultFrameTime, boolean interpolatedFrames) {
     public static final Codec<AnimationMetadataSection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(AnimationFrame.CODEC.listOf().optionalFieldOf("frames").forGetter((v0) -> {
             return v0.frames();
@@ -166,14 +161,6 @@ public final class AnimationMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.animation.AnimationMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public AnimationMetadataSection(Optional<List<AnimationFrame>> frames, Optional<Integer> frameWidth, Optional<Integer> frameHeight, int defaultFrameTime, boolean interpolatedFrames) {
-        this.frames = frames;
-        this.frameWidth = frameWidth;
-        this.frameHeight = frameHeight;
-        this.defaultFrameTime = defaultFrameTime;
-        this.interpolatedFrames = interpolatedFrames;
     }
 
     public Optional<List<AnimationFrame>> frames() {

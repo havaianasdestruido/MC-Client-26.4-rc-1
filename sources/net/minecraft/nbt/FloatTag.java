@@ -9,8 +9,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/FloatTag.class */
-public final class FloatTag extends Record implements NumericTag {
-    private final float value;
+public record FloatTag(float value) implements NumericTag {
     private static final int SELF_SIZE_IN_BYTES = 12;
     public static final FloatTag ZERO = new FloatTag(0.0f);
     public static final TagType<FloatTag> TYPE = new TagType.StaticSize<FloatTag>() { // from class: net.minecraft.nbt.FloatTag.1
@@ -141,9 +140,6 @@ public final class FloatTag extends Record implements NumericTag {
     }
 
     @Deprecated(forRemoval = true)
-    public FloatTag(float value) {
-        this.value = value;
-    }
 
     public static FloatTag valueOf(final float data) {
         if (data == 0.0f) {

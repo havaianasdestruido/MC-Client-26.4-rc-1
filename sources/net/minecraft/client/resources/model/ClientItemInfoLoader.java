@@ -76,7 +76,7 @@ public class ClientItemInfoLoader {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ClientItemInfoLoader$PendingLoad.class */
-    public static final class PendingLoad extends Record {
+    public static final class PendingLoad {
         private final Identifier id;
         private final ClientItem clientItemInfo;
 
@@ -234,9 +234,7 @@ public class ClientItemInfoLoader {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos.class */
-    public static final class LoadedClientInfos extends Record {
-        private final Map<Identifier, ClientItem> contents;
-
+    public record LoadedClientInfos(Map<Identifier, ClientItem> contents) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -374,10 +372,6 @@ public class ClientItemInfoLoader {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.ClientItemInfoLoader.LoadedClientInfos.equals(java.lang.Object):boolean");
-        }
-
-        public LoadedClientInfos(Map<Identifier, ClientItem> contents) {
-            this.contents = contents;
         }
 
         public Map<Identifier, ClientItem> contents() {

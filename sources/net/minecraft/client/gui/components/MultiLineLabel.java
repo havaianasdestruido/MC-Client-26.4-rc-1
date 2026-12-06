@@ -110,10 +110,7 @@ public interface MultiLineLabel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/MultiLineLabel$TextAndWidth.class */
-    public static final class TextAndWidth extends Record {
-        private final FormattedCharSequence text;
-        private final int width;
-
+    public record TextAndWidth(FormattedCharSequence text, int width) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -251,11 +248,6 @@ public interface MultiLineLabel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.components.MultiLineLabel.TextAndWidth.equals(java.lang.Object):boolean");
-        }
-
-        public TextAndWidth(FormattedCharSequence text, int width) {
-            this.text = text;
-            this.width = width;
         }
 
         public FormattedCharSequence text() {

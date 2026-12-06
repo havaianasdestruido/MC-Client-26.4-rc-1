@@ -11,9 +11,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRemoveMobEffectPacket.class */
-public final class ClientboundRemoveMobEffectPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int entityId;
-    private final Holder<MobEffect> effect;
+public record ClientboundRemoveMobEffectPacket(int entityId, Holder<MobEffect> effect) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundRemoveMobEffectPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.entityId();
     }, MobEffect.STREAM_CODEC, (v0) -> {
@@ -156,11 +154,6 @@ public final class ClientboundRemoveMobEffectPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRemoveMobEffectPacket(int entityId, Holder<MobEffect> effect) {
-        this.entityId = entityId;
-        this.effect = effect;
     }
 
     public int entityId() {

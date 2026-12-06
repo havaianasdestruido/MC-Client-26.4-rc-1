@@ -7,9 +7,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.RangeProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/UniformGenerator.class */
-public final class UniformGenerator extends Record implements ContextFloatProvider, RangeProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> min;
-    private final Holder<ContextFloatProvider> max;
+public record UniformGenerator(Holder<ContextFloatProvider> min, Holder<ContextFloatProvider> max) implements ContextFloatProvider, RangeProvider<ContextFloatProvider> {
     public static final MapCodec<UniformGenerator> MAP_CODEC = RangeProvider.mapCodec(ContextFloatProviders.CODEC, UniformGenerator::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,11 +144,6 @@ public final class UniformGenerator extends Record implements ContextFloatProvid
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.UniformGenerator.equals(java.lang.Object):boolean");
-    }
-
-    public UniformGenerator(Holder<ContextFloatProvider> min, Holder<ContextFloatProvider> max) {
-        this.min = min;
-        this.max = max;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.RangeProvider

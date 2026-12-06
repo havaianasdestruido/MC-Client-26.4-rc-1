@@ -32,8 +32,7 @@ public class SingleVariant implements BlockStateModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/dispatch/SingleVariant$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockStateModel.Unbaked {
-        private final Variant variant;
+    public record Unbaked(Variant variant) implements BlockStateModel.Unbaked {
         public static final Codec<Unbaked> CODEC = Variant.CODEC.xmap(Unbaked::new, (v0) -> {
             return v0.variant();
         });
@@ -175,10 +174,6 @@ public class SingleVariant implements BlockStateModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.dispatch.SingleVariant.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Variant variant) {
-            this.variant = variant;
         }
 
         public Variant variant() {

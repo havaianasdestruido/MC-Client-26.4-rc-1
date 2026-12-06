@@ -26,12 +26,7 @@ public class ConditionalBlockModel implements BlockModel {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/block/model/ConditionalBlockModel$Unbaked.class */
-    public static final class Unbaked extends Record implements BlockModel.Unbaked {
-        private final Optional<Transformation> transformation;
-        private final ConditionalBlockModelProperty property;
-        private final BlockModel.Unbaked onTrue;
-        private final BlockModel.Unbaked onFalse;
-
+    public record Unbaked(Optional<Transformation> transformation, ConditionalBlockModelProperty property, BlockModel.Unbaked onTrue, BlockModel.Unbaked onFalse) implements BlockModel.Unbaked {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -169,13 +164,6 @@ public class ConditionalBlockModel implements BlockModel {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.block.model.ConditionalBlockModel.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Optional<Transformation> transformation, ConditionalBlockModelProperty property, BlockModel.Unbaked onTrue, BlockModel.Unbaked onFalse) {
-            this.transformation = transformation;
-            this.property = property;
-            this.onTrue = onTrue;
-            this.onFalse = onFalse;
         }
 
         public Optional<Transformation> transformation() {

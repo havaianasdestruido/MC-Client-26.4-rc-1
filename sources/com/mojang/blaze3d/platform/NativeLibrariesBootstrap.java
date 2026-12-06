@@ -422,7 +422,7 @@ public class NativeLibrariesBootstrap {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/blaze3d/platform/NativeLibrariesBootstrap$LibraryLoadEntry.class */
-    public static final class LibraryLoadEntry extends Record {
+    public static final class LibraryLoadEntry {
         private final String name;
         private final Runnable loader;
 

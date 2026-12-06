@@ -200,7 +200,7 @@ public class DecoratedPotRenderer implements BlockEntityRenderer<DecoratedPotBlo
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.class */
-    public static final class SideSprite extends Record {
+    public static final class SideSprite {
         private final RenderType renderType;
         private final TextureAtlasSprite sprite;
 

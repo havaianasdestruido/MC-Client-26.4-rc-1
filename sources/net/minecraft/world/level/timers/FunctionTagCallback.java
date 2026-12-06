@@ -10,8 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerFunctionManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/timers/FunctionTagCallback.class */
-public final class FunctionTagCallback extends Record implements TimerCallback<MinecraftServer> {
-    private final Identifier tagId;
+public record FunctionTagCallback(Identifier tagId) implements TimerCallback<MinecraftServer> {
     public static final MapCodec<FunctionTagCallback> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.tagId();
@@ -152,10 +151,6 @@ public final class FunctionTagCallback extends Record implements TimerCallback<M
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.timers.FunctionTagCallback.equals(java.lang.Object):boolean");
-    }
-
-    public FunctionTagCallback(Identifier tagId) {
-        this.tagId = tagId;
     }
 
     public Identifier tagId() {

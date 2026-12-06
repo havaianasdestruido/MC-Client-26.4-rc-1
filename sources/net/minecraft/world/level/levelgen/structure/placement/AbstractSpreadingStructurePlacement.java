@@ -53,9 +53,7 @@ public abstract class AbstractSpreadingStructurePlacement implements StructurePl
 
     @Deprecated
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/placement/AbstractSpreadingStructurePlacement$ExclusionZone.class */
-    public static final class ExclusionZone extends Record {
-        private final Holder<StructureSet> otherSet;
-        private final int chunkCount;
+    public record ExclusionZone(Holder<StructureSet> otherSet, int chunkCount) {
         public static final Codec<ExclusionZone> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(RegistryCodecs.holder(Registries.STRUCTURE_SET, StructureSet.DIRECT_CODEC, false).fieldOf("other_set").forGetter((v0) -> {
                 return v0.otherSet();
@@ -211,11 +209,6 @@ public abstract class AbstractSpreadingStructurePlacement implements StructurePl
 
         public int chunkCount() {
             return this.chunkCount;
-        }
-
-        public ExclusionZone(Holder<StructureSet> otherSet, int chunkCount) {
-            this.otherSet = otherSet;
-            this.chunkCount = chunkCount;
         }
 
         private boolean isPlacementForbidden(final ChunkGeneratorStructureState state, final int sourceX, final int sourceZ) {

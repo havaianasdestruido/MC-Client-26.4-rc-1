@@ -9,11 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/CustomModelData.class */
-public final class CustomModelData extends Record {
-    private final List<Float> floats;
-    private final List<Boolean> flags;
-    private final List<String> strings;
-    private final List<Integer> colors;
+public record CustomModelData(List<Float> floats, List<Boolean> flags, List<String> strings, List<Integer> colors) {
     public static final CustomModelData EMPTY = new CustomModelData(List.of(), List.of(), List.of(), List.of());
     public static final Codec<CustomModelData> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Codec.FLOAT.listOf().optionalFieldOf("floats", List.of()).forGetter((v0) -> {
@@ -170,13 +166,6 @@ public final class CustomModelData extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.CustomModelData.equals(java.lang.Object):boolean");
-    }
-
-    public CustomModelData(List<Float> floats, List<Boolean> flags, List<String> strings, List<Integer> colors) {
-        this.floats = floats;
-        this.flags = flags;
-        this.strings = strings;
-        this.colors = colors;
     }
 
     public List<Float> floats() {

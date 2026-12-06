@@ -15,12 +15,7 @@ import java.util.function.Supplier;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/TextureResources.class */
-public final class TextureResources extends Record implements TextureHandle {
-    private final GpuTexture texture;
-    private final GpuTextureView textureView;
-    private final GpuSampler sampler;
-    private final IntUnaryOperator dumpModifier;
-
+public record TextureResources(GpuTexture texture, GpuTextureView textureView, GpuSampler sampler, IntUnaryOperator dumpModifier) implements TextureHandle {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -155,13 +150,6 @@ public final class TextureResources extends Record implements TextureHandle {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.texture.TextureResources.equals(java.lang.Object):boolean");
-    }
-
-    public TextureResources(GpuTexture texture, GpuTextureView textureView, GpuSampler sampler, IntUnaryOperator dumpModifier) {
-        this.texture = texture;
-        this.textureView = textureView;
-        this.sampler = sampler;
-        this.dumpModifier = dumpModifier;
     }
 
     public GpuTexture texture() {

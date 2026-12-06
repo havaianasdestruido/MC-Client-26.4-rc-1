@@ -708,13 +708,7 @@ public class ArmorStand extends LivingEntity {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/decoration/ArmorStand$ArmorStandPose.class */
-    public static final class ArmorStandPose extends Record {
-        private final Rotations head;
-        private final Rotations body;
-        private final Rotations leftArm;
-        private final Rotations rightArm;
-        private final Rotations leftLeg;
-        private final Rotations rightLeg;
+    public record ArmorStandPose(Rotations head, Rotations body, Rotations leftArm, Rotations rightArm, Rotations leftLeg, Rotations rightLeg) {
         public static final ArmorStandPose DEFAULT = new ArmorStandPose(ArmorStand.DEFAULT_HEAD_POSE, ArmorStand.DEFAULT_BODY_POSE, ArmorStand.DEFAULT_LEFT_ARM_POSE, ArmorStand.DEFAULT_RIGHT_ARM_POSE, ArmorStand.DEFAULT_LEFT_LEG_POSE, ArmorStand.DEFAULT_RIGHT_LEG_POSE);
         public static final Codec<ArmorStandPose> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Rotations.CODEC.optionalFieldOf("Head", ArmorStand.DEFAULT_HEAD_POSE).forGetter((v0) -> {
@@ -869,15 +863,6 @@ public class ArmorStand extends LivingEntity {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.decoration.ArmorStand.ArmorStandPose.equals(java.lang.Object):boolean");
-        }
-
-        public ArmorStandPose(Rotations head, Rotations body, Rotations leftArm, Rotations rightArm, Rotations leftLeg, Rotations rightLeg) {
-            this.head = head;
-            this.body = body;
-            this.leftArm = leftArm;
-            this.rightArm = rightArm;
-            this.leftLeg = leftLeg;
-            this.rightLeg = rightLeg;
         }
 
         public Rotations head() {

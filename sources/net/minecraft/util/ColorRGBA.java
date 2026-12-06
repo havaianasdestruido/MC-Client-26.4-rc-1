@@ -4,8 +4,7 @@ import com.mojang.serialization.Codec;
 import java.util.HexFormat;
 
 /* loaded from: client (1).jar:net/minecraft/util/ColorRGBA.class */
-public final class ColorRGBA extends Record {
-    private final int rgba;
+public record ColorRGBA(int rgba) {
     public static final Codec<ColorRGBA> CODEC = ExtraCodecs.STRING_ARGB_COLOR.xmap((v1) -> {
         return new ColorRGBA(v1);
     }, (v0) -> {
@@ -101,10 +100,6 @@ public final class ColorRGBA extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.ColorRGBA.equals(java.lang.Object):boolean");
-    }
-
-    public ColorRGBA(int rgba) {
-        this.rgba = rgba;
     }
 
     public int rgba() {

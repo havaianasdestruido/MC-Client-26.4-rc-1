@@ -21,13 +21,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ReplaceDisk.class */
-public final class ReplaceDisk extends Record implements EnchantmentEntityEffect {
-    private final LevelBasedValue radius;
-    private final LevelBasedValue height;
-    private final Vec3i offset;
-    private final Optional<BlockPredicate> predicate;
-    private final Holder<BlockStateProvider> blockState;
-    private final Optional<Holder<GameEvent>> triggerGameEvent;
+public record ReplaceDisk(LevelBasedValue radius, LevelBasedValue height, Vec3i offset, Optional<BlockPredicate> predicate, Holder<BlockStateProvider> blockState, Optional<Holder<GameEvent>> triggerGameEvent) implements EnchantmentEntityEffect {
     public static final MapCodec<ReplaceDisk> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("radius").forGetter((v0) -> {
             return v0.radius();
@@ -178,15 +172,6 @@ public final class ReplaceDisk extends Record implements EnchantmentEntityEffect
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ReplaceDisk.equals(java.lang.Object):boolean");
-    }
-
-    public ReplaceDisk(LevelBasedValue radius, LevelBasedValue height, Vec3i offset, Optional<BlockPredicate> predicate, Holder<BlockStateProvider> blockState, Optional<Holder<GameEvent>> triggerGameEvent) {
-        this.radius = radius;
-        this.height = height;
-        this.offset = offset;
-        this.predicate = predicate;
-        this.blockState = blockState;
-        this.triggerGameEvent = triggerGameEvent;
     }
 
     public LevelBasedValue radius() {

@@ -11,9 +11,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/common/ServerboundCustomClickActionPacket.class */
-public final class ServerboundCustomClickActionPacket extends Record implements Packet<ServerCommonPacketListener> {
-    private final Identifier id;
-    private final Optional<Tag> payload;
+public record ServerboundCustomClickActionPacket(Identifier id, Optional<Tag> payload) implements Packet<ServerCommonPacketListener> {
     private static final StreamCodec<ByteBuf, Optional<Tag>> UNTRUSTED_TAG_CODEC = ByteBufCodecs.optionalTagCodec(() -> {
         return new NbtAccounter(32768L, 16);
     }).apply(ByteBufCodecs.lengthPrefixed(65536));
@@ -157,11 +155,6 @@ public final class ServerboundCustomClickActionPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundCustomClickActionPacket(Identifier id, Optional<Tag> payload) {
-        this.id = id;
-        this.payload = payload;
     }
 
     public Identifier id() {

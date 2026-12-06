@@ -24,8 +24,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BannerPatternLayers.class */
-public final class BannerPatternLayers extends Record implements TooltipProvider {
-    private final List<Layer> layers;
+public record BannerPatternLayers(List<Layer> layers) implements TooltipProvider {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final BannerPatternLayers EMPTY = new BannerPatternLayers(List.of());
     public static final Codec<BannerPatternLayers> CODEC = Layer.CODEC.listOf().xmap(BannerPatternLayers::new, (v0) -> {
@@ -171,10 +170,6 @@ public final class BannerPatternLayers extends Record implements TooltipProvider
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.BannerPatternLayers.equals(java.lang.Object):boolean");
     }
 
-    public BannerPatternLayers(List<Layer> layers) {
-        this.layers = layers;
-    }
-
     public List<Layer> layers() {
         return this.layers;
     }
@@ -191,9 +186,7 @@ public final class BannerPatternLayers extends Record implements TooltipProvider
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BannerPatternLayers$Layer.class */
-    public static final class Layer extends Record {
-        private final Holder<BannerPattern> pattern;
-        private final DyeColor color;
+    public record Layer(Holder<BannerPattern> pattern, DyeColor color) {
         public static final Codec<Layer> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(BannerPattern.CODEC.fieldOf("pattern").forGetter((v0) -> {
                 return v0.pattern();
@@ -344,11 +337,6 @@ public final class BannerPatternLayers extends Record implements TooltipProvider
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.block.entity.BannerPatternLayers.Layer.equals(java.lang.Object):boolean");
-        }
-
-        public Layer(Holder<BannerPattern> pattern, DyeColor color) {
-            this.pattern = pattern;
-            this.color = color;
         }
 
         public Holder<BannerPattern> pattern() {

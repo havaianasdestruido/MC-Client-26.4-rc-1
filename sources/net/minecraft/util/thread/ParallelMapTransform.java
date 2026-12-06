@@ -43,7 +43,7 @@ public class ParallelMapTransform {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/util/thread/ParallelMapTransform$Container.class */
-    public static final class Container<K, U, V> extends Record {
+    public static final class Container<K, U, V> {
         private final BiFunction<K, U, V> operation;
         private final Object[] keys;
         private final Object[] values;

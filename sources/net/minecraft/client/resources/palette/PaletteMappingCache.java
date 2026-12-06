@@ -46,7 +46,7 @@ public class PaletteMappingCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/palette/PaletteMappingCache$IdPair.class */
-    public static final class IdPair extends Record {
+    public static final class IdPair {
         private final Identifier base;
         private final Identifier target;
 

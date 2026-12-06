@@ -12,12 +12,7 @@ import net.minecraft.server.players.UserNameToIdResolver;
 import net.minecraft.util.SignatureValidator;
 
 /* loaded from: client (1).jar:net/minecraft/server/Services.class */
-public final class Services extends Record {
-    private final SessionService sessionService;
-    private final ServicesKeySet servicesKeySet;
-    private final GameProfileRepository profileRepository;
-    private final UserNameToIdResolver nameToIdCache;
-    private final ProfileResolver profileResolver;
+public record Services(SessionService sessionService, ServicesKeySet servicesKeySet, GameProfileRepository profileRepository, UserNameToIdResolver nameToIdCache, ProfileResolver profileResolver) {
     private static final String USERID_CACHE_FILE = "usercache.json";
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -154,14 +149,6 @@ public final class Services extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.Services.equals(java.lang.Object):boolean");
-    }
-
-    public Services(SessionService sessionService, ServicesKeySet servicesKeySet, GameProfileRepository profileRepository, UserNameToIdResolver nameToIdCache, ProfileResolver profileResolver) {
-        this.sessionService = sessionService;
-        this.servicesKeySet = servicesKeySet;
-        this.profileRepository = profileRepository;
-        this.nameToIdCache = nameToIdCache;
-        this.profileResolver = profileResolver;
     }
 
     public SessionService sessionService() {

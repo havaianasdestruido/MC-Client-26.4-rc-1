@@ -380,7 +380,7 @@ public abstract class BlockEntity implements DebugValueSource, TypedInstance<Blo
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/entity/BlockEntity$BlockEntityPathElement.class */
-    public static final class BlockEntityPathElement extends Record implements ProblemReporter.PathElement {
+    public static final class BlockEntityPathElement implements ProblemReporter.PathElement {
         private final BlockEntity blockEntity;
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

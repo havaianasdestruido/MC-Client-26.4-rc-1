@@ -11,8 +11,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.util.debug.DebugSubscription;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundDebugSubscriptionRequestPacket.class */
-public final class ServerboundDebugSubscriptionRequestPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final Set<DebugSubscription<?>> subscriptions;
+public record ServerboundDebugSubscriptionRequestPacket(Set<DebugSubscription<?>> subscriptions) implements Packet<ServerGamePacketListener> {
     private static final StreamCodec<RegistryFriendlyByteBuf, Set<DebugSubscription<?>>> SET_STREAM_CODEC = ByteBufCodecs.registry(Registries.DEBUG_SUBSCRIPTION).apply(ByteBufCodecs.collection(ReferenceOpenHashSet::new, 32));
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundDebugSubscriptionRequestPacket> STREAM_CODEC = SET_STREAM_CODEC.map(ServerboundDebugSubscriptionRequestPacket::new, (v0) -> {
         return v0.subscriptions();
@@ -152,10 +151,6 @@ public final class ServerboundDebugSubscriptionRequestPacket extends Record impl
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundDebugSubscriptionRequestPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundDebugSubscriptionRequestPacket(Set<DebugSubscription<?>> subscriptions) {
-        this.subscriptions = subscriptions;
     }
 
     public Set<DebugSubscription<?>> subscriptions() {

@@ -29,8 +29,7 @@ public interface Permission {
     MapCodec<? extends Permission> codec();
 
     /* loaded from: client (1).jar:net/minecraft/server/permissions/Permission$Atom.class */
-    public static final class Atom extends Record implements Permission {
-        private final Identifier id;
+    public record Atom(Identifier id) implements Permission {
         public static final MapCodec<Atom> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
                 return v0.id();
@@ -176,10 +175,6 @@ public interface Permission {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.permissions.Permission.Atom.equals(java.lang.Object):boolean");
         }
 
-        public Atom(Identifier id) {
-            this.id = id;
-        }
-
         public Identifier id() {
             return this.id;
         }
@@ -199,8 +194,7 @@ public interface Permission {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/permissions/Permission$HasCommandLevel.class */
-    public static final class HasCommandLevel extends Record implements Permission {
-        private final PermissionLevel level;
+    public record HasCommandLevel(PermissionLevel level) implements Permission {
         public static final MapCodec<HasCommandLevel> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PermissionLevel.CODEC.fieldOf("level").forGetter((v0) -> {
                 return v0.level();
@@ -344,10 +338,6 @@ public interface Permission {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.permissions.Permission.HasCommandLevel.equals(java.lang.Object):boolean");
-        }
-
-        public HasCommandLevel(PermissionLevel level) {
-            this.level = level;
         }
 
         public PermissionLevel level() {

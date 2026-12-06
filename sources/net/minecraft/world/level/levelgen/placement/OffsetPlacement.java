@@ -13,10 +13,7 @@ import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.util.valueproviders.TrapezoidInt;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/placement/OffsetPlacement.class */
-public final class OffsetPlacement extends Record implements PlacementModifier {
-    private final IntProvider x;
-    private final IntProvider y;
-    private final IntProvider z;
+public record OffsetPlacement(IntProvider x, IntProvider y, IntProvider z) implements PlacementModifier {
     public static final MapCodec<OffsetPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(IntProviders.codec(-16, 16).fieldOf("x").forGetter((v0) -> {
             return v0.x();
@@ -161,12 +158,6 @@ public final class OffsetPlacement extends Record implements PlacementModifier {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.placement.OffsetPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public OffsetPlacement(IntProvider x, IntProvider y, IntProvider z) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
     }
 
     public IntProvider x() {

@@ -7,8 +7,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.IdentifierPattern;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/atlas/sources/SourceFilter.class */
-public final class SourceFilter extends Record implements SpriteSource {
-    private final IdentifierPattern filter;
+public record SourceFilter(IdentifierPattern filter) implements SpriteSource {
     public static final MapCodec<SourceFilter> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(IdentifierPattern.CODEC.fieldOf("pattern").forGetter((v0) -> {
             return v0.filter();
@@ -153,10 +152,6 @@ public final class SourceFilter extends Record implements SpriteSource {
 
     public IdentifierPattern filter() {
         return this.filter;
-    }
-
-    public SourceFilter(final IdentifierPattern filter) {
-        this.filter = filter;
     }
 
     @Override // net.minecraft.client.renderer.texture.atlas.SpriteSource

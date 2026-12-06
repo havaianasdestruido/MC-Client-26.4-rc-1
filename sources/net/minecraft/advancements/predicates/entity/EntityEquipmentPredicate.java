@@ -21,15 +21,7 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/EntityEquipmentPredicate.class */
-public final class EntityEquipmentPredicate extends Record implements EntitySubPredicate {
-    private final Optional<ItemPredicate> head;
-    private final Optional<ItemPredicate> chest;
-    private final Optional<ItemPredicate> legs;
-    private final Optional<ItemPredicate> feet;
-    private final Optional<ItemPredicate> body;
-    private final Optional<ItemPredicate> saddle;
-    private final Optional<ItemPredicate> mainhand;
-    private final Optional<ItemPredicate> offhand;
+public record EntityEquipmentPredicate(Optional<ItemPredicate> head, Optional<ItemPredicate> chest, Optional<ItemPredicate> legs, Optional<ItemPredicate> feet, Optional<ItemPredicate> body, Optional<ItemPredicate> saddle, Optional<ItemPredicate> mainhand, Optional<ItemPredicate> offhand) implements EntitySubPredicate {
     public static final Codec<EntityEquipmentPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ItemPredicate.CODEC.optionalFieldOf(PartNames.HEAD).forGetter((v0) -> {
             return v0.head();
@@ -184,17 +176,6 @@ public final class EntityEquipmentPredicate extends Record implements EntitySubP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public EntityEquipmentPredicate(Optional<ItemPredicate> head, Optional<ItemPredicate> chest, Optional<ItemPredicate> legs, Optional<ItemPredicate> feet, Optional<ItemPredicate> body, Optional<ItemPredicate> saddle, Optional<ItemPredicate> mainhand, Optional<ItemPredicate> offhand) {
-        this.head = head;
-        this.chest = chest;
-        this.legs = legs;
-        this.feet = feet;
-        this.body = body;
-        this.saddle = saddle;
-        this.mainhand = mainhand;
-        this.offhand = offhand;
     }
 
     public Optional<ItemPredicate> head() {

@@ -6,11 +6,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/ArrowGizmo.class */
-public final class ArrowGizmo extends Record implements Gizmo {
-    private final Vec3 start;
-    private final Vec3 end;
-    private final int color;
-    private final float width;
+public record ArrowGizmo(Vec3 start, Vec3 end, int color, float width) implements Gizmo {
     public static final float DEFAULT_WIDTH = 2.5f;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,13 +143,6 @@ public final class ArrowGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.ArrowGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public ArrowGizmo(Vec3 start, Vec3 end, int color, float width) {
-        this.start = start;
-        this.end = end;
-        this.color = color;
-        this.width = width;
     }
 
     public Vec3 start() {

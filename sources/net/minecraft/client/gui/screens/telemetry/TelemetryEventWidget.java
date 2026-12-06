@@ -198,7 +198,7 @@ public class TelemetryEventWidget extends AbstractTextAreaWidget {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/telemetry/TelemetryEventWidget$Content.class */
-    public static final class Content extends Record {
+    public static final class Content {
         private final Layout container;
         private final Component narration;
 

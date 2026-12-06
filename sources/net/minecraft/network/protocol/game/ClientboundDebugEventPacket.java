@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.util.debug.DebugSubscription;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundDebugEventPacket.class */
-public final class ClientboundDebugEventPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final DebugSubscription.Event<?> event;
+public record ClientboundDebugEventPacket(DebugSubscription.Event<?> event) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundDebugEventPacket> STREAM_CODEC = StreamCodec.composite(DebugSubscription.Event.STREAM_CODEC, (v0) -> {
         return v0.event();
     }, ClientboundDebugEventPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundDebugEventPacket extends Record implements Packet<
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundDebugEventPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundDebugEventPacket(DebugSubscription.Event<?> event) {
-        this.event = event;
     }
 
     public DebugSubscription.Event<?> event() {

@@ -6,9 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.BinaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Difference.class */
-public final class Difference extends Record implements ContextFloatProvider, BinaryProvider<ContextFloatProvider> {
-    private final Holder<ContextFloatProvider> left;
-    private final Holder<ContextFloatProvider> right;
+public record Difference(Holder<ContextFloatProvider> left, Holder<ContextFloatProvider> right) implements ContextFloatProvider, BinaryProvider<ContextFloatProvider> {
     public static final MapCodec<Difference> MAP_CODEC = BinaryProvider.mapCodec(ContextFloatProviders.CODEC, Difference::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -145,11 +143,6 @@ public final class Difference extends Record implements ContextFloatProvider, Bi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Difference.equals(java.lang.Object):boolean");
-    }
-
-    public Difference(Holder<ContextFloatProvider> left, Holder<ContextFloatProvider> right) {
-        this.left = left;
-        this.right = right;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.BinaryProvider

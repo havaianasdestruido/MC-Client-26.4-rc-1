@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.entity.player.Input;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundPlayerInputPacket.class */
-public final class ServerboundPlayerInputPacket extends Record implements Packet<ServerGamePacketListener> {
-    private final Input input;
+public record ServerboundPlayerInputPacket(Input input) implements Packet<ServerGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundPlayerInputPacket> STREAM_CODEC = StreamCodec.composite(Input.STREAM_CODEC, (v0) -> {
         return v0.input();
     }, ServerboundPlayerInputPacket::new);
@@ -147,10 +146,6 @@ public final class ServerboundPlayerInputPacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ServerboundPlayerInputPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundPlayerInputPacket(Input input) {
-        this.input = input;
     }
 
     public Input input() {

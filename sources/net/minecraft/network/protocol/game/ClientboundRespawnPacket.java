@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundRespawnPacket.class */
-public final class ClientboundRespawnPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final CommonPlayerSpawnInfo commonPlayerSpawnInfo;
-    private final byte dataToKeep;
+public record ClientboundRespawnPacket(CommonPlayerSpawnInfo commonPlayerSpawnInfo, byte dataToKeep) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundRespawnPacket> STREAM_CODEC = StreamCodec.composite(CommonPlayerSpawnInfo.STREAM_CODEC, (v0) -> {
         return v0.commonPlayerSpawnInfo();
     }, ByteBufCodecs.BYTE, (v0) -> {
@@ -155,11 +153,6 @@ public final class ClientboundRespawnPacket extends Record implements Packet<Cli
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundRespawnPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundRespawnPacket(CommonPlayerSpawnInfo commonPlayerSpawnInfo, byte dataToKeep) {
-        this.commonPlayerSpawnInfo = commonPlayerSpawnInfo;
-        this.dataToKeep = dataToKeep;
     }
 
     public CommonPlayerSpawnInfo commonPlayerSpawnInfo() {

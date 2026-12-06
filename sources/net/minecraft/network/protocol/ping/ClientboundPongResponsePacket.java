@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/ping/ClientboundPongResponsePacket.class */
-public final class ClientboundPongResponsePacket extends Record implements Packet<ClientPongPacketListener> {
-    private final long time;
+public record ClientboundPongResponsePacket(long time) implements Packet<ClientPongPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundPongResponsePacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundPongResponsePacket::new);
@@ -146,10 +145,6 @@ public final class ClientboundPongResponsePacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.ping.ClientboundPongResponsePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundPongResponsePacket(long time) {
-        this.time = time;
     }
 
     public long time() {

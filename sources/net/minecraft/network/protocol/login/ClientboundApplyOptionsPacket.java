@@ -6,8 +6,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ClientboundApplyOptionsPacket.class */
-public final class ClientboundApplyOptionsPacket extends Record implements Packet<ClientLoginPacketListener>, ConnectionOptionsPacket {
-    private final byte options;
+public record ClientboundApplyOptionsPacket(byte options) implements Packet<ClientLoginPacketListener>, ConnectionOptionsPacket {
     public static final StreamCodec<ByteBuf, ClientboundApplyOptionsPacket> STREAM_CODEC = StreamCodec.composite(ConnectionOptionsPacket.FLAG_FIELD_STREAM_CODEC, (v0) -> {
         return v0.options();
     }, (v1) -> {
@@ -148,10 +147,6 @@ public final class ClientboundApplyOptionsPacket extends Record implements Packe
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ClientboundApplyOptionsPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundApplyOptionsPacket(byte options) {
-        this.options = options;
     }
 
     @Override // net.minecraft.network.protocol.login.ConnectionOptionsPacket

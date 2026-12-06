@@ -21,8 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.ColorCollection;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/DyedItemColor.class */
-public final class DyedItemColor extends Record implements TooltipProvider {
-    private final int rgb;
+public record DyedItemColor(int rgb) implements TooltipProvider {
     public static final int LEATHER_COLOR = -6265536;
     public static final Codec<DyedItemColor> CODEC = ExtraCodecs.RGB_COLOR_CODEC.xmap((v1) -> {
         return new DyedItemColor(v1);
@@ -170,10 +169,6 @@ public final class DyedItemColor extends Record implements TooltipProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.DyedItemColor.equals(java.lang.Object):boolean");
-    }
-
-    public DyedItemColor(int rgb) {
-        this.rgb = rgb;
     }
 
     public int rgb() {

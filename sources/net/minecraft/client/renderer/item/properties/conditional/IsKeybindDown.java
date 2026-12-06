@@ -11,8 +11,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/IsKeybindDown.class */
-public final class IsKeybindDown extends Record implements ConditionalItemModelProperty {
-    private final KeyMapping keybind;
+public record IsKeybindDown(KeyMapping keybind) implements ConditionalItemModelProperty {
     private static final Codec<KeyMapping> KEYBIND_CODEC = Codec.STRING.comapFlatMap(id -> {
         KeyMapping mapping = KeyMapping.get(id);
         return mapping != null ? DataResult.success(mapping) : DataResult.error(() -> {
@@ -161,10 +160,6 @@ public final class IsKeybindDown extends Record implements ConditionalItemModelP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.conditional.IsKeybindDown.equals(java.lang.Object):boolean");
-    }
-
-    public IsKeybindDown(KeyMapping keybind) {
-        this.keybind = keybind;
     }
 
     public KeyMapping keybind() {

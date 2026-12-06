@@ -7,8 +7,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.level.storage.LevelData;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetDefaultSpawnPositionPacket.class */
-public final class ClientboundSetDefaultSpawnPositionPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final LevelData.RespawnData respawnData;
+public record ClientboundSetDefaultSpawnPositionPacket(LevelData.RespawnData respawnData) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundSetDefaultSpawnPositionPacket> STREAM_CODEC = StreamCodec.composite(LevelData.RespawnData.STREAM_CODEC, (v0) -> {
         return v0.respawnData();
     }, ClientboundSetDefaultSpawnPositionPacket::new);
@@ -147,10 +146,6 @@ public final class ClientboundSetDefaultSpawnPositionPacket extends Record imple
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetDefaultSpawnPositionPacket(LevelData.RespawnData respawnData) {
-        this.respawnData = respawnData;
     }
 
     public LevelData.RespawnData respawnData() {

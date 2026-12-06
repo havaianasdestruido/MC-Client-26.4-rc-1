@@ -12,10 +12,7 @@ import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/VerticalGradientCondition.class */
-public final class VerticalGradientCondition extends Record implements MaterialCondition {
-    private final Identifier randomName;
-    private final VerticalAnchor trueAtAndBelow;
-    private final VerticalAnchor falseAtAndAbove;
+public record VerticalGradientCondition(Identifier randomName, VerticalAnchor trueAtAndBelow, VerticalAnchor falseAtAndAbove) implements MaterialCondition {
     public static final MapCodec<VerticalGradientCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("random_name").forGetter((v0) -> {
             return v0.randomName();
@@ -160,12 +157,6 @@ public final class VerticalGradientCondition extends Record implements MaterialC
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.VerticalGradientCondition.equals(java.lang.Object):boolean");
-    }
-
-    public VerticalGradientCondition(Identifier randomName, VerticalAnchor trueAtAndBelow, VerticalAnchor falseAtAndAbove) {
-        this.randomName = randomName;
-        this.trueAtAndBelow = trueAtAndBelow;
-        this.falseAtAndAbove = falseAtAndAbove;
     }
 
     public Identifier randomName() {

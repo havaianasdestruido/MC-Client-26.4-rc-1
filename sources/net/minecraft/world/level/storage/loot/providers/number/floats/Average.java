@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.AggregateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Average.class */
-public final class Average extends Record implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
-    private final HolderSet<ContextFloatProvider> inputs;
+public record Average(HolderSet<ContextFloatProvider> inputs) implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
     public static final MapCodec<Average> MAP_CODEC = AggregateProvider.mapCodec(ContextFloatProviders.LIST_CODEC, Average::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -146,10 +145,6 @@ public final class Average extends Record implements ContextFloatProvider, Aggre
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Average.equals(java.lang.Object):boolean");
-    }
-
-    public Average(HolderSet<ContextFloatProvider> inputs) {
-        this.inputs = inputs;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.AggregateProvider

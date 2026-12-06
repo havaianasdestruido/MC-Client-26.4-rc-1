@@ -11,12 +11,10 @@ import java.util.stream.Collectors;
 import jdk.jfr.consumer.RecordedEvent;
 import jdk.jfr.consumer.RecordedThread;
 import org.slf4j.Logger;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/ThreadAllocationStat.class */
-public final class ThreadAllocationStat extends Record {
-    private final Instant timestamp;
-    private final String threadName;
-    private final long totalBytes;
+public record ThreadAllocationStat(Instant timestamp, String threadName, long totalBytes) {
     public static final Logger LOGGER = LogUtils.getLogger();
     private static final String UNKNOWN_THREAD = "unknown";
 
@@ -156,12 +154,6 @@ public final class ThreadAllocationStat extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.ThreadAllocationStat.equals(java.lang.Object):boolean");
     }
 
-    public ThreadAllocationStat(Instant timestamp, String threadName, long totalBytes) {
-        this.timestamp = timestamp;
-        this.threadName = threadName;
-        this.totalBytes = totalBytes;
-    }
-
     public Instant timestamp() {
         return this.timestamp;
     }
@@ -209,9 +201,7 @@ public final class ThreadAllocationStat extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/ThreadAllocationStat$Summary.class */
-    public static final class Summary extends Record {
-        private final Map<String, Double> allocationsPerSecondByThread;
-
+    public record Summary(Map<String, Double> allocationsPerSecondByThread) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -349,10 +339,6 @@ public final class ThreadAllocationStat extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.ThreadAllocationStat.Summary.equals(java.lang.Object):boolean");
-        }
-
-        public Summary(Map<String, Double> allocationsPerSecondByThread) {
-            this.allocationsPerSecondByThread = allocationsPerSecondByThread;
         }
 
         public Map<String, Double> allocationsPerSecondByThread() {

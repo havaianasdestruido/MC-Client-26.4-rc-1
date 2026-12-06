@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTabListPacket.class */
-public final class ClientboundTabListPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Component header;
-    private final Component footer;
+public record ClientboundTabListPacket(Component header, Component footer) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundTabListPacket> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
         return v0.header();
     }, ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
@@ -151,11 +149,6 @@ public final class ClientboundTabListPacket extends Record implements Packet<Cli
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTabListPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTabListPacket(Component header, Component footer) {
-        this.header = header;
-        this.footer = footer;
     }
 
     public Component header() {

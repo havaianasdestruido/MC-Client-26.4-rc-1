@@ -4,9 +4,7 @@ import com.mojang.authlib.services.response.PresenceStatus;
 import net.minecraft.client.gui.screens.social.PlayerSocialManager;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/screens/social/PlayerStatus.class */
-public final class PlayerStatus extends Record {
-    private final PresenceStatus presence;
-    private final PlayerSocialManager.Visibility visibility;
+public record PlayerStatus(PresenceStatus presence, PlayerSocialManager.Visibility visibility) {
     public static final PlayerStatus DEFAULT = new PlayerStatus(PresenceStatus.OFFLINE, PlayerSocialManager.Visibility.NORMAL);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -143,11 +141,6 @@ public final class PlayerStatus extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.social.PlayerStatus.equals(java.lang.Object):boolean");
-    }
-
-    public PlayerStatus(PresenceStatus presence, PlayerSocialManager.Visibility visibility) {
-        this.presence = presence;
-        this.visibility = visibility;
     }
 
     public PresenceStatus presence() {

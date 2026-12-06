@@ -8,9 +8,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlockReplacement.class */
-public final class BlockReplacement extends Record {
-    private final RuleTest target;
-    private final BlockState state;
+public record BlockReplacement(RuleTest target, BlockState state) {
     public static final Codec<BlockReplacement> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RuleTest.CODEC.fieldOf(JigsawBlockEntity.TARGET).forGetter(c -> {
             return c.target;
@@ -153,11 +151,6 @@ public final class BlockReplacement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BlockReplacement.equals(java.lang.Object):boolean");
-    }
-
-    public BlockReplacement(RuleTest target, BlockState state) {
-        this.target = target;
-        this.state = state;
     }
 
     public RuleTest target() {

@@ -364,14 +364,7 @@ public class Climate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Climate$TargetPoint.class */
-    public static final class TargetPoint extends Record {
-        private final long temperature;
-        private final long humidity;
-        private final long continentalness;
-        private final long erosion;
-        private final long depth;
-        private final long weirdness;
-
+    public record TargetPoint(long temperature, long humidity, long continentalness, long erosion, long depth, long weirdness) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -511,15 +504,6 @@ public class Climate {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.Climate.TargetPoint.equals(java.lang.Object):boolean");
         }
 
-        public TargetPoint(long temperature, long humidity, long continentalness, long erosion, long depth, long weirdness) {
-            this.temperature = temperature;
-            this.humidity = humidity;
-            this.continentalness = continentalness;
-            this.erosion = erosion;
-            this.depth = depth;
-            this.weirdness = weirdness;
-        }
-
         public long temperature() {
             return this.temperature;
         }
@@ -551,14 +535,7 @@ public class Climate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Climate$ParameterPoint.class */
-    public static final class ParameterPoint extends Record {
-        private final Parameter temperature;
-        private final Parameter humidity;
-        private final Parameter continentalness;
-        private final Parameter erosion;
-        private final Parameter depth;
-        private final Parameter weirdness;
-        private final long offset;
+    public record ParameterPoint(Parameter temperature, Parameter humidity, Parameter continentalness, Parameter erosion, Parameter depth, Parameter weirdness, long offset) {
         public static final Codec<ParameterPoint> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Parameter.CODEC.fieldOf("temperature").forGetter(p -> {
                 return p.temperature;
@@ -722,16 +699,6 @@ public class Climate {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.Climate.ParameterPoint.equals(java.lang.Object):boolean");
         }
 
-        public ParameterPoint(Parameter temperature, Parameter humidity, Parameter continentalness, Parameter erosion, Parameter depth, Parameter weirdness, long offset) {
-            this.temperature = temperature;
-            this.humidity = humidity;
-            this.continentalness = continentalness;
-            this.erosion = erosion;
-            this.depth = depth;
-            this.weirdness = weirdness;
-            this.offset = offset;
-        }
-
         public Parameter temperature() {
             return this.temperature;
         }
@@ -770,9 +737,7 @@ public class Climate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Climate$Parameter.class */
-    public static final class Parameter extends Record {
-        private final long min;
-        private final long max;
+    public record Parameter(long min, long max) {
         public static final Codec<Parameter> CODEC = ExtraCodecs.intervalCodec(Codec.floatRange(-2.0f, 2.0f), "min", "max", min, max -> {
             if (min.compareTo(max) > 0) {
                 return DataResult.error(() -> {
@@ -879,11 +844,6 @@ public class Climate {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.Climate.Parameter.equals(java.lang.Object):boolean");
         }
 
-        public Parameter(long min, long max) {
-            this.min = min;
-            this.max = max;
-        }
-
         public long min() {
             return this.min;
         }
@@ -929,14 +889,7 @@ public class Climate {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/Climate$Sampler.class */
-    public static final class Sampler extends Record {
-        private final DensitySampler.Bound temperature;
-        private final DensitySampler.Bound humidity;
-        private final DensitySampler.Bound continentalness;
-        private final DensitySampler.Bound erosion;
-        private final DensitySampler.Bound depth;
-        private final DensitySampler.Bound weirdness;
-
+    public record Sampler(DensitySampler.Bound temperature, DensitySampler.Bound humidity, DensitySampler.Bound continentalness, DensitySampler.Bound erosion, DensitySampler.Bound depth, DensitySampler.Bound weirdness) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -1074,15 +1027,6 @@ public class Climate {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.Climate.Sampler.equals(java.lang.Object):boolean");
-        }
-
-        public Sampler(DensitySampler.Bound temperature, DensitySampler.Bound humidity, DensitySampler.Bound continentalness, DensitySampler.Bound erosion, DensitySampler.Bound depth, DensitySampler.Bound weirdness) {
-            this.temperature = temperature;
-            this.humidity = humidity;
-            this.continentalness = continentalness;
-            this.erosion = erosion;
-            this.depth = depth;
-            this.weirdness = weirdness;
         }
 
         public DensitySampler.Bound temperature() {

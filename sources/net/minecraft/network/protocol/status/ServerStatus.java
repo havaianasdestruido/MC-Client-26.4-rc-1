@@ -18,13 +18,7 @@ import net.minecraft.util.crypto.SigningCryptoUtils;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/status/ServerStatus.class */
-public final class ServerStatus extends Record {
-    private final Component description;
-    private final Optional<Players> players;
-    private final Optional<Version> version;
-    private final Optional<Favicon> favicon;
-    private final boolean enforcesSecureChat;
-    private final Optional<String> contact;
+public record ServerStatus(Component description, Optional<Players> players, Optional<Version> version, Optional<Favicon> favicon, boolean enforcesSecureChat, Optional<String> contact) {
     public static final Codec<ServerStatus> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ComponentSerialization.CODEC.lenientOptionalFieldOf("description", CommonComponents.EMPTY).forGetter((v0) -> {
             return v0.description();
@@ -179,15 +173,6 @@ public final class ServerStatus extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.status.ServerStatus.equals(java.lang.Object):boolean");
     }
 
-    public ServerStatus(Component description, Optional<Players> players, Optional<Version> version, Optional<Favicon> favicon, boolean enforcesSecureChat, Optional<String> contact) {
-        this.description = description;
-        this.players = players;
-        this.version = version;
-        this.favicon = favicon;
-        this.enforcesSecureChat = enforcesSecureChat;
-        this.contact = contact;
-    }
-
     public Component description() {
         return this.description;
     }
@@ -213,10 +198,7 @@ public final class ServerStatus extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/status/ServerStatus$Players.class */
-    public static final class Players extends Record {
-        private final int max;
-        private final int online;
-        private final List<NameAndId> sample;
+    public record Players(int max, int online, List<NameAndId> sample) {
         public static final Codec<Players> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.INT.fieldOf("max").forGetter((v0) -> {
                 return v0.max();
@@ -368,12 +350,6 @@ public final class ServerStatus extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.status.ServerStatus.Players.equals(java.lang.Object):boolean");
         }
 
-        public Players(int max, int online, List<NameAndId> sample) {
-            this.max = max;
-            this.online = online;
-            this.sample = sample;
-        }
-
         public int max() {
             return this.max;
         }
@@ -388,9 +364,7 @@ public final class ServerStatus extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/status/ServerStatus$Version.class */
-    public static final class Version extends Record {
-        private final String name;
-        private final int protocol;
+    public record Version(String name, int protocol) {
         public static final Codec<Version> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf(JigsawBlockEntity.NAME).forGetter((v0) -> {
                 return v0.name();
@@ -540,11 +514,6 @@ public final class ServerStatus extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.status.ServerStatus.Version.equals(java.lang.Object):boolean");
         }
 
-        public Version(String name, int protocol) {
-            this.name = name;
-            this.protocol = protocol;
-        }
-
         public String name() {
             return this.name;
         }
@@ -560,8 +529,7 @@ public final class ServerStatus extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/status/ServerStatus$Favicon.class */
-    public static final class Favicon extends Record {
-        private final byte[] iconBytes;
+    public record Favicon(byte[] iconBytes) {
         private static final String PREFIX = "data:image/png;base64,";
         public static final Codec<Favicon> CODEC = Codec.STRING.comapFlatMap(string -> {
             if (!string.startsWith(PREFIX)) {
@@ -719,10 +687,6 @@ public final class ServerStatus extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.status.ServerStatus.Favicon.equals(java.lang.Object):boolean");
-        }
-
-        public Favicon(byte[] iconBytes) {
-            this.iconBytes = iconBytes;
         }
 
         public byte[] iconBytes() {

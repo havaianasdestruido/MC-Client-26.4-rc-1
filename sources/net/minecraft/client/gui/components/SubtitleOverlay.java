@@ -119,7 +119,7 @@ public class SubtitleOverlay implements SoundEventListener, Renderable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/SubtitleOverlay$SoundPlayedAt.class */
-    public static final class SoundPlayedAt extends Record {
+    public static final class SoundPlayedAt {
         private final Vec3 location;
         private final long time;
 

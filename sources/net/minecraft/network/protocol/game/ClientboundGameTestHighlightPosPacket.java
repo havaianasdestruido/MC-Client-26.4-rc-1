@@ -7,9 +7,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundGameTestHighlightPosPacket.class */
-public final class ClientboundGameTestHighlightPosPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final BlockPos absolutePos;
-    private final BlockPos relativePos;
+public record ClientboundGameTestHighlightPosPacket(BlockPos absolutePos, BlockPos relativePos) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundGameTestHighlightPosPacket> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, (v0) -> {
         return v0.absolutePos();
     }, BlockPos.STREAM_CODEC, (v0) -> {
@@ -150,11 +148,6 @@ public final class ClientboundGameTestHighlightPosPacket extends Record implemen
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundGameTestHighlightPosPacket(BlockPos absolutePos, BlockPos relativePos) {
-        this.absolutePos = absolutePos;
-        this.relativePos = relativePos;
     }
 
     public BlockPos absolutePos() {

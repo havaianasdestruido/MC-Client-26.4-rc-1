@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
+import java.util.Objects;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LootItemCondition.class */
 public interface LootItemCondition extends Validatable, Predicate<LootContext> {
@@ -119,10 +120,7 @@ public interface LootItemCondition extends Validatable, Predicate<LootContext> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/predicates/LootItemCondition$ConstantConditionEvaluationContext.class */
-    public static final class ConstantConditionEvaluationContext extends Record {
-        private final Set<LootItemCondition> visitedObjects;
-        private final ContextKeySet contextKeySet;
-
+    public record ConstantConditionEvaluationContext(Set<LootItemCondition> visitedObjects, ContextKeySet contextKeySet) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -260,11 +258,6 @@ public interface LootItemCondition extends Validatable, Predicate<LootContext> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.predicates.LootItemCondition.ConstantConditionEvaluationContext.equals(java.lang.Object):boolean");
-        }
-
-        public ConstantConditionEvaluationContext(Set<LootItemCondition> visitedObjects, ContextKeySet contextKeySet) {
-            this.visitedObjects = visitedObjects;
-            this.contextKeySet = contextKeySet;
         }
 
         public Set<LootItemCondition> visitedObjects() {

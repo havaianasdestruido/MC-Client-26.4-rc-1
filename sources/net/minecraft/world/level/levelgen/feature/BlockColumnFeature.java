@@ -17,11 +17,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlockColumnFeature.class */
-public final class BlockColumnFeature extends Record implements Feature {
-    private final List<Layer> layers;
-    private final Direction direction;
-    private final BlockPredicate allowedPlacement;
-    private final boolean prioritizeTip;
+public record BlockColumnFeature(List<Layer> layers, Direction direction, BlockPredicate allowedPlacement, boolean prioritizeTip) implements Feature {
     public static final MapCodec<BlockColumnFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Layer.CODEC.listOf().fieldOf("layers").forGetter((v0) -> {
             return v0.layers();
@@ -172,13 +168,6 @@ public final class BlockColumnFeature extends Record implements Feature {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BlockColumnFeature.equals(java.lang.Object):boolean");
     }
 
-    public BlockColumnFeature(List<Layer> layers, Direction direction, BlockPredicate allowedPlacement, boolean prioritizeTip) {
-        this.layers = layers;
-        this.direction = direction;
-        this.allowedPlacement = allowedPlacement;
-        this.prioritizeTip = prioritizeTip;
-    }
-
     public List<Layer> layers() {
         return this.layers;
     }
@@ -196,9 +185,7 @@ public final class BlockColumnFeature extends Record implements Feature {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlockColumnFeature$Layer.class */
-    public static final class Layer extends Record {
-        private final IntProvider height;
-        private final Holder<BlockStateProvider> state;
+    public record Layer(IntProvider height, Holder<BlockStateProvider> state) {
         public static final Codec<Layer> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(IntProviders.NON_NEGATIVE_CODEC.fieldOf(Display.TAG_HEIGHT).forGetter((v0) -> {
                 return v0.height();
@@ -344,11 +331,6 @@ public final class BlockColumnFeature extends Record implements Feature {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BlockColumnFeature.Layer.equals(java.lang.Object):boolean");
-        }
-
-        public Layer(IntProvider height, Holder<BlockStateProvider> state) {
-            this.height = height;
-            this.state = state;
         }
 
         public IntProvider height() {

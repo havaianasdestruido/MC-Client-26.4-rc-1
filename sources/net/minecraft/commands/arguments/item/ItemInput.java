@@ -12,9 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/commands/arguments/item/ItemInput.class */
-public final class ItemInput extends Record {
-    private final Holder<Item> item;
-    private final DataComponentPatch components;
+public record ItemInput(Holder<Item> item, DataComponentPatch components) {
     private static final Dynamic2CommandExceptionType ERROR_STACK_TOO_BIG = new Dynamic2CommandExceptionType(item, count -> {
         return Component.translatableEscape("arguments.item.overstacked", item, count);
     });
@@ -156,11 +154,6 @@ public final class ItemInput extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.item.ItemInput.equals(java.lang.Object):boolean");
-    }
-
-    public ItemInput(Holder<Item> item, DataComponentPatch components) {
-        this.item = item;
-        this.components = components;
     }
 
     public Holder<Item> item() {

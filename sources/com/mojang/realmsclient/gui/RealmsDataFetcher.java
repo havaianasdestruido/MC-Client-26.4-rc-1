@@ -58,10 +58,7 @@ public class RealmsDataFetcher {
     }
 
     /* loaded from: client (1).jar:com/mojang/realmsclient/gui/RealmsDataFetcher$ServerListData.class */
-    public static final class ServerListData extends Record {
-        private final List<RealmsServer> serverList;
-        private final List<RealmsServer> availableSnapshotServers;
-
+    public record ServerListData(List<RealmsServer> serverList, List<RealmsServer> availableSnapshotServers) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -199,11 +196,6 @@ public class RealmsDataFetcher {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.gui.RealmsDataFetcher.ServerListData.equals(java.lang.Object):boolean");
-        }
-
-        public ServerListData(List<RealmsServer> serverList, List<RealmsServer> availableSnapshotServers) {
-            this.serverList = serverList;
-            this.availableSnapshotServers = availableSnapshotServers;
         }
 
         public List<RealmsServer> serverList() {

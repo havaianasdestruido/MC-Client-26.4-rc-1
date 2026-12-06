@@ -35,7 +35,7 @@ public class RegistrySetBuilder {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/RegistrySetBuilder$BootstrappedRegistryState.class */
-    public static final class BootstrappedRegistryState<T> extends Record {
+    public static final class BootstrappedRegistryState<T> {
         private final BootstrapRegistry<T> registry;
         private final Map<ResourceKey<T>, T> registeredValues;
 
@@ -261,7 +261,7 @@ public class RegistrySetBuilder {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/RegistrySetBuilder$BuildState.class */
-    public static final class BuildState extends Record {
+    public static final class BuildState {
         private final HolderLookup.Provider contextRegistries;
         private final HolderLookup.Provider allRegistries;
         private final Map<ResourceKey<? extends Registry<?>>, BootstrappedRegistryState<?>> bootstrappedRegistries;
@@ -549,10 +549,7 @@ public class RegistrySetBuilder {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/RegistrySetBuilder$PatchedRegistries.class */
-    public static final class PatchedRegistries extends Record {
-        private final HolderLookup.Provider full;
-        private final HolderLookup.Provider patches;
-
+    public record PatchedRegistries(HolderLookup.Provider full, HolderLookup.Provider patches) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -690,11 +687,6 @@ public class RegistrySetBuilder {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.RegistrySetBuilder.PatchedRegistries.equals(java.lang.Object):boolean");
-        }
-
-        public PatchedRegistries(HolderLookup.Provider full, HolderLookup.Provider patches) {
-            this.full = full;
-            this.patches = patches;
         }
 
         public HolderLookup.Provider full() {

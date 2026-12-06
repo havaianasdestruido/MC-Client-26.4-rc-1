@@ -8,14 +8,7 @@ import net.minecraft.util.crypto.SessionKeyExchange;
 import org.apache.commons.codec.binary.Base32;
 
 /* loaded from: client (1).jar:net/minecraft/util/crypto/SessionKeys.class */
-public final class SessionKeys extends Record {
-    private final SessionCommonInfo sessionCommonInfo;
-    private final PublicPeerInfo peerInfoA;
-    private final PublicPeerInfo peerInfoB;
-    private final SecretKey streamAToB;
-    private final SecretKey streamBToA;
-    private final SecretKey authSignature;
-    private final SecretKey integritySignature;
+public record SessionKeys(SessionCommonInfo sessionCommonInfo, PublicPeerInfo peerInfoA, PublicPeerInfo peerInfoB, SecretKey streamAToB, SecretKey streamBToA, SecretKey authSignature, SecretKey integritySignature) {
     private static final Base32 BASE_32_HEX = Base32.builder().setHexEncodeTable(true).get();
     public static final byte DIGEST_SEPARATOR = 43;
 
@@ -153,16 +146,6 @@ public final class SessionKeys extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.crypto.SessionKeys.equals(java.lang.Object):boolean");
-    }
-
-    public SessionKeys(SessionCommonInfo sessionCommonInfo, PublicPeerInfo peerInfoA, PublicPeerInfo peerInfoB, SecretKey streamAToB, SecretKey streamBToA, SecretKey authSignature, SecretKey integritySignature) {
-        this.sessionCommonInfo = sessionCommonInfo;
-        this.peerInfoA = peerInfoA;
-        this.peerInfoB = peerInfoB;
-        this.streamAToB = streamAToB;
-        this.streamBToA = streamBToA;
-        this.authSignature = authSignature;
-        this.integritySignature = integritySignature;
     }
 
     public SessionCommonInfo sessionCommonInfo() {

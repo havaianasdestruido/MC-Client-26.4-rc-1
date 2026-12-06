@@ -43,7 +43,7 @@ public class RenderPassCache implements Destroyable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/RenderPassCache$PermutationKey.class */
-    public static final class PermutationKey extends Record {
+    public static final class PermutationKey {
         private final long loadOpClear;
         private final long loadOpLoad;
         private final long storeOpStore;

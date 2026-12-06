@@ -7,10 +7,7 @@ import net.minecraft.util.crypto.SigningCryptoUtils;
 import net.minecraft.world.entity.player.ProfileKeyPair;
 
 /* loaded from: client (1).jar:net/minecraft/network/chat/LocalChatSession.class */
-public final class LocalChatSession extends Record {
-    private final UUID sessionId;
-    private final ProfileKeyPair keyPair;
-
+public record LocalChatSession(UUID sessionId, ProfileKeyPair keyPair) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class LocalChatSession extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.chat.LocalChatSession.equals(java.lang.Object):boolean");
-    }
-
-    public LocalChatSession(UUID sessionId, ProfileKeyPair keyPair) {
-        this.sessionId = sessionId;
-        this.keyPair = keyPair;
     }
 
     public UUID sessionId() {

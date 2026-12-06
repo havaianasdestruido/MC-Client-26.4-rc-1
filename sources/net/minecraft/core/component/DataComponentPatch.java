@@ -178,9 +178,7 @@ public final class DataComponentPatch {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentPatch$SplitResult.class */
-    public static final class SplitResult extends Record {
-        private final DataComponentMap added;
-        private final Set<DataComponentType<?>> removed;
+    public record SplitResult(DataComponentMap added, Set<DataComponentType<?>> removed) {
         public static final SplitResult EMPTY = new SplitResult(DataComponentMap.EMPTY, Set.of());
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -322,11 +320,6 @@ public final class DataComponentPatch {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.DataComponentPatch.SplitResult.equals(java.lang.Object):boolean");
         }
 
-        public SplitResult(DataComponentMap added, Set<DataComponentType<?>> removed) {
-            this.added = added;
-            this.removed = removed;
-        }
-
         public DataComponentMap added() {
             return this.added;
         }
@@ -401,7 +394,7 @@ public final class DataComponentPatch {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/core/component/DataComponentPatch$PatchKey.class */
-    public static final class PatchKey extends Record {
+    public static final class PatchKey {
         private final DataComponentType<?> type;
         private final boolean removed;
         public static final Codec<PatchKey> CODEC = Codec.STRING.flatXmap(string -> {

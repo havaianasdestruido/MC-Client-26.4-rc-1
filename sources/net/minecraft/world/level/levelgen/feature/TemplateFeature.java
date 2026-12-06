@@ -24,9 +24,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/TemplateFeature.class */
-public final class TemplateFeature extends Record implements Feature {
-    private final WeightedList<TemplateEntry> templates;
-    private final Optional<Holder<StructureProcessorList>> processors;
+public record TemplateFeature(WeightedList<TemplateEntry> templates, Optional<Holder<StructureProcessorList>> processors) implements Feature {
     public static final MapCodec<TemplateFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(WeightedList.codec(TemplateEntry.CODEC).fieldOf("templates").forGetter((v0) -> {
             return v0.templates();
@@ -171,11 +169,6 @@ public final class TemplateFeature extends Record implements Feature {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.TemplateFeature.equals(java.lang.Object):boolean");
     }
 
-    public TemplateFeature(WeightedList<TemplateEntry> templates, Optional<Holder<StructureProcessorList>> processors) {
-        this.templates = templates;
-        this.processors = processors;
-    }
-
     public WeightedList<TemplateEntry> templates() {
         return this.templates;
     }
@@ -224,9 +217,7 @@ public final class TemplateFeature extends Record implements Feature {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/TemplateFeature$TemplateEntry.class */
-    public static final class TemplateEntry extends Record {
-        private final Identifier template;
-        private final List<Rotation> rotations;
+    public record TemplateEntry(Identifier template, List<Rotation> rotations) {
         public static final Codec<TemplateEntry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
                 return v0.template();
@@ -372,11 +363,6 @@ public final class TemplateFeature extends Record implements Feature {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.TemplateFeature.TemplateEntry.equals(java.lang.Object):boolean");
-        }
-
-        public TemplateEntry(Identifier template, List<Rotation> rotations) {
-            this.template = template;
-            this.rotations = rotations;
         }
 
         public Identifier template() {

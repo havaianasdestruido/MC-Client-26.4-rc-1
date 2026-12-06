@@ -13,11 +13,7 @@ public interface LocalCoordinates extends Coordinates {
     public static final char PREFIX_LOCAL_COORDINATE = '^';
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/coordinates/LocalCoordinates$XYZ.class */
-    public static final class XYZ extends Record implements LocalCoordinates {
-        private final double left;
-        private final double up;
-        private final double forwards;
-
+    public record XYZ(double left, double up, double forwards) implements LocalCoordinates {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -157,12 +153,6 @@ public interface LocalCoordinates extends Coordinates {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.coordinates.LocalCoordinates.XYZ.equals(java.lang.Object):boolean");
         }
 
-        public XYZ(double left, double up, double forwards) {
-            this.left = left;
-            this.up = up;
-            this.forwards = forwards;
-        }
-
         public double left() {
             return this.left;
         }
@@ -196,9 +186,7 @@ public interface LocalCoordinates extends Coordinates {
     }
 
     /* loaded from: client (1).jar:net/minecraft/commands/arguments/coordinates/LocalCoordinates$XZ.class */
-    public static final class XZ extends Record implements LocalCoordinates {
-        private final double left;
-        private final double forwards;
+    public record XZ(double left, double forwards) implements LocalCoordinates {
         private static final Vec3 UP = new Vec3(RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 1.0d, RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
 
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -338,11 +326,6 @@ public interface LocalCoordinates extends Coordinates {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.arguments.coordinates.LocalCoordinates.XZ.equals(java.lang.Object):boolean");
-        }
-
-        public XZ(double left, double forwards) {
-            this.left = left;
-            this.forwards = forwards;
         }
 
         public double left() {

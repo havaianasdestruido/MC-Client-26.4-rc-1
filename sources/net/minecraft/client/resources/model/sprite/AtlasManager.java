@@ -155,7 +155,7 @@ public class AtlasManager implements AutoCloseable, PreparableReloadListener, Sp
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/AtlasManager$PendingStitch.class */
-    public static final class PendingStitch extends Record {
+    public static final class PendingStitch {
         private final AtlasEntry entry;
         private final CompletableFuture<SpriteLoader.Preparations> preparations;
 
@@ -322,7 +322,7 @@ public class AtlasManager implements AutoCloseable, PreparableReloadListener, Sp
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/AtlasManager$AtlasEntry.class */
-    public static final class AtlasEntry extends Record implements AutoCloseable {
+    public static final class AtlasEntry implements AutoCloseable {
         private final TextureAtlas atlas;
         private final AtlasConfig config;
 
@@ -489,12 +489,7 @@ public class AtlasManager implements AutoCloseable, PreparableReloadListener, Sp
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/sprite/AtlasManager$AtlasConfig.class */
-    public static final class AtlasConfig extends Record {
-        private final Identifier textureId;
-        private final Identifier definitionLocation;
-        private final boolean createMipmaps;
-        private final Set<MetadataSectionType<?>> additionalMetadata;
-
+    public record AtlasConfig(Identifier textureId, Identifier definitionLocation, boolean createMipmaps, Set<MetadataSectionType<?>> additionalMetadata) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -632,13 +627,6 @@ public class AtlasManager implements AutoCloseable, PreparableReloadListener, Sp
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.sprite.AtlasManager.AtlasConfig.equals(java.lang.Object):boolean");
-        }
-
-        public AtlasConfig(Identifier textureId, Identifier definitionLocation, boolean createMipmaps, Set<MetadataSectionType<?>> additionalMetadata) {
-            this.textureId = textureId;
-            this.definitionLocation = definitionLocation;
-            this.createMipmaps = createMipmaps;
-            this.additionalMetadata = additionalMetadata;
         }
 
         public Identifier textureId() {

@@ -90,7 +90,7 @@ public class MultiLineTextWidget extends AbstractStringWidget {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/components/MultiLineTextWidget$CacheKey.class */
-    public static final class CacheKey extends Record {
+    public static final class CacheKey {
         private final Component message;
         private final int maxWidth;
         private final OptionalInt maxRows;

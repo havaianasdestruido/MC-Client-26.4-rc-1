@@ -39,10 +39,7 @@ public class UpgradeStatusTranslator {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/worldupdate/UpgradeStatusTranslator$Messages.class */
-    public static final class Messages extends Record {
-        private final Component upgrading;
-        private final Component finished;
-
+    public record Messages(Component upgrading, Component finished) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -180,11 +177,6 @@ public class UpgradeStatusTranslator {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.worldupdate.UpgradeStatusTranslator.Messages.equals(java.lang.Object):boolean");
-        }
-
-        public Messages(Component upgrading, Component finished) {
-            this.upgrading = upgrading;
-            this.finished = finished;
         }
 
         public Component upgrading() {

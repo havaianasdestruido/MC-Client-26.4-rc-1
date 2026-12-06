@@ -11,8 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/server/ServerLinks.class */
-public final class ServerLinks extends Record {
-    private final List<Entry> entries;
+public record ServerLinks(List<Entry> entries) {
     public static final ServerLinks EMPTY = new ServerLinks(List.of());
     public static final StreamCodec<ByteBuf, Either<KnownLinkType, Component>> TYPE_STREAM_CODEC = ByteBufCodecs.either(KnownLinkType.STREAM_CODEC, ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC);
     public static final StreamCodec<ByteBuf, List<UntrustedEntry>> UNTRUSTED_LINKS_STREAM_CODEC = UntrustedEntry.STREAM_CODEC.apply(ByteBufCodecs.list());
@@ -153,10 +152,6 @@ public final class ServerLinks extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.ServerLinks.equals(java.lang.Object):boolean");
     }
 
-    public ServerLinks(List<Entry> entries) {
-        this.entries = entries;
-    }
-
     public List<Entry> entries() {
         return this.entries;
     }
@@ -182,9 +177,7 @@ public final class ServerLinks extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/ServerLinks$UntrustedEntry.class */
-    public static final class UntrustedEntry extends Record {
-        private final Either<KnownLinkType, Component> type;
-        private final String link;
+    public record UntrustedEntry(Either<KnownLinkType, Component> type, String link) {
         public static final StreamCodec<ByteBuf, UntrustedEntry> STREAM_CODEC = StreamCodec.composite(ServerLinks.TYPE_STREAM_CODEC, (v0) -> {
             return v0.type();
         }, ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -330,11 +323,6 @@ public final class ServerLinks extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.ServerLinks.UntrustedEntry.equals(java.lang.Object):boolean");
         }
 
-        public UntrustedEntry(Either<KnownLinkType, Component> type, String link) {
-            this.type = type;
-            this.link = link;
-        }
-
         public Either<KnownLinkType, Component> type() {
             return this.type;
         }
@@ -345,10 +333,7 @@ public final class ServerLinks extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/ServerLinks$Entry.class */
-    public static final class Entry extends Record {
-        private final Either<KnownLinkType, Component> type;
-        private final URI link;
-
+    public record Entry(Either<KnownLinkType, Component> type, URI link) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -486,11 +471,6 @@ public final class ServerLinks extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.ServerLinks.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(Either<KnownLinkType, Component> type, URI link) {
-            this.type = type;
-            this.link = link;
         }
 
         public Either<KnownLinkType, Component> type() {

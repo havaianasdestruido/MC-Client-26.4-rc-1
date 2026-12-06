@@ -36,10 +36,7 @@ public interface LoggedChatMessage extends LoggedChatEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/LoggedChatMessage$Player.class */
-    public static final class Player extends Record implements LoggedChatMessage {
-        private final GameProfile profile;
-        private final PlayerChatMessage message;
-        private final ChatTrustLevel trustLevel;
+    public record Player(GameProfile profile, PlayerChatMessage message, ChatTrustLevel trustLevel) implements LoggedChatMessage {
         public static final MapCodec<Player> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ExtraCodecs.AUTHLIB_GAME_PROFILE.fieldOf("profile").forGetter((v0) -> {
                 return v0.profile();
@@ -190,12 +187,6 @@ public interface LoggedChatMessage extends LoggedChatEvent {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.LoggedChatMessage.Player.equals(java.lang.Object):boolean");
         }
 
-        public Player(GameProfile profile, PlayerChatMessage message, ChatTrustLevel trustLevel) {
-            this.profile = profile;
-            this.message = message;
-            this.trustLevel = trustLevel;
-        }
-
         public GameProfile profile() {
             return this.profile;
         }
@@ -250,9 +241,7 @@ public interface LoggedChatMessage extends LoggedChatEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/LoggedChatMessage$System.class */
-    public static final class System extends Record implements LoggedChatMessage {
-        private final Component message;
-        private final Instant timeStamp;
+    public record System(Component message, Instant timeStamp) implements LoggedChatMessage {
         public static final MapCodec<System> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ComponentSerialization.CODEC.fieldOf("message").forGetter((v0) -> {
                 return v0.message();
@@ -398,11 +387,6 @@ public interface LoggedChatMessage extends LoggedChatEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.LoggedChatMessage.System.equals(java.lang.Object):boolean");
-        }
-
-        public System(Component message, Instant timeStamp) {
-            this.message = message;
-            this.timeStamp = timeStamp;
         }
 
         public Component message() {

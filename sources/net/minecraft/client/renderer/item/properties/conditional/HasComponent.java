@@ -11,9 +11,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/conditional/HasComponent.class */
-public final class HasComponent extends Record implements ConditionalItemModelProperty {
-    private final DataComponentType<?> componentType;
-    private final boolean ignoreDefault;
+public record HasComponent(DataComponentType<?> componentType, boolean ignoreDefault) implements ConditionalItemModelProperty {
     public static final MapCodec<HasComponent> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BuiltInRegistries.DATA_COMPONENT_TYPE.byNameCodec().fieldOf("component").forGetter((v0) -> {
             return v0.componentType();
@@ -158,11 +156,6 @@ public final class HasComponent extends Record implements ConditionalItemModelPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.conditional.HasComponent.equals(java.lang.Object):boolean");
-    }
-
-    public HasComponent(DataComponentType<?> componentType, boolean ignoreDefault) {
-        this.componentType = componentType;
-        this.ignoreDefault = ignoreDefault;
     }
 
     public DataComponentType<?> componentType() {

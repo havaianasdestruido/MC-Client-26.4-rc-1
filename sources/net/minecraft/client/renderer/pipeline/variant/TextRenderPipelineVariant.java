@@ -3,12 +3,7 @@ package net.minecraft.client.renderer.pipeline.variant;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/TextRenderPipelineVariant.class */
-public final class TextRenderPipelineVariant extends Record implements RenderPipelineVariant {
-    private final String name;
-    private final boolean supportsOit;
-    private final boolean isGrayscale;
-    private final boolean hasPolygonOffset;
-    private final boolean affectedByFogAndLight;
+public record TextRenderPipelineVariant(String name, boolean supportsOit, boolean isGrayscale, boolean hasPolygonOffset, boolean affectedByFogAndLight) implements RenderPipelineVariant {
     private static final VariantValuesList<TextRenderPipelineVariant> VALUES = new VariantValuesList<>();
     public static final TextRenderPipelineVariant WORLD = VALUES.add(new TextRenderPipelineVariant("world", true, false, false, true));
     public static final TextRenderPipelineVariant WORLD_GRAYSCALE = VALUES.add(new TextRenderPipelineVariant("world_grayscale", true, true, false, true));
@@ -153,14 +148,6 @@ public final class TextRenderPipelineVariant extends Record implements RenderPip
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public TextRenderPipelineVariant(String name, boolean supportsOit, boolean isGrayscale, boolean hasPolygonOffset, boolean affectedByFogAndLight) {
-        this.name = name;
-        this.supportsOit = supportsOit;
-        this.isGrayscale = isGrayscale;
-        this.hasPolygonOffset = hasPolygonOffset;
-        this.affectedByFogAndLight = affectedByFogAndLight;
     }
 
     @Override // net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant

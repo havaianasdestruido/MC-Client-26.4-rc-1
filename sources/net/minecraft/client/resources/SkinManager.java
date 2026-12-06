@@ -216,7 +216,7 @@ public class SkinManager implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/SkinManager$CacheKey.class */
-    public static final class CacheKey extends Record {
+    public static final class CacheKey {
         private final UUID profileId;
         private final Property packedTextures;
 

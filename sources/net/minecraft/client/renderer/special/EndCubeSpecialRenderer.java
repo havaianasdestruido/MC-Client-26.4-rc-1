@@ -23,8 +23,7 @@ public class EndCubeSpecialRenderer implements NoDataSpecialModelRenderer {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/special/EndCubeSpecialRenderer$Unbaked.class */
-    public static final class Unbaked extends Record implements NoDataSpecialModelRenderer.Unbaked {
-        private final Type effect;
+    public record Unbaked(Type effect) implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Type.CODEC.fieldOf("effect").forGetter((v0) -> {
                 return v0.effect();
@@ -168,10 +167,6 @@ public class EndCubeSpecialRenderer implements NoDataSpecialModelRenderer {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.special.EndCubeSpecialRenderer.Unbaked.equals(java.lang.Object):boolean");
-        }
-
-        public Unbaked(Type effect) {
-            this.effect = effect;
         }
 
         public Type effect() {

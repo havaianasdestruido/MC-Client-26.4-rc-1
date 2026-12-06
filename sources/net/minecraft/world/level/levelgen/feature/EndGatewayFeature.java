@@ -13,9 +13,7 @@ import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/EndGatewayFeature.class */
-public final class EndGatewayFeature extends Record implements Feature {
-    private final Optional<BlockPos> exit;
-    private final boolean exact;
+public record EndGatewayFeature(Optional<BlockPos> exit, boolean exact) implements Feature {
     public static final MapCodec<EndGatewayFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockPos.CODEC.optionalFieldOf("exit").forGetter((v0) -> {
             return v0.exit();
@@ -160,11 +158,6 @@ public final class EndGatewayFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.EndGatewayFeature.equals(java.lang.Object):boolean");
-    }
-
-    public EndGatewayFeature(Optional<BlockPos> exit, boolean exact) {
-        this.exit = exit;
-        this.exact = exact;
     }
 
     public Optional<BlockPos> exit() {

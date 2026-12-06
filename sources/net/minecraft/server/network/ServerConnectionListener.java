@@ -222,7 +222,7 @@ public class ServerConnectionListener {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/server/network/ServerConnectionListener$LatencySimulator$DelayedMessage.class */
-        public static final class DelayedMessage extends Record {
+        public static final class DelayedMessage {
             private final ChannelHandlerContext ctx;
             private final Object msg;
 

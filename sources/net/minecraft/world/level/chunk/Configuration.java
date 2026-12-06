@@ -14,10 +14,7 @@ public interface Configuration {
     <T> Palette<T> createPalette(Strategy<T> strategy, List<T> paletteEntries);
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/Configuration$Simple.class */
-    public static final class Simple extends Record implements Configuration {
-        private final Palette.Factory factory;
-        private final int bits;
-
+    public record Simple(Palette.Factory factory, int bits) implements Configuration {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -157,11 +154,6 @@ public interface Configuration {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.Configuration.Simple.equals(java.lang.Object):boolean");
         }
 
-        public Simple(Palette.Factory factory, int bits) {
-            this.factory = factory;
-            this.bits = bits;
-        }
-
         public Palette.Factory factory() {
             return this.factory;
         }
@@ -192,10 +184,7 @@ public interface Configuration {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/chunk/Configuration$Global.class */
-    public static final class Global extends Record implements Configuration {
-        private final int bitsInMemory;
-        private final int bitsInStorage;
-
+    public record Global(int bitsInMemory, int bitsInStorage) implements Configuration {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -333,11 +322,6 @@ public interface Configuration {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.Configuration.Global.equals(java.lang.Object):boolean");
-        }
-
-        public Global(int bitsInMemory, int bitsInStorage) {
-            this.bitsInMemory = bitsInMemory;
-            this.bitsInStorage = bitsInStorage;
         }
 
         @Override // net.minecraft.world.level.chunk.Configuration

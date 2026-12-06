@@ -10,11 +10,7 @@ import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTeleportEntityPacket.class */
-public final class ClientboundTeleportEntityPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final PositionMoveRotation change;
-    private final Set<Relative> relatives;
-    private final boolean onGround;
+public record ClientboundTeleportEntityPacket(int id, PositionMoveRotation change, Set<Relative> relatives, boolean onGround) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ClientboundTeleportEntityPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.id();
     }, PositionMoveRotation.STREAM_CODEC, (v0) -> {
@@ -161,13 +157,6 @@ public final class ClientboundTeleportEntityPacket extends Record implements Pac
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTeleportEntityPacket(int id, PositionMoveRotation change, Set<Relative> relatives, boolean onGround) {
-        this.id = id;
-        this.change = change;
-        this.relatives = relatives;
-        this.onGround = onGround;
     }
 
     public int id() {

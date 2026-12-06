@@ -8,10 +8,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.crypto.SigningCryptoUtils;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/player/ProfileKeyPair.class */
-public final class ProfileKeyPair extends Record {
-    private final PrivateKey privateKey;
-    private final ProfilePublicKey publicKey;
-    private final Instant refreshedAfter;
+public record ProfileKeyPair(PrivateKey privateKey, ProfilePublicKey publicKey, Instant refreshedAfter) {
     public static final Codec<ProfileKeyPair> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SigningCryptoUtils.PRIVATE_KEY_CODEC.fieldOf("private_key").forGetter((v0) -> {
             return v0.privateKey();
@@ -156,12 +153,6 @@ public final class ProfileKeyPair extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.ProfileKeyPair.equals(java.lang.Object):boolean");
-    }
-
-    public ProfileKeyPair(PrivateKey privateKey, ProfilePublicKey publicKey, Instant refreshedAfter) {
-        this.privateKey = privateKey;
-        this.publicKey = publicKey;
-        this.refreshedAfter = refreshedAfter;
     }
 
     public PrivateKey privateKey() {

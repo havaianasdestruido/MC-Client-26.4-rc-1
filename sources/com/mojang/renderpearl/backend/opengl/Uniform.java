@@ -10,9 +10,7 @@ public interface Uniform extends UncheckedAutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/Uniform$Ubo.class */
-    public static final class Ubo extends Record implements Uniform {
-        private final int blockBinding;
-
+    public record Ubo(int blockBinding) implements Uniform {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -152,22 +150,13 @@ public interface Uniform extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.opengl.Uniform.Ubo.equals(java.lang.Object):boolean");
         }
 
-        public Ubo(int blockBinding) {
-            this.blockBinding = blockBinding;
-        }
-
         public int blockBinding() {
             return this.blockBinding;
         }
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/Uniform$Utb.class */
-    public static final class Utb extends Record implements Uniform {
-        private final GlStateManager stateManager;
-        private final int samplerIndex;
-        private final GpuFormat format;
-        private final int texture;
-
+    public record Utb(GlStateManager stateManager, int samplerIndex, GpuFormat format, int texture) implements Uniform {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -307,13 +296,6 @@ public interface Uniform extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.opengl.Uniform.Utb.equals(java.lang.Object):boolean");
         }
 
-        public Utb(GlStateManager stateManager, int samplerIndex, GpuFormat format, int texture) {
-            this.stateManager = stateManager;
-            this.samplerIndex = samplerIndex;
-            this.format = format;
-            this.texture = texture;
-        }
-
         public GlStateManager stateManager() {
             return this.stateManager;
         }
@@ -341,9 +323,7 @@ public interface Uniform extends UncheckedAutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/Uniform$Sampler.class */
-    public static final class Sampler extends Record implements Uniform {
-        private final int samplerIndex;
-
+    public record Sampler(int samplerIndex) implements Uniform {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -483,19 +463,13 @@ public interface Uniform extends UncheckedAutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.opengl.Uniform.Sampler.equals(java.lang.Object):boolean");
         }
 
-        public Sampler(int samplerIndex) {
-            this.samplerIndex = samplerIndex;
-        }
-
         public int samplerIndex() {
             return this.samplerIndex;
         }
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/backend/opengl/Uniform$InputAttachment.class */
-    public static final class InputAttachment extends Record implements Uniform {
-        private final int samplerIndex;
-
+    public record InputAttachment(int samplerIndex) implements Uniform {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -633,10 +607,6 @@ public interface Uniform extends UncheckedAutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.opengl.Uniform.InputAttachment.equals(java.lang.Object):boolean");
-        }
-
-        public InputAttachment(int samplerIndex) {
-            this.samplerIndex = samplerIndex;
         }
 
         public int samplerIndex() {

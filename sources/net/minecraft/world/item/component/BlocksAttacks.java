@@ -28,14 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/BlocksAttacks.class */
-public final class BlocksAttacks extends Record {
-    private final float blockDelaySeconds;
-    private final float disableCooldownScale;
-    private final List<DamageReduction> damageReductions;
-    private final ItemDamageFunction itemDamage;
-    private final Optional<HolderSet<DamageType>> bypassedBy;
-    private final Optional<Holder<SoundEvent>> blockSound;
-    private final Optional<Holder<SoundEvent>> disableSound;
+public record BlocksAttacks(float blockDelaySeconds, float disableCooldownScale, List<DamageReduction> damageReductions, ItemDamageFunction itemDamage, Optional<HolderSet<DamageType>> bypassedBy, Optional<Holder<SoundEvent>> blockSound, Optional<Holder<SoundEvent>> disableSound) {
     public static final Codec<BlocksAttacks> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_FLOAT.optionalFieldOf("block_delay_seconds", Float.valueOf(0.0f)).forGetter((v0) -> {
             return v0.blockDelaySeconds();
@@ -209,16 +202,6 @@ public final class BlocksAttacks extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.BlocksAttacks.equals(java.lang.Object):boolean");
     }
 
-    public BlocksAttacks(float blockDelaySeconds, float disableCooldownScale, List<DamageReduction> damageReductions, ItemDamageFunction itemDamage, Optional<HolderSet<DamageType>> bypassedBy, Optional<Holder<SoundEvent>> blockSound, Optional<Holder<SoundEvent>> disableSound) {
-        this.blockDelaySeconds = blockDelaySeconds;
-        this.disableCooldownScale = disableCooldownScale;
-        this.damageReductions = damageReductions;
-        this.itemDamage = itemDamage;
-        this.bypassedBy = bypassedBy;
-        this.blockSound = blockSound;
-        this.disableSound = disableSound;
-    }
-
     public float blockDelaySeconds() {
         return this.blockDelaySeconds;
     }
@@ -305,11 +288,7 @@ public final class BlocksAttacks extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/BlocksAttacks$DamageReduction.class */
-    public static final class DamageReduction extends Record {
-        private final float horizontalBlockingAngle;
-        private final Optional<HolderSet<DamageType>> type;
-        private final float base;
-        private final float factor;
+    public record DamageReduction(float horizontalBlockingAngle, Optional<HolderSet<DamageType>> type, float base, float factor) {
         public static final Codec<DamageReduction> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("horizontal_blocking_angle", Float.valueOf(90.0f)).forGetter((v0) -> {
                 return v0.horizontalBlockingAngle();
@@ -474,13 +453,6 @@ public final class BlocksAttacks extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.BlocksAttacks.DamageReduction.equals(java.lang.Object):boolean");
         }
 
-        public DamageReduction(float horizontalBlockingAngle, Optional<HolderSet<DamageType>> type, float base, float factor) {
-            this.horizontalBlockingAngle = horizontalBlockingAngle;
-            this.type = type;
-            this.base = base;
-            this.factor = factor;
-        }
-
         public float horizontalBlockingAngle() {
             return this.horizontalBlockingAngle;
         }
@@ -509,10 +481,7 @@ public final class BlocksAttacks extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/BlocksAttacks$ItemDamageFunction.class */
-    public static final class ItemDamageFunction extends Record {
-        private final float threshold;
-        private final float base;
-        private final float factor;
+    public record ItemDamageFunction(float threshold, float base, float factor) {
         public static final Codec<ItemDamageFunction> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("threshold").forGetter((v0) -> {
                 return v0.threshold();
@@ -672,12 +641,6 @@ public final class BlocksAttacks extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction.equals(java.lang.Object):boolean");
-        }
-
-        public ItemDamageFunction(float threshold, float base, float factor) {
-            this.threshold = threshold;
-            this.base = base;
-            this.factor = factor;
         }
 
         public float threshold() {

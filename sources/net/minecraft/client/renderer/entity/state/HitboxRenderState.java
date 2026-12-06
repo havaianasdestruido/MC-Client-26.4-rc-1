@@ -1,20 +1,7 @@
 package net.minecraft.client.renderer.entity.state;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/entity/state/HitboxRenderState.class */
-public final class HitboxRenderState extends Record {
-    private final double x0;
-    private final double y0;
-    private final double z0;
-    private final double x1;
-    private final double y1;
-    private final double z1;
-    private final float offsetX;
-    private final float offsetY;
-    private final float offsetZ;
-    private final float red;
-    private final float green;
-    private final float blue;
-
+public record HitboxRenderState(double x0, double y0, double z0, double x1, double y1, double z1, float offsetX, float offsetY, float offsetZ, float red, float green, float blue) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,21 +136,6 @@ public final class HitboxRenderState extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.entity.state.HitboxRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public HitboxRenderState(double x0, double y0, double z0, double x1, double y1, double z1, float offsetX, float offsetY, float offsetZ, float red, float green, float blue) {
-        this.x0 = x0;
-        this.y0 = y0;
-        this.z0 = z0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.z1 = z1;
-        this.offsetX = offsetX;
-        this.offsetY = offsetY;
-        this.offsetZ = offsetZ;
-        this.red = red;
-        this.green = green;
-        this.blue = blue;
     }
 
     public double x0() {

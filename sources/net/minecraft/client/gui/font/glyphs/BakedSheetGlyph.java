@@ -140,7 +140,7 @@ public class BakedSheetGlyph implements EffectGlyph, BakedGlyph {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/glyphs/BakedSheetGlyph$GlyphInstance.class */
-    public static final class GlyphInstance extends Record implements TextRenderable.Styled {
+    public static final class GlyphInstance implements TextRenderable.Styled {
         private final float x;
         private final float y;
         private final int color;
@@ -385,7 +385,7 @@ public class BakedSheetGlyph implements EffectGlyph, BakedGlyph {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/font/glyphs/BakedSheetGlyph$EffectInstance.class */
-    public static final class EffectInstance extends Record implements TextRenderable {
+    public static final class EffectInstance implements TextRenderable {
         private final BakedSheetGlyph glyph;
         private final float x0;
         private final float y0;

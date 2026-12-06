@@ -56,10 +56,7 @@ public class BellModel extends Model<State> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/model/object/bell/BellModel$State.class */
-    public static final class State extends Record {
-        private final float ticks;
-        private final Direction shakeDirection;
-
+    public record State(float ticks, Direction shakeDirection) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -197,11 +194,6 @@ public class BellModel extends Model<State> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.object.bell.BellModel.State.equals(java.lang.Object):boolean");
-        }
-
-        public State(float ticks, Direction shakeDirection) {
-            this.ticks = ticks;
-            this.shakeDirection = shakeDirection;
         }
 
         public float ticks() {

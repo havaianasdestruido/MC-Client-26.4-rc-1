@@ -10,10 +10,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundLightUpdatePacket.class */
-public final class ClientboundLightUpdatePacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int x;
-    private final int z;
-    private final ClientboundLightUpdatePacketData lightData;
+public record ClientboundLightUpdatePacket(int x, int z, ClientboundLightUpdatePacketData lightData) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundLightUpdatePacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.x();
     }, ByteBufCodecs.VAR_INT, (v0) -> {
@@ -158,12 +155,6 @@ public final class ClientboundLightUpdatePacket extends Record implements Packet
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundLightUpdatePacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundLightUpdatePacket(int x, int z, ClientboundLightUpdatePacketData lightData) {
-        this.x = x;
-        this.z = z;
-        this.lightData = lightData;
     }
 
     public int x() {

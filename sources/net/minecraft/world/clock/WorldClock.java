@@ -10,7 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/clock/WorldClock.class */
-public final class WorldClock extends Record {
+public final class WorldClock {
     public static final Codec<Holder<WorldClock>> CODEC = RegistryCodecs.holder(Registries.WORLD_CLOCK);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<WorldClock>> STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.WORLD_CLOCK);
     public static final Codec<WorldClock> DIRECT_CODEC = MapCodec.unitCodec(WorldClock::new);

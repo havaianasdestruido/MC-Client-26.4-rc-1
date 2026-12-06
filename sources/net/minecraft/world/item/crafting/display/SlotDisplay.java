@@ -61,10 +61,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$Type.class */
-    public static final class Type<T extends SlotDisplay> extends Record {
-        private final MapCodec<T> codec;
-        private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
-
+    public record Type<T extends SlotDisplay>(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -204,11 +201,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.Type.equals(java.lang.Object):boolean");
         }
 
-        public Type(MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
-            this.codec = codec;
-            this.streamCodec = streamCodec;
-        }
-
         public MapCodec<T> codec() {
             return this.codec;
         }
@@ -297,8 +289,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$WithAnyPotion.class */
-    public static final class WithAnyPotion extends Record implements SlotDisplay {
-        private final SlotDisplay display;
+    public record WithAnyPotion(SlotDisplay display) implements SlotDisplay {
         public static final MapCodec<WithAnyPotion> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.fieldOf("contents").forGetter((v0) -> {
                 return v0.display();
@@ -448,10 +439,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.WithAnyPotion.equals(java.lang.Object):boolean");
         }
 
-        public WithAnyPotion(SlotDisplay display) {
-            this.display = display;
-        }
-
         public SlotDisplay display() {
             return this.display;
         }
@@ -485,9 +472,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$OnlyWithComponent.class */
-    public static final class OnlyWithComponent extends Record implements SlotDisplay {
-        private final SlotDisplay source;
-        private final DataComponentType<?> component;
+    public record OnlyWithComponent(SlotDisplay source, DataComponentType<?> component) implements SlotDisplay {
         public static final MapCodec<OnlyWithComponent> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.fieldOf("contents").forGetter((v0) -> {
                 return v0.source();
@@ -641,11 +626,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.OnlyWithComponent.equals(java.lang.Object):boolean");
         }
 
-        public OnlyWithComponent(SlotDisplay source, DataComponentType<?> component) {
-            this.source = source;
-            this.component = component;
-        }
-
         public SlotDisplay source() {
             return this.source;
         }
@@ -674,9 +654,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$DyedSlotDemo.class */
-    public static final class DyedSlotDemo extends Record implements SlotDisplay {
-        private final SlotDisplay dye;
-        private final SlotDisplay target;
+    public record DyedSlotDemo(SlotDisplay dye, SlotDisplay target) implements SlotDisplay {
         public static final MapCodec<DyedSlotDemo> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.fieldOf("dye").forGetter((v0) -> {
                 return v0.dye();
@@ -830,11 +808,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.DyedSlotDemo.equals(java.lang.Object):boolean");
         }
 
-        public DyedSlotDemo(SlotDisplay dye, SlotDisplay target) {
-            this.dye = dye;
-            this.target = target;
-        }
-
         public SlotDisplay dye() {
             return this.dye;
         }
@@ -859,10 +832,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$SmithingTrimDemoSlotDisplay.class */
-    public static final class SmithingTrimDemoSlotDisplay extends Record implements SlotDisplay {
-        private final SlotDisplay base;
-        private final SlotDisplay material;
-        private final Holder<TrimPattern> pattern;
+    public record SmithingTrimDemoSlotDisplay(SlotDisplay base, SlotDisplay material, Holder<TrimPattern> pattern) implements SlotDisplay {
         public static final MapCodec<SmithingTrimDemoSlotDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.fieldOf("base").forGetter((v0) -> {
                 return v0.base();
@@ -1020,12 +990,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.SmithingTrimDemoSlotDisplay.equals(java.lang.Object):boolean");
         }
 
-        public SmithingTrimDemoSlotDisplay(SlotDisplay base, SlotDisplay material, Holder<TrimPattern> pattern) {
-            this.base = base;
-            this.material = material;
-            this.pattern = pattern;
-        }
-
         public SlotDisplay base() {
             return this.base;
         }
@@ -1106,8 +1070,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$ItemSlotDisplay.class */
-    public static final class ItemSlotDisplay extends Record implements SlotDisplay {
-        private final Holder<Item> item;
+    public record ItemSlotDisplay(Holder<Item> item) implements SlotDisplay {
         public static final MapCodec<ItemSlotDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(Item.CODEC.fieldOf(DecoratedPotBlockEntity.TAG_ITEM).forGetter((v0) -> {
                 return v0.item();
@@ -1257,10 +1220,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay.equals(java.lang.Object):boolean");
         }
 
-        public ItemSlotDisplay(Holder<Item> item) {
-            this.item = item;
-        }
-
         public Holder<Item> item() {
             return this.item;
         }
@@ -1290,8 +1249,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$ItemStackSlotDisplay.class */
-    public static final class ItemStackSlotDisplay extends Record implements SlotDisplay {
-        private final ItemStackTemplate stack;
+    public record ItemStackSlotDisplay(ItemStackTemplate stack) implements SlotDisplay {
         public static final MapCodec<ItemStackSlotDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(ItemStackTemplate.CODEC.fieldOf(DecoratedPotBlockEntity.TAG_ITEM).forGetter((v0) -> {
                 return v0.stack();
@@ -1441,10 +1399,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay.equals(java.lang.Object):boolean");
         }
 
-        public ItemStackSlotDisplay(ItemStackTemplate stack) {
-            this.stack = stack;
-        }
-
         public ItemStackTemplate stack() {
             return this.stack;
         }
@@ -1470,8 +1424,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$TagSlotDisplay.class */
-    public static final class TagSlotDisplay extends Record implements SlotDisplay {
-        private final HolderSet<Item> tag;
+    public record TagSlotDisplay(HolderSet<Item> tag) implements SlotDisplay {
         public static final MapCodec<TagSlotDisplay> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(RegistryCodecs.holderSet(Registries.ITEM).fieldOf("tag").forGetter((v0) -> {
                 return v0.tag();
@@ -1621,10 +1574,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.TagSlotDisplay.equals(java.lang.Object):boolean");
         }
 
-        public TagSlotDisplay(HolderSet<Item> tag) {
-            this.tag = tag;
-        }
-
         public HolderSet<Item> tag() {
             return this.tag;
         }
@@ -1647,8 +1596,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$Composite.class */
-    public static final class Composite extends Record implements SlotDisplay {
-        private final List<SlotDisplay> contents;
+    public record Composite(List<SlotDisplay> contents) implements SlotDisplay {
         public static final MapCodec<Composite> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.listOf().fieldOf("contents").forGetter((v0) -> {
                 return v0.contents();
@@ -1798,10 +1746,6 @@ public interface SlotDisplay {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.Composite.equals(java.lang.Object):boolean");
         }
 
-        public Composite(List<SlotDisplay> contents) {
-            this.contents = contents;
-        }
-
         public List<SlotDisplay> contents() {
             return this.contents;
         }
@@ -1827,9 +1771,7 @@ public interface SlotDisplay {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/display/SlotDisplay$WithRemainder.class */
-    public static final class WithRemainder extends Record implements SlotDisplay {
-        private final SlotDisplay input;
-        private final SlotDisplay remainder;
+    public record WithRemainder(SlotDisplay input, SlotDisplay remainder) implements SlotDisplay {
         public static final MapCodec<WithRemainder> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(SlotDisplay.CODEC.fieldOf("input").forGetter((v0) -> {
                 return v0.input();
@@ -1981,11 +1923,6 @@ public interface SlotDisplay {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.display.SlotDisplay.WithRemainder.equals(java.lang.Object):boolean");
-        }
-
-        public WithRemainder(SlotDisplay input, SlotDisplay remainder) {
-            this.input = input;
-            this.remainder = remainder;
         }
 
         public SlotDisplay input() {

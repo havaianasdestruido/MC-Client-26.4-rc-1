@@ -10,11 +10,7 @@ import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/material/condition/StoneDepthCondition.class */
-public final class StoneDepthCondition extends Record implements MaterialCondition {
-    private final int offset;
-    private final boolean addSurfaceDepth;
-    private final int secondaryDepthRange;
-    private final CaveSurface surfaceType;
+public record StoneDepthCondition(int offset, boolean addSurfaceDepth, int secondaryDepthRange, CaveSurface surfaceType) implements MaterialCondition {
     public static final MapCodec<StoneDepthCondition> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.INT.fieldOf("offset").forGetter((v0) -> {
             return v0.offset();
@@ -163,13 +159,6 @@ public final class StoneDepthCondition extends Record implements MaterialConditi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.material.condition.StoneDepthCondition.equals(java.lang.Object):boolean");
-    }
-
-    public StoneDepthCondition(int offset, boolean addSurfaceDepth, int secondaryDepthRange, CaveSurface surfaceType) {
-        this.offset = offset;
-        this.addSurfaceDepth = addSurfaceDepth;
-        this.secondaryDepthRange = secondaryDepthRange;
-        this.surfaceType = surfaceType;
     }
 
     public int offset() {

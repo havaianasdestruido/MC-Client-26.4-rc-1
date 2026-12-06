@@ -11,8 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/gameevent/BlockPositionSource.class */
-public final class BlockPositionSource extends Record implements PositionSource {
-    private final BlockPos pos;
+public record BlockPositionSource(BlockPos pos) implements PositionSource {
     public static final MapCodec<BlockPositionSource> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockPos.CODEC.fieldOf("pos").forGetter((v0) -> {
             return v0.pos();
@@ -156,10 +155,6 @@ public final class BlockPositionSource extends Record implements PositionSource 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.gameevent.BlockPositionSource.equals(java.lang.Object):boolean");
-    }
-
-    public BlockPositionSource(BlockPos pos) {
-        this.pos = pos;
     }
 
     public BlockPos pos() {

@@ -238,7 +238,7 @@ public class ChatSelectionScreen extends Screen {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* loaded from: client (1).jar:net/minecraft/client/gui/screens/reporting/ChatSelectionScreen$ChatSelectionList$Heading.class */
-        public static final class Heading extends Record {
+        public static final class Heading {
             private final UUID sender;
             private final Entry entry;
 

@@ -13,9 +13,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/sounds/SoundEvent.class */
-public final class SoundEvent extends Record {
-    private final Identifier location;
-    private final Optional<Float> fixedRange;
+public record SoundEvent(Identifier location, Optional<Float> fixedRange) {
     public static final Codec<SoundEvent> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Identifier.CODEC.fieldOf("sound_id").forGetter((v0) -> {
             return v0.location();
@@ -165,11 +163,6 @@ public final class SoundEvent extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.sounds.SoundEvent.equals(java.lang.Object):boolean");
-    }
-
-    public SoundEvent(Identifier location, Optional<Float> fixedRange) {
-        this.location = location;
-        this.fixedRange = fixedRange;
     }
 
     public Identifier location() {

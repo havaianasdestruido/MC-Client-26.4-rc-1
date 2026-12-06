@@ -18,7 +18,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/commands/arguments/PatternStringArgument.class */
-public final class PatternStringArgument extends Record implements SerializableArgument.ContextFree<String> {
+public final class PatternStringArgument implements SerializableArgument.ContextFree<String> {
     private final Pattern pattern;
     private final Optional<Component> errorMessage;
     @VisibleForTesting

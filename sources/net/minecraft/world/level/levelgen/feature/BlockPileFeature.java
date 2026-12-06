@@ -14,8 +14,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/BlockPileFeature.class */
-public final class BlockPileFeature extends Record implements Feature {
-    private final Holder<BlockStateProvider> stateProvider;
+public record BlockPileFeature(Holder<BlockStateProvider> stateProvider) implements Feature {
     public static final MapCodec<BlockPileFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("state_provider").forGetter((v0) -> {
             return v0.stateProvider();
@@ -156,10 +155,6 @@ public final class BlockPileFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.BlockPileFeature.equals(java.lang.Object):boolean");
-    }
-
-    public BlockPileFeature(Holder<BlockStateProvider> stateProvider) {
-        this.stateProvider = stateProvider;
     }
 
     public Holder<BlockStateProvider> stateProvider() {

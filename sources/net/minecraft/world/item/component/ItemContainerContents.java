@@ -210,7 +210,7 @@ public final class ItemContainerContents implements ContainerComponent<ItemConta
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemContainerContents$Slot.class */
-    private static final class Slot extends Record {
+    private static final class Slot {
         private final int index;
         private final ItemStackTemplate item;
         public static final Codec<Slot> CODEC = RecordCodecBuilder.create(i -> {

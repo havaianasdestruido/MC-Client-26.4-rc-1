@@ -115,12 +115,7 @@ public class MeshData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/vertex/MeshData$DrawState.class */
-    public static final class DrawState extends Record {
-        private final int vertexCount;
-        private final int indexCount;
-        private final PrimitiveTopology primitiveTopology;
-        private final IndexType indexType;
-
+    public record DrawState(int vertexCount, int indexCount, PrimitiveTopology primitiveTopology, IndexType indexType) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -260,13 +255,6 @@ public class MeshData implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.vertex.MeshData.DrawState.equals(java.lang.Object):boolean");
         }
 
-        public DrawState(int vertexCount, int indexCount, PrimitiveTopology primitiveTopology, IndexType indexType) {
-            this.vertexCount = vertexCount;
-            this.indexCount = indexCount;
-            this.primitiveTopology = primitiveTopology;
-            this.indexType = indexType;
-        }
-
         public int vertexCount() {
             return this.vertexCount;
         }
@@ -285,10 +273,7 @@ public class MeshData implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:com/mojang/blaze3d/vertex/MeshData$SortState.class */
-    public static final class SortState extends Record {
-        private final CompactVectorArray centroids;
-        private final IndexType indexType;
-
+    public record SortState(CompactVectorArray centroids, IndexType indexType) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -426,11 +411,6 @@ public class MeshData implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.blaze3d.vertex.MeshData.SortState.equals(java.lang.Object):boolean");
-        }
-
-        public SortState(CompactVectorArray centroids, IndexType indexType) {
-            this.centroids = centroids;
-            this.indexType = indexType;
         }
 
         public CompactVectorArray centroids() {

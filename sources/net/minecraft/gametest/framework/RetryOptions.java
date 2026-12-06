@@ -1,9 +1,7 @@
 package net.minecraft.gametest.framework;
 
 /* loaded from: client (1).jar:net/minecraft/gametest/framework/RetryOptions.class */
-public final class RetryOptions extends Record {
-    private final int numberOfTries;
-    private final boolean haltOnFailure;
+public record RetryOptions(int numberOfTries, boolean haltOnFailure) {
     private static final RetryOptions NO_RETRIES = new RetryOptions(1, true);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -140,11 +138,6 @@ public final class RetryOptions extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gametest.framework.RetryOptions.equals(java.lang.Object):boolean");
-    }
-
-    public RetryOptions(int numberOfTries, boolean haltOnFailure) {
-        this.numberOfTries = numberOfTries;
-        this.haltOnFailure = haltOnFailure;
     }
 
     public int numberOfTries() {

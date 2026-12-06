@@ -25,21 +25,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugBrainDump.class */
-public final class DebugBrainDump extends Record {
-    private final String name;
-    private final String profession;
-    private final int xp;
-    private final float health;
-    private final float maxHealth;
-    private final String inventory;
-    private final boolean wantsGolem;
-    private final int angerLevel;
-    private final List<String> activities;
-    private final List<String> behaviors;
-    private final List<String> memories;
-    private final List<String> gossips;
-    private final Set<BlockPos> pois;
-    private final Set<BlockPos> potentialPois;
+public record DebugBrainDump(String name, String profession, int xp, float health, float maxHealth, String inventory, boolean wantsGolem, int angerLevel, List<String> activities, List<String> behaviors, List<String> memories, List<String> gossips, Set<BlockPos> pois, Set<BlockPos> potentialPois) {
     public static final StreamCodec<ByteBuf, DebugBrainDump> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, (v0) -> {
         return v0.name();
     }, ByteBufCodecs.STRING_UTF8, (v0) -> {
@@ -224,23 +210,6 @@ public final class DebugBrainDump extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugBrainDump.equals(java.lang.Object):boolean");
-    }
-
-    public DebugBrainDump(String name, String profession, int xp, float health, float maxHealth, String inventory, boolean wantsGolem, int angerLevel, List<String> activities, List<String> behaviors, List<String> memories, List<String> gossips, Set<BlockPos> pois, Set<BlockPos> potentialPois) {
-        this.name = name;
-        this.profession = profession;
-        this.xp = xp;
-        this.health = health;
-        this.maxHealth = maxHealth;
-        this.inventory = inventory;
-        this.wantsGolem = wantsGolem;
-        this.angerLevel = angerLevel;
-        this.activities = activities;
-        this.behaviors = behaviors;
-        this.memories = memories;
-        this.gossips = gossips;
-        this.pois = pois;
-        this.potentialPois = potentialPois;
     }
 
     public String name() {

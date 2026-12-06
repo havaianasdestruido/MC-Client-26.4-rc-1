@@ -17,12 +17,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/decoration/painting/PaintingVariant.class */
-public final class PaintingVariant extends Record {
-    private final int width;
-    private final int height;
-    private final Identifier assetId;
-    private final Optional<Component> title;
-    private final Optional<Component> author;
+public record PaintingVariant(int width, int height, Identifier assetId, Optional<Component> title, Optional<Component> author) {
     public static final Codec<PaintingVariant> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.intRange(1, 16).fieldOf(Display.TAG_WIDTH).forGetter((v0) -> {
             return v0.width();
@@ -188,14 +183,6 @@ public final class PaintingVariant extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.decoration.painting.PaintingVariant.equals(java.lang.Object):boolean");
-    }
-
-    public PaintingVariant(int width, int height, Identifier assetId, Optional<Component> title, Optional<Component> author) {
-        this.width = width;
-        this.height = height;
-        this.assetId = assetId;
-        this.title = title;
-        this.author = author;
     }
 
     public int width() {

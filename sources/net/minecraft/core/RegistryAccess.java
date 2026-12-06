@@ -35,10 +35,7 @@ public interface RegistryAccess extends HolderLookup.Provider, IdMapProvider {
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/RegistryAccess$RegistryEntry.class */
-    public static final class RegistryEntry<T> extends Record {
-        private final ResourceKey<? extends Registry<T>> key;
-        private final Registry<T> value;
-
+    public record RegistryEntry<T>(ResourceKey<? extends Registry<T>> key, Registry<T> value) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -176,11 +173,6 @@ public interface RegistryAccess extends HolderLookup.Provider, IdMapProvider {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.RegistryAccess.RegistryEntry.equals(java.lang.Object):boolean");
-        }
-
-        public RegistryEntry(ResourceKey<? extends Registry<T>> key, Registry<T> value) {
-            this.key = key;
-            this.value = value;
         }
 
         public ResourceKey<? extends Registry<T>> key() {

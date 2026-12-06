@@ -189,10 +189,7 @@ public final class RenderSetup {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/rendertype/RenderSetup$TextureBinding.class */
-    public static final class TextureBinding extends Record {
-        private final Identifier location;
-        private final Supplier<GpuSampler> sampler;
-
+    public record TextureBinding(Identifier location, Supplier<GpuSampler> sampler) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -340,9 +337,5 @@ public final class RenderSetup {
             return this.sampler;
         }
 
-        TextureBinding(Identifier location, Supplier<GpuSampler> sampler) {
-            this.location = location;
-            this.sampler = sampler;
-        }
     }
 }

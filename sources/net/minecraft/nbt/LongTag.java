@@ -7,8 +7,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/LongTag.class */
-public final class LongTag extends Record implements NumericTag {
-    private final long value;
+public record LongTag(long value) implements NumericTag {
     private static final int SELF_SIZE_IN_BYTES = 16;
     public static final TagType<LongTag> TYPE = new TagType.StaticSize<LongTag>() { // from class: net.minecraft.nbt.LongTag.1
         @Override // net.minecraft.nbt.TagType
@@ -155,9 +154,6 @@ public final class LongTag extends Record implements NumericTag {
     }
 
     @Deprecated(forRemoval = true)
-    public LongTag(long value) {
-        this.value = value;
-    }
 
     public static LongTag valueOf(final long i) {
         if (i >= -128 && i <= 1024) {

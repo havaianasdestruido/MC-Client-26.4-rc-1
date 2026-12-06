@@ -4,14 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/player/Input.class */
-public final class Input extends Record {
-    private final boolean forward;
-    private final boolean backward;
-    private final boolean left;
-    private final boolean right;
-    private final boolean jump;
-    private final boolean shift;
-    private final boolean sprint;
+public record Input(boolean forward, boolean backward, boolean left, boolean right, boolean jump, boolean shift, boolean sprint) {
     private static final byte FLAG_FORWARD = 1;
     private static final byte FLAG_BACKWARD = 2;
     private static final byte FLAG_LEFT = 4;
@@ -175,16 +168,6 @@ public final class Input extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.Input.equals(java.lang.Object):boolean");
-    }
-
-    public Input(boolean forward, boolean backward, boolean left, boolean right, boolean jump, boolean shift, boolean sprint) {
-        this.forward = forward;
-        this.backward = backward;
-        this.left = left;
-        this.right = right;
-        this.jump = jump;
-        this.shift = shift;
-        this.sprint = sprint;
     }
 
     public boolean forward() {

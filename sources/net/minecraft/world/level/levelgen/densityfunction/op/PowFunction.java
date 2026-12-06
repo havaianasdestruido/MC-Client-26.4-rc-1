@@ -14,9 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.generator.ConstantFunc
 import net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/PowFunction.class */
-public final class PowFunction extends Record implements DensityFunction {
-    private final DensityFunction base;
-    private final DensityFunction exponent;
+public record PowFunction(DensityFunction base, DensityFunction exponent) implements DensityFunction {
     public static final MapCodec<PowFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("base").forGetter((v0) -> {
             return v0.base();
@@ -161,11 +159,6 @@ public final class PowFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.PowFunction.equals(java.lang.Object):boolean");
     }
 
-    public PowFunction(DensityFunction base, DensityFunction exponent) {
-        this.base = base;
-        this.exponent = exponent;
-    }
-
     public DensityFunction base() {
         return this.base;
     }
@@ -242,7 +235,7 @@ public final class PowFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/PowFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler base;
         private final DensitySampler exponent;
 
@@ -431,7 +424,7 @@ public final class PowFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/PowFunction$ConstBaseSampler.class */
-    private static final class ConstBaseSampler extends Record implements DensitySampler {
+    private static final class ConstBaseSampler implements DensitySampler {
         private final double base;
         private final DensitySampler exponent;
 
@@ -603,7 +596,7 @@ public final class PowFunction extends Record implements DensityFunction {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/PowFunction$ConstExponentSampler.class */
-    public static final class ConstExponentSampler extends Record implements DensitySampler {
+    public static final class ConstExponentSampler implements DensitySampler {
         private final DensitySampler base;
         private final double exponent;
 

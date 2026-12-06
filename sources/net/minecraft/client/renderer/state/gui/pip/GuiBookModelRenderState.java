@@ -5,19 +5,7 @@ import net.minecraft.client.model.object.book.BookModel;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/GuiBookModelRenderState.class */
-public final class GuiBookModelRenderState extends Record implements PictureInPictureRenderState {
-    private final BookModel bookModel;
-    private final Identifier texture;
-    private final float open;
-    private final float flip;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final float scale;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record GuiBookModelRenderState(BookModel bookModel, Identifier texture, float open, float flip, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -152,20 +140,6 @@ public final class GuiBookModelRenderState extends Record implements PictureInPi
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.GuiBookModelRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GuiBookModelRenderState(BookModel bookModel, Identifier texture, float open, float flip, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.bookModel = bookModel;
-        this.texture = texture;
-        this.open = open;
-        this.flip = flip;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.scale = scale;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     public BookModel bookModel() {

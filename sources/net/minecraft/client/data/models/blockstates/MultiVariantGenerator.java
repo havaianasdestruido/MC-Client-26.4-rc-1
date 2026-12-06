@@ -97,7 +97,7 @@ public class MultiVariantGenerator implements BlockModelDefinitionGenerator {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/data/models/blockstates/MultiVariantGenerator$Entry.class */
-    public static final class Entry extends Record {
+    public static final class Entry {
         private final PropertyValueList properties;
         private final MultiVariant variant;
 

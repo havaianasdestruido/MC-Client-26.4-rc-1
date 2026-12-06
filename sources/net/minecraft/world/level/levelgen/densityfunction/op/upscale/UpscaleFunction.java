@@ -21,11 +21,7 @@ import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.op.upscale.Upscaler;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/UpscaleFunction.class */
-public final class UpscaleFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
-    private final Axis x;
-    private final Axis y;
-    private final Axis z;
+public record UpscaleFunction(DensityFunction input, Axis x, Axis y, Axis z) implements DensityFunction {
     public static final MapCodec<UpscaleFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -174,13 +170,6 @@ public final class UpscaleFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction.equals(java.lang.Object):boolean");
     }
 
-    public UpscaleFunction(DensityFunction input, Axis x, Axis y, Axis z) {
-        this.input = input;
-        this.x = x;
-        this.y = y;
-        this.z = z;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -264,9 +253,7 @@ public final class UpscaleFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/UpscaleFunction$Axis.class */
-    public static final class Axis extends Record {
-        private final Mode mode;
-        private final int cellSize;
+    public record Axis(Mode mode, int cellSize) {
         public static final Codec<Axis> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Mode.CODEC.fieldOf("mode").forGetter((v0) -> {
                 return v0.mode();
@@ -416,11 +403,6 @@ public final class UpscaleFunction extends Record implements DensityFunction {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction.Axis.equals(java.lang.Object):boolean");
         }
 
-        public Axis(Mode mode, int cellSize) {
-            this.mode = mode;
-            this.cellSize = cellSize;
-        }
-
         public Mode mode() {
             return this.mode;
         }
@@ -470,7 +452,7 @@ public final class UpscaleFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/UpscaleFunction$Sampler.class */
-    private static final class Sampler extends Record implements DensitySampler {
+    private static final class Sampler implements DensitySampler {
         private final DensitySampler input;
         private final Upscaler valueUpscaler;
         private final Axis x;
@@ -766,12 +748,7 @@ public final class UpscaleFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/upscale/UpscaleFunction$NearestNeighborSampler.class */
-    public static final class NearestNeighborSampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final int cellSizeX;
-        private final int cellSizeY;
-        private final int cellSizeZ;
-
+    public record NearestNeighborSampler(DensitySampler input, int cellSizeX, int cellSizeY, int cellSizeZ) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -909,13 +886,6 @@ public final class UpscaleFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction.NearestNeighborSampler.equals(java.lang.Object):boolean");
-        }
-
-        public NearestNeighborSampler(DensitySampler input, int cellSizeX, int cellSizeY, int cellSizeZ) {
-            this.input = input;
-            this.cellSizeX = cellSizeX;
-            this.cellSizeY = cellSizeY;
-            this.cellSizeZ = cellSizeZ;
         }
 
         public DensitySampler input() {

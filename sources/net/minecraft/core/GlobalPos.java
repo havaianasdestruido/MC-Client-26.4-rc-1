@@ -11,9 +11,7 @@ import net.minecraft.util.profiling.jfr.event.ChunkRegionIoEvent;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/core/GlobalPos.class */
-public final class GlobalPos extends Record {
-    private final ResourceKey<Level> dimension;
-    private final BlockPos pos;
+public record GlobalPos(ResourceKey<Level> dimension, BlockPos pos) {
     public static final MapCodec<GlobalPos> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Level.RESOURCE_KEY_CODEC.fieldOf(ChunkRegionIoEvent.Fields.DIMENSION).forGetter((v0) -> {
             return v0.dimension();
@@ -117,11 +115,6 @@ public final class GlobalPos extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.GlobalPos.equals(java.lang.Object):boolean");
-    }
-
-    public GlobalPos(ResourceKey<Level> dimension, BlockPos pos) {
-        this.dimension = dimension;
-        this.pos = pos;
     }
 
     public ResourceKey<Level> dimension() {

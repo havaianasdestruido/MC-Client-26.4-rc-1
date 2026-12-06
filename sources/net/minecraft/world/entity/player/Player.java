@@ -1264,8 +1264,7 @@ public abstract class Player extends Avatar implements ContainerUser {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/player/Player$BedSleepingProblem.class */
-    public static final class BedSleepingProblem extends Record {
-        private final Component message;
+    public record BedSleepingProblem(Component message) {
         public static final BedSleepingProblem TOO_FAR_AWAY = new BedSleepingProblem(Component.translatable("block.minecraft.bed.too_far_away"));
         public static final BedSleepingProblem OBSTRUCTED = new BedSleepingProblem(Component.translatable("block.minecraft.bed.obstructed"));
         public static final BedSleepingProblem OTHER_PROBLEM = new BedSleepingProblem(null);
@@ -1408,10 +1407,6 @@ public abstract class Player extends Avatar implements ContainerUser {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.Player.BedSleepingProblem.equals(java.lang.Object):boolean");
-        }
-
-        public BedSleepingProblem(Component message) {
-            this.message = message;
         }
 
         public Component message() {

@@ -5,11 +5,7 @@ import org.lwjgl.system.MemoryUtil;
 import org.lwjgl.vulkan.VkPhysicalDeviceFeatures2;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/init/VulkanFeature.class */
-public final class VulkanFeature extends Record {
-    private final VulkanPNextStruct struct;
-    private final String name;
-    private final long offset;
-
+public record VulkanFeature(VulkanPNextStruct struct, String name, long offset) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -99,12 +95,6 @@ public final class VulkanFeature extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.backend.vulkan.init.VulkanFeature.equals(java.lang.Object):boolean");
-    }
-
-    public VulkanFeature(VulkanPNextStruct struct, String name, long offset) {
-        this.struct = struct;
-        this.name = name;
-        this.offset = offset;
     }
 
     public VulkanPNextStruct struct() {

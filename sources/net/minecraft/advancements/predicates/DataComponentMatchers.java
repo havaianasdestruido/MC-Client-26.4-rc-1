@@ -14,9 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemInstance;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/DataComponentMatchers.class */
-public final class DataComponentMatchers extends Record implements Predicate<DataComponentGetter> {
-    private final DataComponentExactPredicate exact;
-    private final Map<DataComponentPredicate.Type<?>, DataComponentPredicate> partial;
+public record DataComponentMatchers(DataComponentExactPredicate exact, Map<DataComponentPredicate.Type<?>, DataComponentPredicate> partial) implements Predicate<DataComponentGetter> {
     public static final DataComponentMatchers ANY = new DataComponentMatchers(DataComponentExactPredicate.EMPTY, Map.of());
     public static final MapCodec<DataComponentMatchers> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DataComponentExactPredicate.CODEC.optionalFieldOf(ItemInstance.FIELD_COMPONENTS, DataComponentExactPredicate.EMPTY).forGetter((v0) -> {
@@ -165,11 +163,6 @@ public final class DataComponentMatchers extends Record implements Predicate<Dat
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.DataComponentMatchers.equals(java.lang.Object):boolean");
-    }
-
-    public DataComponentMatchers(DataComponentExactPredicate exact, Map<DataComponentPredicate.Type<?>, DataComponentPredicate> partial) {
-        this.exact = exact;
-        this.partial = partial;
     }
 
     public DataComponentExactPredicate exact() {

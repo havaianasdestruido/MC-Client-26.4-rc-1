@@ -9,16 +9,7 @@ import java.lang.reflect.Type;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/model/cuboid/ItemTransforms.class */
-public final class ItemTransforms extends Record {
-    private final ItemTransform thirdPersonLeftHand;
-    private final ItemTransform thirdPersonRightHand;
-    private final ItemTransform firstPersonLeftHand;
-    private final ItemTransform firstPersonRightHand;
-    private final ItemTransform head;
-    private final ItemTransform gui;
-    private final ItemTransform ground;
-    private final ItemTransform fixed;
-    private final ItemTransform fixedFromBottom;
+public record ItemTransforms(ItemTransform thirdPersonLeftHand, ItemTransform thirdPersonRightHand, ItemTransform firstPersonLeftHand, ItemTransform firstPersonRightHand, ItemTransform head, ItemTransform gui, ItemTransform ground, ItemTransform fixed, ItemTransform fixedFromBottom) {
     public static final ItemTransforms NO_TRANSFORMS = new ItemTransforms(ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM, ItemTransform.NO_TRANSFORM);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -155,18 +146,6 @@ public final class ItemTransforms extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.cuboid.ItemTransforms.equals(java.lang.Object):boolean");
-    }
-
-    public ItemTransforms(ItemTransform thirdPersonLeftHand, ItemTransform thirdPersonRightHand, ItemTransform firstPersonLeftHand, ItemTransform firstPersonRightHand, ItemTransform head, ItemTransform gui, ItemTransform ground, ItemTransform fixed, ItemTransform fixedFromBottom) {
-        this.thirdPersonLeftHand = thirdPersonLeftHand;
-        this.thirdPersonRightHand = thirdPersonRightHand;
-        this.firstPersonLeftHand = firstPersonLeftHand;
-        this.firstPersonRightHand = firstPersonRightHand;
-        this.head = head;
-        this.gui = gui;
-        this.ground = ground;
-        this.fixed = fixed;
-        this.fixedFromBottom = fixedFromBottom;
     }
 
     public ItemTransform thirdPersonLeftHand() {

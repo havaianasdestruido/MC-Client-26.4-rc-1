@@ -4,10 +4,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldGenSettings;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/DataPackReloadCookie.class */
-public final class DataPackReloadCookie extends Record {
-    private final WorldGenSettings worldGenSettings;
-    private final WorldDataConfiguration dataConfiguration;
-
+public record DataPackReloadCookie(WorldGenSettings worldGenSettings, WorldDataConfiguration dataConfiguration) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class DataPackReloadCookie extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.screens.worldselection.DataPackReloadCookie.equals(java.lang.Object):boolean");
-    }
-
-    public DataPackReloadCookie(WorldGenSettings worldGenSettings, WorldDataConfiguration dataConfiguration) {
-        this.worldGenSettings = worldGenSettings;
-        this.dataConfiguration = dataConfiguration;
     }
 
     public WorldGenSettings worldGenSettings() {

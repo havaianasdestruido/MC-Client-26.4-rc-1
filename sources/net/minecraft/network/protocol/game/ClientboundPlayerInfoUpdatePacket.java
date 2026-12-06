@@ -174,17 +174,7 @@ public class ClientboundPlayerInfoUpdatePacket implements Packet<ClientGamePacke
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundPlayerInfoUpdatePacket$Entry.class */
-    public static final class Entry extends Record {
-        private final UUID profileId;
-        private final GameProfile profile;
-        private final boolean listed;
-        private final int latency;
-        private final GameType gameMode;
-        private final Component displayName;
-        private final boolean showHat;
-        private final int listOrder;
-        private final RemoteChatSession.Data chatSession;
-
+    public record Entry(UUID profileId, GameProfile profile, boolean listed, int latency, GameType gameMode, Component displayName, boolean showHat, int listOrder, RemoteChatSession.Data chatSession) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -322,18 +312,6 @@ public class ClientboundPlayerInfoUpdatePacket implements Packet<ClientGamePacke
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(UUID profileId, GameProfile profile, boolean listed, int latency, GameType gameMode, Component displayName, boolean showHat, int listOrder, RemoteChatSession.Data chatSession) {
-            this.profileId = profileId;
-            this.profile = profile;
-            this.listed = listed;
-            this.latency = latency;
-            this.gameMode = gameMode;
-            this.displayName = displayName;
-            this.showHat = showHat;
-            this.listOrder = listOrder;
-            this.chatSession = chatSession;
         }
 
         public UUID profileId() {

@@ -51,7 +51,7 @@ public class ClientDebugInfo {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/network/ClientDebugInfo$PropertyKey.class */
-    private static final class PropertyKey extends Record {
+    private static final class PropertyKey {
         private final Identifier mod;
         private final Identifier property;
 

@@ -11,9 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/EquipmentTable.class */
-public final class EquipmentTable extends Record {
-    private final ResourceKey<LootTable> lootTable;
-    private final Map<EquipmentSlot, Float> slotDropChances;
+public record EquipmentTable(ResourceKey<LootTable> lootTable, Map<EquipmentSlot, Float> slotDropChances) {
     public static final Codec<Map<EquipmentSlot, Float>> DROP_CHANCES_CODEC = Codec.either(Codec.FLOAT, Codec.unboundedMap(EquipmentSlot.CODEC, Codec.FLOAT)).xmap(either -> {
         return (Map) either.map((v0) -> {
             return createForAllSlots(v0);
@@ -168,11 +166,6 @@ public final class EquipmentTable extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.EquipmentTable.equals(java.lang.Object):boolean");
-    }
-
-    public EquipmentTable(ResourceKey<LootTable> lootTable, Map<EquipmentSlot, Float> slotDropChances) {
-        this.lootTable = lootTable;
-        this.slotDropChances = slotDropChances;
     }
 
     public ResourceKey<LootTable> lootTable() {

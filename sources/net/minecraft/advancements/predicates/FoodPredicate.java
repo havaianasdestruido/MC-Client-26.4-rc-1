@@ -6,9 +6,7 @@ import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.world.food.FoodData;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/FoodPredicate.class */
-public final class FoodPredicate extends Record {
-    private final MinMaxBounds.Ints level;
-    private final MinMaxBounds.Doubles saturation;
+public record FoodPredicate(MinMaxBounds.Ints level, MinMaxBounds.Doubles saturation) {
     public static final FoodPredicate ANY = new FoodPredicate(MinMaxBounds.Ints.ANY, MinMaxBounds.Doubles.ANY);
     public static final Codec<FoodPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf("level", MinMaxBounds.Ints.ANY).forGetter((v0) -> {
@@ -152,11 +150,6 @@ public final class FoodPredicate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.FoodPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public FoodPredicate(MinMaxBounds.Ints level, MinMaxBounds.Doubles saturation) {
-        this.level = level;
-        this.saturation = saturation;
     }
 
     public MinMaxBounds.Ints level() {

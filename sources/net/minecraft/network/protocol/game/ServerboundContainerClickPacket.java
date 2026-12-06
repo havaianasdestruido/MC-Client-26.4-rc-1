@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.inventory.ContainerInput;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ServerboundContainerClickPacket.class */
-public final class ServerboundContainerClickPacket extends Record implements Packet<ServerGamePacketListener> {
+public final class ServerboundContainerClickPacket implements Packet<ServerGamePacketListener> {
     private final int containerId;
     private final int stateId;
     private final short slotNum;

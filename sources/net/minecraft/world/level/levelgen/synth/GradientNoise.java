@@ -62,11 +62,7 @@ public abstract class GradientNoise implements Noise {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/synth/GradientNoise$Gradient.class */
-    protected static final class Gradient extends Record {
-        private final int x;
-        private final int y;
-        private final int z;
-
+    protected record Gradient(int x, int y, int z) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -204,12 +200,6 @@ public abstract class GradientNoise implements Noise {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.synth.GradientNoise.Gradient.equals(java.lang.Object):boolean");
-        }
-
-        protected Gradient(int x, int y, int z) {
-            this.x = x;
-            this.y = y;
-            this.z = z;
         }
 
         public int x() {

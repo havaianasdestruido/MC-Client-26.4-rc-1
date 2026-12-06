@@ -6,19 +6,7 @@ import org.joml.Quaternionfc;
 import org.joml.Vector3fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/GuiEntityRenderState.class */
-public final class GuiEntityRenderState extends Record implements PictureInPictureRenderState {
-    private final EntityRenderState renderState;
-    private final Vector3fc translation;
-    private final Quaternionfc rotation;
-    private final Quaternionfc overrideCameraAngle;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final float scale;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record GuiEntityRenderState(EntityRenderState renderState, Vector3fc translation, Quaternionfc rotation, Quaternionfc overrideCameraAngle, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -153,20 +141,6 @@ public final class GuiEntityRenderState extends Record implements PictureInPictu
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GuiEntityRenderState(EntityRenderState renderState, Vector3fc translation, Quaternionfc rotation, Quaternionfc overrideCameraAngle, int x0, int y0, int x1, int y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.renderState = renderState;
-        this.translation = translation;
-        this.rotation = rotation;
-        this.overrideCameraAngle = overrideCameraAngle;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.scale = scale;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     public EntityRenderState renderState() {

@@ -10,8 +10,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/configuration/ClientboundUpdateEnabledFeaturesPacket.class */
-public final class ClientboundUpdateEnabledFeaturesPacket extends Record implements Packet<ClientConfigurationPacketListener> {
-    private final Set<Identifier> features;
+public record ClientboundUpdateEnabledFeaturesPacket(Set<Identifier> features) implements Packet<ClientConfigurationPacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundUpdateEnabledFeaturesPacket> STREAM_CODEC = StreamCodec.composite(Identifier.STREAM_CODEC.apply(ByteBufCodecs.collection(HashSet::new)), (v0) -> {
         return v0.features();
     }, ClientboundUpdateEnabledFeaturesPacket::new);
@@ -150,10 +149,6 @@ public final class ClientboundUpdateEnabledFeaturesPacket extends Record impleme
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundUpdateEnabledFeaturesPacket(Set<Identifier> features) {
-        this.features = features;
     }
 
     public Set<Identifier> features() {

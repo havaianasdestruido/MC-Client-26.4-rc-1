@@ -92,12 +92,7 @@ public class ModelBakery {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelBakery$MissingModels.class */
-    public static final class MissingModels extends Record {
-        private final BlockStateModelPart blockPart;
-        private final BlockStateModel block;
-        private final MissingItemModel item;
-        private final FluidModel fluid;
-
+    public record MissingModels(BlockStateModelPart blockPart, BlockStateModel block, MissingItemModel item, FluidModel fluid) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -235,13 +230,6 @@ public class ModelBakery {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.ModelBakery.MissingModels.equals(java.lang.Object):boolean");
-        }
-
-        public MissingModels(BlockStateModelPart blockPart, BlockStateModel block, MissingItemModel item, FluidModel fluid) {
-            this.blockPart = blockPart;
-            this.block = block;
-            this.item = item;
-            this.fluid = fluid;
         }
 
         public BlockStateModelPart blockPart() {
@@ -390,12 +378,7 @@ public class ModelBakery {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/model/ModelBakery$BakingResult.class */
-    public static final class BakingResult extends Record {
-        private final MissingModels missingModels;
-        private final Map<BlockState, BlockStateModel> blockStateModels;
-        private final Map<Identifier, ItemModel> itemStackModels;
-        private final Map<Identifier, ClientItem.Properties> itemProperties;
-
+    public record BakingResult(MissingModels missingModels, Map<BlockState, BlockStateModel> blockStateModels, Map<Identifier, ItemModel> itemStackModels, Map<Identifier, ClientItem.Properties> itemProperties) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -533,13 +516,6 @@ public class ModelBakery {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.model.ModelBakery.BakingResult.equals(java.lang.Object):boolean");
-        }
-
-        public BakingResult(MissingModels missingModels, Map<BlockState, BlockStateModel> blockStateModels, Map<Identifier, ItemModel> itemStackModels, Map<Identifier, ClientItem.Properties> itemProperties) {
-            this.missingModels = missingModels;
-            this.blockStateModels = blockStateModels;
-            this.itemStackModels = itemStackModels;
-            this.itemProperties = itemProperties;
         }
 
         public MissingModels missingModels() {

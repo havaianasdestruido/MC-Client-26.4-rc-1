@@ -9,8 +9,7 @@ import net.minecraft.util.LenientJsonParser;
 import org.slf4j.Logger;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/BackupList.class */
-public final class BackupList extends Record {
-    private final List<Backup> backups;
+public record BackupList(List<Backup> backups) {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,10 +146,6 @@ public final class BackupList extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.BackupList.equals(java.lang.Object):boolean");
-    }
-
-    public BackupList(List<Backup> backups) {
-        this.backups = backups;
     }
 
     public List<Backup> backups() {

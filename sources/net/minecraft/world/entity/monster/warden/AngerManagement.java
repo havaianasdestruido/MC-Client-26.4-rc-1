@@ -65,9 +65,7 @@ public class AngerManagement {
     /* JADX INFO: Access modifiers changed from: protected */
     @VisibleForTesting
     /* loaded from: client (1).jar:net/minecraft/world/entity/monster/warden/AngerManagement$Sorter.class */
-    public static final class Sorter extends Record implements Comparator<Entity> {
-        private final AngerManagement angerManagement;
-
+    public record Sorter(AngerManagement angerManagement) implements Comparator<Entity> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -210,10 +208,6 @@ public class AngerManagement {
 
         public AngerManagement angerManagement() {
             return this.angerManagement;
-        }
-
-        protected Sorter(AngerManagement angerManagement) {
-            this.angerManagement = angerManagement;
         }
 
         @Override // java.util.Comparator

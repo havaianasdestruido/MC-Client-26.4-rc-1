@@ -105,7 +105,7 @@ public class QuickPlayLog {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/quickplay/QuickPlayLog$QuickPlayWorld.class */
-    public static final class QuickPlayWorld extends Record {
+    public static final class QuickPlayWorld {
         private final Type type;
         private final String id;
         private final String name;
@@ -278,7 +278,7 @@ public class QuickPlayLog {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/quickplay/QuickPlayLog$QuickPlayEntry.class */
-    private static final class QuickPlayEntry extends Record {
+    private static final class QuickPlayEntry {
         private final QuickPlayWorld quickPlayWorld;
         private final Instant lastPlayedTime;
         private final GameType gamemode;

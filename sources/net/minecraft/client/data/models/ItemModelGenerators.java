@@ -64,10 +64,7 @@ public class ItemModelGenerators {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/data/models/ItemModelGenerators$TrimMaterialData.class */
-    public static final class TrimMaterialData extends Record {
-        private final TrimMaterials.Palette palette;
-        private final ResourceKey<TrimMaterial> materialKey;
-
+    public record TrimMaterialData(TrimMaterials.Palette palette, ResourceKey<TrimMaterial> materialKey) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -205,11 +202,6 @@ public class ItemModelGenerators {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.data.models.ItemModelGenerators.TrimMaterialData.equals(java.lang.Object):boolean");
-        }
-
-        public TrimMaterialData(TrimMaterials.Palette palette, ResourceKey<TrimMaterial> materialKey) {
-            this.palette = palette;
-            this.materialKey = materialKey;
         }
 
         public TrimMaterials.Palette palette() {

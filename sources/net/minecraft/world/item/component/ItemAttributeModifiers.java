@@ -33,8 +33,7 @@ import net.minecraft.world.item.Item;
 import org.apache.commons.lang3.function.TriConsumer;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemAttributeModifiers.class */
-public final class ItemAttributeModifiers extends Record {
-    private final List<Entry> modifiers;
+public record ItemAttributeModifiers(List<Entry> modifiers) {
     public static final ItemAttributeModifiers EMPTY = new ItemAttributeModifiers(List.of());
     public static final Codec<ItemAttributeModifiers> CODEC = Entry.CODEC.listOf().xmap(ItemAttributeModifiers::new, (v0) -> {
         return v0.modifiers();
@@ -180,10 +179,6 @@ public final class ItemAttributeModifiers extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.ItemAttributeModifiers.equals(java.lang.Object):boolean");
     }
 
-    public ItemAttributeModifiers(List<Entry> modifiers) {
-        this.modifiers = modifiers;
-    }
-
     public List<Entry> modifiers() {
         return this.modifiers;
     }
@@ -319,7 +314,7 @@ public final class ItemAttributeModifiers extends Record {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemAttributeModifiers$Display$Default.class */
-        public static final class Default extends Record implements Display {
+        public static final class Default implements Display {
             private static final Default INSTANCE = new Default();
             private static final MapCodec<Default> CODEC = MapCodec.unit(INSTANCE);
             private static final StreamCodec<RegistryFriendlyByteBuf, Default> STREAM_CODEC = StreamCodec.unit(INSTANCE);
@@ -488,7 +483,7 @@ public final class ItemAttributeModifiers extends Record {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemAttributeModifiers$Display$Hidden.class */
-        public static final class Hidden extends Record implements Display {
+        public static final class Hidden implements Display {
             private static final Hidden INSTANCE = new Hidden();
             private static final MapCodec<Hidden> CODEC = MapCodec.unit(INSTANCE);
             private static final StreamCodec<RegistryFriendlyByteBuf, Hidden> STREAM_CODEC = StreamCodec.unit(INSTANCE);
@@ -631,8 +626,7 @@ public final class ItemAttributeModifiers extends Record {
         }
 
         /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemAttributeModifiers$Display$OverrideText.class */
-        public static final class OverrideText extends Record implements Display {
-            private final Component component;
+        public record OverrideText(Component component) implements Display {
             private static final MapCodec<OverrideText> CODEC = RecordCodecBuilder.mapCodec(i -> {
                 return i.group(ComponentSerialization.CODEC.fieldOf("value").forGetter((v0) -> {
                     return v0.component();
@@ -769,10 +763,6 @@ public final class ItemAttributeModifiers extends Record {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.ItemAttributeModifiers.Display.OverrideText.equals(java.lang.Object):boolean");
             }
 
-            public OverrideText(Component component) {
-                this.component = component;
-            }
-
             public Component component() {
                 return this.component;
             }
@@ -790,11 +780,7 @@ public final class ItemAttributeModifiers extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/component/ItemAttributeModifiers$Entry.class */
-    public static final class Entry extends Record {
-        private final Holder<Attribute> attribute;
-        private final AttributeModifier modifier;
-        private final EquipmentSlotGroup slot;
-        private final Display display;
+    public record Entry(Holder<Attribute> attribute, AttributeModifier modifier, EquipmentSlotGroup slot, Display display) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Attribute.CODEC.fieldOf(ChunkRegionIoEvent.Fields.TYPE).forGetter((v0) -> {
                 return v0.attribute();
@@ -953,13 +939,6 @@ public final class ItemAttributeModifiers extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.ItemAttributeModifiers.Entry.equals(java.lang.Object):boolean");
-        }
-
-        public Entry(Holder<Attribute> attribute, AttributeModifier modifier, EquipmentSlotGroup slot, Display display) {
-            this.attribute = attribute;
-            this.modifier = modifier;
-            this.slot = slot;
-            this.display = display;
         }
 
         public Holder<Attribute> attribute() {

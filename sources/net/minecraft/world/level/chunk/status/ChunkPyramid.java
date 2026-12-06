@@ -9,8 +9,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.status.ChunkStep;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/status/ChunkPyramid.class */
-public final class ChunkPyramid extends Record {
-    private final ImmutableList<ChunkStep> steps;
+public record ChunkPyramid(ImmutableList<ChunkStep> steps) {
     public static final ChunkPyramid GENERATION_PYRAMID = new Builder().step(ChunkStatus.EMPTY, s -> {
         return s;
     }).step(ChunkStatus.STRUCTURE_STARTS, s2 -> {
@@ -194,10 +193,6 @@ public final class ChunkPyramid extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.status.ChunkPyramid.equals(java.lang.Object):boolean");
-    }
-
-    public ChunkPyramid(ImmutableList<ChunkStep> steps) {
-        this.steps = steps;
     }
 
     public ImmutableList<ChunkStep> steps() {

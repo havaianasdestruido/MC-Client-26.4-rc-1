@@ -140,14 +140,7 @@ public class ClientboundSetPlayerTeamPacket implements Packet<ClientGamePacketLi
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetPlayerTeamPacket$Parameters.class */
-    public static final class Parameters extends Record {
-        private final Component displayName;
-        private final Component playerPrefix;
-        private final Component playerSuffix;
-        private final Team.Visibility nameTagVisibility;
-        private final Team.CollisionRule collisionRule;
-        private final Optional<TeamColor> color;
-        private final byte options;
+    public record Parameters(Component displayName, Component playerPrefix, Component playerSuffix, Team.Visibility nameTagVisibility, Team.CollisionRule collisionRule, Optional<TeamColor> color, byte options) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Parameters> STREAM_CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
             return v0.displayName();
         }, ComponentSerialization.TRUSTED_STREAM_CODEC, (v0) -> {
@@ -303,16 +296,6 @@ public class ClientboundSetPlayerTeamPacket implements Packet<ClientGamePacketLi
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket.Parameters.equals(java.lang.Object):boolean");
-        }
-
-        public Parameters(Component displayName, Component playerPrefix, Component playerSuffix, Team.Visibility nameTagVisibility, Team.CollisionRule collisionRule, Optional<TeamColor> color, byte options) {
-            this.displayName = displayName;
-            this.playerPrefix = playerPrefix;
-            this.playerSuffix = playerSuffix;
-            this.nameTagVisibility = nameTagVisibility;
-            this.collisionRule = collisionRule;
-            this.color = color;
-            this.options = options;
         }
 
         public Component displayName() {

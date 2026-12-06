@@ -255,10 +255,7 @@ public class CrossbowItem extends ProjectileWeaponItem {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/CrossbowItem$ChargingSounds.class */
-    public static final class ChargingSounds extends Record {
-        private final Optional<Holder<SoundEvent>> start;
-        private final Optional<Holder<SoundEvent>> mid;
-        private final Optional<Holder<SoundEvent>> end;
+    public record ChargingSounds(Optional<Holder<SoundEvent>> start, Optional<Holder<SoundEvent>> mid, Optional<Holder<SoundEvent>> end) {
         public static final Codec<ChargingSounds> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(SoundEvent.CODEC.optionalFieldOf("start").forGetter((v0) -> {
                 return v0.start();
@@ -406,12 +403,6 @@ public class CrossbowItem extends ProjectileWeaponItem {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.CrossbowItem.ChargingSounds.equals(java.lang.Object):boolean");
-        }
-
-        public ChargingSounds(Optional<Holder<SoundEvent>> start, Optional<Holder<SoundEvent>> mid, Optional<Holder<SoundEvent>> end) {
-            this.start = start;
-            this.mid = mid;
-            this.end = end;
         }
 
         public Optional<Holder<SoundEvent>> start() {

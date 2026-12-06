@@ -6,9 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ScaleExponentially.class */
-public final class ScaleExponentially extends Record implements EnchantmentValueEffect {
-    private final LevelBasedValue base;
-    private final LevelBasedValue exponent;
+public record ScaleExponentially(LevelBasedValue base, LevelBasedValue exponent) implements EnchantmentValueEffect {
     public static final MapCodec<ScaleExponentially> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(LevelBasedValue.CODEC.fieldOf("base").forGetter((v0) -> {
             return v0.base();
@@ -151,11 +149,6 @@ public final class ScaleExponentially extends Record implements EnchantmentValue
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ScaleExponentially.equals(java.lang.Object):boolean");
-    }
-
-    public ScaleExponentially(LevelBasedValue base, LevelBasedValue exponent) {
-        this.base = base;
-        this.exponent = exponent;
     }
 
     public LevelBasedValue base() {

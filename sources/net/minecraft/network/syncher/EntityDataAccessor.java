@@ -1,15 +1,7 @@
 package net.minecraft.network.syncher;
 
 /* loaded from: client (1).jar:net/minecraft/network/syncher/EntityDataAccessor.class */
-public final class EntityDataAccessor<T> extends Record {
-    private final int id;
-    private final EntityDataSerializer<T> serializer;
-
-    public EntityDataAccessor(int id, EntityDataSerializer<T> serializer) {
-        this.id = id;
-        this.serializer = serializer;
-    }
-
+public record EntityDataAccessor<T>(int id, EntityDataSerializer<T> serializer) {
     public int id() {
         return this.id;
     }

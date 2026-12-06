@@ -79,7 +79,7 @@ public class MobSpawnSettings {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/MobSpawnSettings$SpawnerData.class */
-    public static final class SpawnerData extends Record {
+    public static final class SpawnerData {
         private final EntityType<?> type;
         private final IntProvider count;
         public static final MapCodec<SpawnerData> CODEC = RecordCodecBuilder.mapCodec(i -> {
@@ -202,9 +202,7 @@ public class MobSpawnSettings {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/biome/MobSpawnSettings$MobSpawnCost.class */
-    public static final class MobSpawnCost extends Record {
-        private final double energyBudget;
-        private final double charge;
+    public record MobSpawnCost(double energyBudget, double charge) {
         public static final Codec<MobSpawnCost> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.DOUBLE.fieldOf("energy_budget").forGetter(e -> {
                 return Double.valueOf(e.energyBudget);
@@ -352,11 +350,6 @@ public class MobSpawnSettings {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost.equals(java.lang.Object):boolean");
-        }
-
-        public MobSpawnCost(double energyBudget, double charge) {
-            this.energyBudget = energyBudget;
-            this.charge = charge;
         }
 
         public double energyBudget() {

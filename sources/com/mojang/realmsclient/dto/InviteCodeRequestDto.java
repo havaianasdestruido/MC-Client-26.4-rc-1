@@ -3,16 +3,11 @@ package com.mojang.realmsclient.dto;
 import com.google.gson.annotations.SerializedName;
 
 /* loaded from: client (1).jar:com/mojang/realmsclient/dto/InviteCodeRequestDto.class */
-public final class InviteCodeRequestDto extends Record implements ReflectionBasedSerialization {
-    @SerializedName("linkId")
-    private final String code;
-    @SerializedName("realmId")
-    private final long realmId;
-    @SerializedName("enabled")
-    private final boolean enabled;
-    @SerializedName("expirationDate")
-    private final Long expirationDate;
-
+public record InviteCodeRequestDto(@SerializedName(        )
+    private final String code, @SerializedName(         )
+    private final long realmId, @SerializedName(         )
+    private final boolean enabled, @SerializedName(                )
+    private final Long expirationDate) implements ReflectionBasedSerialization {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,13 +142,6 @@ public final class InviteCodeRequestDto extends Record implements ReflectionBase
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.realmsclient.dto.InviteCodeRequestDto.equals(java.lang.Object):boolean");
-    }
-
-    public InviteCodeRequestDto(String code, long realmId, boolean enabled, Long expirationDate) {
-        this.code = code;
-        this.realmId = realmId;
-        this.enabled = enabled;
-        this.expirationDate = expirationDate;
     }
 
     @SerializedName("linkId")

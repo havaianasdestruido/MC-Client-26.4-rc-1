@@ -14,10 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/ClampFunction.class */
-public final class ClampFunction extends Record implements DensityFunction {
-    private final DensityFunction input;
-    private final float min;
-    private final float max;
+public record ClampFunction(DensityFunction input, float min, float max) implements DensityFunction {
     public static final MapCodec<ClampFunction> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(DensityFunction.CODEC.fieldOf("input").forGetter((v0) -> {
             return v0.input();
@@ -166,12 +163,6 @@ public final class ClampFunction extends Record implements DensityFunction {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.ClampFunction.equals(java.lang.Object):boolean");
     }
 
-    public ClampFunction(DensityFunction input, float min, float max) {
-        this.input = input;
-        this.min = min;
-        this.max = max;
-    }
-
     public DensityFunction input() {
         return this.input;
     }
@@ -234,11 +225,7 @@ public final class ClampFunction extends Record implements DensityFunction {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/densityfunction/op/ClampFunction$Sampler.class */
-    public static final class Sampler extends Record implements DensitySampler {
-        private final DensitySampler input;
-        private final float min;
-        private final float max;
-
+    public record Sampler(DensitySampler input, float min, float max) implements DensitySampler {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -376,12 +363,6 @@ public final class ClampFunction extends Record implements DensityFunction {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.densityfunction.op.ClampFunction.Sampler.equals(java.lang.Object):boolean");
-        }
-
-        public Sampler(DensitySampler input, float min, float max) {
-            this.input = input;
-            this.min = min;
-            this.max = max;
         }
 
         public DensitySampler input() {

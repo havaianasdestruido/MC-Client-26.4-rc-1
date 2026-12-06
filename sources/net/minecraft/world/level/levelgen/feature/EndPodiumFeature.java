@@ -15,8 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/EndPodiumFeature.class */
-public final class EndPodiumFeature extends Record implements Feature {
-    private final boolean active;
+public record EndPodiumFeature(boolean active) implements Feature {
     public static final int PODIUM_RADIUS = 4;
     public static final int PODIUM_PILLAR_HEIGHT = 4;
     public static final int RIM_RADIUS = 1;
@@ -163,10 +162,6 @@ public final class EndPodiumFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.EndPodiumFeature.equals(java.lang.Object):boolean");
-    }
-
-    public EndPodiumFeature(boolean active) {
-        this.active = active;
     }
 
     public boolean active() {

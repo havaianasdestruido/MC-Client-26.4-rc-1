@@ -14,10 +14,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3d;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/ApplyEntityImpulse.class */
-public final class ApplyEntityImpulse extends Record implements EnchantmentEntityEffect {
-    private final Vec3 direction;
-    private final Vec3 coordinateScale;
-    private final LevelBasedValue magnitude;
+public record ApplyEntityImpulse(Vec3 direction, Vec3 coordinateScale, LevelBasedValue magnitude) implements EnchantmentEntityEffect {
     public static final MapCodec<ApplyEntityImpulse> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3.CODEC.fieldOf("direction").forGetter((v0) -> {
             return v0.direction();
@@ -163,12 +160,6 @@ public final class ApplyEntityImpulse extends Record implements EnchantmentEntit
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.ApplyEntityImpulse.equals(java.lang.Object):boolean");
-    }
-
-    public ApplyEntityImpulse(Vec3 direction, Vec3 coordinateScale, LevelBasedValue magnitude) {
-        this.direction = direction;
-        this.coordinateScale = coordinateScale;
-        this.magnitude = magnitude;
     }
 
     public Vec3 direction() {

@@ -45,10 +45,7 @@ public final class RandomSupport {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/RandomSupport$Seed128bit.class */
-    public static final class Seed128bit extends Record {
-        private final long seedLo;
-        private final long seedHi;
-
+    public record Seed128bit(long seedLo, long seedHi) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -186,11 +183,6 @@ public final class RandomSupport {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.RandomSupport.Seed128bit.equals(java.lang.Object):boolean");
-        }
-
-        public Seed128bit(long seedLo, long seedHi) {
-            this.seedLo = seedLo;
-            this.seedHi = seedHi;
         }
 
         public long seedLo() {

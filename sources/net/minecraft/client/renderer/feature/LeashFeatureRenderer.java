@@ -64,10 +64,7 @@ public class LeashFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/renderer/feature/LeashFeatureRenderer$Submit.class */
-    public static final class Submit extends Record implements SubmitNode {
-        private final Matrix4f pose;
-        private final EntityRenderState.LeashState leashState;
-
+    public record Submit(Matrix4f pose, EntityRenderState.LeashState leashState) implements SubmitNode {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -205,11 +202,6 @@ public class LeashFeatureRenderer extends RenderTypeFeatureRenderer<Submit> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.feature.LeashFeatureRenderer.Submit.equals(java.lang.Object):boolean");
-        }
-
-        public Submit(Matrix4f pose, EntityRenderState.LeashState leashState) {
-            this.pose = pose;
-            this.leashState = leashState;
         }
 
         public Matrix4f pose() {

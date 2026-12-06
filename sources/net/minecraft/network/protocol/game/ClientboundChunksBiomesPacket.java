@@ -13,8 +13,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundChunksBiomesPacket.class */
-public final class ClientboundChunksBiomesPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final List<ChunkBiomeData> chunkBiomeData;
+public record ClientboundChunksBiomesPacket(List<ChunkBiomeData> chunkBiomeData) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<ByteBuf, ClientboundChunksBiomesPacket> STREAM_CODEC = StreamCodec.composite(ChunkBiomeData.STREAM_CODEC.apply(ByteBufCodecs.list()), (v0) -> {
         return v0.chunkBiomeData();
     }, ClientboundChunksBiomesPacket::new);
@@ -156,18 +155,12 @@ public final class ClientboundChunksBiomesPacket extends Record implements Packe
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket.equals(java.lang.Object):boolean");
     }
 
-    public ClientboundChunksBiomesPacket(List<ChunkBiomeData> chunkBiomeData) {
-        this.chunkBiomeData = chunkBiomeData;
-    }
-
     public List<ChunkBiomeData> chunkBiomeData() {
         return this.chunkBiomeData;
     }
 
     /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundChunksBiomesPacket$ChunkBiomeData.class */
-    public static final class ChunkBiomeData extends Record {
-        private final ChunkPos pos;
-        private final byte[] buffer;
+    public record ChunkBiomeData(ChunkPos pos, byte[] buffer) {
         public static final StreamCodec<ByteBuf, ChunkBiomeData> STREAM_CODEC = StreamCodec.composite(ChunkPos.STREAM_CODEC, (v0) -> {
             return v0.pos();
         }, ByteBufCodecs.byteArray(2097152), (v0) -> {
@@ -311,11 +304,6 @@ public final class ClientboundChunksBiomesPacket extends Record implements Packe
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket.ChunkBiomeData.equals(java.lang.Object):boolean");
-        }
-
-        public ChunkBiomeData(ChunkPos pos, byte[] buffer) {
-            this.pos = pos;
-            this.buffer = buffer;
         }
 
         public ChunkPos pos() {

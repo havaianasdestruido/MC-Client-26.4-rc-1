@@ -8,8 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 
 /* loaded from: client (1).jar:net/minecraft/core/particles/WaterCurrentDownParticleOptions.class */
-public final class WaterCurrentDownParticleOptions extends Record implements ParticleOptions {
-    private final float radius;
+public record WaterCurrentDownParticleOptions(float radius) implements ParticleOptions {
     public static final WaterCurrentDownParticleOptions DEFAULT = new WaterCurrentDownParticleOptions(0.5f);
     public static final MapCodec<WaterCurrentDownParticleOptions> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("radius").forGetter((v0) -> {
@@ -158,10 +157,6 @@ public final class WaterCurrentDownParticleOptions extends Record implements Par
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.particles.WaterCurrentDownParticleOptions.equals(java.lang.Object):boolean");
-    }
-
-    public WaterCurrentDownParticleOptions(float radius) {
-        this.radius = radius;
     }
 
     public float radius() {

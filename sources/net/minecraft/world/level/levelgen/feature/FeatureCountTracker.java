@@ -30,7 +30,7 @@ public class FeatureCountTracker {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/FeatureCountTracker$FeatureData.class */
-    public static final class FeatureData extends Record {
+    public static final class FeatureData {
         private final Feature feature;
         private final Optional<PlacedFeature> topFeature;
 
@@ -189,7 +189,7 @@ public class FeatureCountTracker {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/FeatureCountTracker$LevelData.class */
-    public static final class LevelData extends Record {
+    public static final class LevelData {
         private final Object2IntMap<FeatureData> featureData;
         private final MutableInt chunksWithFeatures;
 

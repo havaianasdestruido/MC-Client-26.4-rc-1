@@ -94,11 +94,7 @@ public abstract class Report {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/Report$Result.class */
-    public static final class Result extends Record {
-        private final UUID id;
-        private final ReportType reportType;
-        private final AbuseReport report;
-
+    public record Result(UUID id, ReportType reportType, AbuseReport report) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -238,12 +234,6 @@ public abstract class Report {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.Report.Result.equals(java.lang.Object):boolean");
         }
 
-        public Result(UUID id, ReportType reportType, AbuseReport report) {
-            this.id = id;
-            this.reportType = reportType;
-            this.report = report;
-        }
-
         public UUID id() {
             return this.id;
         }
@@ -258,8 +248,7 @@ public abstract class Report {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/Report$CannotBuildReason.class */
-    public static final class CannotBuildReason extends Record {
-        private final Component message;
+    public record CannotBuildReason(Component message) {
         public static final CannotBuildReason NO_REASON = new CannotBuildReason(Component.translatable("gui.abuseReport.send.no_reason"));
         public static final CannotBuildReason NO_REPORTED_MESSAGES = new CannotBuildReason(Component.translatable("gui.chatReport.send.no_reported_messages"));
         public static final CannotBuildReason TOO_MANY_MESSAGES = new CannotBuildReason(Component.translatable("gui.chatReport.send.too_many_messages"));
@@ -403,10 +392,6 @@ public abstract class Report {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.Report.CannotBuildReason.equals(java.lang.Object):boolean");
-        }
-
-        public CannotBuildReason(Component message) {
-            this.message = message;
         }
 
         public Component message() {

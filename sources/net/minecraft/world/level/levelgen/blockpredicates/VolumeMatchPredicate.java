@@ -8,10 +8,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.LevelAccessor;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/blockpredicates/VolumeMatchPredicate.class */
-public final class VolumeMatchPredicate extends Record implements BlockPredicate {
-    private final Vec3i min;
-    private final Vec3i max;
-    private final BlockPredicate match;
+public record VolumeMatchPredicate(Vec3i min, Vec3i max, BlockPredicate match) implements BlockPredicate {
     private static final MapCodec<VolumeMatchPredicate> UNVALIDATED_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Vec3i.offsetCodec(16).fieldOf("min").forGetter((v0) -> {
             return v0.min();
@@ -164,12 +161,6 @@ public final class VolumeMatchPredicate extends Record implements BlockPredicate
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.blockpredicates.VolumeMatchPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public VolumeMatchPredicate(Vec3i min, Vec3i max, BlockPredicate match) {
-        this.min = min;
-        this.max = max;
-        this.match = match;
     }
 
     public Vec3i min() {

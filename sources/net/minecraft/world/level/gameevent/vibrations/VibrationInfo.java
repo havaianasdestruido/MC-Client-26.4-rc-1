@@ -14,13 +14,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/gameevent/vibrations/VibrationInfo.class */
-public final class VibrationInfo extends Record {
-    private final Holder<GameEvent> gameEvent;
-    private final float distance;
-    private final Vec3 pos;
-    private final UUID uuid;
-    private final UUID projectileOwnerUuid;
-    private final Entity entity;
+public record VibrationInfo(Holder<GameEvent> gameEvent, float distance, Vec3 pos, UUID uuid, UUID projectileOwnerUuid, Entity entity) {
     public static final Codec<VibrationInfo> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(GameEvent.CODEC.fieldOf("game_event").forGetter((v0) -> {
             return v0.gameEvent();
@@ -171,15 +165,6 @@ public final class VibrationInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.gameevent.vibrations.VibrationInfo.equals(java.lang.Object):boolean");
-    }
-
-    public VibrationInfo(Holder<GameEvent> gameEvent, float distance, Vec3 pos, UUID uuid, UUID projectileOwnerUuid, Entity entity) {
-        this.gameEvent = gameEvent;
-        this.distance = distance;
-        this.pos = pos;
-        this.uuid = uuid;
-        this.projectileOwnerUuid = projectileOwnerUuid;
-        this.entity = entity;
     }
 
     public Holder<GameEvent> gameEvent() {

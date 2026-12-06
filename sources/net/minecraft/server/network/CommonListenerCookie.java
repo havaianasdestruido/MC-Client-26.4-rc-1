@@ -4,13 +4,7 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.server.level.ClientInformation;
 
 /* loaded from: client (1).jar:net/minecraft/server/network/CommonListenerCookie.class */
-public final class CommonListenerCookie extends Record {
-    private final GameProfile gameProfile;
-    private final int latency;
-    private final ClientInformation clientInformation;
-    private final boolean transferred;
-    private final ClientDebugInfo debugInfo;
-
+public record CommonListenerCookie(GameProfile gameProfile, int latency, ClientInformation clientInformation, boolean transferred, ClientDebugInfo debugInfo) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,14 +139,6 @@ public final class CommonListenerCookie extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.network.CommonListenerCookie.equals(java.lang.Object):boolean");
-    }
-
-    public CommonListenerCookie(GameProfile gameProfile, int latency, ClientInformation clientInformation, boolean transferred, ClientDebugInfo debugInfo) {
-        this.gameProfile = gameProfile;
-        this.latency = latency;
-        this.clientInformation = clientInformation;
-        this.transferred = transferred;
-        this.debugInfo = debugInfo;
     }
 
     public GameProfile gameProfile() {

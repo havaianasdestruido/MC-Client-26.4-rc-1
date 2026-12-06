@@ -256,7 +256,7 @@ public class SpriteContents implements AutoCloseable, Stitcher.Entry {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/renderer/texture/SpriteContents$FrameInfo.class */
-    public static final class FrameInfo extends Record {
+    public static final class FrameInfo {
         private final int index;
         private final int time;
 

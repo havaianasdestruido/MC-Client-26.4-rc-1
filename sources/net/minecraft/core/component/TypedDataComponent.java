@@ -8,9 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/TypedDataComponent.class */
-public final class TypedDataComponent<T> extends Record {
-    private final DataComponentType<T> type;
-    private final T value;
+public record TypedDataComponent<T>(DataComponentType<T> type, T value) {
     public static final StreamCodec<RegistryFriendlyByteBuf, TypedDataComponent<?>> STREAM_CODEC = new StreamCodec<RegistryFriendlyByteBuf, TypedDataComponent<?>>() { // from class: net.minecraft.core.component.TypedDataComponent.1
         @Override // net.minecraft.network.codec.StreamDecoder
         public TypedDataComponent<?> decode(final RegistryFriendlyByteBuf input) {
@@ -122,11 +120,6 @@ public final class TypedDataComponent<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.TypedDataComponent.equals(java.lang.Object):boolean");
-    }
-
-    public TypedDataComponent(DataComponentType<T> type, T value) {
-        this.type = type;
-        this.value = value;
     }
 
     public DataComponentType<T> type() {

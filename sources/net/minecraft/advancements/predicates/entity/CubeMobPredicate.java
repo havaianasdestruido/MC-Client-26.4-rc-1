@@ -10,8 +10,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/CubeMobPredicate.class */
-public final class CubeMobPredicate extends Record implements EntitySubPredicate {
-    private final MinMaxBounds.Ints size;
+public record CubeMobPredicate(MinMaxBounds.Ints size) implements EntitySubPredicate {
     public static final Codec<CubeMobPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(MinMaxBounds.Ints.CODEC.optionalFieldOf(StructureTemplate.SIZE_TAG, MinMaxBounds.Ints.ANY).forGetter((v0) -> {
             return v0.size();
@@ -152,10 +151,6 @@ public final class CubeMobPredicate extends Record implements EntitySubPredicate
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.CubeMobPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public CubeMobPredicate(MinMaxBounds.Ints size) {
-        this.size = size;
     }
 
     public MinMaxBounds.Ints size() {

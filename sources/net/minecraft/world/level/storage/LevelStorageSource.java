@@ -698,9 +698,7 @@ public class LevelStorageSource {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelStorageSource$LevelCandidates.class */
-    public static final class LevelCandidates extends Record implements Iterable<LevelDirectory> {
-        private final List<LevelDirectory> levels;
-
+    public record LevelCandidates(List<LevelDirectory> levels) implements Iterable<LevelDirectory> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -840,10 +838,6 @@ public class LevelStorageSource {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelStorageSource.LevelCandidates.equals(java.lang.Object):boolean");
         }
 
-        public LevelCandidates(List<LevelDirectory> levels) {
-            this.levels = levels;
-        }
-
         public List<LevelDirectory> levels() {
             return this.levels;
         }
@@ -859,9 +853,7 @@ public class LevelStorageSource {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/LevelStorageSource$LevelDirectory.class */
-    public static final class LevelDirectory extends Record {
-        private final Path path;
-
+    public record LevelDirectory(Path path) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -999,10 +991,6 @@ public class LevelStorageSource {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.LevelStorageSource.LevelDirectory.equals(java.lang.Object):boolean");
-        }
-
-        public LevelDirectory(Path path) {
-            this.path = path;
         }
 
         public Path path() {

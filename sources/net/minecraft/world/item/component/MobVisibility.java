@@ -12,9 +12,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityType;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/MobVisibility.class */
-public final class MobVisibility extends Record {
-    private final HolderSet<EntityType<?>> targetingEntityTypes;
-    private final float visibility;
+public record MobVisibility(HolderSet<EntityType<?>> targetingEntityTypes, float visibility) {
     public static final float MIN_VISIBILITY = 0.0f;
     public static final float MAX_VISIBILITY = 10.0f;
     public static final Codec<MobVisibility> CODEC = RecordCodecBuilder.create(i -> {
@@ -168,11 +166,6 @@ public final class MobVisibility extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.MobVisibility.equals(java.lang.Object):boolean");
-    }
-
-    public MobVisibility(HolderSet<EntityType<?>> targetingEntityTypes, float visibility) {
-        this.targetingEntityTypes = targetingEntityTypes;
-        this.visibility = visibility;
     }
 
     public HolderSet<EntityType<?>> targetingEntityTypes() {

@@ -102,13 +102,7 @@ public class Objective {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/scores/Objective$Packed.class */
-    public static final class Packed extends Record {
-        private final String name;
-        private final ObjectiveCriteria criteria;
-        private final Component displayName;
-        private final ObjectiveCriteria.RenderType renderType;
-        private final boolean displayAutoUpdate;
-        private final Optional<NumberFormat> numberFormat;
+    public record Packed(String name, ObjectiveCriteria criteria, Component displayName, ObjectiveCriteria.RenderType renderType, boolean displayAutoUpdate, Optional<NumberFormat> numberFormat) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf(NbtUtils.LEGACY_BLOCK_STATE_ID_TAG).forGetter((v0) -> {
                 return v0.name();
@@ -264,15 +258,6 @@ public class Objective {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.scores.Objective.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(String name, ObjectiveCriteria criteria, Component displayName, ObjectiveCriteria.RenderType renderType, boolean displayAutoUpdate, Optional<NumberFormat> numberFormat) {
-            this.name = name;
-            this.criteria = criteria;
-            this.displayName = displayName;
-            this.renderType = renderType;
-            this.displayAutoUpdate = displayAutoUpdate;
-            this.numberFormat = numberFormat;
         }
 
         public String name() {

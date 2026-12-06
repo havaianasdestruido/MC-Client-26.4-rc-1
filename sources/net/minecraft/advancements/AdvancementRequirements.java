@@ -13,8 +13,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/AdvancementRequirements.class */
-public final class AdvancementRequirements extends Record {
-    private final List<List<String>> requirements;
+public record AdvancementRequirements(List<List<String>> requirements) {
     public static final Codec<AdvancementRequirements> CODEC = Codec.STRING.listOf().listOf().xmap(AdvancementRequirements::new, (v0) -> {
         return v0.requirements();
     });
@@ -120,10 +119,6 @@ public final class AdvancementRequirements extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.AdvancementRequirements.equals(java.lang.Object):boolean");
-    }
-
-    public AdvancementRequirements(List<List<String>> requirements) {
-        this.requirements = requirements;
     }
 
     public List<List<String>> requirements() {

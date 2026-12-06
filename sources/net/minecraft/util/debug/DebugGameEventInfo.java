@@ -9,9 +9,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/util/debug/DebugGameEventInfo.class */
-public final class DebugGameEventInfo extends Record {
-    private final Holder<GameEvent> event;
-    private final Vec3 pos;
+public record DebugGameEventInfo(Holder<GameEvent> event, Vec3 pos) {
     public static final StreamCodec<RegistryFriendlyByteBuf, DebugGameEventInfo> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.holderRegistry(Registries.GAME_EVENT), (v0) -> {
         return v0.event();
     }, Vec3.STREAM_CODEC, (v0) -> {
@@ -152,11 +150,6 @@ public final class DebugGameEventInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.debug.DebugGameEventInfo.equals(java.lang.Object):boolean");
-    }
-
-    public DebugGameEventInfo(Holder<GameEvent> event, Vec3 pos) {
-        this.event = event;
-        this.pos = pos;
     }
 
     public Holder<GameEvent> event() {

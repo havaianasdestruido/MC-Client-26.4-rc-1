@@ -9,9 +9,7 @@ import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.StoredNumberAccess;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/StorageValue.class */
-public final class StorageValue extends Record implements ContextIntProvider {
-    private final StoredNumberAccess access;
-    private final Holder<ContextIntProvider> fallback;
+public record StorageValue(StoredNumberAccess access, Holder<ContextIntProvider> fallback) implements ContextIntProvider {
     public static final MapCodec<StorageValue> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(StoredNumberAccess.MAP_CODEC.forGetter((v0) -> {
             return v0.access();
@@ -154,11 +152,6 @@ public final class StorageValue extends Record implements ContextIntProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.StorageValue.equals(java.lang.Object):boolean");
-    }
-
-    public StorageValue(StoredNumberAccess access, Holder<ContextIntProvider> fallback) {
-        this.access = access;
-        this.fallback = fallback;
     }
 
     public StoredNumberAccess access() {

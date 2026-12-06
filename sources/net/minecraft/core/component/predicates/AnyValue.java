@@ -4,9 +4,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/AnyValue.class */
-public final class AnyValue extends Record implements DataComponentPredicate {
-    private final DataComponentType<?> type;
-
+public record AnyValue(DataComponentType<?> type) implements DataComponentPredicate {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,10 +139,6 @@ public final class AnyValue extends Record implements DataComponentPredicate {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.AnyValue.equals(java.lang.Object):boolean");
-    }
-
-    public AnyValue(DataComponentType<?> type) {
-        this.type = type;
     }
 
     public DataComponentType<?> type() {

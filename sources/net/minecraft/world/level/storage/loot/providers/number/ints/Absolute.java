@@ -6,8 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.UnaryProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/Absolute.class */
-public final class Absolute extends Record implements ContextIntProvider, UnaryProvider<ContextIntProvider> {
-    private final Holder<ContextIntProvider> input;
+public record Absolute(Holder<ContextIntProvider> input) implements ContextIntProvider, UnaryProvider<ContextIntProvider> {
     public static final MapCodec<Absolute> MAP_CODEC = UnaryProvider.codec(ContextIntProviders.CODEC, Absolute::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -144,10 +143,6 @@ public final class Absolute extends Record implements ContextIntProvider, UnaryP
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.Absolute.equals(java.lang.Object):boolean");
-    }
-
-    public Absolute(Holder<ContextIntProvider> input) {
-        this.input = input;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.UnaryProvider

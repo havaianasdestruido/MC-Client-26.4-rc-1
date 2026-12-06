@@ -16,10 +16,7 @@ import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/ints/ScoreboardValue.class */
-public final class ScoreboardValue extends Record implements ContextIntProvider {
-    private final ScoreboardNameProvider target;
-    private final String score;
-    private final Holder<ContextIntProvider> fallback;
+public record ScoreboardValue(ScoreboardNameProvider target, String score, Holder<ContextIntProvider> fallback) implements ContextIntProvider {
     public static final MapCodec<ScoreboardValue> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ScoreboardNameProviders.CODEC.fieldOf(JigsawBlockEntity.TARGET).forGetter((v0) -> {
             return v0.target();
@@ -164,12 +161,6 @@ public final class ScoreboardValue extends Record implements ContextIntProvider 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.ints.ScoreboardValue.equals(java.lang.Object):boolean");
-    }
-
-    public ScoreboardValue(ScoreboardNameProvider target, String score, Holder<ContextIntProvider> fallback) {
-        this.target = target;
-        this.score = score;
-        this.fallback = fallback;
     }
 
     public ScoreboardNameProvider target() {

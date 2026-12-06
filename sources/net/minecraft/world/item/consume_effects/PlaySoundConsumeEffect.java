@@ -13,8 +13,7 @@ import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/PlaySoundConsumeEffect.class */
-public final class PlaySoundConsumeEffect extends Record implements ConsumeEffect {
-    private final Holder<SoundEvent> sound;
+public record PlaySoundConsumeEffect(Holder<SoundEvent> sound) implements ConsumeEffect {
     public static final MapCodec<PlaySoundConsumeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound").forGetter((v0) -> {
             return v0.sound();
@@ -158,10 +157,6 @@ public final class PlaySoundConsumeEffect extends Record implements ConsumeEffec
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.consume_effects.PlaySoundConsumeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public PlaySoundConsumeEffect(Holder<SoundEvent> sound) {
-        this.sound = sound;
     }
 
     public Holder<SoundEvent> sound() {

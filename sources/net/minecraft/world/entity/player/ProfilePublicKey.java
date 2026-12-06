@@ -20,8 +20,7 @@ import net.minecraft.util.SignatureValidator;
 import net.minecraft.util.crypto.SigningCryptoUtils;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/player/ProfilePublicKey.class */
-public final class ProfilePublicKey extends Record {
-    private final Data data;
+public record ProfilePublicKey(Data data) {
     public static final Component EXPIRED_PROFILE_PUBLIC_KEY = Component.translatable("multiplayer.disconnect.expired_public_key");
     private static final Component INVALID_SIGNATURE = Component.translatable("multiplayer.disconnect.invalid_public_key_signature");
     public static final Duration EXPIRY_GRACE_PERIOD = Duration.ofHours(8);
@@ -165,10 +164,6 @@ public final class ProfilePublicKey extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.ProfilePublicKey.equals(java.lang.Object):boolean");
     }
 
-    public ProfilePublicKey(Data data) {
-        this.data = data;
-    }
-
     public Data data() {
         return this.data;
     }
@@ -185,10 +180,7 @@ public final class ProfilePublicKey extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/entity/player/ProfilePublicKey$Data.class */
-    public static final class Data extends Record {
-        private final Instant expiresAt;
-        private final PublicKey key;
-        private final byte[] keySignature;
+    public record Data(Instant expiresAt, PublicKey key, byte[] keySignature) {
         private static final int MAX_KEY_SIGNATURE_SIZE = 4096;
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ExtraCodecs.INSTANT_ISO8601.fieldOf("expires_at").forGetter((v0) -> {
@@ -297,12 +289,6 @@ public final class ProfilePublicKey extends Record {
                 r1 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.player.ProfilePublicKey.Data.hashCode():int");
-        }
-
-        public Data(Instant expiresAt, PublicKey key, byte[] keySignature) {
-            this.expiresAt = expiresAt;
-            this.key = key;
-            this.keySignature = keySignature;
         }
 
         public Instant expiresAt() {

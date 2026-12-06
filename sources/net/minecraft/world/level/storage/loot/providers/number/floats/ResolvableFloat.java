@@ -105,8 +105,7 @@ public interface ResolvableFloat {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/ResolvableFloat$Constant.class */
-    public static final class Constant extends Record implements ResolvableFloat {
-        private final float value;
+    public record Constant(float value) implements ResolvableFloat {
         private static final Codec<Constant> CODEC = Codec.FLOAT.xmap((v1) -> {
             return new Constant(v1);
         }, (v0) -> {
@@ -257,10 +256,6 @@ public interface ResolvableFloat {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat.Constant.equals(java.lang.Object):boolean");
         }
 
-        public Constant(float value) {
-            this.value = value;
-        }
-
         public float value() {
             return this.value;
         }
@@ -272,8 +267,7 @@ public interface ResolvableFloat {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/ResolvableFloat$Reference.class */
-    public static final class Reference extends Record implements ResolvableFloat {
-        private final ResourceKey<ContextFloatProvider> key;
+    public record Reference(ResourceKey<ContextFloatProvider> key) implements ResolvableFloat {
         private static final Codec<Reference> CODEC = ResourceKey.codec(Registries.CONTEXT_FLOAT_PROVIDER).xmap(Reference::new, (v0) -> {
             return v0.key();
         });
@@ -418,10 +412,6 @@ public interface ResolvableFloat {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat.Reference.equals(java.lang.Object):boolean");
-        }
-
-        public Reference(ResourceKey<ContextFloatProvider> key) {
-            this.key = key;
         }
 
         public ResourceKey<ContextFloatProvider> key() {

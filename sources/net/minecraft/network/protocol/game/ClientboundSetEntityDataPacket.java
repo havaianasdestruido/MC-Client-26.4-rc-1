@@ -9,9 +9,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.network.syncher.SynchedEntityData;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetEntityDataPacket.class */
-public final class ClientboundSetEntityDataPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int id;
-    private final List<SynchedEntityData.DataValue<?>> packedItems;
+public record ClientboundSetEntityDataPacket(int id, List<SynchedEntityData.DataValue<?>> packedItems) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetEntityDataPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ClientboundSetEntityDataPacket::new);
@@ -151,11 +149,6 @@ public final class ClientboundSetEntityDataPacket extends Record implements Pack
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetEntityDataPacket(int id, List<SynchedEntityData.DataValue<?>> packedItems) {
-        this.id = id;
-        this.packedItems = packedItems;
     }
 
     public int id() {

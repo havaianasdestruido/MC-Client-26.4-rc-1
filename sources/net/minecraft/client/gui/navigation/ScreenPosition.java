@@ -1,10 +1,7 @@
 package net.minecraft.client.gui.navigation;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/navigation/ScreenPosition.class */
-public final class ScreenPosition extends Record {
-    private final int x;
-    private final int y;
-
+public record ScreenPosition(int x, int y) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -139,11 +136,6 @@ public final class ScreenPosition extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.navigation.ScreenPosition.equals(java.lang.Object):boolean");
-    }
-
-    public ScreenPosition(int x, int y) {
-        this.x = x;
-        this.y = y;
     }
 
     public int x() {

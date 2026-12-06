@@ -8,7 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
 /* loaded from: client (1).jar:net/minecraft/client/input/PreeditEvent.class */
-public final class PreeditEvent extends Record {
+public final class PreeditEvent {
     private final String fullText;
     private final int caretPosition;
     private final List<String> blocks;

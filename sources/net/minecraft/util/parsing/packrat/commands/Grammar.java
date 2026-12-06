@@ -20,7 +20,7 @@ import net.minecraft.util.parsing.packrat.ParseState;
 import net.minecraft.util.parsing.packrat.commands.CommandParserState;
 
 /* loaded from: client (1).jar:net/minecraft/util/parsing/packrat/commands/Grammar.class */
-public final class Grammar<S extends CommandParserState, T> extends Record implements CommandArgumentParser<S, T> {
+public final class Grammar<S extends CommandParserState, T> implements CommandArgumentParser<S, T> {
     private final Dictionary<S> rules;
     private final NamedRule<S, T> top;
 

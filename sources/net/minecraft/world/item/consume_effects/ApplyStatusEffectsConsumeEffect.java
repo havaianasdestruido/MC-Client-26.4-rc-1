@@ -14,9 +14,7 @@ import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/consume_effects/ApplyStatusEffectsConsumeEffect.class */
-public final class ApplyStatusEffectsConsumeEffect extends Record implements ConsumeEffect {
-    private final List<MobEffectInstance> effects;
-    private final float probability;
+public record ApplyStatusEffectsConsumeEffect(List<MobEffectInstance> effects, float probability) implements ConsumeEffect {
     public static final MapCodec<ApplyStatusEffectsConsumeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(MobEffectInstance.CODEC.listOf().fieldOf("effects").forGetter((v0) -> {
             return v0.effects();
@@ -168,11 +166,6 @@ public final class ApplyStatusEffectsConsumeEffect extends Record implements Con
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect.equals(java.lang.Object):boolean");
-    }
-
-    public ApplyStatusEffectsConsumeEffect(List<MobEffectInstance> effects, float probability) {
-        this.effects = effects;
-        this.probability = probability;
     }
 
     public List<MobEffectInstance> effects() {

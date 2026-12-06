@@ -4,10 +4,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/PacketType.class */
-public final class PacketType<T extends Packet<?>> extends Record {
-    private final PacketFlow flow;
-    private final Identifier id;
-
+public record PacketType<T extends Packet<?>>(PacketFlow flow, Identifier id) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -97,11 +94,6 @@ public final class PacketType<T extends Packet<?>> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.PacketType.equals(java.lang.Object):boolean");
-    }
-
-    public PacketType(PacketFlow flow, Identifier id) {
-        this.flow = flow;
-        this.id = id;
     }
 
     public PacketFlow flow() {

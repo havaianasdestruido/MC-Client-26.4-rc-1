@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.PacketType;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundSetPlayerInventoryPacket.class */
-public final class ClientboundSetPlayerInventoryPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final int slot;
-    private final ItemStack contents;
+public record ClientboundSetPlayerInventoryPacket(int slot, ItemStack contents) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSetPlayerInventoryPacket> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, (v0) -> {
         return v0.slot();
     }, ItemStack.OPTIONAL_STREAM_CODEC, (v0) -> {
@@ -153,11 +151,6 @@ public final class ClientboundSetPlayerInventoryPacket extends Record implements
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundSetPlayerInventoryPacket(int slot, ItemStack contents) {
-        this.slot = slot;
-        this.contents = contents;
     }
 
     public int slot() {

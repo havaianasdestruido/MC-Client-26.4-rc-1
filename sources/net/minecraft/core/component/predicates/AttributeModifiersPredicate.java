@@ -19,8 +19,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/AttributeModifiersPredicate.class */
-public final class AttributeModifiersPredicate extends Record implements SingleComponentItemPredicate<ItemAttributeModifiers> {
-    private final Optional<CollectionPredicate<ItemAttributeModifiers.Entry, EntryPredicate>> modifiers;
+public record AttributeModifiersPredicate(Optional<CollectionPredicate<ItemAttributeModifiers.Entry, EntryPredicate>> modifiers) implements SingleComponentItemPredicate<ItemAttributeModifiers> {
     public static final Codec<AttributeModifiersPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(CollectionPredicate.codec(EntryPredicate.CODEC).optionalFieldOf("modifiers").forGetter((v0) -> {
             return v0.modifiers();
@@ -163,21 +162,12 @@ public final class AttributeModifiersPredicate extends Record implements SingleC
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.AttributeModifiersPredicate.equals(java.lang.Object):boolean");
     }
 
-    public AttributeModifiersPredicate(Optional<CollectionPredicate<ItemAttributeModifiers.Entry, EntryPredicate>> modifiers) {
-        this.modifiers = modifiers;
-    }
-
     public Optional<CollectionPredicate<ItemAttributeModifiers.Entry, EntryPredicate>> modifiers() {
         return this.modifiers;
     }
 
     /* loaded from: client (1).jar:net/minecraft/core/component/predicates/AttributeModifiersPredicate$EntryPredicate.class */
-    public static final class EntryPredicate extends Record implements Predicate<ItemAttributeModifiers.Entry> {
-        private final Optional<HolderSet<Attribute>> attribute;
-        private final Optional<Identifier> id;
-        private final MinMaxBounds.Doubles amount;
-        private final Optional<AttributeModifier.Operation> operation;
-        private final Optional<EquipmentSlotGroup> slot;
+    public record EntryPredicate(Optional<HolderSet<Attribute>> attribute, Optional<Identifier> id, MinMaxBounds.Doubles amount, Optional<AttributeModifier.Operation> operation, Optional<EquipmentSlotGroup> slot) implements Predicate<ItemAttributeModifiers.Entry> {
         public static final Codec<EntryPredicate> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(RegistryCodecs.holderSet(Registries.ATTRIBUTE).optionalFieldOf("attribute").forGetter((v0) -> {
                 return v0.attribute();
@@ -329,14 +319,6 @@ public final class AttributeModifiersPredicate extends Record implements SingleC
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.AttributeModifiersPredicate.EntryPredicate.equals(java.lang.Object):boolean");
-        }
-
-        public EntryPredicate(Optional<HolderSet<Attribute>> attribute, Optional<Identifier> id, MinMaxBounds.Doubles amount, Optional<AttributeModifier.Operation> operation, Optional<EquipmentSlotGroup> slot) {
-            this.attribute = attribute;
-            this.id = id;
-            this.amount = amount;
-            this.operation = operation;
-            this.slot = slot;
         }
 
         public Optional<HolderSet<Attribute>> attribute() {

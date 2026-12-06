@@ -142,7 +142,7 @@ public class LinkFileSystem extends FileSystem {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/packs/linkfs/LinkFileSystem$DirectoryEntry.class */
-    public static final class DirectoryEntry extends Record {
+    public static final class DirectoryEntry {
         private final Map<String, DirectoryEntry> children;
         private final Map<String, Path> files;
 

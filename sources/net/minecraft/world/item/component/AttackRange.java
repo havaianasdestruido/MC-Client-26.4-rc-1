@@ -27,13 +27,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/AttackRange.class */
-public final class AttackRange extends Record {
-    private final float minReach;
-    private final float maxReach;
-    private final float minCreativeReach;
-    private final float maxCreativeReach;
-    private final float hitboxMargin;
-    private final float mobFactor;
+public record AttackRange(float minReach, float maxReach, float minCreativeReach, float maxCreativeReach, float hitboxMargin, float mobFactor) {
     public static final Codec<AttackRange> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.floatRange(0.0f, 64.0f).optionalFieldOf("min_reach", Float.valueOf(0.0f)).forGetter((v0) -> {
             return v0.minReach();
@@ -201,15 +195,6 @@ public final class AttackRange extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.AttackRange.equals(java.lang.Object):boolean");
-    }
-
-    public AttackRange(float minReach, float maxReach, float minCreativeReach, float maxCreativeReach, float hitboxMargin, float mobFactor) {
-        this.minReach = minReach;
-        this.maxReach = maxReach;
-        this.minCreativeReach = minCreativeReach;
-        this.maxCreativeReach = maxCreativeReach;
-        this.hitboxMargin = hitboxMargin;
-        this.mobFactor = mobFactor;
     }
 
     public float minReach() {

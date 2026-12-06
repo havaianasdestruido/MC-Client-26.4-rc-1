@@ -9,8 +9,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.AggregateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/storage/loot/providers/number/floats/Length.class */
-public final class Length extends Record implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
-    private final HolderSet<ContextFloatProvider> inputs;
+public record Length(HolderSet<ContextFloatProvider> inputs) implements ContextFloatProvider, AggregateProvider<ContextFloatProvider> {
     public static final MapCodec<Length> MAP_CODEC = AggregateProvider.mapCodec(ContextFloatProviders.LIST_CODEC, Length::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -147,10 +146,6 @@ public final class Length extends Record implements ContextFloatProvider, Aggreg
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.storage.loot.providers.number.floats.Length.equals(java.lang.Object):boolean");
-    }
-
-    public Length(HolderSet<ContextFloatProvider> inputs) {
-        this.inputs = inputs;
     }
 
     @Override // net.minecraft.world.level.storage.loot.providers.number.AggregateProvider

@@ -4,13 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/RectGizmo.class */
-public final class RectGizmo extends Record implements Gizmo {
-    private final Vec3 a;
-    private final Vec3 b;
-    private final Vec3 c;
-    private final Vec3 d;
-    private final GizmoStyle style;
-
+public record RectGizmo(Vec3 a, Vec3 b, Vec3 c, Vec3 d, GizmoStyle style) implements Gizmo {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,14 +139,6 @@ public final class RectGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.RectGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public RectGizmo(Vec3 a, Vec3 b, Vec3 c, Vec3 d, GizmoStyle style) {
-        this.a = a;
-        this.b = b;
-        this.c = c;
-        this.d = d;
-        this.style = style;
     }
 
     public Vec3 a() {

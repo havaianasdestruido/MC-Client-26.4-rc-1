@@ -36,20 +36,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.FluidState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/GeodeFeature.class */
-public final class GeodeFeature extends Record implements Feature {
-    private final GeodeBlockSettings blockSettings;
-    private final GeodeLayerSettings layerSettings;
-    private final GeodeCrackSettings crackSettings;
-    private final double usePotentialPlacementsChance;
-    private final double useAlternateLayer0Chance;
-    private final boolean placementsRequireLayer0Alternate;
-    private final IntProvider outerWallDistance;
-    private final IntProvider distributionPoints;
-    private final IntProvider pointOffset;
-    private final int minGenOffset;
-    private final int maxGenOffset;
-    private final double noiseMultiplier;
-    private final int invalidBlocksThreshold;
+public record GeodeFeature(GeodeBlockSettings blockSettings, GeodeLayerSettings layerSettings, GeodeCrackSettings crackSettings, double usePotentialPlacementsChance, double useAlternateLayer0Chance, boolean placementsRequireLayer0Alternate, IntProvider outerWallDistance, IntProvider distributionPoints, IntProvider pointOffset, int minGenOffset, int maxGenOffset, double noiseMultiplier, int invalidBlocksThreshold) implements Feature {
     private static final NormalNoise NOISE_PARAMETERS = NormalNoise.createParity(-4, 1.0d);
     public static final Codec<Double> CHANCE_RANGE = Codec.doubleRange((double) RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE, 1.0d);
     public static final MapCodec<GeodeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> {
@@ -219,22 +206,6 @@ public final class GeodeFeature extends Record implements Feature {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.GeodeFeature.equals(java.lang.Object):boolean");
-    }
-
-    public GeodeFeature(GeodeBlockSettings blockSettings, GeodeLayerSettings layerSettings, GeodeCrackSettings crackSettings, double usePotentialPlacementsChance, double useAlternateLayer0Chance, boolean placementsRequireLayer0Alternate, IntProvider outerWallDistance, IntProvider distributionPoints, IntProvider pointOffset, int minGenOffset, int maxGenOffset, double noiseMultiplier, int invalidBlocksThreshold) {
-        this.blockSettings = blockSettings;
-        this.layerSettings = layerSettings;
-        this.crackSettings = crackSettings;
-        this.usePotentialPlacementsChance = usePotentialPlacementsChance;
-        this.useAlternateLayer0Chance = useAlternateLayer0Chance;
-        this.placementsRequireLayer0Alternate = placementsRequireLayer0Alternate;
-        this.outerWallDistance = outerWallDistance;
-        this.distributionPoints = distributionPoints;
-        this.pointOffset = pointOffset;
-        this.minGenOffset = minGenOffset;
-        this.maxGenOffset = maxGenOffset;
-        this.noiseMultiplier = noiseMultiplier;
-        this.invalidBlocksThreshold = invalidBlocksThreshold;
     }
 
     public GeodeBlockSettings blockSettings() {

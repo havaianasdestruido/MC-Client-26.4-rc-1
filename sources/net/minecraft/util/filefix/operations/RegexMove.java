@@ -11,10 +11,7 @@ import net.minecraft.util.filefix.FileFixUtil;
 import net.minecraft.util.worldupdate.UpgradeProgress;
 
 /* loaded from: client (1).jar:net/minecraft/util/filefix/operations/RegexMove.class */
-public final class RegexMove extends Record implements FileFixOperation {
-    private final Pattern fromPattern;
-    private final String toReplacement;
-
+public record RegexMove(Pattern fromPattern, String toReplacement) implements FileFixOperation {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -149,11 +146,6 @@ public final class RegexMove extends Record implements FileFixOperation {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.filefix.operations.RegexMove.equals(java.lang.Object):boolean");
-    }
-
-    public RegexMove(Pattern fromPattern, String toReplacement) {
-        this.fromPattern = fromPattern;
-        this.toReplacement = toReplacement;
     }
 
     public Pattern fromPattern() {

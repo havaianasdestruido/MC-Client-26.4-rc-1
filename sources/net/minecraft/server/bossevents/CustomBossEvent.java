@@ -184,17 +184,7 @@ public class CustomBossEvent extends ServerBossEvent {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/bossevents/CustomBossEvent$Packed.class */
-    public static final class Packed extends Record {
-        private final Component name;
-        private final boolean visible;
-        private final int value;
-        private final int max;
-        private final BossEvent.BossBarColor color;
-        private final BossEvent.BossBarOverlay overlay;
-        private final boolean darkenScreen;
-        private final boolean playBossMusic;
-        private final boolean createWorldFog;
-        private final Set<UUID> players;
+    public record Packed(Component name, boolean visible, int value, int max, BossEvent.BossBarColor color, BossEvent.BossBarOverlay overlay, boolean darkenScreen, boolean playBossMusic, boolean createWorldFog, Set<UUID> players) {
         public static final Codec<Packed> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(ComponentSerialization.CODEC.fieldOf(NbtUtils.LEGACY_BLOCK_STATE_ID_TAG).forGetter((v0) -> {
                 return v0.name();
@@ -358,19 +348,6 @@ public class CustomBossEvent extends ServerBossEvent {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.bossevents.CustomBossEvent.Packed.equals(java.lang.Object):boolean");
-        }
-
-        public Packed(Component name, boolean visible, int value, int max, BossEvent.BossBarColor color, BossEvent.BossBarOverlay overlay, boolean darkenScreen, boolean playBossMusic, boolean createWorldFog, Set<UUID> players) {
-            this.name = name;
-            this.visible = visible;
-            this.value = value;
-            this.max = max;
-            this.color = color;
-            this.overlay = overlay;
-            this.darkenScreen = darkenScreen;
-            this.playBossMusic = playBossMusic;
-            this.createWorldFog = createWorldFog;
-            this.players = players;
         }
 
         public Component name() {

@@ -80,12 +80,7 @@ public class ItemCombinerMenuSlotDefinition {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/inventory/ItemCombinerMenuSlotDefinition$SlotDefinition.class */
-    public static final class SlotDefinition extends Record {
-        private final int slotIndex;
-        private final int x;
-        private final int y;
-        private final Predicate<ItemStack> mayPlace;
-        private final Slot.Section section;
+    public record SlotDefinition(int slotIndex, int x, int y, Predicate<ItemStack> mayPlace, Slot.Section section) {
         private static final SlotDefinition EMPTY = new SlotDefinition(0, 0, 0, itemStack -> {
             return true;
         }, Slot.Section.INPUT);
@@ -227,14 +222,6 @@ public class ItemCombinerMenuSlotDefinition {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.inventory.ItemCombinerMenuSlotDefinition.SlotDefinition.equals(java.lang.Object):boolean");
-        }
-
-        public SlotDefinition(int slotIndex, int x, int y, Predicate<ItemStack> mayPlace, Slot.Section section) {
-            this.slotIndex = slotIndex;
-            this.x = x;
-            this.y = y;
-            this.mayPlace = mayPlace;
-            this.section = section;
         }
 
         public int slotIndex() {

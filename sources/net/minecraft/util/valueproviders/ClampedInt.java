@@ -7,10 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
 
 /* loaded from: client (1).jar:net/minecraft/util/valueproviders/ClampedInt.class */
-public final class ClampedInt extends Record implements IntProvider {
-    private final IntProvider source;
-    private final int minInclusive;
-    private final int maxInclusive;
+public record ClampedInt(IntProvider source, int minInclusive, int maxInclusive) implements IntProvider {
     public static final MapCodec<ClampedInt> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(IntProviders.CODEC.fieldOf("source").forGetter((v0) -> {
             return v0.source();
@@ -164,12 +161,6 @@ public final class ClampedInt extends Record implements IntProvider {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.valueproviders.ClampedInt.equals(java.lang.Object):boolean");
-    }
-
-    public ClampedInt(IntProvider source, int minInclusive, int maxInclusive) {
-        this.source = source;
-        this.minInclusive = minInclusive;
-        this.maxInclusive = maxInclusive;
     }
 
     public IntProvider source() {

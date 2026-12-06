@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/BindGroupLayout.class */
-public final class BindGroupLayout extends Record {
+public final class BindGroupLayout {
     private final List<UniformDescription> uniforms;
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
@@ -207,11 +207,7 @@ public final class BindGroupLayout extends Record {
     }
 
     /* loaded from: client (1).jar:com/mojang/renderpearl/api/pipeline/BindGroupLayout$UniformDescription.class */
-    public static final class UniformDescription extends Record {
-        private final String name;
-        private final UniformType type;
-        private final GpuFormat gpuFormat;
-
+    public record UniformDescription(String name, UniformType type, GpuFormat gpuFormat) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -349,12 +345,6 @@ public final class BindGroupLayout extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.api.pipeline.BindGroupLayout.UniformDescription.equals(java.lang.Object):boolean");
-        }
-
-        public UniformDescription(String name, UniformType type, GpuFormat gpuFormat) {
-            this.name = name;
-            this.type = type;
-            this.gpuFormat = gpuFormat;
         }
 
         public String name() {

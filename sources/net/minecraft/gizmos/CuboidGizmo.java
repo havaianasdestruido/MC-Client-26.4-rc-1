@@ -5,11 +5,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/gizmos/CuboidGizmo.class */
-public final class CuboidGizmo extends Record implements Gizmo {
-    private final AABB aabb;
-    private final GizmoStyle style;
-    private final boolean coloredCornerStroke;
-
+public record CuboidGizmo(AABB aabb, GizmoStyle style, boolean coloredCornerStroke) implements Gizmo {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -144,12 +140,6 @@ public final class CuboidGizmo extends Record implements Gizmo {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.gizmos.CuboidGizmo.equals(java.lang.Object):boolean");
-    }
-
-    public CuboidGizmo(AABB aabb, GizmoStyle style, boolean coloredCornerStroke) {
-        this.aabb = aabb;
-        this.style = style;
-        this.coloredCornerStroke = coloredCornerStroke;
     }
 
     public AABB aabb() {

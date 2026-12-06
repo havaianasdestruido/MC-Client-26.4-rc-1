@@ -7,8 +7,7 @@ import net.minecraft.nbt.StreamTagVisitor;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/IntTag.class */
-public final class IntTag extends Record implements NumericTag {
-    private final int value;
+public record IntTag(int value) implements NumericTag {
     private static final int SELF_SIZE_IN_BYTES = 12;
     public static final TagType<IntTag> TYPE = new TagType.StaticSize<IntTag>() { // from class: net.minecraft.nbt.IntTag.1
         @Override // net.minecraft.nbt.TagType
@@ -155,9 +154,6 @@ public final class IntTag extends Record implements NumericTag {
     }
 
     @Deprecated(forRemoval = true)
-    public IntTag(int value) {
-        this.value = value;
-    }
 
     public static IntTag valueOf(final int i) {
         if (i >= -128 && i <= 1024) {

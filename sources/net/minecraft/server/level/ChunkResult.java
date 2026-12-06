@@ -38,9 +38,7 @@ public interface ChunkResult<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ChunkResult$Success.class */
-    public static final class Success<T> extends Record implements ChunkResult<T> {
-        private final T value;
-
+    public record Success<T>(T value) implements ChunkResult<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -180,10 +178,6 @@ public interface ChunkResult<T> {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ChunkResult.Success.equals(java.lang.Object):boolean");
         }
 
-        public Success(T value) {
-            this.value = value;
-        }
-
         public T value() {
             return this.value;
         }
@@ -221,9 +215,7 @@ public interface ChunkResult<T> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ChunkResult$Fail.class */
-    public static final class Fail<T> extends Record implements ChunkResult<T> {
-        private final Supplier<String> error;
-
+    public record Fail<T>(Supplier<String> error) implements ChunkResult<T> {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -361,10 +353,6 @@ public interface ChunkResult<T> {
                 r2 = 0
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ChunkResult.Fail.equals(java.lang.Object):boolean");
-        }
-
-        public Fail(Supplier<String> error) {
-            this.error = error;
         }
 
         public Supplier<String> error() {

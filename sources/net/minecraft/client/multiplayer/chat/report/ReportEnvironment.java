@@ -7,10 +7,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 
 /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/ReportEnvironment.class */
-public final class ReportEnvironment extends Record {
-    private final String clientVersion;
-    private final Server server;
-
+public record ReportEnvironment(String clientVersion, Server server) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,11 +144,6 @@ public final class ReportEnvironment extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.ReportEnvironment.equals(java.lang.Object):boolean");
     }
 
-    public ReportEnvironment(String clientVersion, Server server) {
-        this.clientVersion = clientVersion;
-        this.server = server;
-    }
-
     public String clientVersion() {
         return this.clientVersion;
     }
@@ -211,9 +203,7 @@ public final class ReportEnvironment extends Record {
     public interface Server {
 
         /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/ReportEnvironment$Server$ThirdParty.class */
-        public static final class ThirdParty extends Record implements Server {
-            private final String ip;
-
+        public record ThirdParty(String ip) implements Server {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -341,20 +331,13 @@ public final class ReportEnvironment extends Record {
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.ReportEnvironment.Server.ThirdParty.equals(java.lang.Object):boolean");
             }
 
-            public ThirdParty(String ip) {
-                this.ip = ip;
-            }
-
             public String ip() {
                 return this.ip;
             }
         }
 
         /* loaded from: client (1).jar:net/minecraft/client/multiplayer/chat/report/ReportEnvironment$Server$Realm.class */
-        public static final class Realm extends Record implements Server {
-            private final long realmId;
-            private final int slotId;
-
+        public record Realm(long realmId, int slotId) implements Server {
             /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
                 jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
                 	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -480,11 +463,6 @@ public final class ReportEnvironment extends Record {
                     r2 = -1
                 */
                 throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.multiplayer.chat.report.ReportEnvironment.Server.Realm.equals(java.lang.Object):boolean");
-            }
-
-            public Realm(long realmId, int slotId) {
-                this.realmId = realmId;
-                this.slotId = slotId;
             }
 
             public long realmId() {

@@ -8,13 +8,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/render/TextureSetup.class */
-public final class TextureSetup extends Record {
-    private final GpuTextureView texure0;
-    private final GpuTextureView texure1;
-    private final GpuTextureView texure2;
-    private final GpuSampler sampler0;
-    private final GpuSampler sampler1;
-    private final GpuSampler sampler2;
+public record TextureSetup(GpuTextureView texure0, GpuTextureView texure1, GpuTextureView texure2, GpuSampler sampler0, GpuSampler sampler1, GpuSampler sampler2) {
     private static final TextureSetup NO_TEXTURE_SETUP = new TextureSetup(null, null, null, null, null, null);
     private static int sortKeySeed;
 
@@ -152,15 +146,6 @@ public final class TextureSetup extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.render.TextureSetup.equals(java.lang.Object):boolean");
-    }
-
-    public TextureSetup(GpuTextureView texure0, GpuTextureView texure1, GpuTextureView texure2, GpuSampler sampler0, GpuSampler sampler1, GpuSampler sampler2) {
-        this.texure0 = texure0;
-        this.texure1 = texure1;
-        this.texure2 = texure2;
-        this.sampler0 = sampler0;
-        this.sampler1 = sampler1;
-        this.sampler2 = sampler2;
     }
 
     public GpuTextureView texure0() {

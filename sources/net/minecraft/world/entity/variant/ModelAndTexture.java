@@ -9,10 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/variant/ModelAndTexture.class */
-public final class ModelAndTexture<T> extends Record {
-    private final T model;
-    private final ClientAsset.ResourceTexture asset;
-
+public record ModelAndTexture<T>(T model, ClientAsset.ResourceTexture asset) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -147,11 +144,6 @@ public final class ModelAndTexture<T> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.variant.ModelAndTexture.equals(java.lang.Object):boolean");
-    }
-
-    public ModelAndTexture(T model, ClientAsset.ResourceTexture asset) {
-        this.model = model;
-        this.asset = asset;
     }
 
     public T model() {

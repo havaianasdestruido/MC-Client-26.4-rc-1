@@ -12,11 +12,7 @@ import org.joml.Matrix3x2fc;
 import org.joml.Matrix4f;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/GlyphRenderState.class */
-public final class GlyphRenderState extends Record implements GuiElementRenderState {
-    private final Matrix3x2fc pose;
-    private final TextRenderable renderable;
-    private final ScreenRectangle scissorArea;
-
+public record GlyphRenderState(Matrix3x2fc pose, TextRenderable renderable, ScreenRectangle scissorArea) implements GuiElementRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -151,12 +147,6 @@ public final class GlyphRenderState extends Record implements GuiElementRenderSt
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.GlyphRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GlyphRenderState(Matrix3x2fc pose, TextRenderable renderable, ScreenRectangle scissorArea) {
-        this.pose = pose;
-        this.renderable = renderable;
-        this.scissorArea = scissorArea;
     }
 
     public Matrix3x2fc pose() {

@@ -42,7 +42,7 @@ public class DownloadQueue implements AutoCloseable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadQueue$FileInfoEntry.class */
-    public static final class FileInfoEntry extends Record {
+    public static final class FileInfoEntry {
         private final String name;
         private final long size;
         public static final Codec<FileInfoEntry> CODEC = RecordCodecBuilder.create(i -> {
@@ -209,7 +209,7 @@ public class DownloadQueue implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadQueue$LogEntry.class */
-    private static final class LogEntry extends Record {
+    private static final class LogEntry {
         private final UUID id;
         private final String url;
         private final Instant time;
@@ -398,10 +398,7 @@ public class DownloadQueue implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadQueue$BatchResult.class */
-    public static final class BatchResult extends Record {
-        private final Map<UUID, Path> downloaded;
-        private final Set<UUID> failed;
-
+    public record BatchResult(Map<UUID, Path> downloaded, Set<UUID> failed) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -541,11 +538,6 @@ public class DownloadQueue implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.server.DownloadQueue.BatchResult.equals(java.lang.Object):boolean");
         }
 
-        public BatchResult(Map<UUID, Path> downloaded, Set<UUID> failed) {
-            this.downloaded = downloaded;
-            this.failed = failed;
-        }
-
         public Map<UUID, Path> downloaded() {
             return this.downloaded;
         }
@@ -560,10 +552,7 @@ public class DownloadQueue implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadQueue$DownloadRequest.class */
-    public static final class DownloadRequest extends Record {
-        private final URL url;
-        private final HashCode hash;
-
+    public record DownloadRequest(URL url, HashCode hash) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -703,11 +692,6 @@ public class DownloadQueue implements AutoCloseable {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.server.DownloadQueue.DownloadRequest.equals(java.lang.Object):boolean");
         }
 
-        public DownloadRequest(URL url, HashCode hash) {
-            this.url = url;
-            this.hash = hash;
-        }
-
         public URL url() {
             return this.url;
         }
@@ -718,13 +702,7 @@ public class DownloadQueue implements AutoCloseable {
     }
 
     /* loaded from: client (1).jar:net/minecraft/client/resources/server/DownloadQueue$BatchConfig.class */
-    public static final class BatchConfig extends Record {
-        private final HashFunction hashFunction;
-        private final int maxSize;
-        private final Map<String, String> headers;
-        private final Proxy proxy;
-        private final HttpUtil.DownloadProgressListener listener;
-
+    public record BatchConfig(HashFunction hashFunction, int maxSize, Map<String, String> headers, Proxy proxy, HttpUtil.DownloadProgressListener listener) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -862,14 +840,6 @@ public class DownloadQueue implements AutoCloseable {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.server.DownloadQueue.BatchConfig.equals(java.lang.Object):boolean");
-        }
-
-        public BatchConfig(HashFunction hashFunction, int maxSize, Map<String, String> headers, Proxy proxy, HttpUtil.DownloadProgressListener listener) {
-            this.hashFunction = hashFunction;
-            this.maxSize = maxSize;
-            this.headers = headers;
-            this.proxy = proxy;
-            this.listener = listener;
         }
 
         public HashFunction hashFunction() {

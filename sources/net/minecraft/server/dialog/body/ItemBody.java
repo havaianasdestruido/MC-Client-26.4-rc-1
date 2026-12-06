@@ -10,13 +10,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/body/ItemBody.class */
-public final class ItemBody extends Record implements DialogBody {
-    private final ItemStackTemplate item;
-    private final Optional<PlainMessage> description;
-    private final boolean showDecorations;
-    private final boolean showTooltip;
-    private final int width;
-    private final int height;
+public record ItemBody(ItemStackTemplate item, Optional<PlainMessage> description, boolean showDecorations, boolean showTooltip, int width, int height) implements DialogBody {
     public static final MapCodec<ItemBody> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ItemStackTemplate.CODEC.fieldOf(DecoratedPotBlockEntity.TAG_ITEM).forGetter((v0) -> {
             return v0.item();
@@ -169,15 +163,6 @@ public final class ItemBody extends Record implements DialogBody {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.body.ItemBody.equals(java.lang.Object):boolean");
-    }
-
-    public ItemBody(ItemStackTemplate item, Optional<PlainMessage> description, boolean showDecorations, boolean showTooltip, int width, int height) {
-        this.item = item;
-        this.description = description;
-        this.showDecorations = showDecorations;
-        this.showTooltip = showTooltip;
-        this.width = width;
-        this.height = height;
     }
 
     public ItemStackTemplate item() {

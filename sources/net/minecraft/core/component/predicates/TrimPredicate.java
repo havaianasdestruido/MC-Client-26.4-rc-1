@@ -14,9 +14,7 @@ import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.item.equipment.trim.TrimPattern;
 
 /* loaded from: client (1).jar:net/minecraft/core/component/predicates/TrimPredicate.class */
-public final class TrimPredicate extends Record implements SingleComponentItemPredicate<ArmorTrim> {
-    private final Optional<HolderSet<TrimMaterial>> material;
-    private final Optional<HolderSet<TrimPattern>> pattern;
+public record TrimPredicate(Optional<HolderSet<TrimMaterial>> material, Optional<HolderSet<TrimPattern>> pattern) implements SingleComponentItemPredicate<ArmorTrim> {
     public static final Codec<TrimPredicate> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(RegistryCodecs.holderSet(Registries.TRIM_MATERIAL).optionalFieldOf("material").forGetter((v0) -> {
             return v0.material();
@@ -159,11 +157,6 @@ public final class TrimPredicate extends Record implements SingleComponentItemPr
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.core.component.predicates.TrimPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public TrimPredicate(Optional<HolderSet<TrimMaterial>> material, Optional<HolderSet<TrimPattern>> pattern) {
-        this.material = material;
-        this.pattern = pattern;
     }
 
     public Optional<HolderSet<TrimMaterial>> material() {

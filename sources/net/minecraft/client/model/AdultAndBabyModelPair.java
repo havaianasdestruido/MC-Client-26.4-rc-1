@@ -3,10 +3,7 @@ package net.minecraft.client.model;
 import net.minecraft.client.model.Model;
 
 /* loaded from: client (1).jar:net/minecraft/client/model/AdultAndBabyModelPair.class */
-public final class AdultAndBabyModelPair<T extends Model<?>> extends Record {
-    private final T adultModel;
-    private final T babyModel;
-
+public record AdultAndBabyModelPair<T extends Model<?>>(T adultModel, T babyModel) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -141,11 +138,6 @@ public final class AdultAndBabyModelPair<T extends Model<?>> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.model.AdultAndBabyModelPair.equals(java.lang.Object):boolean");
-    }
-
-    public AdultAndBabyModelPair(T adultModel, T babyModel) {
-        this.adultModel = adultModel;
-        this.babyModel = babyModel;
     }
 
     public T adultModel() {

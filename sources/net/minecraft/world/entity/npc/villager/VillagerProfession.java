@@ -23,14 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 /* loaded from: client (1).jar:net/minecraft/world/entity/npc/villager/VillagerProfession.class */
-public final class VillagerProfession extends Record {
-    private final Component name;
-    private final Predicate<Holder<PoiType>> heldJobSite;
-    private final Predicate<Holder<PoiType>> acquirableJobSite;
-    private final ImmutableSet<Item> requestedItems;
-    private final ImmutableSet<Block> secondaryPoi;
-    private final SoundEvent workSound;
-    private final Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel;
+public record VillagerProfession(Component name, Predicate<Holder<PoiType>> heldJobSite, Predicate<Holder<PoiType>> acquirableJobSite, ImmutableSet<Item> requestedItems, ImmutableSet<Block> secondaryPoi, SoundEvent workSound, Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel) {
     public static final Predicate<Holder<PoiType>> ALL_ACQUIRABLE_JOBS = holder -> {
         return holder.is(PoiTypeTags.ACQUIRABLE_JOB_SITE);
     };
@@ -184,16 +177,6 @@ public final class VillagerProfession extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.entity.npc.villager.VillagerProfession.equals(java.lang.Object):boolean");
-    }
-
-    public VillagerProfession(Component name, Predicate<Holder<PoiType>> heldJobSite, Predicate<Holder<PoiType>> acquirableJobSite, ImmutableSet<Item> requestedItems, ImmutableSet<Block> secondaryPoi, SoundEvent workSound, Int2ObjectMap<ResourceKey<TradeSet>> tradeSetsByLevel) {
-        this.name = name;
-        this.heldJobSite = heldJobSite;
-        this.acquirableJobSite = acquirableJobSite;
-        this.requestedItems = requestedItems;
-        this.secondaryPoi = secondaryPoi;
-        this.workSound = workSound;
-        this.tradeSetsByLevel = tradeSetsByLevel;
     }
 
     public Component name() {

@@ -8,8 +8,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.server.dialog.action.Action;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/action/CommandTemplate.class */
-public final class CommandTemplate extends Record implements Action {
-    private final ParsedTemplate template;
+public record CommandTemplate(ParsedTemplate template) implements Action {
     public static final MapCodec<CommandTemplate> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(ParsedTemplate.CODEC.fieldOf("template").forGetter((v0) -> {
             return v0.template();
@@ -150,10 +149,6 @@ public final class CommandTemplate extends Record implements Action {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.action.CommandTemplate.equals(java.lang.Object):boolean");
-    }
-
-    public CommandTemplate(ParsedTemplate template) {
-        this.template = template;
     }
 
     public ParsedTemplate template() {

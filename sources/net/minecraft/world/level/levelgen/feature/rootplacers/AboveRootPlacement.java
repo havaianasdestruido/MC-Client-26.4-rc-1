@@ -6,9 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/rootplacers/AboveRootPlacement.class */
-public final class AboveRootPlacement extends Record {
-    private final Holder<BlockStateProvider> aboveRootProvider;
-    private final float aboveRootPlacementChance;
+public record AboveRootPlacement(Holder<BlockStateProvider> aboveRootProvider, float aboveRootPlacementChance) {
     public static final Codec<AboveRootPlacement> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(BlockStateProvider.CODEC.fieldOf("above_root_provider").forGetter(c -> {
             return c.aboveRootProvider;
@@ -153,11 +151,6 @@ public final class AboveRootPlacement extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.rootplacers.AboveRootPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public AboveRootPlacement(Holder<BlockStateProvider> aboveRootProvider, float aboveRootPlacementChance) {
-        this.aboveRootProvider = aboveRootProvider;
-        this.aboveRootPlacementChance = aboveRootPlacementChance;
     }
 
     public Holder<BlockStateProvider> aboveRootProvider() {

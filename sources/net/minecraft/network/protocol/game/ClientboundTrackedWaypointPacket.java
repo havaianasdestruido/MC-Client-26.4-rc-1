@@ -16,9 +16,7 @@ import net.minecraft.world.waypoints.TrackedWaypointManager;
 import net.minecraft.world.waypoints.Waypoint;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/game/ClientboundTrackedWaypointPacket.class */
-public final class ClientboundTrackedWaypointPacket extends Record implements Packet<ClientGamePacketListener> {
-    private final Operation operation;
-    private final TrackedWaypoint waypoint;
+public record ClientboundTrackedWaypointPacket(Operation operation, TrackedWaypoint waypoint) implements Packet<ClientGamePacketListener> {
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundTrackedWaypointPacket> STREAM_CODEC = StreamCodec.composite(Operation.STREAM_CODEC, (v0) -> {
         return v0.operation();
     }, TrackedWaypoint.STREAM_CODEC, (v0) -> {
@@ -159,11 +157,6 @@ public final class ClientboundTrackedWaypointPacket extends Record implements Pa
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ClientboundTrackedWaypointPacket(Operation operation, TrackedWaypoint waypoint) {
-        this.operation = operation;
-        this.waypoint = waypoint;
     }
 
     public Operation operation() {

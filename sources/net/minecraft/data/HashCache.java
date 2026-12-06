@@ -54,7 +54,7 @@ public class HashCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/HashCache$ProviderCache.class */
-    public static final class ProviderCache extends Record {
+    public static final class ProviderCache {
         private final String version;
         private final ImmutableMap<Path, HashCode> data;
 
@@ -276,7 +276,7 @@ public class HashCache {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/HashCache$ProviderCacheBuilder.class */
-    public static final class ProviderCacheBuilder extends Record {
+    public static final class ProviderCacheBuilder {
         private final String version;
         private final ConcurrentMap<Path, HashCode> data;
 
@@ -484,11 +484,7 @@ public class HashCache {
     }
 
     /* loaded from: client (1).jar:net/minecraft/data/HashCache$UpdateResult.class */
-    public static final class UpdateResult extends Record {
-        private final String providerId;
-        private final ProviderCache cache;
-        private final int writes;
-
+    public record UpdateResult(String providerId, ProviderCache cache, int writes) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -626,12 +622,6 @@ public class HashCache {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.data.HashCache.UpdateResult.equals(java.lang.Object):boolean");
-        }
-
-        public UpdateResult(String providerId, ProviderCache cache, int writes) {
-            this.providerId = providerId;
-            this.cache = cache;
-            this.writes = writes;
         }
 
         public String providerId() {

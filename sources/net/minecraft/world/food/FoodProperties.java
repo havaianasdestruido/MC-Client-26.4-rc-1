@@ -17,10 +17,7 @@ import net.minecraft.world.item.component.ConsumableListener;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/food/FoodProperties.class */
-public final class FoodProperties extends Record implements ConsumableListener {
-    private final int nutrition;
-    private final float saturation;
-    private final boolean canAlwaysEat;
+public record FoodProperties(int nutrition, float saturation, boolean canAlwaysEat) implements ConsumableListener {
     public static final Codec<FoodProperties> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("nutrition").forGetter((v0) -> {
             return v0.nutrition();
@@ -176,12 +173,6 @@ public final class FoodProperties extends Record implements ConsumableListener {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.food.FoodProperties.equals(java.lang.Object):boolean");
-    }
-
-    public FoodProperties(int nutrition, float saturation, boolean canAlwaysEat) {
-        this.nutrition = nutrition;
-        this.saturation = saturation;
-        this.canAlwaysEat = canAlwaysEat;
     }
 
     public int nutrition() {

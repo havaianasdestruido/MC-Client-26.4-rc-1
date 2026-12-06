@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/VinesFeature.class */
-public final class VinesFeature extends Record implements Feature {
+public final class VinesFeature implements Feature {
     public static final MapCodec<VinesFeature> CODEC = MapCodec.unit(VinesFeature::new);
 
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM

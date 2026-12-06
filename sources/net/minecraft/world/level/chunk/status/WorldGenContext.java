@@ -8,14 +8,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/status/WorldGenContext.class */
-public final class WorldGenContext extends Record {
-    private final ServerLevel level;
-    private final ChunkGenerator generator;
-    private final StructureTemplateManager structureManager;
-    private final ThreadedLevelLightEngine lightEngine;
-    private final Executor mainThreadExecutor;
-    private final LevelChunk.UnsavedListener unsavedListener;
-
+public record WorldGenContext(ServerLevel level, ChunkGenerator generator, StructureTemplateManager structureManager, ThreadedLevelLightEngine lightEngine, Executor mainThreadExecutor, LevelChunk.UnsavedListener unsavedListener) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,15 +143,6 @@ public final class WorldGenContext extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.status.WorldGenContext.equals(java.lang.Object):boolean");
-    }
-
-    public WorldGenContext(ServerLevel level, ChunkGenerator generator, StructureTemplateManager structureManager, ThreadedLevelLightEngine lightEngine, Executor mainThreadExecutor, LevelChunk.UnsavedListener unsavedListener) {
-        this.level = level;
-        this.generator = generator;
-        this.structureManager = structureManager;
-        this.lightEngine = lightEngine;
-        this.mainThreadExecutor = mainThreadExecutor;
-        this.unsavedListener = unsavedListener;
     }
 
     public ServerLevel level() {

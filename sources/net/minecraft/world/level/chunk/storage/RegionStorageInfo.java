@@ -4,11 +4,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/chunk/storage/RegionStorageInfo.class */
-public final class RegionStorageInfo extends Record {
-    private final String level;
-    private final ResourceKey<Level> dimension;
-    private final String type;
-
+public record RegionStorageInfo(String level, ResourceKey<Level> dimension, String type) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class RegionStorageInfo extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.chunk.storage.RegionStorageInfo.equals(java.lang.Object):boolean");
-    }
-
-    public RegionStorageInfo(String level, ResourceKey<Level> dimension, String type) {
-        this.level = level;
-        this.dimension = dimension;
-        this.type = type;
     }
 
     public String level() {

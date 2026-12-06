@@ -9,8 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/item/properties/numeric/UseDuration.class */
-public final class UseDuration extends Record implements RangeSelectItemModelProperty {
-    private final boolean remaining;
+public record UseDuration(boolean remaining) implements RangeSelectItemModelProperty {
     public static final MapCodec<UseDuration> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Codec.BOOL.optionalFieldOf("remaining", false).forGetter((v0) -> {
             return v0.remaining();
@@ -153,10 +152,6 @@ public final class UseDuration extends Record implements RangeSelectItemModelPro
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.item.properties.numeric.UseDuration.equals(java.lang.Object):boolean");
-    }
-
-    public UseDuration(boolean remaining) {
-        this.remaining = remaining;
     }
 
     public boolean remaining() {

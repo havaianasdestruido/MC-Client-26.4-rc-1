@@ -10,9 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.dialog.action.Action;
 
 /* loaded from: client (1).jar:net/minecraft/server/dialog/action/CustomAll.class */
-public final class CustomAll extends Record implements Action {
-    private final Identifier id;
-    private final Optional<CompoundTag> additions;
+public record CustomAll(Identifier id, Optional<CompoundTag> additions) implements Action {
     public static final MapCodec<CustomAll> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(Identifier.CODEC.fieldOf("id").forGetter((v0) -> {
             return v0.id();
@@ -155,11 +153,6 @@ public final class CustomAll extends Record implements Action {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.dialog.action.CustomAll.equals(java.lang.Object):boolean");
-    }
-
-    public CustomAll(Identifier id, Optional<CompoundTag> additions) {
-        this.id = id;
-        this.additions = additions;
     }
 
     public Identifier id() {

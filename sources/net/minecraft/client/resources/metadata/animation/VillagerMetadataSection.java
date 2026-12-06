@@ -7,8 +7,7 @@ import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.util.StringRepresentable;
 
 /* loaded from: client (1).jar:net/minecraft/client/resources/metadata/animation/VillagerMetadataSection.class */
-public final class VillagerMetadataSection extends Record {
-    private final Hat hat;
+public record VillagerMetadataSection(Hat hat) {
     public static final Codec<VillagerMetadataSection> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(Hat.CODEC.optionalFieldOf(PartNames.HAT, Hat.NONE).forGetter((v0) -> {
             return v0.hat();
@@ -150,10 +149,6 @@ public final class VillagerMetadataSection extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.resources.metadata.animation.VillagerMetadataSection.equals(java.lang.Object):boolean");
-    }
-
-    public VillagerMetadataSection(Hat hat) {
-        this.hat = hat;
     }
 
     public Hat hat() {

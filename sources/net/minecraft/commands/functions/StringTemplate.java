@@ -4,10 +4,7 @@ import com.google.common.collect.ImmutableList;
 import java.util.List;
 
 /* loaded from: client (1).jar:net/minecraft/commands/functions/StringTemplate.class */
-public final class StringTemplate extends Record {
-    private final List<String> segments;
-    private final List<String> variables;
-
+public record StringTemplate(List<String> segments, List<String> variables) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,11 +139,6 @@ public final class StringTemplate extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.commands.functions.StringTemplate.equals(java.lang.Object):boolean");
-    }
-
-    public StringTemplate(List<String> segments, List<String> variables) {
-        this.segments = segments;
-        this.variables = variables;
     }
 
     public List<String> segments() {

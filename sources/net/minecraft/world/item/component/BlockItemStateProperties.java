@@ -20,8 +20,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/BlockItemStateProperties.class */
-public final class BlockItemStateProperties extends Record implements TooltipProvider {
-    private final Map<String, String> properties;
+public record BlockItemStateProperties(Map<String, String> properties) implements TooltipProvider {
     public static final BlockItemStateProperties EMPTY = new BlockItemStateProperties(Map.of());
     public static final Codec<BlockItemStateProperties> CODEC = Codec.unboundedMap(Codec.STRING, Codec.STRING).xmap(BlockItemStateProperties::new, (v0) -> {
         return v0.properties();
@@ -165,10 +164,6 @@ public final class BlockItemStateProperties extends Record implements TooltipPro
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.BlockItemStateProperties.equals(java.lang.Object):boolean");
-    }
-
-    public BlockItemStateProperties(Map<String, String> properties) {
-        this.properties = properties;
     }
 
     public Map<String, String> properties() {

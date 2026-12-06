@@ -15,9 +15,7 @@ import net.minecraft.server.network.LegacyProtocolUtils;
 import net.minecraft.world.entity.TamableAnimal;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/util/dx/IID.class */
-public final class IID extends Record {
-    private final long first8Bytes;
-    private final long second8Bytes;
+public record IID(long first8Bytes, long second8Bytes) {
     public static final IID IDXGIObject;
     public static final IID IDXGIDeviceSubObject;
     public static final IID IDXGIResource;
@@ -262,11 +260,6 @@ public final class IID extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: com.mojang.renderpearl.util.dx.IID.equals(java.lang.Object):boolean");
-    }
-
-    public IID(long first8Bytes, long second8Bytes) {
-        this.first8Bytes = first8Bytes;
-        this.second8Bytes = second8Bytes;
     }
 
     public long first8Bytes() {

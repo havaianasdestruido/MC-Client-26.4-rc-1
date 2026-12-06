@@ -10,9 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/structure/templatesystem/RandomBlockMatchTest.class */
-public final class RandomBlockMatchTest extends Record implements RuleTest {
-    private final Block block;
-    private final float probability;
+public record RandomBlockMatchTest(Block block, float probability) implements RuleTest {
     public static final MapCodec<RandomBlockMatchTest> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(t -> {
             return t.block;
@@ -157,11 +155,6 @@ public final class RandomBlockMatchTest extends Record implements RuleTest {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockMatchTest.equals(java.lang.Object):boolean");
-    }
-
-    public RandomBlockMatchTest(Block block, float probability) {
-        this.block = block;
-        this.probability = probability;
     }
 
     public Block block() {

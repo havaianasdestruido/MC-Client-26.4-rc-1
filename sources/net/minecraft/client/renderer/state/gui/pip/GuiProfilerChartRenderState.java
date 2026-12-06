@@ -6,16 +6,7 @@ import net.minecraft.util.profiling.ResultField;
 import org.joml.Matrix3x2fc;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/state/gui/pip/GuiProfilerChartRenderState.class */
-public final class GuiProfilerChartRenderState extends Record implements PictureInPictureRenderState {
-    private final Matrix3x2fc pose;
-    private final List<ResultField> chartData;
-    private final int x0;
-    private final int y0;
-    private final int x1;
-    private final int y1;
-    private final ScreenRectangle scissorArea;
-    private final ScreenRectangle bounds;
-
+public record GuiProfilerChartRenderState(Matrix3x2fc pose, List<ResultField> chartData, int x0, int y0, int x1, int y1, ScreenRectangle scissorArea, ScreenRectangle bounds) implements PictureInPictureRenderState {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -150,17 +141,6 @@ public final class GuiProfilerChartRenderState extends Record implements Picture
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.state.gui.pip.GuiProfilerChartRenderState.equals(java.lang.Object):boolean");
-    }
-
-    public GuiProfilerChartRenderState(Matrix3x2fc pose, List<ResultField> chartData, int x0, int y0, int x1, int y1, ScreenRectangle scissorArea, ScreenRectangle bounds) {
-        this.pose = pose;
-        this.chartData = chartData;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x1 = x1;
-        this.y1 = y1;
-        this.scissorArea = scissorArea;
-        this.bounds = bounds;
     }
 
     @Override // net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState

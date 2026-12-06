@@ -100,10 +100,7 @@ public interface ChunkTrackingView {
     }
 
     /* loaded from: client (1).jar:net/minecraft/server/level/ChunkTrackingView$Positioned.class */
-    public static final class Positioned extends Record implements ChunkTrackingView {
-        private final ChunkPos center;
-        private final int viewDistance;
-
+    public record Positioned(ChunkPos center, int viewDistance) implements ChunkTrackingView {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -241,11 +238,6 @@ public interface ChunkTrackingView {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.level.ChunkTrackingView.Positioned.equals(java.lang.Object):boolean");
-        }
-
-        public Positioned(ChunkPos center, int viewDistance) {
-            this.center = center;
-            this.viewDistance = viewDistance;
         }
 
         public ChunkPos center() {

@@ -11,7 +11,7 @@ import org.lwjgl.vulkan.VkPhysicalDevice;
 import org.lwjgl.vulkan.VkPhysicalDeviceFeatures2;
 
 /* loaded from: client (1).jar:com/mojang/renderpearl/backend/vulkan/init/FeatureSet.class */
-public final class FeatureSet extends Record {
+public final class FeatureSet {
     private final String name;
     private final Set<String> extensions;
     private final Set<VulkanFeature> features;

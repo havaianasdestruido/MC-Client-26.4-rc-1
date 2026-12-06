@@ -13,9 +13,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/component/LodestoneTracker.class */
-public final class LodestoneTracker extends Record {
-    private final Optional<GlobalPos> target;
-    private final boolean tracked;
+public record LodestoneTracker(Optional<GlobalPos> target, boolean tracked) {
     public static final Codec<LodestoneTracker> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(GlobalPos.CODEC.optionalFieldOf(JigsawBlockEntity.TARGET).forGetter((v0) -> {
             return v0.target();
@@ -167,11 +165,6 @@ public final class LodestoneTracker extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.component.LodestoneTracker.equals(java.lang.Object):boolean");
-    }
-
-    public LodestoneTracker(Optional<GlobalPos> target, boolean tracked) {
-        this.target = target;
-        this.tracked = tracked;
     }
 
     public Optional<GlobalPos> target() {

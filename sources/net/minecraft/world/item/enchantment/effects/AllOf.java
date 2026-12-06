@@ -32,8 +32,7 @@ public interface AllOf {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/AllOf$EntityEffects.class */
-    public static final class EntityEffects extends Record implements EnchantmentEntityEffect {
-        private final List<EnchantmentEntityEffect> effects;
+    public record EntityEffects(List<EnchantmentEntityEffect> effects) implements EnchantmentEntityEffect {
         public static final MapCodec<EntityEffects> CODEC = AllOf.codec(EnchantmentEntityEffect.CODEC, EntityEffects::new, (v0) -> {
             return v0.effects();
         });
@@ -177,10 +176,6 @@ public interface AllOf {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.AllOf.EntityEffects.equals(java.lang.Object):boolean");
         }
 
-        public EntityEffects(List<EnchantmentEntityEffect> effects) {
-            this.effects = effects;
-        }
-
         public List<EnchantmentEntityEffect> effects() {
             return this.effects;
         }
@@ -199,8 +194,7 @@ public interface AllOf {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/AllOf$LocationBasedEffects.class */
-    public static final class LocationBasedEffects extends Record implements EnchantmentLocationBasedEffect {
-        private final List<EnchantmentLocationBasedEffect> effects;
+    public record LocationBasedEffects(List<EnchantmentLocationBasedEffect> effects) implements EnchantmentLocationBasedEffect {
         public static final MapCodec<LocationBasedEffects> CODEC = AllOf.codec(EnchantmentLocationBasedEffect.CODEC, LocationBasedEffects::new, (v0) -> {
             return v0.effects();
         });
@@ -344,10 +338,6 @@ public interface AllOf {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.AllOf.LocationBasedEffects.equals(java.lang.Object):boolean");
         }
 
-        public LocationBasedEffects(List<EnchantmentLocationBasedEffect> effects) {
-            this.effects = effects;
-        }
-
         public List<EnchantmentLocationBasedEffect> effects() {
             return this.effects;
         }
@@ -373,8 +363,7 @@ public interface AllOf {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/enchantment/effects/AllOf$ValueEffects.class */
-    public static final class ValueEffects extends Record implements EnchantmentValueEffect {
-        private final List<EnchantmentValueEffect> effects;
+    public record ValueEffects(List<EnchantmentValueEffect> effects) implements EnchantmentValueEffect {
         public static final MapCodec<ValueEffects> CODEC = AllOf.codec(EnchantmentValueEffect.CODEC, ValueEffects::new, (v0) -> {
             return v0.effects();
         });
@@ -516,10 +505,6 @@ public interface AllOf {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.enchantment.effects.AllOf.ValueEffects.equals(java.lang.Object):boolean");
-        }
-
-        public ValueEffects(List<EnchantmentValueEffect> effects) {
-            this.effects = effects;
         }
 
         public List<EnchantmentValueEffect> effects() {

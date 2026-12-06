@@ -52,9 +52,7 @@ public interface CraftingRecipe extends Recipe<CraftingInput> {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/item/crafting/CraftingRecipe$CraftingBookInfo.class */
-    public static final class CraftingBookInfo extends Record implements Recipe.BookInfo<CraftingBookCategory> {
-        private final CraftingBookCategory category;
-        private final String group;
+    public record CraftingBookInfo(CraftingBookCategory category, String group) implements Recipe.BookInfo<CraftingBookCategory> {
         public static final MapCodec<CraftingBookInfo> MAP_CODEC = Recipe.BookInfo.mapCodec(CraftingBookCategory.CODEC, CraftingBookCategory.MISC, CraftingBookInfo::new);
         public static final StreamCodec<RegistryFriendlyByteBuf, CraftingBookInfo> STREAM_CODEC = Recipe.BookInfo.streamCodec(CraftingBookCategory.STREAM_CODEC, CraftingBookInfo::new);
 
@@ -195,11 +193,6 @@ public interface CraftingRecipe extends Recipe<CraftingInput> {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.CraftingRecipe.CraftingBookInfo.equals(java.lang.Object):boolean");
-        }
-
-        public CraftingBookInfo(CraftingBookCategory category, String group) {
-            this.category = category;
-            this.group = group;
         }
 
         /* JADX WARN: Can't rename method to resolve collision */

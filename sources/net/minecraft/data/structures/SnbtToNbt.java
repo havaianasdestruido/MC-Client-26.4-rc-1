@@ -63,7 +63,7 @@ public class SnbtToNbt implements DataProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/data/structures/SnbtToNbt$TaskResult.class */
-    public static final class TaskResult extends Record {
+    public static final class TaskResult {
         private final String name;
         private final byte[] payload;
         private final HashCode hash;

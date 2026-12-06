@@ -7,8 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /* loaded from: client (1).jar:net/minecraft/advancements/predicates/entity/DistanceToPlayerPredicate.class */
-public final class DistanceToPlayerPredicate extends Record implements EntitySubPredicate {
-    private final DistancePredicate distance;
+public record DistanceToPlayerPredicate(DistancePredicate distance) implements EntitySubPredicate {
     public static final Codec<DistanceToPlayerPredicate> CODEC = DistancePredicate.CODEC.xmap(DistanceToPlayerPredicate::new, (v0) -> {
         return v0.distance();
     });
@@ -147,10 +146,6 @@ public final class DistanceToPlayerPredicate extends Record implements EntitySub
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.advancements.predicates.entity.DistanceToPlayerPredicate.equals(java.lang.Object):boolean");
-    }
-
-    public DistanceToPlayerPredicate(DistancePredicate distance) {
-        this.distance = distance;
     }
 
     public DistancePredicate distance() {

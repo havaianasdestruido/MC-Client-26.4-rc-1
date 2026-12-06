@@ -6,9 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 
 /* loaded from: client (1).jar:net/minecraft/world/attribute/AmbientAdditionsSettings.class */
-public final class AmbientAdditionsSettings extends Record {
-    private final Holder<SoundEvent> soundEvent;
-    private final double tickChance;
+public record AmbientAdditionsSettings(Holder<SoundEvent> soundEvent, double tickChance) {
     public static final Codec<AmbientAdditionsSettings> CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound").forGetter(s -> {
             return s.soundEvent;
@@ -153,11 +151,6 @@ public final class AmbientAdditionsSettings extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.attribute.AmbientAdditionsSettings.equals(java.lang.Object):boolean");
-    }
-
-    public AmbientAdditionsSettings(Holder<SoundEvent> soundEvent, double tickChance) {
-        this.soundEvent = soundEvent;
-        this.tickChance = tickChance;
     }
 
     public Holder<SoundEvent> soundEvent() {

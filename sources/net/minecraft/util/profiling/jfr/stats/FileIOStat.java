@@ -7,11 +7,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/FileIOStat.class */
-public final class FileIOStat extends Record {
-    private final Duration duration;
-    private final String path;
-    private final long bytes;
-
+public record FileIOStat(Duration duration, String path, long bytes) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -148,12 +144,6 @@ public final class FileIOStat extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.FileIOStat.equals(java.lang.Object):boolean");
     }
 
-    public FileIOStat(Duration duration, String path, long bytes) {
-        this.duration = duration;
-        this.path = path;
-        this.bytes = bytes;
-    }
-
     public Duration duration() {
         return this.duration;
     }
@@ -186,14 +176,7 @@ public final class FileIOStat extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/FileIOStat$Summary.class */
-    public static final class Summary extends Record {
-        private final long totalBytes;
-        private final double bytesPerSecond;
-        private final long counts;
-        private final double countsPerSecond;
-        private final Duration timeSpentInIO;
-        private final List<Pair<String, Long>> topTenContributorsByTotalBytes;
-
+    public record Summary(long totalBytes, double bytesPerSecond, long counts, double countsPerSecond, Duration timeSpentInIO, List<Pair<String, Long>> topTenContributorsByTotalBytes) {
         /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
             jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
             	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -331,15 +314,6 @@ public final class FileIOStat extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.FileIOStat.Summary.equals(java.lang.Object):boolean");
-        }
-
-        public Summary(long totalBytes, double bytesPerSecond, long counts, double countsPerSecond, Duration timeSpentInIO, List<Pair<String, Long>> topTenContributorsByTotalBytes) {
-            this.totalBytes = totalBytes;
-            this.bytesPerSecond = bytesPerSecond;
-            this.counts = counts;
-            this.countsPerSecond = countsPerSecond;
-            this.timeSpentInIO = timeSpentInIO;
-            this.topTenContributorsByTotalBytes = topTenContributorsByTotalBytes;
         }
 
         public long totalBytes() {

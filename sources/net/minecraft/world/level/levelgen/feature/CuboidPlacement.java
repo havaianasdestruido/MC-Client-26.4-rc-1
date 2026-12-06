@@ -13,11 +13,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/feature/CuboidPlacement.class */
-public final class CuboidPlacement extends Record implements PlacementModifier {
-    private final IntProvider xzSize;
-    private final IntProvider ySize;
-    private final boolean includeEdges;
-    private final boolean includeInterior;
+public record CuboidPlacement(IntProvider xzSize, IntProvider ySize, boolean includeEdges, boolean includeInterior) implements PlacementModifier {
     public static final MapCodec<CuboidPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> {
         return i.group(IntProviders.codec(1, 16).fieldOf("xz_size").forGetter((v0) -> {
             return v0.xzSize();
@@ -166,13 +162,6 @@ public final class CuboidPlacement extends Record implements PlacementModifier {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.feature.CuboidPlacement.equals(java.lang.Object):boolean");
-    }
-
-    public CuboidPlacement(IntProvider xzSize, IntProvider ySize, boolean includeEdges, boolean includeInterior) {
-        this.xzSize = xzSize;
-        this.ySize = ySize;
-        this.includeEdges = includeEdges;
-        this.includeInterior = includeInterior;
     }
 
     public IntProvider xzSize() {

@@ -3,9 +3,7 @@ package net.minecraft.client.renderer.pipeline.variant;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 
 /* loaded from: client (1).jar:net/minecraft/client/renderer/pipeline/variant/DebugPrimitiveRenderPipelineVariant.class */
-public final class DebugPrimitiveRenderPipelineVariant extends Record {
-    private final String name;
-    private final PrimitiveTopology primitiveTopology;
+public record DebugPrimitiveRenderPipelineVariant(String name, PrimitiveTopology primitiveTopology) {
     public static final DebugPrimitiveRenderPipelineVariant POINTS = new DebugPrimitiveRenderPipelineVariant("points", PrimitiveTopology.POINTS);
     public static final DebugPrimitiveRenderPipelineVariant QUADS = new DebugPrimitiveRenderPipelineVariant("quads", PrimitiveTopology.QUADS);
     public static final DebugPrimitiveRenderPipelineVariant TRIANGLE_FAN = new DebugPrimitiveRenderPipelineVariant("triangle_fan", PrimitiveTopology.TRIANGLE_FAN);
@@ -144,11 +142,6 @@ public final class DebugPrimitiveRenderPipelineVariant extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.renderer.pipeline.variant.DebugPrimitiveRenderPipelineVariant.equals(java.lang.Object):boolean");
-    }
-
-    public DebugPrimitiveRenderPipelineVariant(String name, PrimitiveTopology primitiveTopology) {
-        this.name = name;
-        this.primitiveTopology = primitiveTopology;
     }
 
     public String name() {

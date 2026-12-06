@@ -25,17 +25,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 
 /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseGeneratorSettings.class */
-public final class NoiseGeneratorSettings extends Record {
-    private final NoiseSettings noiseSettings;
-    private final BlockState defaultFluid;
-    private final NoiseRouter noiseRouter;
-    private final Holder<MaterialRule> materialRule;
-    private final List<SpawnTargetPoint> spawnTarget;
-    private final int seaLevel;
-    private final boolean disableMobGeneration;
-    private final Optional<Aquifer.Config> aquifers;
-    private final boolean useLegacyRandomSource;
-    private final DebugFunctions debugFunctions;
+public record NoiseGeneratorSettings(NoiseSettings noiseSettings, BlockState defaultFluid, NoiseRouter noiseRouter, Holder<MaterialRule> materialRule, List<SpawnTargetPoint> spawnTarget, int seaLevel, boolean disableMobGeneration, Optional<Aquifer.Config> aquifers, boolean useLegacyRandomSource, DebugFunctions debugFunctions) {
     public static final Codec<NoiseGeneratorSettings> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(NoiseSettings.CODEC.fieldOf("noise").forGetter((v0) -> {
             return v0.noiseSettings();
@@ -206,19 +196,6 @@ public final class NoiseGeneratorSettings extends Record {
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.NoiseGeneratorSettings.equals(java.lang.Object):boolean");
     }
 
-    public NoiseGeneratorSettings(NoiseSettings noiseSettings, BlockState defaultFluid, NoiseRouter noiseRouter, Holder<MaterialRule> materialRule, List<SpawnTargetPoint> spawnTarget, int seaLevel, boolean disableMobGeneration, Optional<Aquifer.Config> aquifers, boolean useLegacyRandomSource, DebugFunctions debugFunctions) {
-        this.noiseSettings = noiseSettings;
-        this.defaultFluid = defaultFluid;
-        this.noiseRouter = noiseRouter;
-        this.materialRule = materialRule;
-        this.spawnTarget = spawnTarget;
-        this.seaLevel = seaLevel;
-        this.disableMobGeneration = disableMobGeneration;
-        this.aquifers = aquifers;
-        this.useLegacyRandomSource = useLegacyRandomSource;
-        this.debugFunctions = debugFunctions;
-    }
-
     public NoiseSettings noiseSettings() {
         return this.noiseSettings;
     }
@@ -314,8 +291,7 @@ public final class NoiseGeneratorSettings extends Record {
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseGeneratorSettings$DebugFunctions.class */
-    public static final class DebugFunctions extends Record {
-        private final List<DebugFunctionEntry> functions;
+    public record DebugFunctions(List<DebugFunctionEntry> functions) {
         public static final DebugFunctions EMPTY = new DebugFunctions(List.of());
         public static final Codec<DebugFunctions> CODEC = DebugFunctionEntry.CODEC.listOf().xmap(DebugFunctions::new, (v0) -> {
             return v0.functions();
@@ -460,19 +436,13 @@ public final class NoiseGeneratorSettings extends Record {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.NoiseGeneratorSettings.DebugFunctions.equals(java.lang.Object):boolean");
         }
 
-        public DebugFunctions(List<DebugFunctionEntry> functions) {
-            this.functions = functions;
-        }
-
         public List<DebugFunctionEntry> functions() {
             return this.functions;
         }
     }
 
     /* loaded from: client (1).jar:net/minecraft/world/level/levelgen/NoiseGeneratorSettings$DebugFunctionEntry.class */
-    public static final class DebugFunctionEntry extends Record {
-        private final String label;
-        private final DensityFunction function;
+    public record DebugFunctionEntry(String label, DensityFunction function) {
         public static final Codec<DebugFunctionEntry> CODEC = RecordCodecBuilder.create(i -> {
             return i.group(Codec.STRING.fieldOf("label").forGetter((v0) -> {
                 return v0.label();
@@ -618,11 +588,6 @@ public final class NoiseGeneratorSettings extends Record {
                 r2 = -1
             */
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.level.levelgen.NoiseGeneratorSettings.DebugFunctionEntry.equals(java.lang.Object):boolean");
-        }
-
-        public DebugFunctionEntry(String label, DensityFunction function) {
-            this.label = label;
-            this.function = function;
         }
 
         public String label() {

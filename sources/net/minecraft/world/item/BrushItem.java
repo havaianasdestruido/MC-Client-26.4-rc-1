@@ -140,7 +140,7 @@ public class BrushItem extends Item {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/item/BrushItem$DustParticlesDelta.class */
-    public static final class DustParticlesDelta extends Record {
+    public static final class DustParticlesDelta {
         private final double xd;
         private final double yd;
         private final double zd;

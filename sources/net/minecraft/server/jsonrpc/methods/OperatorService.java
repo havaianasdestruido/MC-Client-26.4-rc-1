@@ -20,10 +20,7 @@ import net.minecraft.util.Util;
 public class OperatorService {
 
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/OperatorService$OperatorDto.class */
-    public static final class OperatorDto extends Record {
-        private final PlayerDto player;
-        private final Optional<PermissionLevel> permissionLevel;
-        private final Optional<Boolean> bypassesPlayerLimit;
+    public record OperatorDto(PlayerDto player, Optional<PermissionLevel> permissionLevel, Optional<Boolean> bypassesPlayerLimit) {
         public static final MapCodec<OperatorDto> CODEC = RecordCodecBuilder.mapCodec(i -> {
             return i.group(PlayerDto.CODEC.codec().fieldOf("player").forGetter((v0) -> {
                 return v0.player();
@@ -173,12 +170,6 @@ public class OperatorService {
             throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.jsonrpc.methods.OperatorService.OperatorDto.equals(java.lang.Object):boolean");
         }
 
-        public OperatorDto(PlayerDto player, Optional<PermissionLevel> permissionLevel, Optional<Boolean> bypassesPlayerLimit) {
-            this.player = player;
-            this.permissionLevel = permissionLevel;
-            this.bypassesPlayerLimit = bypassesPlayerLimit;
-        }
-
         public PlayerDto player() {
             return this.player;
         }
@@ -221,7 +212,7 @@ public class OperatorService {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/server/jsonrpc/methods/OperatorService$Op.class */
-    public static final class Op extends Record {
+    public static final class Op {
         private final NameAndId user;
         private final Optional<PermissionLevel> permissionLevel;
         private final Optional<Boolean> bypassesPlayerLimit;

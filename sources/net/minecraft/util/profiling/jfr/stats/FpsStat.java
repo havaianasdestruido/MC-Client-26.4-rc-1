@@ -3,9 +3,7 @@ package net.minecraft.util.profiling.jfr.stats;
 import jdk.jfr.consumer.RecordedEvent;
 
 /* loaded from: client (1).jar:net/minecraft/util/profiling/jfr/stats/FpsStat.class */
-public final class FpsStat extends Record {
-    private final int fps;
-
+public record FpsStat(int fps) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -140,10 +138,6 @@ public final class FpsStat extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.util.profiling.jfr.stats.FpsStat.equals(java.lang.Object):boolean");
-    }
-
-    public FpsStat(int fps) {
-        this.fps = fps;
     }
 
     public int fps() {

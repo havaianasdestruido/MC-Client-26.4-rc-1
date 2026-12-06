@@ -180,7 +180,7 @@ public class SwitchGrid {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/SwitchGrid$LabeledSwitch.class */
-    public static final class LabeledSwitch extends Record {
+    public static final class LabeledSwitch {
         private final CycleButton<Boolean> button;
         private final BooleanSupplier stateSupplier;
         private final BooleanSupplier isActiveCondition;
@@ -352,7 +352,7 @@ public class SwitchGrid {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/client/gui/screens/worldselection/SwitchGrid$InfoUnderneathSettings.class */
-    public static final class InfoUnderneathSettings extends Record {
+    public static final class InfoUnderneathSettings {
         private final int maxInfoRows;
         private final boolean alwaysMaxHeight;
 

@@ -3,11 +3,7 @@ package net.minecraft.server.packs;
 import net.minecraft.server.packs.repository.Pack;
 
 /* loaded from: client (1).jar:net/minecraft/server/packs/PackSelectionConfig.class */
-public final class PackSelectionConfig extends Record {
-    private final boolean required;
-    private final Pack.Position defaultPosition;
-    private final boolean fixedPosition;
-
+public record PackSelectionConfig(boolean required, Pack.Position defaultPosition, boolean fixedPosition) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -142,12 +138,6 @@ public final class PackSelectionConfig extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.server.packs.PackSelectionConfig.equals(java.lang.Object):boolean");
-    }
-
-    public PackSelectionConfig(boolean required, Pack.Position defaultPosition, boolean fixedPosition) {
-        this.required = required;
-        this.defaultPosition = defaultPosition;
-        this.fixedPosition = fixedPosition;
     }
 
     public boolean required() {

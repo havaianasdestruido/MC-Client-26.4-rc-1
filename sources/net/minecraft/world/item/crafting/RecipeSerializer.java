@@ -6,11 +6,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.Recipe;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/crafting/RecipeSerializer.class */
-public final class RecipeSerializer<T extends Recipe<?>> extends Record {
-    private final MapCodec<T> codec;
-    @Deprecated
-    private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
-
+public record RecipeSerializer<T extends Recipe<?>>(MapCodec<T> codec, @Deprecated
+    private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -145,11 +142,6 @@ public final class RecipeSerializer<T extends Recipe<?>> extends Record {
             r2 = 0
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.crafting.RecipeSerializer.equals(java.lang.Object):boolean");
-    }
-
-    public RecipeSerializer(MapCodec<T> codec, @Deprecated StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
-        this.codec = codec;
-        this.streamCodec = streamCodec;
     }
 
     public MapCodec<T> codec() {

@@ -3,13 +3,7 @@ package net.minecraft.client.gui.font;
 import net.minecraft.network.chat.Style;
 
 /* loaded from: client (1).jar:net/minecraft/client/gui/font/EmptyArea.class */
-public final class EmptyArea extends Record implements ActiveArea {
-    private final float x;
-    private final float y;
-    private final float advance;
-    private final float ascent;
-    private final float height;
-    private final Style style;
+public record EmptyArea(float x, float y, float advance, float ascent, float height, Style style) implements ActiveArea {
     public static final float DEFAULT_HEIGHT = 9.0f;
     public static final float DEFAULT_ASCENT = 7.0f;
 
@@ -147,15 +141,6 @@ public final class EmptyArea extends Record implements ActiveArea {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.client.gui.font.EmptyArea.equals(java.lang.Object):boolean");
-    }
-
-    public EmptyArea(float x, float y, float advance, float ascent, float height, Style style) {
-        this.x = x;
-        this.y = y;
-        this.advance = advance;
-        this.ascent = ascent;
-        this.height = height;
-        this.style = style;
     }
 
     public float x() {

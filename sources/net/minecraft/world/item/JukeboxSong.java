@@ -17,11 +17,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 
 /* loaded from: client (1).jar:net/minecraft/world/item/JukeboxSong.class */
-public final class JukeboxSong extends Record {
-    private final Holder<SoundEvent> soundEvent;
-    private final Component description;
-    private final float lengthInSeconds;
-    private final int comparatorOutput;
+public record JukeboxSong(Holder<SoundEvent> soundEvent, Component description, float lengthInSeconds, int comparatorOutput) {
     public static final Codec<JukeboxSong> DIRECT_CODEC = RecordCodecBuilder.create(i -> {
         return i.group(SoundEvent.CODEC.fieldOf("sound_event").forGetter((v0) -> {
             return v0.soundEvent();
@@ -184,13 +180,6 @@ public final class JukeboxSong extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.world.item.JukeboxSong.equals(java.lang.Object):boolean");
-    }
-
-    public JukeboxSong(Holder<SoundEvent> soundEvent, Component description, float lengthInSeconds, int comparatorOutput) {
-        this.soundEvent = soundEvent;
-        this.description = description;
-        this.lengthInSeconds = lengthInSeconds;
-        this.comparatorOutput = comparatorOutput;
     }
 
     public Holder<SoundEvent> soundEvent() {

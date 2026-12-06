@@ -69,7 +69,7 @@ public class VibrationSelector {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: client (1).jar:net/minecraft/world/level/gameevent/vibrations/VibrationSelector$VibrationEvent.class */
-    public static final class VibrationEvent extends Record {
+    public static final class VibrationEvent {
         private final VibrationInfo event;
         private final long tick;
 

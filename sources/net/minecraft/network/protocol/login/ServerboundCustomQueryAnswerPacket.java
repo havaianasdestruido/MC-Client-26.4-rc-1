@@ -8,9 +8,7 @@ import net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload;
 import net.minecraft.network.protocol.login.custom.DiscardedQueryAnswerPayload;
 
 /* loaded from: client (1).jar:net/minecraft/network/protocol/login/ServerboundCustomQueryAnswerPacket.class */
-public final class ServerboundCustomQueryAnswerPacket extends Record implements Packet<ServerLoginPacketListener> {
-    private final int transactionId;
-    private final CustomQueryAnswerPayload payload;
+public record ServerboundCustomQueryAnswerPacket(int transactionId, CustomQueryAnswerPayload payload) implements Packet<ServerLoginPacketListener> {
     public static final StreamCodec<FriendlyByteBuf, ServerboundCustomQueryAnswerPacket> STREAM_CODEC = Packet.codec((v0, v1) -> {
         v0.write(v1);
     }, ServerboundCustomQueryAnswerPacket::read);
@@ -150,11 +148,6 @@ public final class ServerboundCustomQueryAnswerPacket extends Record implements 
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket.equals(java.lang.Object):boolean");
-    }
-
-    public ServerboundCustomQueryAnswerPacket(int transactionId, CustomQueryAnswerPayload payload) {
-        this.transactionId = transactionId;
-        this.payload = payload;
     }
 
     public int transactionId() {

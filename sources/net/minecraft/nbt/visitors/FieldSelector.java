@@ -4,11 +4,7 @@ import java.util.List;
 import net.minecraft.nbt.TagType;
 
 /* loaded from: client (1).jar:net/minecraft/nbt/visitors/FieldSelector.class */
-public final class FieldSelector extends Record {
-    private final List<String> path;
-    private final TagType<?> type;
-    private final String name;
-
+public record FieldSelector(List<String> path, TagType<?> type, String name) {
     /*  JADX ERROR: Dependency scan failed at insn: 0x0001: INVOKE_CUSTOM
         jadx.plugins.input.java.utils.JavaClassParseException: Can't encode constant CLASS as encoded value
         	at jadx.plugins.input.java.data.ConstPoolReader.readAsEncodedValue(ConstPoolReader.java:230)
@@ -143,12 +139,6 @@ public final class FieldSelector extends Record {
             r2 = -1
         */
         throw new UnsupportedOperationException("Method not decompiled: net.minecraft.nbt.visitors.FieldSelector.equals(java.lang.Object):boolean");
-    }
-
-    public FieldSelector(List<String> path, TagType<?> type, String name) {
-        this.path = path;
-        this.type = type;
-        this.name = name;
     }
 
     public List<String> path() {

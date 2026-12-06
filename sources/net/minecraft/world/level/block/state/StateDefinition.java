@@ -224,9 +224,7 @@ public class StateDefinition<O, S extends StateHolder<O, S>> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: client (1).jar:net/minecraft/world/level/block/state/StateDefinition$StateCollection.class */
-    public static final class StateCollection<S extends StateHolder<?, ?>> extends Record {
-        private final Map<List<Comparable<?>>, S> statesByValues;
-        private final Map<List<Comparable<?>>, S[]> statesByPivotCache;
+    public record StateCollection<S extends StateHolder<?, ?>>(Map<List<Comparable<?>>, S> statesByValues, Map<List<Comparable<?>>, S[]> statesByPivotCache) {
         static final /* synthetic */ boolean $assertionsDisabled;
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -384,11 +382,6 @@ public class StateDefinition<O, S extends StateHolder<O, S>> {
 
         static {
             $assertionsDisabled = !StateDefinition.class.desiredAssertionStatus();
-        }
-
-        StateCollection(Map<List<Comparable<?>>, S> statesByValues, Map<List<Comparable<?>>, S[]> statesByPivotCache) {
-            this.statesByValues = statesByValues;
-            this.statesByPivotCache = statesByPivotCache;
         }
 
         /* JADX WARN: Multi-variable type inference failed */
