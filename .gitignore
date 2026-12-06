@@ -4,6 +4,10 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 *.hprof
 
+# Python (tools/)
+__pycache__/
+*.py[cod]
+
 # IDE
 .idea/
 *.iml

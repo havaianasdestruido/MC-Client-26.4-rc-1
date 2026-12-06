@@ -1,6 +1,7 @@
 # Minecraft client 26.4 Release Candidate 1
 
-Decompiled sources of the Minecraft `26.4-rc-1` client, packaged as a Gradle project.
+Decompiled sources of the Minecraft `26.4-rc-1` client (`client.jar`), decompiled
+with JADX and packaged as a Gradle project.
 
 ```
 sources/    6,958 .java files   net/minecraft/** and com/mojang/**
@@ -41,9 +42,9 @@ Cross-platform artifact (all LWJGL natives instead of just the host's):
 ./gradlew assemble -PlwjglNatives=all
 ```
 
-> **Read [DECOMPILATION.md](DECOMPILATION.md) first.** 1,702 of the 6,958 source
-> files still contain JADX artifacts (unrecoverable method bodies, `extends Record`,
-> failed call-site decoding) and javac refuses to compile them. The build, the
+> **Read [DECOMPILATION.md](DECOMPILATION.md) first.** 1,697 of the 6,958 source
+> files still contain JADX artifacts (unrecoverable method bodies, lambda bodies in
+> interface constants) and javac refuses to compile them. The build, the
 > validation tasks and CI are all wired up, but `assemble` will not produce a jar
 > until those files are repaired.
 
